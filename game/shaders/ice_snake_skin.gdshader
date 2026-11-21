@@ -4,10 +4,10 @@
 // (U around the body, V along it, head at V = 0).
 shader_type spatial;
 
-uniform vec3 dark_color : source_color = vec3(0.10, 0.15, 0.24);   // the deep navy scales
-uniform vec3 light_color : source_color = vec3(0.62, 0.82, 0.95);  // the diamonds' edge scales
-uniform vec3 core_color : source_color = vec3(0.30, 0.50, 0.70);   // the diamonds' darker middle
-uniform vec3 bevel_color : source_color = vec3(0.92, 0.98, 1.0);   // frost on each scale's edge
+uniform vec3 dark_color : source_color = vec3(0.60, 0.78, 0.92);   // the light blue scales
+uniform vec3 light_color : source_color = vec3(0.97, 0.99, 1.0);  // the diamonds' edge scales
+uniform vec3 core_color : source_color = vec3(0.82, 0.92, 0.99);   // the diamonds' darker middle
+uniform vec3 bevel_color : source_color = vec3(1.0, 1.0, 1.0);   // frost on each scale's edge
 uniform vec3 belly_color : source_color = vec3(0.86, 0.93, 0.98);
 uniform vec3 glow_color : source_color = vec3(0.45, 0.85, 1.0);
 uniform vec2 scale_count = vec2(16.0, 22.0);  // scales around the body, rows along it
@@ -48,9 +48,9 @@ void fragment() {
 	vec3 base = light ? mix(core_color, light_color, from_middle) : dark_color;
 
 	float bevel = smoothstep(0.7, 0.95, d) * (q.x < 0.0 ? 1.0 : 0.35);  // lit from the left like the reference
-	float shade = mix(0.75, 1.05, clamp(q.y / 1.5, 0.0, 1.0));
+	float shade = mix(0.88, 1.03, clamp(q.y / 1.5, 0.0, 1.0));
 	vec3 col = mix(base * shade, bevel_color, bevel * (light ? 0.6 : 0.35));
-	col = mix(col * 0.4, col, 1.0 - smoothstep(0.95, 1.0, d));  // the dark seam round each scale
+	col = mix(col * 0.75, col, 1.0 - smoothstep(0.95, 1.0, d));  // the dark seam round each scale
 	col = mix(col, belly_color * mix(0.85, 1.0, fract(g.y)), belly);
 
 	float fres = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), rim_power);
