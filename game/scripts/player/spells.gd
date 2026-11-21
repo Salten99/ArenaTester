@@ -738,17 +738,8 @@ func _snake_ride(a: Dictionary, player: Node) -> void:
 ## the tail, a flat wedge of a head with two dark eyes. Hidden until they're out of the ground.
 func _snake_body(parent: Node3D, n: int, size: float) -> Array[Node3D]:
 	var out: Array[Node3D] = []
-	var ice := StandardMaterial3D.new()
-	ice.albedo_color = ElementFx.color("Ice").lightened(0.35)
-	ice.emission_enabled = true
-	ice.emission = ElementFx.color("Ice") * 0.35
-	ice.metallic_specular = 1.0
-	ice.roughness = 0.15
-	ice.albedo_color = Color(0.55, 0.72, 0.85)  # steel-blue back, like the user's reference art
-	ice.rim_enabled = true
-	ice.rim = 0.6
-	var belly := ice.duplicate() as StandardMaterial3D
-	belly.albedo_color = Color(0.88, 0.95, 1.0)
+	var ice: Material = load("res://materials/ice_snake_skin.tres")  # scales, frost rims, pale belly
+	var belly := ice
 	var bone := Vfx.material(Color(0.92, 0.97, 1.0))
 	var ball := SphereMesh.new()
 	ball.radius = 0.5
