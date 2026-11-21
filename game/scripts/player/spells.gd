@@ -908,6 +908,7 @@ func snake_breath() -> void:
 		var info: DamageInfo = player.make_hit(t.ice_breath_damage, "Ice", "Missile", null, DamageInfo.Kind.HEAVY)
 		info.knockback = t.knockback_heavy
 		info.pin_weapon = "icicle"
+		info.launch_scale = 2.0  # thrown hard enough to reach a wall and stick there
 		var shot := Projectile.fire(mouth, dir, t.ice_breath_speed, info, ElementFx.color("Ice").lightened(0.4), 2)
 		if shot == null:
 			continue

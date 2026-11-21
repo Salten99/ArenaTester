@@ -357,11 +357,11 @@ extends Resource
 @export_range(1.0, 40.0, 0.5) var ice_snake_max_height := 12.0
 ## Its icicle breath (a click while riding): icicles a breath, how wide they fan (degrees), how fast
 ## they fly (m/s), the damage each, and the time between breaths (s).
-@export_range(1, 15) var ice_breath_icicles := 5
-@export_range(0.0, 90.0, 1.0) var ice_breath_spread_deg := 24.0
-@export_range(5.0, 120.0, 1.0) var ice_breath_speed := 45.0
+@export_range(1, 15) var ice_breath_icicles := 9
+@export_range(0.0, 90.0, 1.0) var ice_breath_spread_deg := 30.0
+@export_range(5.0, 120.0, 1.0) var ice_breath_speed := 80.0
 @export_range(0.0, 200.0, 1.0) var ice_breath_damage := 20.0
-@export_range(0.05, 2.0, 0.05) var ice_breath_gap := 0.3
+@export_range(0.05, 2.0, 0.05) var ice_breath_gap := 0.15
 ## Stone Slab: how long the shape stands before it bursts into dust (s).
 @export_range(0.1, 5.0, 0.1) var slab_stay := 1.0
 ## Stone Slab: what comes up out of the ground; Random picks one each cast.
