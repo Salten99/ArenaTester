@@ -4,8 +4,7 @@ extends RefCounted
 ## contributes percent bonuses that are summed per stat.
 ##
 ## Stat keys: max_hp_pct, damage_pct, melee_pct, missile_pct, magic_pct,
-## attack_speed_pct, move_speed_pct, stamina_pct, crit_chance, crit_damage_pct,
-## armor_pct, cdr_pct, ultimate_cdr_pct, chain_bonus, ultimate_duration_pct.
+## attack_speed_pct, move_speed_pct, stamina_pct, stamina_regen_pct.
 
 signal stats_changed
 

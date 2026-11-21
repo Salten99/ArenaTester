@@ -52,7 +52,7 @@ func _ready() -> void:
 		"test_ability_cast", "test_fire_lance", "test_breakable_props", "test_ranged_shots_can_be_dodged", "test_aimed_ultimate", "test_ultimate_circles", "test_fire_ultimate", "test_stone_eruption", "test_spells", "test_ragdoll_death", "test_performance_40_enemies",
 		"test_sprint_and_jump", "test_slide_boost_and_crouch", "test_models_and_animations",
 		"test_one_god_per_race",
-		"test_void_mark", "test_all_movesets", "test_weapon_choice", "test_element_effects", "test_controls_rebind", "test_stamina", "test_checklist_viewer", "test_shelved_races", "test_weapons_and_classes", "test_wings", "test_own_effects", "test_stone_status", "test_race_actives", "test_race_active_fixes", "test_launches_and_ragdolls", "test_top_review_fixes", "test_throw_key_and_weapon_aura", "test_myths", "test_pin_to_wall", "test_aiming", "test_fists_pickups_and_throws", "test_weapon_launch_knocks_on", "test_glide", "test_paired_claws", "test_practice_picks", "test_demon_and_wings", "test_art_checklist", "test_combat_feel", "test_blood_and_falls", "test_audit_fixes", "test_audit_fixes_2", "test_hit_effects", "test_rhythm_and_charge", "test_weapon_and_spell_feel", "test_grab_crush_hurl", "test_chain_grab", "test_throwable_items", "test_body_split", "test_crowd_split", "test_strike_frames", "test_anim_library", "test_endless_waves", "test_arena_menu", "test_arena_tactics", "test_grab_aim_and_slams", "test_training_ground", "test_arena_textures", "test_arena_look", "test_mythical_roster", "test_tutorial", "test_hitstop_in_slow_motion", "test_test_arena_and_start_menu", "test_element_head", "test_pixelfx_effects", "test_hit_reactions", "test_aim_every_spell", "test_lance_flight_and_shoulder_camera", "test_walls_and_ledges", "test_audit_fixes_3",
+		"test_void_mark", "test_all_movesets", "test_weapon_choice", "test_element_effects", "test_controls_rebind", "test_stamina", "test_checklist_viewer", "test_shelved_races", "test_weapons_and_classes", "test_wings", "test_own_effects", "test_stone_status", "test_race_actives", "test_race_active_fixes", "test_launches_and_ragdolls", "test_top_review_fixes", "test_throw_key_and_weapon_aura", "test_myths", "test_pin_to_wall", "test_aiming", "test_fists_pickups_and_throws", "test_weapon_launch_knocks_on", "test_paired_claws", "test_practice_picks", "test_demon_and_wings", "test_art_checklist", "test_combat_feel", "test_blood_and_falls", "test_audit_fixes", "test_audit_fixes_2", "test_hit_effects", "test_rhythm_and_charge", "test_weapon_and_spell_feel", "test_grab_crush_hurl", "test_chain_grab", "test_throwable_items", "test_body_split", "test_crowd_split", "test_strike_frames", "test_anim_library", "test_endless_waves", "test_arena_menu", "test_arena_tactics", "test_grab_aim_and_slams", "test_training_ground", "test_arena_textures", "test_arena_look", "test_mythical_roster", "test_tutorial", "test_hitstop_in_slow_motion", "test_test_arena_and_start_menu", "test_element_head", "test_pixelfx_effects", "test_hit_reactions", "test_aim_every_spell", "test_lance_flight_and_shoulder_camera", "test_walls_and_ledges", "test_audit_fixes_3",
 	]
 	if OS.get_environment("ONLY") != "":  # ONLY=test_mount,test_spells runs just those
 		tests = tests.filter(func(name): return name in OS.get_environment("ONLY").split(","))
@@ -1250,7 +1250,7 @@ func test_weapons_and_classes() -> void:
 	# Weapons differ only in damage and attack speed (user, 2026-11-20): holding one changes no stat.
 	p.equip(GameData.FISTS)
 	var stats := ["max_hp_pct", "damage_pct", "melee_pct", "missile_pct", "magic_pct", "attack_speed_pct", "move_speed_pct",
-		"stamina_pct", "stamina_regen_pct", "crit_chance", "crit_damage_pct", "armor_pct", "cdr_pct", "lifesteal_pct", "dodge_distance_pct"]
+		"stamina_pct", "stamina_regen_pct"]
 	var plain := {}
 	for stat in stats:
 		plain[stat] = p.stats.get_stat(stat)
@@ -1981,30 +1981,6 @@ func test_myths() -> void:
 		e.queue_free()
 
 
-func test_glide() -> void:
-	var p: Player = _arena.player
-	await _until_on_floor()
-	var heights := {}
-	for race in ["dwarf", "bird"]:
-		p.setup(race, "forge_god")
-		await _until_on_floor()
-		var s := _scripted()
-		var floor_y := p.global_position.y
-		s.press("jump")
-		var top := floor_y
-		var fastest := 0.0
-		for i in 300:
-			await _frames(1)
-			top = maxf(top, p.global_position.y)
-			fastest = minf(fastest, p.velocity.y)
-			if i > 10 and p.is_on_floor():
-				break
-		heights[race] = [top - floor_y, fastest]
-	check(heights.bird[0] > heights.dwarf[0] * 2.0, "bird people jump much higher (%.1f m vs %.1f m)" % [heights.bird[0], heights.dwarf[0]])
-	check(heights.bird[1] >= -GameData.tuning.glide_fall_speed - 0.5 and heights.dwarf[1] < heights.bird[1], "and glide down slowly (%.1f m/s vs %.1f m/s)" % [heights.bird[1], heights.dwarf[1]])
-	p.setup("dwarf", "forge_god")
-
-
 func test_checklist_viewer() -> void:
 	# The art checklist is also the model viewer (merged from the asset viewer, user 2026-11-17).
 	var v: Node = load("res://tests/art_checklist.tscn").instantiate()
@@ -2054,8 +2030,16 @@ func test_checklist_viewer() -> void:
 
 
 func test_element_effects() -> void:
-	var missing := (GameData.lists.get("damage_types", []) as Array).filter(func(e): return not ElementFx.STYLES.has(e))
-	check(missing.is_empty(), "every damage type has its own effect (missing: %s)" % [missing])
+	# Every damage type the data uses: gods' elements, abilities, statuses and units.
+	var used := {}
+	for g in GameData.rows("gods"):
+		used[GameData.text(g, "element")] = true
+	for table in ["god_abilities", "status_effects", "army_units", "barbarians_beasts"]:
+		for r in GameData.rows(table):
+			if GameData.text(r, "damage_type") != "":
+				used[GameData.text(r, "damage_type")] = true
+	var missing := used.keys().filter(func(e): return not ElementFx.STYLES.has(e))
+	check(used.size() >= 4 and missing.is_empty(), "every damage type in the data has its own effect (%d; missing: %s)" % [used.size(), missing])
 	var e: Enemy = _cluster(1, 3.0, "barb_warlord")[0]
 	var before := _arena.get_children().filter(func(c): return c is CPUParticles3D).size()
 	Combat.deal(e, DamageInfo.make(5.0, "Fire", DamageInfo.Kind.LIGHT, _arena.player))

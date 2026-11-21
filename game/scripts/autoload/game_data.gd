@@ -14,7 +14,6 @@ const ID_KEYS := {
 
 var tables := {}  # table name -> Array[Dictionary]
 var by_id := {}   # table name -> {id: Dictionary}
-var lists := {}   # dropdown lists from the Lists sheet
 var tuning: CombatTuning
 
 
@@ -55,9 +54,6 @@ func load_all() -> void:
 			push_error("GameData: %s line %d: %s" % [file, json.get_error_line(), json.get_error_message()])
 			continue
 		var parsed = json.data
-		if table == "lists":
-			lists = parsed if parsed is Dictionary else {}
-			continue
 		if not parsed is Array:
 			push_error("GameData: %s is not a list of rows." % file)
 			continue

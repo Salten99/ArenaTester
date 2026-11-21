@@ -18,8 +18,6 @@ enum State { FREE, LIGHT, HEAVY, DODGE, CAST, PARRY, DEAD, GRAB, CHAIN }
 ## Drop a character model (.glb / .tscn) here to replace the capsule.
 @export var model_scene: PackedScene
 
-## These races jump much higher and glide down, on foot and mounted (user, 2026-11-01).
-const GLIDERS := ["angel", "bird"]
 
 var stats := PlayerStats.new()
 var health := HealthComponent.new()
@@ -395,8 +393,6 @@ func _move(delta: float, intent: PlayerIntent, move_dir: Vector3) -> void:
 		return
 	if not on_floor:
 		velocity.y -= t.gravity * delta
-		if race_id in GLIDERS:
-			velocity.y = maxf(velocity.y, -t.glide_fall_speed)  # a slow glide down
 		_fall_speed = maxf(-velocity.y, 0.0)
 	elif _fall_speed > 0.0:  # just touched down
 		if _fall_speed >= t.landing_fx_speed:
@@ -412,8 +408,8 @@ func _move(delta: float, intent: PlayerIntent, move_dir: Vector3) -> void:
 		_finish_move(delta)
 		return
 	if state == State.DODGE:
-		velocity.x = _dodge_dir.x * t.dodge_speed * stats.mult("dodge_distance_pct")
-		velocity.z = _dodge_dir.z * t.dodge_speed * stats.mult("dodge_distance_pct")
+		velocity.x = _dodge_dir.x * t.dodge_speed
+		velocity.z = _dodge_dir.z * t.dodge_speed
 		_finish_move(delta)
 		return
 
@@ -440,8 +436,6 @@ func _move(delta: float, intent: PlayerIntent, move_dir: Vector3) -> void:
 			skip_update = true
 		var current := Vector2(velocity.x, velocity.z).length()
 		velocity.y = minf(t.jump_velocity_base + current * t.jump_speed_scale, t.jump_velocity_max) * _jump_power
-		if race_id in GLIDERS:
-			velocity.y *= t.glide_jump_mult
 		is_sliding = false
 		is_crouching = false
 	elif nimble and intent.jump and not on_floor and _wall_grace > 0.0 and _wall_jump_timer <= 0.0:
@@ -951,11 +945,8 @@ func _jump_now(intent: PlayerIntent, delta: float, on_floor: bool) -> bool:
 var aiming := false
 
 
-## Lifesteal and the god's on-hit passive, for any weapon hit.
-func _after_weapon_hit(target: Node, _info: DamageInfo, dealt: float) -> void:
-	var leech := stats.get_stat("lifesteal_pct")
-	if leech > 0.0:
-		health.heal(dealt * leech / 100.0)
+## The god's on-hit passive, for any weapon hit.
+func _after_weapon_hit(target: Node, _info: DamageInfo, _dealt: float) -> void:
 	_weapon_hits += 1
 	_god_passive_on_hit(target)
 
@@ -998,9 +989,9 @@ func make_hit(base: float, damage_type: String, category: String, target: Node, 
 	var t: CombatTuning = GameData.tuning
 	var info := DamageInfo.make(_boosted(base, damage_type, category, target), damage_type, kind, self)
 	info.category = category
-	if RunRng.chance(t.base_crit_chance + stats.get_stat("crit_chance")):
+	if RunRng.chance(t.base_crit_chance):
 		info.is_crit = true
-		info.amount *= (t.base_crit_damage + stats.get_stat("crit_damage_pct")) / 100.0
+		info.amount *= t.base_crit_damage / 100.0
 	return info
 
 
@@ -1273,7 +1264,7 @@ func take_hit(info: DamageInfo) -> float:
 		else:
 			_parry(info.source)
 		return 0.0
-	var amount := info.amount * maxf(0.1, 1.0 - stats.get_stat("armor_pct") / 100.0)
+	var amount := info.amount
 	# Enemy hits, and the poison or burning they leave on you, are scaled down
 	# (first playtest: a Witch's poison alone did most of the damage).
 	var own := is_instance_valid(info.source) and info.source == self

@@ -51,12 +51,8 @@ func ready_in(slot: String) -> float:
 	return remaining.get(slot, 0.0)
 
 
-func cooldown_of(slot: String, player: Node) -> float:
-	var cd := GameData.num(defs.get(slot, {}), "cooldown_s", 10.0)
-	cd *= maxf(0.2, 1.0 - player.stats.get_stat("cdr_pct") / 100.0)
-	if slot == "Ultimate":
-		cd *= maxf(0.2, 1.0 - player.stats.get_stat("ultimate_cdr_pct") / 100.0)
-	return cd
+func cooldown_of(slot: String, _player: Node) -> float:
+	return GameData.num(defs.get(slot, {}), "cooldown_s", 10.0)
 
 
 ## How far an ultimate can be aimed.

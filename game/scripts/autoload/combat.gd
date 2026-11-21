@@ -104,10 +104,7 @@ func shake(amount: float) -> void:
 
 func _chain_lightning(origin: Node, info: DamageInfo) -> void:
 	var player: Node = info.source
-	var extra := 0
-	if player.get("stats") != null:
-		extra = int(player.stats.get_stat("chain_bonus"))
-	var targets := nearest_enemies(origin.global_position, CHAIN_RADIUS, CHAIN_BASE_COUNT + extra, [origin])
+	var targets := nearest_enemies(origin.global_position, CHAIN_RADIUS, CHAIN_BASE_COUNT, [origin])
 	var from: Vector3 = origin.global_position + Vector3.UP
 	for t in targets:
 		var to: Vector3 = t.global_position + Vector3.UP
