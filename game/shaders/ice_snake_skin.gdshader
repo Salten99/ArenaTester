@@ -1,5 +1,5 @@
 // The Ice Snake's skin (user, 2026-11-21, from their reference pattern): pointed shield scales in
-// overlapping rows, a diamond pattern of pale ice scales on deep navy ones, each scale bevelled,
+// overlapping rows, a diamond pattern of white scales on light blue ones, each scale bevelled,
 // a paler belly, an icy rim glow and a faint shimmer. Works on any mesh with UVs
 // (U around the body, V along it, head at V = 0).
 shader_type spatial;
