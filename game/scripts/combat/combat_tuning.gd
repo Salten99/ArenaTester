@@ -242,6 +242,8 @@ extends Resource
 @export_range(0.5, 6.0, 0.1) var ult_arc_height := 1.6
 @export_range(0.5, 6.0, 0.1) var ult_arc_radius := 2.2
 @export_range(0.2, 3.0, 0.05) var ult_arc_circle_size := 0.7
+## How far (m) in front of you the arc opens (user, 2026-11-21: so first person sees it; 0 = over your head).
+@export_range(0.0, 8.0, 0.25) var ult_arc_ahead := 3.0
 @export_range(0.0, 0.5, 0.01) var ult_arc_gap := 0.08
 ## How far round from straight up (degrees) the two circles beside the middle one sit, and the two
 ## outer ones (user, 2026-11-20: wider; 35 and 70 before).

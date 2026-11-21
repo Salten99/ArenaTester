@@ -157,7 +157,7 @@ func _fire_ultimate(a: Dictionary, player: Node, spot: Vector3, radius: float) -
 	# the arc opens over where your head will be.
 	hover_y = from.y + t.ult_lift_height
 	_hover_left = t.ult_lift_time + t.ult_dragon_delay + t.ult_dragon_time + 0.3
-	var top := _brow(player, Vector3.ZERO) + Vector3.UP * (t.ult_arc_height + t.ult_lift_height)  # the arc's middle
+	var top := _brow(player, Vector3.ZERO) + Vector3.UP * (t.ult_arc_height + t.ult_lift_height) + ahead * t.ult_arc_ahead  # the arc's middle, in front so first person sees it
 	var lasts := t.ult_dragon_delay + t.ult_dragon_time * 1.6
 	var root: Node = Vfx._root()
 	if root == null:  # no effects layer: the dive still has to land
