@@ -1140,13 +1140,13 @@ func test_own_effects() -> void:
 	ElementFx._own = {}
 
 
-## The pixelfx sprite-sheet effects (user, 2026-11-20): the four elements, four weapons, and landing.
+## The pixelfx sprite-sheet effects (user, 2026-11-20; Stone removed 2026-11-21): three elements, four weapons, and landing.
 func test_pixelfx_effects() -> void:
 	var p: Player = _arena.player
 	var at := p.global_position + Vector3(0, 0, -5)
 	var played := func(file: String) -> int:
 		return Combat.effects_root.get_children().filter(func(n): return n.scene_file_path.ends_with("/" + file + ".tscn")).size()
-	for file in ["fire_blast", "water_hit", "air_blast", "stone_blast", "hammer_slam", "sword_slash", "khopesh_spin", "naginata_sweep", "landing"]:
+	for file in ["fire_blast", "water_hit", "air_blast", "hammer_slam", "sword_slash", "khopesh_spin", "naginata_sweep", "landing"]:
 		var scene := ElementFx.own_scene(file)
 		var sprite: AnimatedSprite3D = scene.instantiate().find_child("Sprite") if scene != null else null
 		check(sprite != null and sprite.sprite_frames.get_frame_count("default") > 10, "%s is a sprite-sheet effect" % file)
@@ -1154,7 +1154,7 @@ func test_pixelfx_effects() -> void:
 			var lasts := ElementFx._start(sprite)
 			check(lasts > 0.7 and lasts < 4.5, "%s lasts one play of its sheet (%.2f s)" % [file, lasts])
 			sprite.free()
-	for element in ["Fire", "Air", "Stone"]:
+	for element in ["Fire", "Air"]:
 		ElementFx.area(element, at, 3.0)
 		check(played.call(element.to_lower() + "_blast") == 1, "a %s blast plays its pixelfx effect" % element)
 	ElementFx._budget_left = 99
