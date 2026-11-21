@@ -53,7 +53,7 @@ extends Resource
 ## Hard ceiling on horizontal speed, whatever the source (40, was 30: +33% with the rest, 2026-11-20).
 @export_range(1.0, 60.0, 0.5) var max_speed := 40.0
 ## Your fall, m/s per second (11.25, was 15: 25% less so jumps hang and go higher, user 2026-11-20).
-@export_range(1.0, 40.0, 0.25) var gravity := 11.25
+@export_range(1.0, 40.0, 0.25) var gravity := 13.5
 ## Angels and bird people (Player.GLIDERS): how much harder they jump, and their fastest fall (m/s).
 @export_range(1.0, 4.0, 0.05) var glide_jump_mult := 1.8
 @export_range(0.5, 15.0, 0.25) var glide_fall_speed := 3.0
