@@ -39,7 +39,7 @@ extends Resource
 @export_range(0.0, 3.0, 0.05) var knockdown_time := 1.0
 ## How fast knockback slows down (higher = shorter slide).
 @export_range(1.0, 30.0, 0.5) var knockback_friction := 9.0
-## A charging minotaur throws you the way it runs: this fast along the ground (m/s) and up into the air (m/s).
+## A charger (barbarian or beast-man) throws you the way it runs: this fast along the ground (m/s) and up into the air (m/s).
 @export_range(0.0, 40.0, 0.5) var charge_throw_speed := 16.0
 @export_range(0.0, 20.0, 0.5) var charge_throw_up := 10.0
 ## After the throw you land and take this long to get back up (s).
@@ -365,7 +365,7 @@ extends Resource
 ## Stone Slab: how long the shape stands before it bursts into dust (s).
 @export_range(0.1, 5.0, 0.1) var slab_stay := 1.0
 ## Stone Slab: what comes up out of the ground; Random picks one each cast.
-@export_enum("Random", "Fist", "Hammer", "Tree", "Dolphin") var slab_shape := "Random"
+@export_enum("Random", "Fist", "Hammer", "Dolphin", "Bull") var slab_shape := "Random"
 ## Stone Slab: how fast it throws you up when you cast it under yourself (m/s; 16 is about 8 m high).
 @export_range(0.0, 40.0, 0.5) var slab_player_launch := 16.0
 ## Crushing Pillars: how wide the clash knocks enemies out (m across; half of it each side of the spot),
