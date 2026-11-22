@@ -22,7 +22,7 @@ The handoff of 2026-11-22 ("Arena Game Rework: Session Handoff") planned four th
 
 1. **Column swing (done in this step).** A `LedgeAnchor` with `swing = true` is a ring on a column: hold grab on it and the chain swings you around the column; let go to fling off along the swing. The Frozen Ruins' six inner columns and four new Colosseum columns carry rings.
 2. **Roster per setting (done).** Move the unit ids from `EndlessArena` constants into each `SETTINGS` entry (small/medium/large, melee/missile), so a setting swaps its roster. Colosseum keeps today's roster.
-3. **Medium tie-up.** A medium unit hooked and swung around twice is bound (stunned) for a few seconds.
+3. **Medium tie-up (done).** A medium unit hooked and swung around twice is bound (stunned) for a few seconds.
 4. **Chain skin per setting.** `SETTINGS.chain` picks the link color/shape (chain, lasso, vine, hooked chain).
 5. **Bosses.** One per setting, each wave `BOSS_EVERY`; the minotaur first (it exists as the charger).
 6. **New settings** (Western Town, Fantasy Forest, Castle) once the user's models arrive. Buildings and walls reuse `ArenaCourse.block` and `LedgeAnchor`.

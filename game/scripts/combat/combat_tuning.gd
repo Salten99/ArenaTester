@@ -563,6 +563,10 @@ extends Resource
 @export_range(5.0, 200.0, 1.0) var chain_swing_windup := 53.0
 @export_range(2.0, 60.0, 0.5) var chain_swing_pull := 14.0
 @export_range(1.0, 1.3, 0.01) var chain_slack := 1.04
+## Tie-up: swing a hooked enemy round chain_bind_turns full turns before letting go and the chain
+## winds round it; it lies tied up chain_bind_time s longer where it lands.
+@export_range(0.5, 6.0, 0.5) var chain_bind_turns := 2.0
+@export_range(0.0, 10.0, 0.5) var chain_bind_time := 3.0
 ## Walk away from a hooked minion and you drag it limp along the ground: the chain hauls it this hard
 ## (higher keeps it closer behind you), and while it's moving it takes this much damage a second
 ## (x your base hit).

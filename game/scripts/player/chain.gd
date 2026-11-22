@@ -225,6 +225,8 @@ func update(delta: float, intent: PlayerIntent) -> bool:
 		Mode.SWING:
 			if not intent.light_held:
 				var e := target
+				if _swing_turned >= TAU * t.chain_bind_turns and e is Enemy:  # wound round it: it lies tied up where it lands
+					e.bound = t.chain_bind_time
 				_release_target(true)
 				# Wherever you look, up and down too (user, 2026-11-19): aim high to launch it, low to spike it.
 				var look := Vector3(-sin(intent.aim_yaw) * cos(intent.aim_pitch), sin(intent.aim_pitch), -cos(intent.aim_yaw) * cos(intent.aim_pitch))

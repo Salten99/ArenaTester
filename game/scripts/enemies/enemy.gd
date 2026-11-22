@@ -568,6 +568,10 @@ func _follow_hand() -> void:
 	rotation.y = atan2(to.x, to.z)
 
 
+## s it lies tied up after it lands (the chain wound round it by a long swing, rework plan phase 3).
+var bound := 0.0
+
+
 ## Hurled by `by` at `vel`: it flies limp, hits everyone it passes (a heavy blow, they're launched)
 ## and bursts against a wall, hurting everyone within hurl_burst_radius.
 func hurl(vel: Vector3, by: Node) -> void:
@@ -917,6 +921,8 @@ func _impact(speed: float) -> void:
 
 
 func _get_up(at: Vector3) -> void:
+	var tied := bound
+	bound = 0.0
 	thrown = false
 	_hurled = false
 	if _throw_ragdoll:
@@ -928,7 +934,7 @@ func _get_up(at: Vector3) -> void:
 	_knock = Vector3.ZERO
 	if model != null:
 		model.play("Spawn_Ground", 1.0, true)
-	_enter(State.DOWN, 1.0)
+	_enter(State.DOWN, 1.0 + tied)
 
 
 ## Blocked by a wall, house or tree while trying to move: side-step around it.

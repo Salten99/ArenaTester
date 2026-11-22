@@ -3045,6 +3045,21 @@ func test_grab_aim_and_slams() -> void:
 	p.chain._wall_slam(swung.global_position + Vector3.UP, -p.facing, p.facing)
 	check(swung.thrown and swung.health.hp < 10000.0 and p.chain.mode == Chain.Mode.OFF, "swung into a wall: hurt, limp, and the chain lets go")
 	check(Chain.LINK_WIDTH <= 0.06, "the chain is thin")
+	# Tie-up (rework plan phase 3): swung round twice, then let go, it's bound and lies longer once down.
+	var tied: Enemy = a.waves.spawn(WaveDirector.BASIC_UNIT)
+	tied.health.setup(10000.0)
+	tied.global_position = p.global_position + p.facing * 4.0
+	await _frames(1)
+	p.chain.target = tied
+	p.chain.mode = Chain.Mode.SWING
+	tied.grab_by(p)
+	p.chain._swing_turned = TAU * GameData.tuning.chain_bind_turns
+	var let_go := PlayerIntent.new()
+	p.chain.update(0.016, let_go)
+	check(tied.bound == GameData.tuning.chain_bind_time and tied.thrown, "swung round twice and let go: it flies tied up")
+	tied._get_up(tied.global_position)
+	check(tied.state == Enemy.State.DOWN and tied.bound == 0.0 and is_equal_approx(tied._state_len, 1.0 + GameData.tuning.chain_bind_time), "it lies tied up longer before it gets up")
+	tied.queue_free()
 
 
 func test_training_ground() -> void:
