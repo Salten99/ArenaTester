@@ -1,6 +1,7 @@
 """The Skeleton Warrior: a risen dead hoplite (the sown warriors of the hydra's / dragon's teeth). Bare bones with
 dark gaps, a heavy-browed skull with glowing sockets, scraps of bronze gear and a tattered red kilt and cloak.
-Built by make_arena_monster.py; the weapon comes from the game, the round shield from the generator."""
+Built by make_arena_monster.py; the spear comes from the game, and so does the hoplon (gear_shield.glb), but
+only for the skeletons that block frontal hits, so you can see which ones do."""
 import math
 
 import make_characters as mc
@@ -22,7 +23,7 @@ INK = mc.INK  # the horde's purple undead fire (matches the archer and necromanc
 
 PROFILE = dict(mc.SKELETON, skin=BONE, cloth=BRONZE, cloth2=RED, metal=hexc("4a3018"), trim=RED, animal="skull",
                eyes_glow=GLOW, build={"arm": 0.9, "shoulder": 0.92, "hunch": 0.12},
-               looks={"horde_skeleton_warrior": {"outfit": "bare", "shield": "round"}})
+               shield={}, looks={"horde_skeleton_warrior": {"outfit": "bare"}})  # the shield comes from the game, only on the skeletons that block (#shield)
 
 
 def bone_limb(b, p0, p1, r, bone):

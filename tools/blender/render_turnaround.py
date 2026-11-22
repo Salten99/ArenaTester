@@ -1,5 +1,6 @@
 """Renders a model for review: front, 3/4 and side in the idle pose, a running pose (to catch parts that
-stretch or float in motion) and a head close-up. Used by tools/build_monster.py.
+stretch or float in motion) and a head close-up. A model without a skeleton (a prop, a weapon) gets the
+same five angles unposed: panel 4 is a low 3/4 and panel 5 a close-up of its top. Used by tools/build_monster.py.
 
     blender -b -P tools/blender/render_turnaround.py -- <model.glb> <output prefix>
 Writes <prefix>_0.png .. <prefix>_4.png.
@@ -16,6 +17,8 @@ ANIMS = os.path.join(ROOT, "game", "models", "kaykit", "animations")
 
 
 def pose(rig, file, clip, frame):
+    if rig is None:  # a prop or weapon: no skeleton to pose
+        return
     before = set(bpy.data.objects)
     bpy.ops.import_scene.gltf(filepath=os.path.join(ANIMS, file))
     for o in set(bpy.data.objects) - before:
@@ -44,7 +47,7 @@ def main():
     glb, out = sys.argv[sys.argv.index("--") + 1:][:2]
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.import_scene.gltf(filepath=glb)
-    rig = next(o for o in bpy.data.objects if o.type == "ARMATURE")
+    rig = next((o for o in bpy.data.objects if o.type == "ARMATURE"), None)
     sc = bpy.context.scene
     engines = [e.identifier for e in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items]
     sc.render.engine = "BLENDER_EEVEE" if "BLENDER_EEVEE" in engines else "BLENDER_EEVEE_NEXT"

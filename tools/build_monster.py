@@ -32,6 +32,11 @@ def main():
     import json
     rows = json.load(open(os.path.join(ROOT, "game", "data", "barbarians_beasts.json"), encoding="utf-8"))
     glb = os.path.join(ROOT, "game", "models", "own", next(x for x in rows if x["unit_id"] == unit)["model_file"])
+    sheet_of(glb, sheet)
+
+
+def sheet_of(glb, sheet):
+    """Renders the five review panels of `glb` side by side into `sheet`."""
     prefix = os.path.splitext(sheet)[0]
     run([os.path.join(ROOT, "tools", "blender", "render_turnaround.py"), "--", glb, prefix])
     ims = [Image.open(f"{prefix}_{i}.png").convert("RGB") for i in range(5)]
