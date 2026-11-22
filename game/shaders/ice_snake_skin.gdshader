@@ -3,6 +3,7 @@
 // a paler belly, an icy rim glow and a faint shimmer. Works on any mesh with UVs
 // (U around the body, V along it, head at V = 0).
 shader_type spatial;
+render_mode cull_disabled;  // the code-built body tube is seen from either side
 
 uniform vec3 dark_color : source_color = vec3(0.60, 0.78, 0.92);   // the light blue scales
 uniform vec3 light_color : source_color = vec3(0.97, 0.99, 1.0);  // the diamonds' edge scales

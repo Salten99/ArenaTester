@@ -736,15 +736,16 @@ func _snake_ride(a: Dictionary, player: Node) -> void:
 
 
 ## The snake (user, 2026-11-21): their head model (models/fx/ice_snake_head.glb) and a body of ice
-## cylinders thinning to the tail, all in the ice snake skin. Hidden until they're out of the ground.
+## tube thinning to the tail, all in the ice snake skin. Hidden until they're out of the ground.
 func _snake_body(parent: Node3D, n: int, size: float) -> Array[Node3D]:
 	var out: Array[Node3D] = []
 	var ice: Material = load("res://materials/ice_snake_skin.tres")  # scales, frost rims, pale belly
-	var tube := CylinderMesh.new()
-	tube.top_radius = 0.5
-	tube.bottom_radius = 0.5
-	tube.height = 1.0
-	tube.radial_segments = 16
+	var body := MeshInstance3D.new()  # one smooth tube through every piece, rebuilt each frame (_snake_tube)
+	body.mesh = ImmediateMesh.new()
+	body.material_override = ice
+	body.top_level = true
+	parent.add_child(body)
+	_snake.tube = body
 	var head_scene: PackedScene = load(SNAKE_HEAD)
 	for i in n:
 		var piece := Node3D.new()
@@ -752,36 +753,54 @@ func _snake_body(parent: Node3D, n: int, size: float) -> Array[Node3D]:
 		if i == 0 and head_scene != null:
 			var holder := Node3D.new()  # the model is 4.3 m long off its origin, snout toward +Z
 			holder.rotation.y = PI
-			holder.scale = Vector3.ONE * 0.37
+			holder.scale = Vector3.ONE * 0.46
 			piece.add_child(holder)
 			var model := head_scene.instantiate() as Node3D
 			model.position = -Vector3(-0.68, 2.72, -0.65)  # its middle onto the piece's
 			holder.add_child(model)
 			for m in model.find_children("*", "MeshInstance3D", true, false):
 				(m as MeshInstance3D).material_override = ice
-		else:
-			var skin := _snake_part(piece, tube, ice, Vector3.ZERO, Vector3.ONE)
-			skin.rotation.x = PI * 0.5  # lying along the body; _update_snake stretches it to the next piece
 		piece.scale = Vector3.ONE * size * (1.0 if i == 0 else lerpf(0.8, 0.15, k))
 		piece.visible = false
-		if i % 4 == 1:
-			var mist := ElementFx.trail("Ice")
-			if mist != null:
-				piece.add_child(mist)
-				mist.emitting = true
 		parent.add_child(piece)
 		out.append(piece)
 	return out
 
 
-func _snake_part(parent: Node3D, mesh: Mesh, mat: Material, at: Vector3, size: Vector3) -> MeshInstance3D:
-	var m := MeshInstance3D.new()
-	m.mesh = mesh
-	m.material_override = mat
-	m.position = at
-	m.scale = size
-	parent.add_child(m)
-	return m
+## The body: rings round each spot, each as wide as its piece, stitched into one mesh.
+func _snake_tube(spots: Array[Vector3], pieces: Array[Node3D]) -> void:
+	var body: MeshInstance3D = _snake.get("tube")
+	if body == null or not is_instance_valid(body):
+		return
+	const SIDES := 14
+	var im := body.mesh as ImmediateMesh
+	im.clear_surfaces()
+	var rings: Array = []
+	for i in spots.size():
+		var f: Vector3 = (spots[maxi(i - 1, 0)] - spots[mini(i + 1, spots.size() - 1)]).normalized()
+		if f.length() < 0.5:
+			f = Vector3.FORWARD
+		var right := f.cross(Vector3.UP).normalized() if absf(f.y) < 0.99 else Vector3.RIGHT
+		var up := right.cross(f).normalized()
+		var r := pieces[i].scale.x * (0.35 if i == 0 else 0.5)  # the neck tucks inside the head
+		var ring: Array[Vector3] = []
+		for k in SIDES + 1:
+			var a := TAU * k / SIDES
+			ring.append(up * cos(a) + right * sin(a))  # the outward normal; the point is spot + normal * r
+		rings.append([spots[i], r, ring])
+	im.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i in rings.size() - 1:
+		var A: Array = rings[i]
+		var B: Array = rings[i + 1]
+		for k in SIDES:
+			var quad := [[A, k, 0.0], [B, k, 1.0], [A, k + 1, 0.0], [A, k + 1, 0.0], [B, k, 1.0], [B, k + 1, 1.0]]
+			for q in quad:
+				var R: Array = q[0]
+				var n: Vector3 = R[2][q[1]]
+				im.surface_set_normal(n)
+				im.surface_set_uv(Vector2(float(q[1]) / SIDES, (i + q[2]) / 6.0))
+				im.surface_add_vertex(R[0] + n * R[1])
+	im.surface_end()
 
 
 func riding() -> bool:
@@ -829,14 +848,12 @@ func _update_snake(delta: float) -> void:
 			here += side.normalized() * sin(Time.get_ticks_msec() * 0.004 - i * 0.35) * minf(i * 0.15, 1.5) * t.ice_snake_size
 		spots.append(here)
 	for i in pieces.size():
-		var here := spots[i]
-		var toward: Vector3 = hd[1] if i == 0 else spots[i - 1] - here
-		pieces[i].visible = here.y > _snake.ground - 0.5
-		pieces[i].global_position = here + (toward * 0.5 if i > 0 else Vector3.ZERO)  # each cylinder spans to the piece before
-		if i > 0 and pieces[i].get_child_count() > 0:
-			(pieces[i].get_child(0) as Node3D).scale.y = toward.length() / pieces[i].scale.x + 0.3  # a little overlap hides the joints
+		var toward: Vector3 = hd[1] if i == 0 else spots[i - 1] - spots[i]
+		pieces[i].visible = i == 0 and spots[i].y > _snake.ground - 0.5
+		pieces[i].global_position = spots[i]
 		if toward.length() > 0.001 and absf(toward.normalized().y) < 0.999:
-			pieces[i].look_at(pieces[i].global_position + toward, Vector3.UP)
+			pieces[i].look_at(spots[i] + toward, Vector3.UP)
+	_snake_tube(spots, pieces)
 	var touched: Dictionary = _snake.touched
 	for p: Vector3 in trail + [head]:
 		if p.y < _snake.ground - 0.5:
@@ -907,7 +924,7 @@ func _end_snake() -> void:
 		player.collision_mask = 0b101  # Player._move let you pass through enemies while riding
 	_runner().invulnerable = false
 	for piece: Node3D in _snake.pieces:
-		if is_instance_valid(piece) and piece.visible:
+		if is_instance_valid(piece) and piece.global_position.y > _snake.ground - 0.5:
 			ElementFx.hit("Ice", piece.global_position, 0.8)
 			Vfx.chunk(piece.global_position, Vector3(randf_range(-3, 3), randf_range(2, 5), randf_range(-3, 3)), ElementFx.color("Ice"), 0.25)
 	if is_instance_valid(_snake.node):
