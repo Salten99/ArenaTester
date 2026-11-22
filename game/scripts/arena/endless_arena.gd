@@ -45,14 +45,20 @@ const PACE := {"attack_speed_pct": 20.0, "move_speed_pct": 10.0, "stamina_regen_
 const WAVE_GAP := 5.0
 ## The traps: two spike walls and two fire pits on a ring around the middle.
 const HAZARD_RING := 15.0 * ARENA_SCALE
+## Who fights in each wave slot (rework plan phase 2). A setting's "roster" overrides some slots.
+## The shield token goes on `basic`, so keep a skeleton there (only skeletons carry the hoplon).
+const ROSTER := {"basic": WaveDirector.BASIC_UNIT, "basic_alt": BASIC_ALT, "shooter": SHOOTER, "caster": CASTER,
+	"tough": WaveDirector.TOUGH_UNIT, "darter": DARTER, "large": WaveDirector.LARGE_UNIT, "large_alt": LARGE_ALT}
 ## Three arenas (user, 2026-11-22): one is picked each run. Each has its light, fog, obstacles and traps.
 const SETTINGS := [
 	{"name": "The Sunlit Colosseum", "light": Color(1.0, 0.95, 0.85), "energy": 1.0, "fog": Color(0.62, 0.6, 0.72), "fog_density": 0.0012,
 		"obstacles": "course", "hazards": [["fire", 45.0], ["spikes", 135.0], ["fire", 225.0], ["spikes", 315.0]]},
 	{"name": "The Frozen Ruins", "light": Color(0.7, 0.82, 1.0), "energy": 0.8, "fog": Color(0.75, 0.85, 0.95), "fog_density": 0.012,
-		"obstacles": "pillars", "stone": Color(0.72, 0.78, 0.85), "hazards": [["spikes", 0.0], ["spikes", 90.0], ["spikes", 180.0], ["spikes", 270.0]]},
+		"obstacles": "pillars", "stone": Color(0.72, 0.78, 0.85),
+		"roster": {"basic_alt": WaveDirector.BASIC_UNIT, "large": LARGE_ALT}, "hazards": [["spikes", 0.0], ["spikes", 90.0], ["spikes", 180.0], ["spikes", 270.0]]},
 	{"name": "The Burning Pit", "light": Color(1.0, 0.55, 0.3), "energy": 0.7, "fog": Color(0.55, 0.22, 0.1), "fog_density": 0.008,
-		"obstacles": "boulders", "stone": Color(0.25, 0.2, 0.18), "hazards": [["fire", 30.0], ["fire", 90.0], ["fire", 150.0], ["fire", 210.0], ["fire", 270.0], ["fire", 330.0]]},
+		"obstacles": "boulders", "stone": Color(0.25, 0.2, 0.18),
+		"roster": {"darter": WaveDirector.TOUGH_UNIT, "large_alt": WaveDirector.LARGE_UNIT}, "hazards": [["fire", 30.0], ["fire", 90.0], ["fire", 150.0], ["fire", 210.0], ["fire", 270.0], ["fire", 330.0]]},
 ]
 const HINT := "Walk over a weapon to take it; hold G and let go to throw it through them.  Break them (gold !) and grab to finish.  Dodge just as a blow lands.  Dodge standing still to parry.\nSlide key: tap to dash, hold to slide.  While chained: right click to yank.  Throw enemies into the spikes and fire."
 
@@ -66,24 +72,25 @@ static var loadout_picked := false
 
 
 ## The units for wave `index` (0 = the first).
-static func wave_units(index: int) -> Array:
+static func wave_units(index: int, roster: Dictionary = ROSTER) -> Array:
+	var r := ROSTER.merged(roster, true)
 	var count := ceili((START_SIZE + GROWTH * index) * COUNT_MULT)
 	var units: Array = []
 	var cast := index >= CASTER_FROM
 	for i in count:
 		if i % 3 == 2:
-			units.append(CASTER if cast else SHOOTER)
+			units.append(r.caster if cast else r.shooter)
 			cast = false  # one caster a wave; the other ranged slots stay archers
 		elif index >= TOUGH_FROM and i % 5 == 4:
-			units.append(WaveDirector.TOUGH_UNIT)
+			units.append(r.tough)
 		elif index >= DARTER_FROM and i % 4 == 3:
-			units.append(DARTER)
+			units.append(r.darter)
 		elif index >= SHIELD_FROM and i % 4 == 1:
-			units.append(WaveDirector.BASIC_UNIT + WaveDirector.SHIELD_TAG)
+			units.append(r.basic + WaveDirector.SHIELD_TAG)
 		else:
-			units.append(WaveDirector.BASIC_UNIT if i % 2 == 0 else BASIC_ALT)
+			units.append(r.basic if i % 2 == 0 else r.basic_alt)
 	if (index + 1) % LARGE_EVERY == 0:
-		units.append(WaveDirector.LARGE_UNIT if (index + 1) % (LARGE_EVERY * 2) == LARGE_EVERY else LARGE_ALT)
+		units.append(r.large if (index + 1) % (LARGE_EVERY * 2) == LARGE_EVERY else r.large_alt)
 	return units
 
 
@@ -200,7 +207,13 @@ func _process(delta: float) -> void:
 	_wave_time += delta
 	if _wave_time >= RAMP_EVERY:  # the longer a wave lasts, the more join it
 		_wave_time -= RAMP_EVERY
-		waves.reserve.append(WaveDirector.BASIC_UNIT if randf() < 0.5 else BASIC_ALT)
+		var r := roster()
+		waves.reserve.append(r.basic if randf() < 0.5 else r.basic_alt)
+
+
+## This run's roster: ROSTER with the setting's overrides.
+func roster() -> Dictionary:
+	return ROSTER.merged(SETTINGS[maxi(setting, 0)].get("roster", {}), true)
 
 
 func _build_hazards() -> void:
@@ -232,7 +245,7 @@ func _on_wave_started(index: int, _total: int) -> void:
 ## (WaveDirector.reserve), which come from the ring as others fall.
 func _queue_wave(index: int) -> void:
 	waves.plan_waves.append([])
-	waves.reserve = wave_units(index)
+	waves.reserve = wave_units(index, roster())
 
 
 func _on_wave_cleared(index: int) -> void:

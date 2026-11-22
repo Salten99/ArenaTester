@@ -3178,6 +3178,14 @@ func test_mythical_roster() -> void:
 		await _frames(1)
 		check(e.model != null, "%s has a model" % id)
 		e.queue_free()
+	# Each setting fights its own roster (rework plan phase 2), drawn from the same kinds.
+	for look in EndlessArena.SETTINGS:
+		for token in EndlessArena.wave_units(11, look.get("roster", {})):
+			check(seen.has(str(token).trim_suffix(WaveDirector.SHIELD_TAG)), "%s sends known kinds (%s)" % [look.name, token])
+	var ruins: Array = EndlessArena.wave_units(7, EndlessArena.SETTINGS[1].roster)
+	var pit: Array = EndlessArena.wave_units(7, EndlessArena.SETTINGS[2].roster)
+	check(not EndlessArena.BASIC_ALT in ruins and ruins.has(EndlessArena.LARGE_ALT), "the Frozen Ruins send skeletons and the troll")
+	check(not EndlessArena.DARTER in pit and pit.has(WaveDirector.LARGE_UNIT), "the Burning Pit sends barbarians and the cyclops")
 	check(Enemy.CHARGER == WaveDirector.TOUGH_UNIT and GameData.text(GameData.unit(EndlessArena.CASTER), "role") == "Magic", "the barbarian charges and the gorgon casts")
 	await _frames(1)
 
