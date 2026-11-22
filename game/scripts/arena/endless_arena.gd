@@ -1,6 +1,6 @@
 class_name EndlessArena
 extends Arena
-## Endless survival against mythical foes: skeleton warriors and archers, gorgons, minotaurs and
+## Endless survival against mythical foes: skeleton warriors and archers, gorgons, Stymphalian beast-men, minotaurs and
 ## cyclopes, each wave a little bigger, until you fall. Your score is the wave and the kills. You
 ## fight with your weapon and element as they are.
 ## Everything else (the player, combat, the gladiator arena, the things to throw) is Arena's.
@@ -15,12 +15,15 @@ const CASTER := "monster_gorgon"
 const CASTER_FROM := 2
 ## From this wave on, every fifth enemy is a tough one (a minotaur, who charges).
 const TOUGH_FROM := 3
+## From the second wave, every fourth enemy is a Stymphalian beast-man: bird-headed, horned, quick, and it lunges at you.
+const DARTER := WaveDirector.DARTER_UNIT
+const DARTER_FROM := 1
 ## Every this many waves, a large one joins (a cyclops).
 const LARGE_EVERY := 4
 ## Your light hits it takes to kill each kind (user, 2026-11-19: 3-4 hits for the common ones).
 ## Health comes from your light hit at the start, so every weapon needs about the same count.
 const HEALTH_WEAPON := "warhammer"
-const HITS_TO_KILL := {WaveDirector.BASIC_UNIT: 3.5, SHOOTER: 3.0, CASTER: 3.0, WaveDirector.TOUGH_UNIT: 6.0, WaveDirector.LARGE_UNIT: 18.0}
+const HITS_TO_KILL := {WaveDirector.BASIC_UNIT: 3.5, SHOOTER: 3.0, CASTER: 3.0, DARTER: 4.0, WaveDirector.TOUGH_UNIT: 6.0, WaveDirector.LARGE_UNIT: 18.0}
 ## Fighters that may close in on you at once (the tuning's max_attackers is 3); the rest circle and
 ## wait their turn (user, 2026-11-19: FightQuest's pacing, one foe at a time). Shooters take turns apart.
 const ATTACKERS := 1
@@ -54,6 +57,8 @@ static func wave_units(index: int) -> Array:
 			cast = false  # one caster a wave; the other ranged slots stay archers
 		elif index >= TOUGH_FROM and i % 5 == 4:
 			units.append(WaveDirector.TOUGH_UNIT)
+		elif index >= DARTER_FROM and i % 4 == 3:
+			units.append(DARTER)
 		elif index >= SHIELD_FROM and i % 4 == 1:
 			units.append(WaveDirector.BASIC_UNIT + WaveDirector.SHIELD_TAG)
 		else:

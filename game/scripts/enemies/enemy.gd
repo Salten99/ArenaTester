@@ -93,6 +93,8 @@ const BREAK_TIME := 2.5
 const SHIELD_ARC := 0.35  ## a hit is "from the front" when the attacker is within this dot of where it faces
 const KITE_NEAR := 7.0  ## shooters back off when you come closer than this
 const CHARGER := WaveDirector.TOUGH_UNIT  ## the minotaur
+## Also lunges like the minotaur charges: the Stymphalian beast-man darts in.
+const DARTER := WaveDirector.DARTER_UNIT
 const CHARGE_WIND := 0.8
 const CHARGE_SPEED := 17.0
 const CHARGE_TIME := 1.1
@@ -320,7 +322,7 @@ func _think(delta: float) -> void:
 			elif tactics and _kites() and dist < KITE_NEAR:
 				state = State.CHASE
 				desired = -to_target.normalized() * speed  # a shooter backs off to shoot again
-			elif tactics and unit_id == CHARGER and _charge_cd <= 0.0 and at_player and dist > 5.0 and dist < 15.0:
+			elif tactics and (unit_id == CHARGER or unit_id == DARTER) and _charge_cd <= 0.0 and at_player and dist > 5.0 and dist < 15.0:
 				_charge_dir = to_target.normalized()
 				_enter(State.CHARGE_WIND, CHARGE_WIND)
 				Vfx.ring(global_position + Vector3.UP * 0.05, 1.4, Color(1.0, 0.25, 0.1), CHARGE_WIND)

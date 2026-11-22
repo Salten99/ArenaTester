@@ -10,6 +10,7 @@ signal wave_cleared(index: int)
 const BASIC_UNIT := "horde_skeleton_warrior"
 const TOUGH_UNIT := "minotaur_labrys_warrior"
 const LARGE_UNIT := "monster_cyclops"
+const DARTER_UNIT := "stymphalian_beastman"
 ## At most this many reinforcements join every quarter second, so they come in a stream, not a heap.
 const REINFORCE_PER_CHECK := 3
 

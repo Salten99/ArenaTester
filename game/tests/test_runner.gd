@@ -2857,6 +2857,8 @@ func test_arena_tactics() -> void:
 		var info := DamageInfo.make(amount, "Physical", kind, p)
 		return Combat.deal(e, info)
 	check(EndlessArena.wave_units(1).has(WaveDirector.BASIC_UNIT + WaveDirector.SHIELD_TAG), "shield bearers join from the second wave")
+	check(not EndlessArena.DARTER in EndlessArena.wave_units(0) and EndlessArena.DARTER in EndlessArena.wave_units(1) and GameData.text(GameData.unit(EndlessArena.DARTER), "race_id") == "bird",
+		"Stymphalian beast-men (bird race) join from the second wave")
 
 	# Posture: hits fill it, full breaks it, and a grab finishes a broken enemy.
 	var e: Enemy = a.waves.spawn(WaveDirector.BASIC_UNIT)
