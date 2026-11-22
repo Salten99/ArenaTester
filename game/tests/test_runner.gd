@@ -3417,6 +3417,29 @@ func test_walls_and_ledges() -> void:
 	check(slung and p.global_position.y > start.y + 7.9 and p.global_position.z < start.z - 10.0, "the chain slings you up onto the tower (%.1f m up, %.1f m in)" % [p.global_position.y - start.y, start.z - p.global_position.z])
 	tower.queue_free()
 	ring.queue_free()
+	# Column swing (rework plan phase 1): hold grab on a column's ring, swing round it, let go to fling off.
+	p.global_position = start
+	p.velocity = Vector3.ZERO
+	await _frames(2)
+	await _until_on_floor()
+	var column := ArenaCourse.block(_arena, start + fwd * 5.0 + Vector3.UP * 2.5, Vector3(1.4, 5.0, 1.4), 0.0)
+	var post := LedgeAnchor.make(_arena, start + fwd * 4.25 + Vector3.UP * 4.6, 0.0)
+	post.swing = true
+	s.hold({"light": true, "light_held": true, "crosshair": post.global_position}, 1)
+	s.hold({"light_held": true, "crosshair": post.global_position}, grab_frames + 40)
+	var orbited := 0
+	var gaps: Array = []
+	for i in grab_frames + 40:
+		await _frames(1)
+		if p.state == Player.State.CHAIN and p.chain.mode == Chain.Mode.ORBIT:
+			orbited += 1
+			gaps.append(Chain._flat(p.global_position - post.global_position).length())
+	await _frames(2)
+	var gap_ok: bool = gaps.size() > 10 and absf(float(gaps[-1]) - float(gaps[0])) < 1.0
+	check(orbited > 20 and gap_ok, "the chain swings you around a column (%d frames)" % orbited)
+	check(p.chain.mode == Chain.Mode.OFF and _horizontal_speed() > t.column_swing_speed * 0.5, "letting go flings you off the column (%.1f m/s)" % _horizontal_speed())
+	column.queue_free()
+	post.queue_free()
 	p.input_source = null
 
 

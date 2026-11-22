@@ -156,6 +156,9 @@ func _build_level() -> void:
 	match look.obstacles:
 		"course":
 			ArenaCourse.build(self)
+			for i in 4:  # four columns with rings to swing around (rework plan phase 1)
+				var a := TAU * (i + 0.5) / 4.0
+				_swing_column(Vector3(cos(a), 0.0, sin(a)) * (9.0 * ARENA_SCALE), 5.0, Color(0.85, 0.8, 0.7))
 		"pillars":  # broken columns on two rings, and fallen ones lying between
 			for i in 12:
 				var a := TAU * i / 12.0
@@ -163,7 +166,7 @@ func _build_level() -> void:
 				_obstacle(Vector3(cos(a), 0.0, sin(a)) * (22.0 * ARENA_SCALE), Vector3(1.6, high, 1.6), a, look.stone)
 			for i in 6:
 				var a := TAU * (i + 0.5) / 6.0
-				_obstacle(Vector3(cos(a), 0.0, sin(a)) * (11.0 * ARENA_SCALE), Vector3(1.4, 2.0 + i % 3, 1.4), a, look.stone)
+				_swing_column(Vector3(cos(a), 0.0, sin(a)) * (11.0 * ARENA_SCALE), 3.0 + i % 3, look.stone)
 				_obstacle(Vector3(cos(a), 0.0, sin(a)) * (17.0 * ARENA_SCALE), Vector3(5.0, 1.2, 1.2), a, look.stone)
 		"boulders":  # big rocks to break line of sight, and low ridges of rock to vault
 			for i in 10:
@@ -173,6 +176,15 @@ func _build_level() -> void:
 			for i in 3:
 				var a := TAU * i / 3.0
 				_obstacle(Vector3(cos(a), 0.0, sin(a)) * (25.0 * ARENA_SCALE), Vector3(10.0, 1.0, 2.0), -a + PI * 0.5, look.stone)
+
+
+## A column `high` m tall at `at` with a ring near its top: the chain swings you around it.
+func _swing_column(at: Vector3, high: float, color: Color) -> LedgeAnchor:
+	_obstacle(at, Vector3(1.4, high, 1.4), 0.0, color)
+	var out := Vector3(at.x, 0.0, at.z).normalized()
+	var ring := LedgeAnchor.make(self, at + Vector3.UP * (high - 0.4) - out * 0.75, atan2(-out.x, -out.z))
+	ring.swing = true
+	return ring
 
 
 ## A stone block of `size` standing on the ground at `at`.

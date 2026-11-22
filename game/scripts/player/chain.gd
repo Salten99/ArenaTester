@@ -16,7 +16,8 @@ extends RefCounted
 ## On a Large unit or boss the chain holds fast; right click (or the wheel) pulls you to it for a drop kick (a heavy):
 ## it's launched only if the kick kills it, else it slides back on its feet (chain_kick_push).
 ## On a gold ring on a tall wall's lip (a LedgeAnchor, user 2026-11-20) it slings you up and over onto the top.
-enum Mode { OFF, FLYING, HOOKED, REEL, SLAM, SWING, PULL, KICK, YANK, DRAG, ANCHOR, SLING }
+## On a ring on a column (LedgeAnchor.swing) it swings you around the column; let go to fling off along the swing.
+enum Mode { OFF, FLYING, HOOKED, REEL, SLAM, SWING, PULL, KICK, YANK, DRAG, ANCHOR, SLING, ORBIT }
 const YANK_TIME := 0.165  ## s for a yanked minion to fly into your blow
 const WALL_SLAM_DAMAGE := 1.4  ## swinging it into a wall: x a heavy hit
 
@@ -38,6 +39,8 @@ var _spin := 0.0  ## the swing's spin now (radians/s): it winds up, a heavy thin
 var _swing_turned := 0.0  ## radians swung so far this swing
 var _length := 0.0  ## how much chain is out (m, along the ground): walk farther than this and it drags
 var _drag_tick := 0.0  ## s until the next scrape of drag damage
+var _orbit_r := 0.0  ## m from the column you swing around
+var _orbit_dir := 1.0  ## which way round
 const GRAVITY := 20.0  ## the same fall as thrown things
 const KICK_LEAD := 0.15  ## s before you reach a big one that the drop kick starts, so its strike frame lands on arrival
 
@@ -126,6 +129,13 @@ func update(delta: float, intent: PlayerIntent) -> bool:
 					Vfx.sparks(_target_point(), hand() - _target_point(), 6)
 					target.queue_free()
 					return _end()
+				if target is LedgeAnchor and target.swing:  # a ring on a column: round you go
+					mode = Mode.ORBIT
+					_time = 0.0
+					var out := _flat(player.global_position - target.global_position)
+					_orbit_r = clampf(out.length(), 2.5, 8.0)
+					_orbit_dir = 1.0 if Vector3.UP.cross(out.normalized()).dot(player.facing) >= 0.0 else -1.0
+					return true
 				if target is LedgeAnchor:  # a ring on a wall: up you go
 					mode = Mode.SLING
 					_time = 0.0
@@ -274,6 +284,10 @@ func update(delta: float, intent: PlayerIntent) -> bool:
 		Mode.KICK:
 			if _time >= 0.35:
 				return _end()
+		Mode.ORBIT:
+			if not intent.light_held or _time > 4.0:  # let go: off along the swing, a little up
+				player.velocity = pull_velocity() + Vector3.UP * t.column_fling_lift
+				return _end()
 		Mode.SLING:
 			var land: Vector3 = (target as LedgeAnchor).landing()
 			if player.global_position.distance_to(land) < 0.8 or _time > 2.0:
@@ -312,6 +326,11 @@ func swing_power() -> float:
 
 ## While pulling you to a big one, or slinging you up a wall: your velocity (the Player's _move uses it). ZERO otherwise.
 func pull_velocity() -> Vector3:
+	if mode == Mode.ORBIT and is_instance_valid(target):
+		var out := _flat(player.global_position - target.global_position)
+		var dir := out.normalized() if out.length() > 0.05 else -player.facing
+		# Along the circle, pulled back onto it if you drift; height held while you swing.
+		return Vector3.UP.cross(dir) * _orbit_dir * GameData.tuning.column_swing_speed + dir * (_orbit_r - out.length()) * 6.0
 	if mode == Mode.SLING and is_instance_valid(target):
 		# Up to just over the lip first (sliding up the wall face if you're against it), then in onto the top.
 		var lip: Vector3 = target.global_position + Vector3.UP * 1.0
@@ -462,6 +481,10 @@ func _wall_slam(at: Vector3, normal: Vector3, moving: Vector3) -> void:
 func _release_target(_flying: bool) -> void:
 	if is_instance_valid(target) and target.has_method("release_grab"):
 		target.release_grab()
+
+
+static func _flat(v: Vector3) -> Vector3:
+	return Vector3(v.x, 0.0, v.z)
 
 
 func _end() -> bool:

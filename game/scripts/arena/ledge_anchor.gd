@@ -5,6 +5,8 @@ extends Node3D
 
 ## Where you come down, on top of the wall (local to the ring).
 var landing_at := Vector3(0.0, 1.0, -1.5)
+## A ring on a column (rework plan phase 1): the chain swings you around it instead (Chain.Mode.ORBIT).
+var swing := false
 
 
 static func make(parent: Node, pos: Vector3, yaw: float) -> LedgeAnchor:

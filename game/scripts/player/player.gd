@@ -403,7 +403,7 @@ func _move(delta: float, intent: PlayerIntent, move_dir: Vector3) -> void:
 	var speed_mult := stats.mult("move_speed_pct") * (1.0 - statuses.slow_fraction())
 	var h := Vector2(velocity.x, velocity.z)
 
-	if state == State.CHAIN and chain.mode in [Chain.Mode.PULL, Chain.Mode.SLING]:  # the chain hauls you to a big one, or up a wall
+	if state == State.CHAIN and chain.mode in [Chain.Mode.PULL, Chain.Mode.SLING, Chain.Mode.ORBIT]:  # the chain hauls you to a big one, or up a wall
 		velocity = chain.pull_velocity()
 		_finish_move(delta)
 		return
@@ -1422,7 +1422,7 @@ func _update_animation() -> void:
 		trail.tint(element())
 	# The body split (combat feel plan, 2026-11-18): moving during any move, the legs keep walking.
 	var flat_speed := Vector2(velocity.x, velocity.z).length()
-	var acting := throw_charge >= 0.0 or state in [State.LIGHT, State.HEAVY, State.CAST, State.PARRY, State.GRAB] 		or (state == State.CHAIN and chain.mode not in [Chain.Mode.PULL, Chain.Mode.KICK, Chain.Mode.SLING])
+	var acting := throw_charge >= 0.0 or state in [State.LIGHT, State.HEAVY, State.CAST, State.PARRY, State.GRAB] 		or (state == State.CHAIN and chain.mode not in [Chain.Mode.PULL, Chain.Mode.KICK, Chain.Mode.SLING, Chain.Mode.ORBIT])
 	if acting and flat_speed > 0.6 and is_on_floor():
 		visual.set_split(_legs_clip(flat_speed))
 	else:
@@ -1444,7 +1444,7 @@ func _update_animation() -> void:
 				Chain.Mode.PULL:
 					if not chain.kicking():
 						visual.play("Jump_Idle")
-				Chain.Mode.SLING:
+				Chain.Mode.SLING, Chain.Mode.ORBIT:
 					visual.play("Jump_Idle")
 				Chain.Mode.SWING:
 					visual.play("Melee_2H_Attack_Spinning")

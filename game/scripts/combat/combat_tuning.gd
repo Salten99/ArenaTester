@@ -96,6 +96,10 @@ extends Resource
 ## chain hauls you up at sling_speed (m/s) and over onto the top.
 @export_range(5.0, 60.0, 0.5) var sling_range := 30.0
 @export_range(5.0, 60.0, 0.5) var sling_speed := 24.0
+## Column swing: hold grab on a column's ring and you swing around it at column_swing_speed (m/s);
+## letting go flings you off along the swing with column_fling_lift (m/s) upward.
+@export_range(4.0, 40.0, 0.5) var column_swing_speed := 16.0
+@export_range(0.0, 20.0, 0.5) var column_fling_lift := 6.0
 ## Walking speed while crouched (hold Slide while standing still, then move), m/s.
 @export_range(0.5, 6.0, 0.1) var crouch_speed := 2.9  # 2.2 until 2026-11-20 (+33%)
 ## Camera drop while sliding or crouching, in meters.
