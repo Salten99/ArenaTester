@@ -93,7 +93,7 @@ const BREAK_TIME := 2.5
 const SHIELD_ARC := 0.35  ## a hit is "from the front" when the attacker is within this dot of where it faces
 const KITE_NEAR := 7.0  ## shooters back off when you come closer than this
 const CHARGER := WaveDirector.TOUGH_UNIT  ## the minotaur
-## Also lunges like the minotaur charges: the Stymphalian beast-man darts in.
+## Also lunges like the minotaur charges: the Arcadian beast-man darts in.
 const DARTER := WaveDirector.DARTER_UNIT
 const CHARGE_WIND := 0.8
 const CHARGE_SPEED := 17.0

@@ -1560,6 +1560,26 @@
   "model_file": "monster_gorgon.glb"
  },
  {
+  "unit_id": "arcadian_beastman",
+  "faction": "Beast",
+  "role": "Melee",
+  "display_name": "Arcadian Beastman",
+  "description": "A goat-headed beast-man from the Arcadian hills, curling horns, shaggy legs and a curved blade; twisted by wild magic.",
+  "hp": 32,
+  "damage": 9,
+  "damage_type": "Physical",
+  "attacks_per_sec": 1.1,
+  "move_speed": 6.8,
+  "attack_range_m": 2,
+  "behavior": "Darts in at you with a sudden lunge, then fights fast and close.",
+  "group_size_min": 2,
+  "group_size_max": 5,
+  "xp_reward": 4,
+  "status_effect": null,
+  "rig_type": "Horde humanoid (beastman)",
+  "model_file": "monster_arcadian_beastman.glb"
+ },
+ {
   "unit_id": "monster_mummy",
   "faction": "Beast",
   "role": "Melee",

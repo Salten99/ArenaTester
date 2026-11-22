@@ -420,28 +420,6 @@
   "model_file": "unit_gnoll_hyena_rider.glb"
  },
  {
-  "unit_id": "stymphalian_beastman",
-  "race_id": "bird",
-  "faction": "Beast",
-  "role": "Melee",
-  "display_name": "Stymphalian Beastman",
-  "description": "A horned, bird-headed beast-man from the Stymphalian marsh, bronze feathers and a curved blade; twisted by wild magic.",
-  "hp": 32,
-  "damage": 9,
-  "damage_type": "Physical",
-  "attacks_per_sec": 1.1,
-  "move_speed": 6.8,
-  "attack_range_m": 2,
-  "behavior": "Darts in at you with a sudden lunge, then fights fast and close.",
-  "group_size_min": 2,
-  "group_size_max": 5,
-  "xp_reward": 4,
-  "status_effect": null,
-  "mount_id": null,
-  "rig_type": "Race humanoid",
-  "model_file": "unit_stymphalian_beastman.glb"
- },
- {
   "unit_id": "bird_talon_warrior",
   "race_id": "bird",
   "role": "Melee",

@@ -1,6 +1,6 @@
 class_name EndlessArena
 extends Arena
-## Endless survival against mythical foes: skeleton warriors and archers, gorgons, Stymphalian beast-men, minotaurs and
+## Endless survival against mythical foes: skeleton warriors and archers, gorgons, Arcadian beast-men, minotaurs and
 ## cyclopes, each wave a little bigger, until you fall. Your score is the wave and the kills. You
 ## fight with your weapon and element as they are.
 ## Everything else (the player, combat, the gladiator arena, the things to throw) is Arena's.
@@ -15,7 +15,7 @@ const CASTER := "monster_gorgon"
 const CASTER_FROM := 2
 ## From this wave on, every fifth enemy is a tough one (a minotaur, who charges).
 const TOUGH_FROM := 3
-## From the second wave, every fourth enemy is a Stymphalian beast-man: bird-headed, horned, quick, and it lunges at you.
+## From the second wave, every fourth enemy is an Arcadian beast-man: goat-headed, horned, quick, and it lunges at you.
 const DARTER := WaveDirector.DARTER_UNIT
 const DARTER_FROM := 1
 ## Every this many waves, a large one joins (a cyclops).
