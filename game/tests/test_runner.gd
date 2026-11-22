@@ -599,10 +599,13 @@ func test_spells() -> void:
 	check(p.global_position.x - home.x > 4.0, "it keeps going without input (%.1f m)" % (p.global_position.x - home.x))
 	check(cold.state == Enemy.State.FROZEN and cold.health.hp < cold.health.max_hp, "what it touches is hurt and frozen")
 	check(weak.is_dead() and not weak.visible, "what it kills shatters")
+	var sit = p.visual.get("_sit") if p.visual != null else null
+	check(sit == null or sit.active, "you sit cross-legged on its head while riding")
 	for i in int(0.6 * hz):
 		get_tree().paused = false
 		await _frames(1)
 	check(not p.abilities.spells.riding() and not p.is_invulnerable(), "after its time it's gone and you drop")
+	check(sit == null or not sit.active, "and you stand up again")
 	_free_all([cold, weak])
 	p.global_position = home
 	# A click while riding breathes icicles: what they hit flies back and is pinned to the wall behind.

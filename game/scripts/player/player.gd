@@ -230,6 +230,8 @@ func _physics_process(delta: float) -> void:
 		# Holding a minion or item, or the Fire Lance's beam, your upper body aims it (user, 2026-11-19).
 		var held_aim := state == State.GRAB or abilities.beaming()
 		visual.set_aim_pitch(intent.aim_pitch if aims_with_body() or held_aim else 0.0)
+		if visual.has_method("set_sitting"):
+			visual.set_sitting(abilities.spells.riding())  # cross-legged on the Ice Snake's head
 	var move_dir := _world_dir(intent.move, intent.aim_yaw)
 	if flying:
 		intent.dodge = false  # Ctrl flies down instead

@@ -73,6 +73,7 @@ var _left_ik: TwoBoneIK3D
 var weapon_bone := "handslot.r"
 var _aura_god := ""
 var _aim_lean: AimLean
+var _sit: SitCrossLegged
 var _left_grip: Node3D
 var _handle := Vector2.ZERO  ## the handle's span along the weapon's Y (down, up)
 ## With a two-handed weapon these play instead (both hands on the weapon; the IK
@@ -198,6 +199,50 @@ func set_aim_pitch(pitch: float) -> void:
 		_aim_lean = AimLean.new()
 		_skeleton.add_child(_aim_lean)
 	_aim_lean.pitch = clampf(pitch, -0.9, 0.9)
+
+
+## Sits cross-legged (user, 2026-11-21: riding the Ice Snake's head). The rig has no sitting clip,
+## so a modifier folds the legs over whatever the animation plays.
+func set_sitting(on: bool) -> void:
+	if _skeleton == null or _skeleton.find_bone("upperleg.l") < 0:
+		return
+	if _sit == null:
+		if not on:
+			return
+		_sit = SitCrossLegged.new()
+		_skeleton.add_child(_sit)
+	_sit.active = on
+
+
+class SitCrossLegged:
+	extends SkeletonModifier3D
+	const HIP_DROP := 0.7  # of the hips' standing height: they sit just above the feet
+
+	func _process_modification() -> void:
+		var bones := get_skeleton()
+		var hips := bones.find_bone("hips")
+		if hips >= 0:
+			var g := bones.get_bone_global_pose(hips)
+			g.origin.y *= 1.0 - HIP_DROP
+			bones.set_bone_global_pose(hips, g)
+		for side in [1.0, -1.0]:  # the rig faces +Z; its left (.l) is +X
+			var s := "l" if side > 0.0 else "r"
+			_aim(bones, "upperleg." + s, Vector3(side * 0.8, -0.1, 0.6))  # thighs out to the sides and forward
+			_aim(bones, "lowerleg." + s, Vector3(-side, -0.05, -0.15 if side > 0.0 else -0.05))  # shins cross in front, one over the other
+			_aim(bones, "foot." + s, Vector3(-side * 0.3, -0.2, 1.0))
+
+	## Turns bone `name` so it points along `dir` (skeleton space); its children follow.
+	func _aim(bones: Skeleton3D, name: String, dir: Vector3) -> void:
+		var i := bones.find_bone(name)
+		if i < 0:
+			return
+		var g := bones.get_bone_global_pose(i)
+		var along := g.basis.y.normalized()  # glTF bones point along their own +Y
+		var to := dir.normalized()
+		if along.cross(to).length() < 0.001:
+			return
+		g.basis = Basis(Quaternion(along, to)) * g.basis
+		bones.set_bone_global_pose(i, g)
 
 
 ## Bends the spine and chest after the animation has posed them.

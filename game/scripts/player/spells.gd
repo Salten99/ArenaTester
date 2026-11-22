@@ -818,7 +818,8 @@ func ride_ceiling() -> float:
 func _snake_head(player: Node) -> Array:
 	var v: Vector3 = player.velocity
 	var ahead: Vector3 = v.normalized() if v.length() > 0.5 else player.facing
-	return [player.global_position + ahead * _snake.gap * 2.0 - Vector3.UP * GameData.tuning.ice_snake_size * 0.4, ahead]
+	# Right under you: you sit on top of its head (user, 2026-11-21).
+	return [player.global_position - Vector3.UP * GameData.tuning.ice_snake_size * 0.2, ahead]
 
 
 func _update_snake(delta: float) -> void:
@@ -886,7 +887,8 @@ func snake_breath() -> void:
 		return
 	_snake.breath_at = Combat.now_msec() + int(t.ice_breath_gap * 1000.0)
 	var player: Node = _snake.player
-	var mouth: Vector3 = _snake_head(player)[0] + Vector3.UP * t.ice_snake_size * 0.2
+	var hd := _snake_head(player)
+	var mouth: Vector3 = hd[0] + (hd[1] as Vector3) * t.ice_snake_size * 0.9  # the snout, in front of you
 	var look: Vector3 = player.look_direction()
 	var cone := CylinderMesh.new()
 	cone.top_radius = 0.0
