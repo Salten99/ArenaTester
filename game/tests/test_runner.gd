@@ -47,7 +47,7 @@ func _ready() -> void:
 	await get_tree().process_frame
 	var tests := [
 		"test_data_loads", "test_data_is_consistent", "test_rng_is_deterministic", "test_damage_pipeline",
-		"test_fire_ticks", "test_dodge_iframes", "test_guardian_parry", "test_minotaur_charge_throws_you",
+		"test_fire_ticks", "test_dodge_iframes", "test_guardian_parry", "test_charge_throws_you",
 		"test_attack_tokens",
 		"test_ability_cast", "test_fire_lance", "test_breakable_props", "test_ranged_shots_can_be_dodged", "test_aimed_ultimate", "test_ultimate_circles", "test_fire_ultimate", "test_stone_eruption", "test_spells", "test_ragdoll_death", "test_performance_40_enemies",
 		"test_sprint_and_jump", "test_slide_boost_and_crouch", "test_models_and_animations",
@@ -198,7 +198,7 @@ func test_dodge_iframes() -> void:
 	check(not e._dash_slowed, "half a second later they run at full speed again")
 
 
-func test_minotaur_charge_throws_you() -> void:
+func test_charge_throws_you() -> void:
 	var p: Player = _arena.player
 	var start := p.global_position
 	var hit := DamageInfo.make(1.0, "Physical", DamageInfo.Kind.ENEMY, null)
@@ -206,7 +206,7 @@ func test_minotaur_charge_throws_you() -> void:
 	hit.knockback_dir = Vector3.RIGHT
 	hit.knockdown = true
 	check(p.take_hit(hit) > 0.0, "the charge lands")
-	check(p.velocity.y > 0.0, "a minotaur's charge throws you up")
+	check(p.velocity.y > 0.0, "a charge throws you up")
 	await _frames(20)
 	check(p.global_position.x - start.x > 2.0, "and well along the way it ran")
 	check(p._thrown and p.global_position.y - start.y > 1.5, "high into the air, falling")
@@ -832,8 +832,11 @@ func test_ability_cast() -> void:
 		e.freeze(5.0)
 	var s := _scripted()
 	s.press("signature")
-	await _frames(110)  # reach down, pull the ball out, hurl it
-	check(p.abilities.ready_in("Signature") > 0.0, "the Fire Special went on cooldown")
+	var went_on := false
+	for i in 110:  # reach down, pull the ball out, hurl it (the cooldown is short now, so watch for it)
+		await _frames(1)
+		went_on = went_on or p.abilities.ready_in("Signature") > 0.0
+	check(went_on, "the Fire Special went on cooldown")
 	var hurt := enemies.filter(func(e): return e.health.hp < e.health.max_hp).size()
 	check(hurt == 4, "the Fire Special hit all 4 nearby enemies (got %d)" % hurt)
 	var burning := enemies.filter(func(e): return e.statuses.has("fire")).size()
@@ -996,6 +999,8 @@ func test_models_and_animations() -> void:
 		picks[ModelRegistry.barbarian_of_any_race("barb_raider.glb")] = true
 	check(picks.size() >= 6 and picks.keys().all(func(f): return f.begins_with("barb_raider_") and ModelRegistry.own(f) != "" and ModelRegistry.held(f) != ""),
 		"a barbarian is a random race in barbarian clothes, armed (%d kinds seen)" % picks.size())
+	check(ModelRegistry.barbarian_of_any_race("barb_berserker.glb") == "barb_berserker.glb" and ModelRegistry.held("barb_berserker.glb") != "",
+		"the arena's own berserker model wins over the race versions, armed")
 	var p: Player = _arena.player
 	check(p.visual != null, "player uses the KayKit model")
 	if p.visual != null:
@@ -3077,7 +3082,9 @@ func test_training_ground() -> void:
 func test_endless_waves() -> void:
 	# Endless survival: each cleared wave brings a bigger one, kills are counted, and it never ends.
 	check(EndlessArena.wave_units(1).size() > EndlessArena.wave_units(0).size(), "each wave is bigger than the last")
-	check(EndlessArena.wave_units(999).size() <= EndlessArena.MAX_SIZE + 1, "waves stop growing at the cap")
+	check(EndlessArena.wave_units(0).size() == ceili(EndlessArena.START_SIZE * EndlessArena.COUNT_MULT), "a third more enemies every wave")
+	check(EndlessArena.wave_units(30).size() > EndlessArena.wave_units(10).size(), "waves keep growing")
+	check(EndlessArena.SETTINGS.size() == 3, "three arena settings")
 	_arena.queue_free()
 	await _frames(1)
 	_arena = ENDLESS.instantiate()
@@ -3161,14 +3168,17 @@ func test_mythical_roster() -> void:
 	for w in 12:
 		for token in EndlessArena.wave_units(w):
 			seen[str(token).trim_suffix(WaveDirector.SHIELD_TAG)] = true
-	check(seen.keys().all(func(id): return not str(id).begins_with("barb_")), "no barbarians left in the waves (%s)" % ", ".join(seen.keys()))
-	for id in [WaveDirector.BASIC_UNIT, EndlessArena.SHOOTER, EndlessArena.CASTER, WaveDirector.TOUGH_UNIT, WaveDirector.LARGE_UNIT]:
+	# The roster (user, 2026-11-21): skeletons and goblins, goblin archers and the gorgon, barbarians and
+	# goat-men charging, the cyclops and the troll.
+	check(seen.size() == 8, "eight kinds fight in the waves (%s)" % ", ".join(seen.keys()))
+	for id in [WaveDirector.BASIC_UNIT, EndlessArena.BASIC_ALT, EndlessArena.SHOOTER, EndlessArena.CASTER, WaveDirector.TOUGH_UNIT,
+			EndlessArena.DARTER, WaveDirector.LARGE_UNIT, EndlessArena.LARGE_ALT]:
 		check(seen.has(id) and not GameData.unit(id).is_empty() and EndlessArena.HITS_TO_KILL.has(id), "%s fights in the waves and has a row" % id)
 		var e: Enemy = _arena.waves.spawn(id, _arena.player.global_position + Vector3(0, 0, -10))
 		await _frames(1)
 		check(e.model != null, "%s has a model" % id)
 		e.queue_free()
-	check(Enemy.CHARGER == WaveDirector.TOUGH_UNIT and GameData.text(GameData.unit(EndlessArena.CASTER), "role") == "Magic", "the minotaur charges and the gorgon casts")
+	check(Enemy.CHARGER == WaveDirector.TOUGH_UNIT and GameData.text(GameData.unit(EndlessArena.CASTER), "role") == "Magic", "the barbarian charges and the gorgon casts")
 	await _frames(1)
 
 

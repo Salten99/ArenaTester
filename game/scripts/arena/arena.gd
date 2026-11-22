@@ -18,6 +18,8 @@ const ARENA_GROUND := preload("res://materials/arena_ground.tres")
 @export var run_seed := -1
 ## Start the fight on its own (tests turn it off and drive it themselves).
 @export var auto_start := true
+## The arena model is scaled by this (EndlessArena makes it larger).
+var world_scale := 1.0
 
 var player: Player
 var camera_rig: CameraRig
@@ -89,6 +91,7 @@ func _build_level() -> void:
 	if world_scene != null:
 		var world := world_scene.instantiate()
 		add_child(world)
+		world.scale = Vector3.ONE * world_scale
 		CharacterModel.use_vertex_colors(world)
 		# The user's grass and stone pictures on the arena model (tune them in materials/arena_ground.tres).
 		for m in world.find_children("arena", "MeshInstance3D", true, false):

@@ -1,29 +1,37 @@
 class_name EndlessArena
 extends Arena
-## Endless survival against mythical foes: skeleton warriors and archers, gorgons, Arcadian beast-men, minotaurs and
-## cyclopes, each wave a little bigger, until you fall. Your score is the wave and the kills. You
+## Endless survival against mythical foes: skeletons and goblins, goblin archers, gorgons, goat-headed beast-men,
+## barbarians, trolls and cyclopes, each wave a little bigger, until you fall. Your score is the wave and the kills. You
 ## fight with your weapon and element as they are.
 ## Everything else (the player, combat, the gladiator arena, the things to throw) is Arena's.
 
 ## Enemies in the first wave, and how many more each wave brings (user, 2026-11-19: fewer, tougher).
 const START_SIZE := 4
 const GROWTH := 1
-const MAX_SIZE := 12
-## Every third enemy shoots (a skeleton archer); from the third wave one of them casts instead (a gorgon).
-const SHOOTER := "horde_skeleton_archer"
+## Every wave has a third more enemies than that (user, 2026-11-22), and waves grow without a cap.
+const COUNT_MULT := 1.33
+## While a wave goes on, one more enemy joins every this many seconds (user, 2026-11-22).
+const RAMP_EVERY := 12.0
+## The arena is this much larger than the gladiator arena model (user, 2026-11-22).
+const ARENA_SCALE := 1.25
+## The main enemy: skeletons and goblins take turns (user, 2026-11-21).
+const BASIC_ALT := "horde_goblin_warrior"
+## Every third enemy shoots (a goblin archer); from the third wave one of them casts instead (a gorgon).
+const SHOOTER := "horde_goblin_archer"
 const CASTER := "monster_gorgon"
 const CASTER_FROM := 2
-## From this wave on, every fifth enemy is a tough one (a minotaur, who charges).
+## From this wave on, every fifth enemy is a tough one (a barbarian, who charges).
 const TOUGH_FROM := 3
 ## From the second wave, every fourth enemy is an Arcadian beast-man: goat-headed, horned, quick, and it lunges at you.
 const DARTER := WaveDirector.DARTER_UNIT
 const DARTER_FROM := 1
-## Every this many waves, a large one joins (a cyclops).
+## Every this many waves, a large one joins: a cyclops, then a troll, by turns.
 const LARGE_EVERY := 4
+const LARGE_ALT := "horde_troll"
 ## Your light hits it takes to kill each kind (user, 2026-11-19: 3-4 hits for the common ones).
 ## Health comes from your light hit at the start, so every weapon needs about the same count.
 const HEALTH_WEAPON := "warhammer"
-const HITS_TO_KILL := {WaveDirector.BASIC_UNIT: 3.5, SHOOTER: 3.0, CASTER: 3.0, DARTER: 4.0, WaveDirector.TOUGH_UNIT: 6.0, WaveDirector.LARGE_UNIT: 18.0}
+const HITS_TO_KILL := {WaveDirector.BASIC_UNIT: 3.5, BASIC_ALT: 3.0, SHOOTER: 3.0, CASTER: 3.0, DARTER: 4.0, WaveDirector.TOUGH_UNIT: 6.0, WaveDirector.LARGE_UNIT: 18.0, LARGE_ALT: 16.0}
 ## Fighters that may close in on you at once (the tuning's max_attackers is 3); the rest circle and
 ## wait their turn (user, 2026-11-19: FightQuest's pacing, one foe at a time). Shooters take turns apart.
 const ATTACKERS := 1
@@ -36,11 +44,22 @@ const PACE := {"attack_speed_pct": 20.0, "move_speed_pct": 10.0, "stamina_regen_
 ## Seconds between waves, and the health orb and barrel left in that pause.
 const WAVE_GAP := 5.0
 ## The traps: two spike walls and two fire pits on a ring around the middle.
-const HAZARD_RING := 15.0
-const HAZARDS := [["fire", 45.0], ["spikes", 135.0], ["fire", 225.0], ["spikes", 315.0]]
+const HAZARD_RING := 15.0 * ARENA_SCALE
+## Three arenas (user, 2026-11-22): one is picked each run. Each has its light, fog, obstacles and traps.
+const SETTINGS := [
+	{"name": "The Sunlit Colosseum", "light": Color(1.0, 0.95, 0.85), "energy": 1.0, "fog": Color(0.62, 0.6, 0.72), "fog_density": 0.0012,
+		"obstacles": "course", "hazards": [["fire", 45.0], ["spikes", 135.0], ["fire", 225.0], ["spikes", 315.0]]},
+	{"name": "The Frozen Ruins", "light": Color(0.7, 0.82, 1.0), "energy": 0.8, "fog": Color(0.75, 0.85, 0.95), "fog_density": 0.012,
+		"obstacles": "pillars", "stone": Color(0.72, 0.78, 0.85), "hazards": [["spikes", 0.0], ["spikes", 90.0], ["spikes", 180.0], ["spikes", 270.0]]},
+	{"name": "The Burning Pit", "light": Color(1.0, 0.55, 0.3), "energy": 0.7, "fog": Color(0.55, 0.22, 0.1), "fog_density": 0.008,
+		"obstacles": "boulders", "stone": Color(0.25, 0.2, 0.18), "hazards": [["fire", 30.0], ["fire", 90.0], ["fire", 150.0], ["fire", 210.0], ["fire", 270.0], ["fire", 330.0]]},
+]
 const HINT := "Walk over a weapon to take it; hold G and let go to throw it through them.  Break them (gold !) and grab to finish.  Dodge just as a blow lands.  Dodge standing still to parry.\nSlide key: tap to dash, hold to slide.  While chained: right click to yank.  Throw enemies into the spikes and fire."
 
 var kills := 0
+## Which of SETTINGS this run is in (-1 = pick one at random).
+@export var setting := -1
+var _wave_time := 0.0
 var menu: ArenaMenu
 ## True once a loadout was picked: a restart then goes straight into the fight.
 static var loadout_picked := false
@@ -48,7 +67,7 @@ static var loadout_picked := false
 
 ## The units for wave `index` (0 = the first).
 static func wave_units(index: int) -> Array:
-	var count := mini(START_SIZE + GROWTH * index, MAX_SIZE)
+	var count := ceili((START_SIZE + GROWTH * index) * COUNT_MULT)
 	var units: Array = []
 	var cast := index >= CASTER_FROM
 	for i in count:
@@ -62,9 +81,9 @@ static func wave_units(index: int) -> Array:
 		elif index >= SHIELD_FROM and i % 4 == 1:
 			units.append(WaveDirector.BASIC_UNIT + WaveDirector.SHIELD_TAG)
 		else:
-			units.append(WaveDirector.BASIC_UNIT)
+			units.append(WaveDirector.BASIC_UNIT if i % 2 == 0 else BASIC_ALT)
 	if (index + 1) % LARGE_EVERY == 0:
-		units.append(WaveDirector.LARGE_UNIT)
+		units.append(WaveDirector.LARGE_UNIT if (index + 1) % (LARGE_EVERY * 2) == LARGE_EVERY else LARGE_ALT)
 	return units
 
 
@@ -79,6 +98,7 @@ func _begin() -> void:
 	waves.wave_cleared.connect(_on_wave_cleared)
 	Combat.killed.connect(_on_killed)
 	waves.battle_size = ON_FIELD
+	waves.spawn_radius *= ARENA_SCALE
 	_queue_wave(0)
 	camera_rig.first_person = true  # FightQuest's view (user, 2026-11-19); T switches back
 	waves.hit_damage = light_hit_damage()
@@ -120,12 +140,59 @@ func _start_fight() -> void:
 
 ## The gladiator arena, plus walls and heights to run, climb and chain up (ArenaCourse).
 func _build_level() -> void:
+	if setting < 0:
+		setting = int(RunRng.randf_range(0.0, SETTINGS.size() - 0.001))
+	world_scale = ARENA_SCALE
 	super()
-	ArenaCourse.build(self)
+	var look: Dictionary = SETTINGS[setting]
+	for l in find_children("*", "DirectionalLight3D", true, false):
+		(l as DirectionalLight3D).light_color = look.light
+		(l as DirectionalLight3D).light_energy *= look.energy
+	for w in find_children("*", "WorldEnvironment", true, false):
+		var e: Environment = (w as WorldEnvironment).environment.duplicate()
+		e.fog_light_color = look.fog
+		e.fog_density = look.fog_density
+		(w as WorldEnvironment).environment = e
+	match look.obstacles:
+		"course":
+			ArenaCourse.build(self)
+		"pillars":  # broken columns on two rings, and fallen ones lying between
+			for i in 12:
+				var a := TAU * i / 12.0
+				var high := 3.0 + 4.0 * float((i * 7) % 5) / 4.0
+				_obstacle(Vector3(cos(a), 0.0, sin(a)) * (22.0 * ARENA_SCALE), Vector3(1.6, high, 1.6), a, look.stone)
+			for i in 6:
+				var a := TAU * (i + 0.5) / 6.0
+				_obstacle(Vector3(cos(a), 0.0, sin(a)) * (11.0 * ARENA_SCALE), Vector3(1.4, 2.0 + i % 3, 1.4), a, look.stone)
+				_obstacle(Vector3(cos(a), 0.0, sin(a)) * (17.0 * ARENA_SCALE), Vector3(5.0, 1.2, 1.2), a, look.stone)
+		"boulders":  # big rocks to break line of sight, and low ridges of rock to vault
+			for i in 10:
+				var a := TAU * i / 10.0 + 0.3
+				var size := 2.0 + float(i % 3)
+				_obstacle(Vector3(cos(a), 0.0, sin(a)) * ((13.0 + 3.0 * (i % 4)) * ARENA_SCALE), Vector3(size, size * 0.8, size), a * 3.0, look.stone)
+			for i in 3:
+				var a := TAU * i / 3.0
+				_obstacle(Vector3(cos(a), 0.0, sin(a)) * (25.0 * ARENA_SCALE), Vector3(10.0, 1.0, 2.0), -a + PI * 0.5, look.stone)
+
+
+## A stone block of `size` standing on the ground at `at`.
+func _obstacle(at: Vector3, size: Vector3, yaw: float, color: Color) -> void:
+	var body := ArenaCourse.block(self, at + Vector3.UP * size.y * 0.5, size, yaw)
+	for m in body.find_children("*", "MeshInstance3D", false, false):
+		((m as MeshInstance3D).material_override as StandardMaterial3D).albedo_color = color
+
+
+func _process(delta: float) -> void:
+	if waves == null or not waves.running or waves.alive() + waves.reserve.size() == 0:
+		return
+	_wave_time += delta
+	if _wave_time >= RAMP_EVERY:  # the longer a wave lasts, the more join it
+		_wave_time -= RAMP_EVERY
+		waves.reserve.append(WaveDirector.BASIC_UNIT if randf() < 0.5 else BASIC_ALT)
 
 
 func _build_hazards() -> void:
-	for h in HAZARDS:
+	for h in SETTINGS[setting].hazards:
 		var a := deg_to_rad(h[1])
 		var at := Vector3(cos(a), 0.0, sin(a)) * HAZARD_RING
 		at.y = waves.ground_y(at.x, at.z)
@@ -144,7 +211,9 @@ func _leave_supplies() -> void:
 
 
 func _on_wave_started(index: int, _total: int) -> void:
-	hud.show_message("Wave %d" % (index + 1), 1.5)
+	_wave_time = 0.0
+	hud.show_message(("%s
+" % SETTINGS[setting].name if index == 0 else "") + "Wave %d" % (index + 1), 1.5)
 
 
 ## Wave `index` walks in ON_FIELD at a time: none placed up front, all of it as reinforcements

@@ -486,6 +486,8 @@ extends Resource
 @export_group("Battles")
 ## Enemies on the field at once; the rest of a wave waits its turn (WaveDirector.reserve).
 @export_range(5, 80) var battle_size := 35
+## Every spell cooldown is multiplied by this (user, 2026-11-22: 80% shorter).
+@export_range(0.05, 1.0, 0.05) var spell_cooldown_scale := 0.2
 
 @export_group("Gore and hit effects")
 ## Combat feel plan (user, 2026-11-18): over-the-top blood. Every drop count below is

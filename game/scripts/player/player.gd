@@ -67,7 +67,7 @@ var _body := ""  ## the model file `visual` was built from
 var moveset: WeaponMoveset = WeaponMoveset.new()
 var _weapon_hits := 0
 var _knock := Vector3.ZERO
-var _thrown := false  ## a minotaur threw you: you fall until you land
+var _thrown := false  ## a charger threw you: you fall until you land
 var _thrown_time := 0.0
 var _getup := 0.0  ## seconds left getting back up after the throw
 var is_sliding := false
@@ -1274,10 +1274,10 @@ func take_hit(info: DamageInfo) -> float:
 	if dealt > 0.0:
 		_last_hurt_msec = Combat.now_msec()
 		_knock = info.knockback_dir * info.knockback * 0.5
-		if info.knockdown:  # only a minotaur's charge knocks you down: it throws you the way it ran
+		if info.knockdown:  # only a charge knocks you down: it throws you the way it ran
 			var away := Vector3(info.knockback_dir.x, 0.0, info.knockback_dir.z).normalized()
 			_knock = away * GameData.tuning.charge_throw_speed
-			facing = -away  # facing the minotaur, so the fall goes backward along the throw
+			facing = -away  # facing the charger, so the fall goes backward along the throw
 			_thrown = true
 			_thrown_time = 0.0
 			velocity.y = GameData.tuning.charge_throw_up

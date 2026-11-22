@@ -52,7 +52,7 @@ func ready_in(slot: String) -> float:
 
 
 func cooldown_of(slot: String, _player: Node) -> float:
-	return GameData.num(defs.get(slot, {}), "cooldown_s", 10.0)
+	return GameData.num(defs.get(slot, {}), "cooldown_s", 10.0) * GameData.tuning.spell_cooldown_scale
 
 
 ## How far an ultimate can be aimed.
