@@ -8,7 +8,7 @@ signal wave_cleared(index: int)
 
 ## Unit ids from the sheets: the arena's mythical roster (fantasy pivot, 2026-11-19).
 const BASIC_UNIT := "horde_skeleton_warrior"
-const TOUGH_UNIT := "minotaur_labrys_warrior"
+const TOUGH_UNIT := "barb_berserker"
 const LARGE_UNIT := "monster_cyclops"
 const DARTER_UNIT := "arcadian_beastman"
 ## At most this many reinforcements join every quarter second, so they come in a stream, not a heap.

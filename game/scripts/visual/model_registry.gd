@@ -149,8 +149,8 @@ static var _barb_races: Dictionary = {}  ## barbarian model file -> its race ver
 
 ## `file`, or for a barbarian one of the race versions made of it (make_characters.py BARB_UNITS).
 static func barbarian_of_any_race(file: String) -> String:
-	if not file.begins_with("barb_"):
-		return file
+	if not file.begins_with("barb_") or ResourceLoader.exists(OWN + file):
+		return file  # a barbarian model of your own wins over the race versions (the arena's berserker)
 	if not _barb_races.has(file):
 		var found: Array = []
 		for r in GameData.rows("races"):

@@ -1,20 +1,7 @@
-"""Builds the Arcadian Beastman (goat head, goat legs) with Pantheon Valley's people generator, so it
-matches the game's low-poly people and plays the shared KayKit animations.
-
-    blender -b -P tools/blender/make_beastman.py -- [--preview <folder>]
-
-Writes game/models/own/monster_arcadian_beastman.glb. Needs Pantheon Valley next to this project
-(C:/Users/samue/Desktop/GodsGame), whose tools/blender/make_characters.py does the building.
-"""
-import os
-import sys
-
-HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
-GODS = os.path.abspath(os.path.join(ROOT, "..", "GodsGame", "tools", "blender"))
-sys.path.insert(0, GODS)
-import make_characters as mc  # noqa: E402
-from mathutils import Vector  # noqa: E402
+"""The Arcadian Beastman: a goat-headed, goat-legged beast-man (the arena's tzaangor). Built by
+make_arena_monster.py; design council 2026-11-21."""
+import make_characters as mc
+from mathutils import Vector
 
 hexc, shade, INK, SIDES, J = mc.hexc, mc.shade, mc.INK, mc.SIDES, mc.J
 # Design council (2026-11-21): a lighter coat framed by near-black legs, arms and mane; dark horns with bone
@@ -29,7 +16,7 @@ EYE = hexc("ffb000")        # amber, with a goat's flat bar pupil
 GOLD = hexc("d4a020")
 WAR_PAINT = hexc("a8261e")
 
-GOAT = dict(mc.MONSTER, skin=FUR, hair=FUR_DARK, beard_color=FUR_DARK, cloth=hexc("5a3a2a"), cloth2=hexc("3f2a20"),
+PROFILE = dict(mc.MONSTER, skin=FUR, hair=FUR_DARK, beard_color=FUR_DARK, cloth=hexc("5a3a2a"), cloth2=hexc("3f2a20"),
             trim=GOLD, metal=GOLD, animal="goat", feet="goat", outfit_style=None, ears="none",
             tail="short", W=0.82, D=0.85, A=1.05, build={"shoulder": 1.2, "hunch": 0.22},
             looks={"arcadian_beastman": {"outfit": "simple", "bare_chest": True, "bare_arms": True, "necklace": "teeth", "paint": WAR_PAINT}})
@@ -121,40 +108,13 @@ def goat_arms(self, c):
                     bone=f"lowerarm.{side}")
 
 
-def _kinds(R):
-    """The painted texture's material for each of the goat's own colors."""
-    extra = [(FUR_DARK, "hair"), (MUZZLE, "skin"), (HORN, "plain"), (HORN_TIP, "plain"), (HOOF, "leather"),
-             (EYE, "plain"), (GOLD, "gold"), (WAR_PAINT, "plain")] if R is GOAT else []
-    return extra + _kinds_for(R)
+KINDS = [(FUR_DARK, "hair"), (MUZZLE, "skin"), (HORN, "plain"), (HORN_TIP, "plain"), (HOOF, "leather"),
+         (EYE, "plain"), (GOLD, "gold"), (WAR_PAINT, "plain")]
+_legs = mc.Person.legs
+_arms = mc.Person.arms
 
 
-def _load_or_empty(name):
-    return _load(name) if os.path.exists(os.path.join(mc.DATA, name + ".json")) else []
-
-
-_legs, _arms, _kinds_for, _load = mc.Person.legs, mc.Person.arms, mc.kinds_for, mc.load
-
-
-def main():
-    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-    prev = argv[argv.index("--preview") + 1] if "--preview" in argv else None
-    out = os.path.join(ROOT, "game", "models", "own")
-    mc.DATA = os.path.join(ROOT, "game", "data")  # this project's data: the beastman's row
-    mc.PROFILES["goat"] = GOAT
-    mc.PEOPLE["arcadian_beastman"] = "goat"
+def install(mc, R):
     mc.Person.head_goat = head_goat
     mc.Person.legs = goat_legs
     mc.Person.arms = goat_arms
-    mc.kinds_for = _kinds
-    mc.write_cloth_colors = lambda _out: None  # a monster has no god colors
-    mc.load = _load_or_empty
-    sys.argv = [sys.argv[0], "--", "--race", "goat", "--files", "monster_arcadian_beastman.glb", "--out", out] + (
-        ["--preview", prev] if prev else ["--no-preview"])
-    mc.main()
-    held = os.path.join(out, "held.json")  # the generator's weapon list; the game reads gen/held.json, not this one
-    if os.path.exists(held):
-        os.remove(held)
-
-
-if __name__ == "__main__":
-    main()
