@@ -5,7 +5,7 @@
 shader_type spatial;
 render_mode cull_disabled;  // the code-built body tube is seen from either side
 
-uniform vec3 dark_color : source_color = vec3(0.60, 0.78, 0.92);   // the light blue scales
+uniform vec3 dark_color : source_color = vec3(0.42, 0.64, 0.86);   // the light blue scales
 uniform vec3 light_color : source_color = vec3(0.97, 0.99, 1.0);  // the diamonds' edge scales
 uniform vec3 core_color : source_color = vec3(0.82, 0.92, 0.99);   // the diamonds' darker middle
 uniform vec3 bevel_color : source_color = vec3(1.0, 1.0, 1.0);   // frost on each scale's edge
@@ -15,12 +15,16 @@ uniform vec2 scale_count = vec2(16.0, 22.0);  // scales around the body, rows al
 uniform float diamond_size : hint_range(2.0, 12.0, 1.0) = 4.0;  // scales from a diamond's middle to its tip
 uniform float rim_power : hint_range(0.5, 8.0) = 3.0;
 uniform float glow_strength : hint_range(0.0, 3.0) = 0.6;
+uniform bool projected = false;  // lay the scales on by shape, not UVs (the head model)
 uniform float shimmer_speed : hint_range(0.0, 5.0) = 1.2;
 
 varying float belly;
 
 void vertex() {
 	belly = smoothstep(-0.2, -0.6, NORMAL.y);  // faces pointing down in the model are belly
+	if (projected) {  // round the model's long axis (Z), along it
+		UV = vec2(atan(VERTEX.x, VERTEX.y) / TAU + 0.5, VERTEX.z * 0.12);
+	}
 }
 
 // How far `q` (x across a scale, y from its base 0 to its point 1.5) is from the scale's middle: 1 at its edge.
@@ -49,9 +53,9 @@ void fragment() {
 	vec3 base = light ? mix(core_color, light_color, from_middle) : dark_color;
 
 	float bevel = smoothstep(0.7, 0.95, d) * (q.x < 0.0 ? 1.0 : 0.35);  // lit from the left like the reference
-	float shade = mix(0.88, 1.03, clamp(q.y / 1.5, 0.0, 1.0));
-	vec3 col = mix(base * shade, bevel_color, bevel * (light ? 0.6 : 0.35));
-	col = mix(col * 0.75, col, 1.0 - smoothstep(0.95, 1.0, d));  // the dark seam round each scale
+	float shade = mix(0.78, 1.05, clamp(q.y / 1.5, 0.0, 1.0));
+	vec3 col = mix(base * shade, bevel_color, bevel * (light ? 0.8 : 0.6));
+	col = mix(col * 0.5, col, 1.0 - smoothstep(0.95, 1.0, d));  // the dark seam round each scale
 	col = mix(col, belly_color * mix(0.85, 1.0, fract(g.y)), belly);
 
 	float fres = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), rim_power);

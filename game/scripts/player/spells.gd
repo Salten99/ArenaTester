@@ -747,6 +747,8 @@ func _snake_body(parent: Node3D, n: int, size: float) -> Array[Node3D]:
 	parent.add_child(body)
 	_snake.tube = body
 	var head_scene: PackedScene = load(SNAKE_HEAD)
+	var head_skin := ice.duplicate() as ShaderMaterial  # the same scales, laid on by shape: the model has no usable UVs
+	head_skin.set_shader_parameter("projected", true)
 	for i in n:
 		var piece := Node3D.new()
 		var k := float(i) / maxi(n - 1, 1)  # 0 at the head, 1 at the tail
@@ -759,12 +761,24 @@ func _snake_body(parent: Node3D, n: int, size: float) -> Array[Node3D]:
 			model.position = -Vector3(-0.68, 2.72, -0.65)  # its middle onto the piece's
 			holder.add_child(model)
 			for m in model.find_children("*", "MeshInstance3D", true, false):
-				(m as MeshInstance3D).material_override = ice
+				(m as MeshInstance3D).material_override = head_skin
 		piece.scale = Vector3.ONE * size * (1.0 if i == 0 else lerpf(0.8, 0.15, k))
 		piece.visible = false
 		parent.add_child(piece)
 		out.append(piece)
 	return out
+
+
+## The point `dist` meters back from `head` along the path it left (`trail`, oldest first).
+func _along_trail(head: Vector3, trail: Array[Vector3], dist: float) -> Vector3:
+	var at := head
+	for j in range(trail.size() - 1, -1, -1):
+		var step := at.distance_to(trail[j])
+		if step >= dist:
+			return at.lerp(trail[j], dist / maxf(step, 0.001))
+		dist -= step
+		at = trail[j]
+	return at - Vector3.UP * dist  # past the tail end: on down into the ground it rose from
 
 
 ## The body: rings round each spot, each as wide as its piece, stitched into one mesh.
@@ -782,7 +796,9 @@ func _snake_tube(spots: Array[Vector3], pieces: Array[Node3D]) -> void:
 			f = Vector3.FORWARD
 		var right := f.cross(Vector3.UP).normalized() if absf(f.y) < 0.99 else Vector3.RIGHT
 		var up := right.cross(f).normalized()
-		var r := pieces[i].scale.x * (0.35 if i == 0 else 0.5)  # the neck tucks inside the head
+		var along := float(i) / maxi(spots.size() - 1, 1)  # 0 head, 1 tail
+		# A slim neck, a fat middle a third of the way down, a thin tail (user, 2026-11-21).
+		var r := GameData.tuning.ice_snake_size * (lerpf(0.28, 0.62, smoothstep(0.0, 0.3, along)) if along < 0.3 else lerpf(0.62, 0.08, smoothstep(0.3, 1.0, along)))
 		var ring: Array[Vector3] = []
 		for k in SIDES + 1:
 			var a := TAU * k / SIDES
@@ -841,8 +857,8 @@ func _update_snake(delta: float) -> void:
 	var pieces: Array[Node3D] = _snake.pieces
 	var spots: Array[Vector3] = []  # the head where you're going, the body down the way you came
 	for i in pieces.size():
-		var here: Vector3 = head if i == 0 else trail[maxi(trail.size() - i, 0)]
-		var toward: Vector3 = hd[1] if i == 0 else (head if i == 1 else trail[mini(trail.size() - i + 1, trail.size() - 1)]) - here
+		var here: Vector3 = _along_trail(head, trail, i * _snake.gap)  # glides along the head's path, no jumps
+		var toward: Vector3 = hd[1] if i == 0 else _along_trail(head, trail, (i - 1) * _snake.gap) - here
 		var side := toward.cross(Vector3.UP)
 		if i > 1 and side.length() > 0.001:  # a wide slow S-wave down the body, still at the neck; only the look, not the speed
 			here += side.normalized() * sin(Time.get_ticks_msec() * 0.004 - i * 0.35) * minf(i * 0.15, 1.5) * t.ice_snake_size
