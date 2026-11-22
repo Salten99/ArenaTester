@@ -29,6 +29,7 @@ static func _stone_skin() -> StandardMaterial3D:
 
 
 var _cages := []  # Kaminari cages while they're on
+const SNAKE_HEAD := "res://models/fx/ice_snake_head.glb"  # the user's model
 var _snake := {}  # the Ice Snake while you ride it
 
 
@@ -734,52 +735,34 @@ func _snake_ride(a: Dictionary, player: Node) -> void:
 	Combat.shake(t.shake_heavy)
 
 
-## The snake built in code (user, 2026-11-20: a snake, not a dragon): round ice pieces thinning to
-## the tail, a flat wedge of a head with two dark eyes. Hidden until they're out of the ground.
+## The snake (user, 2026-11-21): their head model (models/fx/ice_snake_head.glb) and a body of ice
+## cylinders thinning to the tail, all in the ice snake skin. Hidden until they're out of the ground.
 func _snake_body(parent: Node3D, n: int, size: float) -> Array[Node3D]:
 	var out: Array[Node3D] = []
 	var ice: Material = load("res://materials/ice_snake_skin.tres")  # scales, frost rims, pale belly
-	var belly := ice
-	var bone := Vfx.material(Color(0.92, 0.97, 1.0))
-	var ball := SphereMesh.new()
-	ball.radius = 0.5
-	ball.height = 1.0
-	var spike := CylinderMesh.new()  # back spines, brow horns and fangs
-	spike.top_radius = 0.0
-	spike.bottom_radius = 0.5
-	spike.height = 1.0
-	spike.radial_segments = 5
+	var tube := CylinderMesh.new()
+	tube.top_radius = 0.5
+	tube.bottom_radius = 0.5
+	tube.height = 1.0
+	tube.radial_segments = 16
+	var head_scene: PackedScene = load(SNAKE_HEAD)
 	for i in n:
 		var piece := Node3D.new()
-		var skin := _snake_part(piece, ball, ice, Vector3.ZERO, Vector3(1.0, 0.9, 1.3))
 		var k := float(i) / maxi(n - 1, 1)  # 0 at the head, 1 at the tail
-		if i == 0:
-			skin.scale = Vector3(0.9, 0.5, 1.2)  # the skull: wide and flat
-			skin.position.z = -0.15
-			_snake_part(piece, ball, ice, Vector3(0, -0.05, -0.75), Vector3(0.55, 0.32, 0.8))  # snout
-			_snake_part(piece, ball, belly, Vector3(0, -0.22, -0.45), Vector3(0.7, 0.18, 1.1))  # jaw
-			var glow := StandardMaterial3D.new()  # pale glowing eyes
-			glow.albedo_color = Color(0.6, 0.95, 1.0)
-			glow.emission_enabled = true
-			glow.emission = Color(0.5, 0.9, 1.0) * 2.0
-			for side in [-1.0, 1.0]:
-				_snake_part(piece, ball, glow, Vector3(side * 0.33, 0.12, -0.5), Vector3.ONE * 0.13)
-				var horn := _snake_part(piece, spike, bone, Vector3(side * 0.3, 0.25, 0.1), Vector3(0.12, 0.7, 0.12))
-				horn.rotation = Vector3(deg_to_rad(65), 0, side * deg_to_rad(-15))  # swept back
-				var fang := _snake_part(piece, spike, bone, Vector3(side * 0.15, -0.22, -1.0), Vector3(0.06, 0.22, 0.06))
-				fang.rotation.x = PI  # points down
-			var tongue := Node3D.new()  # forked; _update_snake flicks it in and out
-			tongue.position = Vector3(0, -0.12, -1.1)
-			piece.add_child(tongue)
-			for side in [-1.0, 1.0]:
-				var tip := _snake_part(tongue, ball, Vfx.material(Color(0.55, 0.75, 1.0)), Vector3(side * 0.05, 0, -0.3), Vector3(0.03, 0.03, 0.6))
-				tip.rotation.y = side * deg_to_rad(-12)
+		if i == 0 and head_scene != null:
+			var holder := Node3D.new()  # the model is 4.3 m long off its origin, snout toward +Z
+			holder.rotation.y = PI
+			holder.scale = Vector3.ONE * 0.37
+			piece.add_child(holder)
+			var model := head_scene.instantiate() as Node3D
+			model.position = -Vector3(-0.68, 2.72, -0.65)  # its middle onto the piece's
+			holder.add_child(model)
+			for m in model.find_children("*", "MeshInstance3D", true, false):
+				(m as MeshInstance3D).material_override = ice
 		else:
-			_snake_part(piece, ball, belly, Vector3(0, -0.22, 0), Vector3(0.8, 0.5, 1.2))  # pale belly
-			if i % 2 == 1 and k < 0.85:
-				var fin := _snake_part(piece, spike, bone, Vector3(0, 0.45, 0.1), Vector3(0.12, 0.45, 0.25))
-				fin.rotation.x = deg_to_rad(-35)  # spines lean back toward the tail
-		piece.scale = Vector3.ONE * size * (1.0 if i == 0 else lerpf(0.9, 0.12, k))
+			var skin := _snake_part(piece, tube, ice, Vector3.ZERO, Vector3.ONE)
+			skin.rotation.x = PI * 0.5  # lying along the body; _update_snake stretches it to the next piece
+		piece.scale = Vector3.ONE * size * (1.0 if i == 0 else lerpf(0.8, 0.15, k))
 		piece.visible = false
 		if i % 4 == 1:
 			var mist := ElementFx.trail("Ice")
@@ -837,19 +820,23 @@ func _update_snake(delta: float) -> void:
 		if trail.size() > t.ice_snake_segments:
 			trail.pop_front()
 	var pieces: Array[Node3D] = _snake.pieces
-	for i in pieces.size():  # the head where you're going, the body down the way you came
+	var spots: Array[Vector3] = []  # the head where you're going, the body down the way you came
+	for i in pieces.size():
 		var here: Vector3 = head if i == 0 else trail[maxi(trail.size() - i, 0)]
 		var toward: Vector3 = hd[1] if i == 0 else (head if i == 1 else trail[mini(trail.size() - i + 1, trail.size() - 1)]) - here
-		pieces[i].visible = here.y > _snake.ground - 0.5
 		var side := toward.cross(Vector3.UP)
-		if i > 1 and side.length() > 0.001:  # slither: an S-wave runs down the body, still at the neck
-			here += side.normalized() * sin(Time.get_ticks_msec() * 0.006 - i * 0.7) * minf(i * 0.06, 0.5) * t.ice_snake_size
-		pieces[i].global_position = here
+		if i > 1 and side.length() > 0.001:  # a wide slow S-wave down the body, still at the neck; only the look, not the speed
+			here += side.normalized() * sin(Time.get_ticks_msec() * 0.004 - i * 0.35) * minf(i * 0.15, 1.5) * t.ice_snake_size
+		spots.append(here)
+	for i in pieces.size():
+		var here := spots[i]
+		var toward: Vector3 = hd[1] if i == 0 else spots[i - 1] - here
+		pieces[i].visible = here.y > _snake.ground - 0.5
+		pieces[i].global_position = here + (toward * 0.5 if i > 0 else Vector3.ZERO)  # each cylinder spans to the piece before
+		if i > 0 and pieces[i].get_child_count() > 0:
+			(pieces[i].get_child(0) as Node3D).scale.y = toward.length() / pieces[i].scale.x + 0.3  # a little overlap hides the joints
 		if toward.length() > 0.001 and absf(toward.normalized().y) < 0.999:
-			pieces[i].look_at(here + toward, Vector3.UP)
-	if pieces.size() > 0 and pieces[0].get_child_count() > 0:  # flick the tongue (its last child)
-		var tongue: Node3D = pieces[0].get_child(-1)
-		tongue.scale.z = 1.0 if fmod(Time.get_ticks_msec() * 0.001, 1.2) < 0.25 else 0.01
+			pieces[i].look_at(pieces[i].global_position + toward, Vector3.UP)
 	var touched: Dictionary = _snake.touched
 	for p: Vector3 in trail + [head]:
 		if p.y < _snake.ground - 0.5:
