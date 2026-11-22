@@ -747,8 +747,6 @@ func _snake_body(parent: Node3D, n: int, size: float) -> Array[Node3D]:
 	parent.add_child(body)
 	_snake.tube = body
 	var head_scene: PackedScene = load(SNAKE_HEAD)
-	var head_skin := ice.duplicate() as ShaderMaterial  # the same scales, laid on by shape: the model has no usable UVs
-	head_skin.set_shader_parameter("projected", true)
 	for i in n:
 		var piece := Node3D.new()
 		var k := float(i) / maxi(n - 1, 1)  # 0 at the head, 1 at the tail
@@ -761,7 +759,7 @@ func _snake_body(parent: Node3D, n: int, size: float) -> Array[Node3D]:
 			model.position = -Vector3(-0.68, 2.72, -0.65)  # its middle onto the piece's
 			holder.add_child(model)
 			for m in model.find_children("*", "MeshInstance3D", true, false):
-				(m as MeshInstance3D).material_override = head_skin
+				(m as MeshInstance3D).material_override = ice  # the same material as the body (user, 2026-11-21)
 		piece.scale = Vector3.ONE * size * (1.0 if i == 0 else lerpf(0.8, 0.15, k))
 		piece.visible = false
 		parent.add_child(piece)

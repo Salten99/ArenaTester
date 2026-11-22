@@ -2352,7 +2352,7 @@ func test_chain_grab() -> void:
 	var p: Player = _arena.player
 	var t: CombatTuning = GameData.tuning
 	var crush_was := t.crush_time
-	t.crush_time = 1.0  # these checks hold the button longer than a 0.2 s crush
+	t.crush_time = 1.0  # these checks hold the button longer than a 0.3 s crush
 	p.god_mode = true
 	await _until_on_floor()
 	var s := _scripted()
