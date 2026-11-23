@@ -428,8 +428,9 @@ extends Resource
 @export_range(5.0, 80.0, 1.0) var enemy_hit_lean_max_deg := 55.0
 ## A blow from the side twists the torso this many times the lean, spinning the struck shoulder back.
 @export_range(0.0, 4.0, 0.1) var enemy_hit_twist := 2.0
-## Hit again while still rocking, it snaps to the other side: how far sideways (vs back) the snap
-## throws it, and how much faster than a first hit it moves.
+## Hit again within this many seconds, it snaps to the other side: how far sideways (vs back) the
+## snap throws it, and how much faster than a first hit it moves.
+@export_range(0.1, 2.0, 0.05) var enemy_hit_snap_window := 0.7
 @export_range(0.0, 4.0, 0.1) var enemy_hit_snap_side := 1.5
 @export_range(0.5, 3.0, 0.1) var enemy_hit_snap_speed := 1.6
 ## How snappy the lean spring is (higher = whips back faster; ~2 pi / this = one sway in seconds).

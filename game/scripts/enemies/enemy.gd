@@ -264,16 +264,20 @@ var _head := Vector3.ZERO
 var _head_vel := Vector3.ZERO
 var _attack_lock := 0.0  ## s until it may strike again after being hit (enemy_hit_attack_lock)
 var _snap_side := 1.0  ## which way the next combo hit snaps it (flips each hit)
+var _last_hit_ms := -100000
 
 
 ## Kicks the lean spring toward `away`, harder for bigger knockback, less for big enemies.
-## A hit while it's still rocking from the last one snaps it to the other side (user, 2026-11-22):
+## A hit within enemy_hit_snap_window of the last one snaps it to the other side (user, 2026-11-22):
 ## the old swing is thrown away and the new one starts fresh, so a combo whips it side to side.
 func _kick_lean(away: Vector3, knockback: float) -> void:
 	var t: CombatTuning = GameData.tuning
 	var strength := clampf(knockback / maxf(t.knockback_light, 0.1), 0.6, 2.5) * (0.35 if is_large else 1.0)
 	var kick := away * deg_to_rad(t.enemy_hit_lean_deg) * strength * t.enemy_hit_lean_spring
-	if _lean.length() > deg_to_rad(3.0):
+	var now := Time.get_ticks_msec()
+	var combo := now - _last_hit_ms < int(t.enemy_hit_snap_window * 1000.0)
+	_last_hit_ms = now
+	if combo:
 		_snap_side = -_snap_side
 		var side := Vector3.UP.cross(away) * _snap_side * t.enemy_hit_snap_side
 		_lean_vel = (away + side).normalized() * kick.length() * t.enemy_hit_snap_speed
