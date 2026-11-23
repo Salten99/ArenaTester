@@ -56,14 +56,6 @@ const ROSTER := {"basic": WaveDirector.BASIC_UNIT, "basic_alt": BASIC_ALT, "shoo
 const SETTINGS := [
 	{"name": "The Sunlit Colosseum", "light": Color(1.0, 0.95, 0.85), "energy": 1.0, "fog": Color(0.62, 0.6, 0.72), "fog_density": 0.0012,
 		"obstacles": "course", "hazards": [["fire", 45.0], ["spikes", 135.0], ["fire", 225.0], ["spikes", 315.0]]},
-	{"name": "The Frozen Ruins", "light": Color(0.7, 0.82, 1.0), "energy": 0.8, "fog": Color(0.75, 0.85, 0.95), "fog_density": 0.012,
-		"obstacles": "pillars", "stone": Color(0.72, 0.78, 0.85),
-		"roster": {"basic_alt": WaveDirector.BASIC_UNIT, "large": LARGE_ALT, "boss": "monster_frost_giant"},
-		"chain": {"color": Color(0.75, 0.9, 1.0), "glow": Color(0.3, 0.6, 0.9)}, "hazards": [["spikes", 0.0], ["spikes", 90.0], ["spikes", 180.0], ["spikes", 270.0]]},
-	{"name": "The Burning Pit", "light": Color(1.0, 0.55, 0.3), "energy": 0.7, "fog": Color(0.55, 0.22, 0.1), "fog_density": 0.008,
-		"obstacles": "boulders", "stone": Color(0.25, 0.2, 0.18),
-		"roster": {"darter": WaveDirector.TOUGH_UNIT, "large_alt": WaveDirector.LARGE_UNIT, "boss": "monster_magma_golem"},
-		"chain": {"color": Color(0.22, 0.18, 0.16), "metallic": 0.4, "glow": Color(0.9, 0.3, 0.05)}, "hazards": [["fire", 30.0], ["fire", 90.0], ["fire", 150.0], ["fire", 210.0], ["fire", 270.0], ["fire", 330.0]]},
 	# Rework plan phase 6: the handoff's three themed levels, built from blocks and today's foes until their models come.
 	{"name": "The Western Town", "light": Color(1.0, 0.85, 0.6), "energy": 1.1, "fog": Color(0.85, 0.7, 0.5), "fog_density": 0.004,
 		"obstacles": "town", "stone": Color(0.55, 0.38, 0.22),
@@ -187,15 +179,6 @@ func _build_level() -> void:
 			for i in 4:  # four columns with rings to swing around (rework plan phase 1)
 				var a := TAU * (i + 0.5) / 4.0
 				_swing_column(Vector3(cos(a), 0.0, sin(a)) * (9.0 * ARENA_SCALE), 5.0, Color(0.85, 0.8, 0.7))
-		"pillars":  # broken columns on two rings, and fallen ones lying between
-			for i in 12:
-				var a := TAU * i / 12.0
-				var high := 3.0 + 4.0 * float((i * 7) % 5) / 4.0
-				_obstacle(Vector3(cos(a), 0.0, sin(a)) * (22.0 * ARENA_SCALE), Vector3(1.6, high, 1.6), a, look.stone)
-			for i in 6:
-				var a := TAU * (i + 0.5) / 6.0
-				_swing_column(Vector3(cos(a), 0.0, sin(a)) * (11.0 * ARENA_SCALE), 3.0 + i % 3, look.stone)
-				_obstacle(Vector3(cos(a), 0.0, sin(a)) * (17.0 * ARENA_SCALE), Vector3(5.0, 1.2, 1.2), a, look.stone)
 		"town":  # a main street of buildings, each with a ring on its roof's lip to sling up by
 			for side in [-1.0, 1.0]:
 				for i in 4:
@@ -219,14 +202,6 @@ func _build_level() -> void:
 			for i in 4:
 				var a := TAU * (i + 0.5) / 4.0
 				_swing_column(Vector3(cos(a), 0.0, sin(a)) * (6.0 * ARENA_SCALE), 5.0, look.stone)
-		"boulders":  # big rocks to break line of sight, and low ridges of rock to vault
-			for i in 10:
-				var a := TAU * i / 10.0 + 0.3
-				var size := 2.0 + float(i % 3)
-				_obstacle(Vector3(cos(a), 0.0, sin(a)) * ((13.0 + 3.0 * (i % 4)) * ARENA_SCALE), Vector3(size, size * 0.8, size), a * 3.0, look.stone)
-			for i in 3:
-				var a := TAU * i / 3.0
-				_obstacle(Vector3(cos(a), 0.0, sin(a)) * (25.0 * ARENA_SCALE), Vector3(10.0, 1.0, 2.0), -a + PI * 0.5, look.stone)
 
 
 ## A column `high` m tall at `at` with a ring near its top: the chain swings you around it.

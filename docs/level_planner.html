@@ -1,0 +1,108 @@
+<title>Arena Level Planner</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@400;600&display=swap">
+<style>
+/* Layout: level tabs on top, one sheet of labelled fields per level; every field saves on its own. */
+:root{--bg:#f3f1ec;--panel:#fffdf8;--fg:#2a2620;--muted:#7a7266;--line:#ddd5c6;--accent:#9a3b1c;
+--display:"Cinzel",Georgia,serif;--body:"Inter",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1916;--panel:#24211d;--fg:#ece5d8;--muted:#a39a8b;--line:#3a352e;--accent:#e0794f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1b1916;--panel:#24211d;--fg:#ece5d8;--muted:#a39a8b;--line:#3a352e;--accent:#e0794f;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);padding-block:24px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:900px;margin:0 auto;display:grid;gap:20px}
+h1{font-family:var(--display);font-size:1.8rem;margin:0;text-wrap:balance}
+.sub{color:var(--muted);margin:4px 0 0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{font:600 13px var(--body);padding:7px 12px;border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:6px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.tabs button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sheet{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px;display:grid;gap:16px}
+.sheet h2{font-family:var(--display);margin:0;font-size:1.4rem}
+.field{display:grid;gap:4px;min-width:0}
+.field label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.field .hint{font-size:12px;color:var(--muted)}
+textarea,input{font:14px/1.5 var(--body);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;width:100%;box-sizing:border-box;resize:vertical}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.status{font-size:12px;color:var(--muted);min-height:1em}
+.empty{color:var(--muted)}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Arena Level Planner</h1>
+    <p class="sub">One sheet per setting. Write as much detail as you like; each field saves when you click away. Claude reads this to build the levels.</p>
+  </header>
+  <nav class="tabs" id="tabs" role="tablist"></nav>
+  <section class="sheet" id="sheet"><p class="empty">Loading the plan… (if nothing appears, the plan has not been filled in yet, or you are signed out)</p></section>
+  <div class="status" id="status" aria-live="polite"></div>
+</div>
+
+<script>
+const FIELDS = [
+  ["name","Name","",1],
+  ["theme","Theme & story","What is this place? Why are gladiators fighting here?",3],
+  ["art","Art style & mood","Colours, light, time of day, fog, materials, what it should feel like.",4],
+  ["size","Size & shape","Round, square, long street? How wide compared with today's arena?",3],
+  ["layout","Layout in detail","Walk through it: centre, edges, tiers, ramps, where things stand.",8],
+  ["obstacles","Cover & obstacles","Pillars, walls, crates, ruins: where and how big.",4],
+  ["height","Height & ledges","What can be climbed or chained up onto? Can you fight up there?",3],
+  ["hazards","Hazards","Fire, spikes, lava, thin ice… and where they sit.",3],
+  ["swing","Chain & swing points","Where the chain can grab: posts, rings, banners.",3],
+  ["spawns","How enemies arrive","Gates, jumping from stands, burrowing, falling from walls…",3],
+  ["enemies","Enemies","Which foes fit this place, and which should never appear here.",4],
+  ["boss","Boss (every 5th wave)","Who, and how the arena plays into the fight.",3],
+  ["exit","Exit gate","Where the gate to the next setting opens after the boss.",2],
+  ["pieces","Pieces you will model","Props and pieces you plan to make in Blender to replace the blocks.",3],
+  ["notes","Other notes","Anything else.",4],
+];
+const ORDER = ["run","colosseum","frozen_ruins","burning_pit","western_town","fantasy_forest","medieval_castle"];
+let docs = {}, current = "run", db = null;
+const $ = id => document.getElementById(id);
+
+function renderTabs(){
+  const ids = ORDER.filter(k => docs[k]).concat(Object.keys(docs).filter(k => !ORDER.includes(k)));
+  $("tabs").innerHTML = "";
+  ids.forEach(k => {
+    const b = document.createElement("button");
+    b.role = "tab"; b.textContent = docs[k].name || k;
+    b.setAttribute("aria-selected", k === current);
+    b.onclick = () => { current = k; render(); };
+    $("tabs").append(b);
+  });
+}
+
+function renderSheet(){
+  const d = docs[current], s = $("sheet");
+  if (!d) return;
+  if (s.dataset.id === current && s.contains(document.activeElement)) return; // don't clobber typing
+  s.dataset.id = current; s.innerHTML = "";
+  const h = document.createElement("h2"); h.textContent = d.name || current; s.append(h);
+  const fields = current === "run" ? Object.keys(d).filter(k => k !== "name").map(k => [k, k.replace(/_/g," "), "", 4]) : FIELDS;
+  fields.forEach(([key,label,hint,rows]) => {
+    const f = document.createElement("div"); f.className = "field";
+    const id = current + "_" + key;
+    const l = document.createElement("label"); l.htmlFor = id; l.textContent = label; f.append(l);
+    if (hint){ const p = document.createElement("span"); p.className = "hint"; p.textContent = hint; f.append(p); }
+    const t = document.createElement(rows === 1 ? "input" : "textarea");
+    t.id = id; if (rows > 1) t.rows = rows; t.value = d[key] || "";
+    t.onchange = async () => {
+      $("status").textContent = "Saving…";
+      try { await db.doc("levels/" + current).update({[key]: t.value}); $("status").textContent = "Saved " + label + "."; }
+      catch(e){ $("status").textContent = "Could not save (" + (e.code || "error") + "). Copy your text before leaving."; }
+    };
+    f.append(t); s.append(f);
+  });
+}
+function render(){ renderTabs(); renderSheet(); }
+
+(async () => {
+  db = await claude.use("db");
+  if (!db){ $("sheet").innerHTML = '<p class="empty">Sign in to claude.ai to see and edit the plan.</p>'; return; }
+  const timer = setTimeout(() => { if (!Object.keys(docs).length) $("sheet").innerHTML = '<p class="empty">No plan yet. Ask Claude to fill it in.</p>'; }, 10000);
+  db.collection("levels").onSnapshot(snap => {
+    clearTimeout(timer);
+    docs = {}; snap.docs.forEach(x => docs[x.id] = x.data() || {});
+    if (!docs[current]) current = ORDER.find(k => docs[k]) || Object.keys(docs)[0];
+    if (current) render(); else $("sheet").innerHTML = '<p class="empty">No plan yet. Ask Claude to fill it in.</p>';
+  }, e => { $("status").textContent = "Lost the connection to the plan (" + (e.code || "error") + "). Reload the page."; });
+})();
+</script>

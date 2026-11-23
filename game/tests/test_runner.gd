@@ -3101,7 +3101,7 @@ func test_endless_waves() -> void:
 	check(EndlessArena.wave_units(1).size() > EndlessArena.wave_units(0).size(), "each wave is bigger than the last")
 	check(EndlessArena.wave_units(0).size() == ceili(EndlessArena.START_SIZE * EndlessArena.COUNT_MULT), "a third more enemies every wave")
 	check(EndlessArena.wave_units(30).size() > EndlessArena.wave_units(10).size(), "waves keep growing")
-	check(EndlessArena.SETTINGS.size() == 6, "six arena settings (rework plan phase 6)")
+	check(EndlessArena.SETTINGS.size() == 4, "four arena settings")
 	_arena.queue_free()
 	await _frames(1)
 	_arena = ENDLESS.instantiate()
@@ -3200,20 +3200,18 @@ func test_mythical_roster() -> void:
 	for look in EndlessArena.SETTINGS:
 		for token in EndlessArena.wave_units(11, look.get("roster", {})):
 			check(seen.has(str(token).trim_suffix(WaveDirector.SHIELD_TAG)), "%s sends known kinds (%s)" % [look.name, token])
-	var ruins: Array = EndlessArena.wave_units(7, EndlessArena.SETTINGS[1].roster)
-	var pit: Array = EndlessArena.wave_units(7, EndlessArena.SETTINGS[2].roster)
-	check(not EndlessArena.BASIC_ALT in ruins and ruins.has(EndlessArena.LARGE_ALT), "the Frozen Ruins send skeletons and the troll")
-	check(not EndlessArena.DARTER in pit and pit.has(WaveDirector.LARGE_UNIT), "the Burning Pit sends barbarians and the cyclops")
+	var town: Array = EndlessArena.wave_units(7, EndlessArena.SETTINGS[1].roster)
+	check(not EndlessArena.DARTER in town and town.has(EndlessArena.LARGE_ALT), "the Western Town sends barbarians and the troll")
 	# A boss every BOSS_EVERY waves, the setting's own (phase 5); six settings in all (phase 6).
 	check(EndlessArena.wave_units(EndlessArena.BOSS_EVERY - 1).has("barb_warlord") and not EndlessArena.wave_units(0).has("barb_warlord"), "a boss joins every fifth wave")
-	check(EndlessArena.SETTINGS.size() == 6, "six arena settings")
+	check(EndlessArena.SETTINGS.size() == 4, "four arena settings")
 	for look in EndlessArena.SETTINGS:
 		var boss: String = EndlessArena.ROSTER.merged(look.get("roster", {}), true).boss
 		check(GameData.text(GameData.unit(boss), "role") in ["Boss", "Miniboss"] and EndlessArena.HITS_TO_KILL.has(boss), "%s has a boss with a boss row (%s)" % [look.name, boss])
 	# Each setting's chain look (rework plan phase 4).
 	var skin := Chain.new(_arena.player).skin
-	skin.merge(EndlessArena.SETTINGS[2].chain, true)
-	check(skin.color == EndlessArena.SETTINGS[2].chain.color and skin.has("metallic"), "the Burning Pit's chain is its own colour, the rest kept")
+	skin.merge(EndlessArena.SETTINGS[1].chain, true)
+	check(skin.color == EndlessArena.SETTINGS[1].chain.color and skin.has("glow"), "the Western Town's chain is its own colour, the rest kept")
 	check(Enemy.CHARGER == WaveDirector.TOUGH_UNIT and GameData.text(GameData.unit(EndlessArena.CASTER), "role") == "Magic", "the barbarian charges and the gorgon casts")
 	await _frames(1)
 
