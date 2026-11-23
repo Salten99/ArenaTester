@@ -20,6 +20,8 @@ var player: Node3D
 var wave := -1
 ## Enemies appear in a ring this far from the arena center (the gladiator arena is ~50 m to the walls).
 var spawn_radius := 36.0
+## Where enemies come in (an arena's gates, rooftops, wall walks); empty: anywhere on the spawn ring.
+var spawn_points: Array = []
 ## Where waves appear around (the arena's center).
 var center := Vector3.ZERO
 ## Ground raycasts start this far above the reference height.
@@ -90,6 +92,9 @@ func spawn(token: String, near: Vector3 = Vector3.INF) -> Enemy:
 	var origin := near if near_player else center
 	var angle := RunRng.randf_range(0.0, TAU)
 	var dist := RunRng.randf_range(4.0, 9.0) if near_player else RunRng.randf_range(spawn_radius * 0.5, spawn_radius)
+	if not near_player and not spawn_points.is_empty():  # one of the arena's ways in, a little apart from the last
+		origin = RunRng.pick(spawn_points)
+		dist = RunRng.randf_range(0.0, 1.2)
 	var pos := origin + Vector3(cos(angle) * dist, 0.0, sin(angle) * dist)
 	pos.y = ground_y(pos.x, pos.z) + 0.1
 	e.global_position = pos

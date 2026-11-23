@@ -2853,6 +2853,7 @@ func test_arena_tactics() -> void:
 	await _frames(1)
 	_arena = ENDLESS.instantiate()
 	_arena.auto_start = false
+	_arena.setting = 0  # the Colosseum: it has both spikes and fire
 	add_child(_arena)
 	await _frames(2)
 	await _until_on_floor()
@@ -3313,9 +3314,20 @@ func test_hit_reactions() -> void:
 	blow.knockback_dir = Vector3.RIGHT
 	Combat.deal(e, blow)
 	await _frames(2)
-	check(e._visual.global_basis.y.normalized().dot(Vector3.RIGHT) > sin(deg_to_rad(t.enemy_hit_lean_deg) * 0.5), "a blow from the left leans it to the right")
-	await _frames(int(t.enemy_hit_lean_time * 60.0) + 4)
-	check(e._visual.quaternion.is_equal_approx(Quaternion.IDENTITY), "then it straightens up")
+	await _frames(4)
+	check(e._lean.dot(Vector3.RIGHT) > 0.03, "a blow from the left leans it to the right")
+	check(e._visual.global_basis.y.dot(Vector3.RIGHT) > 0.0, "the whole body tips with it")
+	var x := Vector3.ZERO
+	var v := Vector3.RIGHT
+	var swung_back := false
+	for i in 120:
+		var s := Enemy.spring_step(x, v, Vector3.ZERO, t.enemy_hit_lean_spring, t.enemy_hit_lean_damping, 1.0 / 60.0)
+		x = s[0]
+		v = s[1]
+		swung_back = swung_back or x.x < 0.0
+	check(swung_back and x.length() < 0.01, "the lean sways past upright, then settles")
+	await _frames(120)
+	check(e._lean == Vector3.ZERO and e._visual.quaternion.is_equal_approx(Quaternion.IDENTITY), "then it straightens up")
 	e.queue_free()
 	var ogre: Enemy = _cluster(1, 2.0, "human_hired_ogre")[0]
 	await _frames(2)
@@ -3511,6 +3523,13 @@ func test_rework_settings_and_guns() -> void:
 			var y: float = _arena.waves.ground_y(cos(a) * edge, sin(a) * edge)
 			floor_ok = floor_ok and y > -0.5 and y < 12.0
 		check(floor_ok and _arena.waves.spawn_radius == look.spawn, "%s has ground where its enemies come in" % look.name)
+		# Themed ways in: every enemy appears at one of the setting's points, standing on something.
+		var pts: Array = _arena.waves.spawn_points
+		var e: Enemy = _arena.waves.spawn(EndlessArena.BASIC_ALT)
+		var flat := Vector2(e.global_position.x, e.global_position.z)
+		var at_point := pts.any(func(p): return flat.distance_to(Vector2(p.x, p.z)) < 1.5)
+		check(pts.size() >= 8 and at_point and e.global_position.y > -0.5, "%s sends enemies in by its own ways (%s)" % [look.name, e.global_position])
+		e.queue_free()
 	var p: Player = _arena.player
 	check(WeaponMoveset.for_class("Ranged") is WeaponMoveset.Ranged and GameData.pickup_weapons().has("revolver"), "the revolver is a gun lying in the arena")
 	p.equip("revolver")

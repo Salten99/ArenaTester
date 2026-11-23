@@ -129,6 +129,7 @@ func _begin() -> void:
 	Combat.killed.connect(_on_killed)
 	waves.battle_size = ON_FIELD
 	waves.spawn_radius = SETTINGS[setting].get("spawn", waves.spawn_radius * ARENA_SCALE)
+	waves.spawn_points = spawn_points()
 	_queue_wave(0)
 	camera_rig.first_person = true  # FightQuest's view (user, 2026-11-19); T switches back
 	waves.hit_damage = light_hit_damage()
@@ -668,6 +669,39 @@ func open_gate() -> Area3D:
 	gate.global_position = Vector3(0.0, waves.ground_y(0.0, 0.0), 0.0)
 	gate.body_entered.connect(func(body): if body == player: go_through_gate())
 	return gate
+
+
+## Where this setting's enemies come in (level planner): through the Colosseum's gates and down
+## from the crowd, down the town's street and off its roofs, out of the forest's tree line, and over
+## the castle's walls and down its towers. The floor (or roof) under each is found when they spawn.
+func spawn_points() -> Array:
+	var pts: Array = []
+	match SETTINGS[setting].obstacles:
+		"colosseum":
+			for i in 4:
+				var a := TAU * i / 4.0
+				pts.append(Vector3(cos(a), 0, sin(a)) * 13.0)  # out of a gate
+				pts.append(Vector3(cos(a), 0, sin(a)) * 13.0)  # (twice as likely as the crowd)
+				var b := a + PI * 0.25
+				pts.append(Vector3(cos(b), 0, sin(b)) * 17.5)  # a fighter leaping from the front seats
+		"town":
+			for x in [-3.0, 0.0, 3.0]:
+				pts.append(Vector3(x, 0, 27.0))  # up the street from either end
+				pts.append(Vector3(x, 0, -24.0))
+			for side in [-1.0, 1.0]:
+				for i in 4:
+					pts.append(Vector3(side * 13.0, 0, -18.0 + 12.0 * i) * ARENA_SCALE)  # on a roof
+		"forest":
+			for i in 10:
+				var a := TAU * (i + 0.25) / 10.0
+				pts.append(Vector3(cos(a), 0, sin(a)) * 31.0)  # out of the trees
+		"castle":
+			for k in 4:
+				for x in [-16.0, 0.0, 16.0]:
+					pts.append(_turn(Vector3(x, 0, 25.0), k))  # on the wall walk
+			pts.append(Vector3(-25, 0, 25))  # the crumbled tower
+			pts.append(Vector3(25, 0, -25))  # inside the blown-open one
+	return pts
 
 
 ## A setting this run hasn't fought in yet (all seen: any but this one).
