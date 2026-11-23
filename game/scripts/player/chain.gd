@@ -524,6 +524,8 @@ func _ground_y(at: Vector3) -> float:
 # bar vanished under the retro look's big pixels). Swap in a link model when the user makes one.
 const LINK_SPACING := 0.1   ## m from one link to the next
 const LINK_WIDTH := 0.05    ## the ring's outer radius, m (user, 2026-11-19: thinner)
+## The links' look (rework plan phase 4): an arena setting's "chain" overrides any of these.
+var skin := {"color": Color(0.78, 0.8, 0.86), "metallic": 0.7, "glow": Color(0.35, 0.37, 0.42)}
 
 func _show_line(on: bool) -> void:
 	if on and _line == null and player.is_inside_tree():
@@ -533,11 +535,11 @@ func _show_line(on: bool) -> void:
 		link.rings = 12
 		link.ring_segments = 6
 		var steel := StandardMaterial3D.new()
-		steel.albedo_color = Color(0.78, 0.8, 0.86)
-		steel.metallic = 0.7
+		steel.albedo_color = skin.color
+		steel.metallic = skin.metallic
 		steel.roughness = 0.35
 		steel.emission_enabled = true  # a faint glow so it reads against dark ground and fog
-		steel.emission = Color(0.35, 0.37, 0.42)
+		steel.emission = skin.glow
 		link.material = steel
 		var mm := MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D

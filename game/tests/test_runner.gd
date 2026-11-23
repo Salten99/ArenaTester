@@ -3201,6 +3201,10 @@ func test_mythical_roster() -> void:
 	var pit: Array = EndlessArena.wave_units(7, EndlessArena.SETTINGS[2].roster)
 	check(not EndlessArena.BASIC_ALT in ruins and ruins.has(EndlessArena.LARGE_ALT), "the Frozen Ruins send skeletons and the troll")
 	check(not EndlessArena.DARTER in pit and pit.has(WaveDirector.LARGE_UNIT), "the Burning Pit sends barbarians and the cyclops")
+	# Each setting's chain look (rework plan phase 4).
+	var skin := Chain.new(_arena.player).skin
+	skin.merge(EndlessArena.SETTINGS[2].chain, true)
+	check(skin.color == EndlessArena.SETTINGS[2].chain.color and skin.has("metallic"), "the Burning Pit's chain is its own colour, the rest kept")
 	check(Enemy.CHARGER == WaveDirector.TOUGH_UNIT and GameData.text(GameData.unit(EndlessArena.CASTER), "role") == "Magic", "the barbarian charges and the gorgon casts")
 	await _frames(1)
 

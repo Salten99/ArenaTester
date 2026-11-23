@@ -55,10 +55,12 @@ const SETTINGS := [
 		"obstacles": "course", "hazards": [["fire", 45.0], ["spikes", 135.0], ["fire", 225.0], ["spikes", 315.0]]},
 	{"name": "The Frozen Ruins", "light": Color(0.7, 0.82, 1.0), "energy": 0.8, "fog": Color(0.75, 0.85, 0.95), "fog_density": 0.012,
 		"obstacles": "pillars", "stone": Color(0.72, 0.78, 0.85),
-		"roster": {"basic_alt": WaveDirector.BASIC_UNIT, "large": LARGE_ALT}, "hazards": [["spikes", 0.0], ["spikes", 90.0], ["spikes", 180.0], ["spikes", 270.0]]},
+		"roster": {"basic_alt": WaveDirector.BASIC_UNIT, "large": LARGE_ALT},
+		"chain": {"color": Color(0.75, 0.9, 1.0), "glow": Color(0.3, 0.6, 0.9)}, "hazards": [["spikes", 0.0], ["spikes", 90.0], ["spikes", 180.0], ["spikes", 270.0]]},
 	{"name": "The Burning Pit", "light": Color(1.0, 0.55, 0.3), "energy": 0.7, "fog": Color(0.55, 0.22, 0.1), "fog_density": 0.008,
 		"obstacles": "boulders", "stone": Color(0.25, 0.2, 0.18),
-		"roster": {"darter": WaveDirector.TOUGH_UNIT, "large_alt": WaveDirector.LARGE_UNIT}, "hazards": [["fire", 30.0], ["fire", 90.0], ["fire", 150.0], ["fire", 210.0], ["fire", 270.0], ["fire", 330.0]]},
+		"roster": {"darter": WaveDirector.TOUGH_UNIT, "large_alt": WaveDirector.LARGE_UNIT},
+		"chain": {"color": Color(0.22, 0.18, 0.16), "metallic": 0.4, "glow": Color(0.9, 0.3, 0.05)}, "hazards": [["fire", 30.0], ["fire", 90.0], ["fire", 150.0], ["fire", 210.0], ["fire", 270.0], ["fire", 330.0]]},
 ]
 const HINT := "Walk over a weapon to take it; hold G and let go to throw it through them.  Break them (gold !) and grab to finish.  Dodge just as a blow lands.  Dodge standing still to parry.\nSlide key: tap to dash, hold to slide.  While chained: right click to yank.  Throw enemies into the spikes and fire."
 
@@ -120,6 +122,7 @@ func _begin() -> void:
 		player.input_source.slide_dashes = true  # the slide key: tap to dash, hold to slide
 	player.stats.set_source("arena_pace", PACE)  # a little faster combat (user, 2026-11-19)
 	_build_hazards()
+	player.chain.skin.merge(SETTINGS[setting].get("chain", {}), true)  # frost-blue in the Ruins, ember-hot in the Pit
 	menu = ArenaMenu.new()
 	menu.arena = self
 	add_child(menu)
