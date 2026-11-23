@@ -3136,10 +3136,11 @@ func test_endless_waves() -> void:
 	var d: CrowdDirector = a.director
 	var f1: Enemy = a.waves.spawn(WaveDirector.BASIC_UNIT)
 	var f2: Enemy = a.waves.spawn(WaveDirector.BASIC_UNIT)
+	var f3: Enemy = a.waves.spawn(WaveDirector.BASIC_UNIT)
 	var sh: Enemy = a.waves.spawn(EndlessArena.SHOOTER)
 	await _frames(1)
 	d._holders.clear()
-	check(d.request_token(f1) and not d.request_token(f2) and d.request_token(sh) and d.full(), "one fighter at a time, and a shooter beside it")
+	check(d.request_token(f1) and d.request_token(f2) and not d.request_token(f3) and d.request_token(sh) and d.full(), "two fighters at a time (user, 2026-11-22), and a shooter beside them")
 
 
 func test_arena_textures() -> void:
