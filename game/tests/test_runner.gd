@@ -52,7 +52,7 @@ func _ready() -> void:
 		"test_ability_cast", "test_fire_lance", "test_breakable_props", "test_ranged_shots_can_be_dodged", "test_aimed_ultimate", "test_ultimate_circles", "test_fire_ultimate", "test_stone_eruption", "test_spells", "test_ragdoll_death", "test_performance_40_enemies",
 		"test_sprint_and_jump", "test_slide_boost_and_crouch", "test_models_and_animations",
 		"test_one_god_per_race",
-		"test_void_mark", "test_all_movesets", "test_weapon_choice", "test_element_effects", "test_controls_rebind", "test_stamina", "test_checklist_viewer", "test_shelved_races", "test_weapons_and_classes", "test_wings", "test_own_effects", "test_stone_status", "test_race_actives", "test_race_active_fixes", "test_launches_and_ragdolls", "test_top_review_fixes", "test_throw_key_and_weapon_aura", "test_myths", "test_pin_to_wall", "test_aiming", "test_fists_pickups_and_throws", "test_weapon_launch_knocks_on", "test_paired_claws", "test_practice_picks", "test_demon_and_wings", "test_art_checklist", "test_combat_feel", "test_blood_and_falls", "test_audit_fixes", "test_audit_fixes_2", "test_hit_effects", "test_rhythm_and_charge", "test_weapon_and_spell_feel", "test_grab_crush_hurl", "test_chain_grab", "test_throwable_items", "test_body_split", "test_crowd_split", "test_strike_frames", "test_anim_library", "test_endless_waves", "test_arena_menu", "test_arena_tactics", "test_grab_aim_and_slams", "test_training_ground", "test_arena_textures", "test_arena_look", "test_mythical_roster", "test_tutorial", "test_hitstop_in_slow_motion", "test_test_arena_and_start_menu", "test_element_head", "test_pixelfx_effects", "test_hit_reactions", "test_aim_every_spell", "test_lance_flight_and_shoulder_camera", "test_walls_and_ledges", "test_audit_fixes_3",
+		"test_void_mark", "test_all_movesets", "test_weapon_choice", "test_element_effects", "test_controls_rebind", "test_stamina", "test_checklist_viewer", "test_shelved_races", "test_weapons_and_classes", "test_wings", "test_own_effects", "test_stone_status", "test_race_actives", "test_race_active_fixes", "test_launches_and_ragdolls", "test_top_review_fixes", "test_throw_key_and_weapon_aura", "test_myths", "test_pin_to_wall", "test_aiming", "test_fists_pickups_and_throws", "test_weapon_launch_knocks_on", "test_paired_claws", "test_practice_picks", "test_demon_and_wings", "test_art_checklist", "test_combat_feel", "test_blood_and_falls", "test_audit_fixes", "test_audit_fixes_2", "test_hit_effects", "test_rhythm_and_charge", "test_weapon_and_spell_feel", "test_grab_crush_hurl", "test_chain_grab", "test_throwable_items", "test_body_split", "test_crowd_split", "test_strike_frames", "test_anim_library", "test_endless_waves", "test_arena_menu", "test_arena_tactics", "test_grab_aim_and_slams", "test_training_ground", "test_arena_textures", "test_arena_look", "test_mythical_roster", "test_tutorial", "test_hitstop_in_slow_motion", "test_test_arena_and_start_menu", "test_element_head", "test_pixelfx_effects", "test_hit_reactions", "test_aim_every_spell", "test_lance_flight_and_shoulder_camera", "test_walls_and_ledges", "test_audit_fixes_3", "test_rework_settings_and_guns",
 	]
 	if OS.get_environment("ONLY") != "":  # ONLY=test_mount,test_spells runs just those
 		tests = tests.filter(func(name): return name in OS.get_environment("ONLY").split(","))
@@ -1218,8 +1218,8 @@ func test_wings() -> void:
 
 func test_weapons_and_classes() -> void:
 	var found := GameData.pickup_weapons()
-	check(found.size() == 4 and "naginata" in found and not "bow" in found, "four weapons to find (%s), no bow (user, 2026-11-20)" % ", ".join(found))
-	check(GameData.rows("weapons").size() == 5 and GameData.text(GameData.weapon(GameData.FISTS), "weapon_class") == "Fists", "and your fists, five on the sheet")
+	check(found.size() == 6 and "naginata" in found and "revolver" in found and not "bow" in found, "six weapons to find with the guns (%s), no bow (rework plan phase 7)" % ", ".join(found))
+	check(GameData.rows("weapons").size() == 7 and GameData.text(GameData.weapon(GameData.FISTS), "weapon_class") == "Fists", "and your fists, seven on the sheet")
 	check(GameData.text(GameData.weapon("twin_khopesh"), "weapon_class") == "Twin" and WeaponMoveset.for_class("Twin") is WeaponMoveset.Twin, "twin blades are their own class")
 	check(ModelRegistry.weapon_model("naginata").ends_with("weapon_naginata.glb"), "the naginata has its own model")
 	check(ModelRegistry.weapon_model("naginata", "macaque") == ModelRegistry.OWN + "weapon_naginata.glb"
@@ -1229,6 +1229,8 @@ func test_weapons_and_classes() -> void:
 	var shared: Array = []
 	for r in GameData.rows("races"):
 		for w in found:
+			if GameData.text(GameData.weapon(w), "weapon_class") == "Ranged":
+				continue  # the guns are your own models, one for every race
 			if not ModelRegistry.weapon_model(w, r.race_id).contains("/%s/" % r.race_id):
 				shared.append("%s %s" % [r.race_id, w])
 	check(shared == ["macaque naginata"], "every race has its own version of every weapon; only the macaques' polearm is your naginata (%s)" % [shared])
@@ -3099,7 +3101,7 @@ func test_endless_waves() -> void:
 	check(EndlessArena.wave_units(1).size() > EndlessArena.wave_units(0).size(), "each wave is bigger than the last")
 	check(EndlessArena.wave_units(0).size() == ceili(EndlessArena.START_SIZE * EndlessArena.COUNT_MULT), "a third more enemies every wave")
 	check(EndlessArena.wave_units(30).size() > EndlessArena.wave_units(10).size(), "waves keep growing")
-	check(EndlessArena.SETTINGS.size() == 3, "three arena settings")
+	check(EndlessArena.SETTINGS.size() == 6, "six arena settings (rework plan phase 6)")
 	_arena.queue_free()
 	await _frames(1)
 	_arena = ENDLESS.instantiate()
@@ -3185,7 +3187,7 @@ func test_mythical_roster() -> void:
 			seen[str(token).trim_suffix(WaveDirector.SHIELD_TAG)] = true
 	# The roster (user, 2026-11-21): skeletons and goblins, goblin archers and the gorgon, barbarians and
 	# goat-men charging, the cyclops and the troll.
-	check(seen.size() == 8, "eight kinds fight in the waves (%s)" % ", ".join(seen.keys()))
+	check(seen.size() == 9 and seen.has(EndlessArena.ROSTER.boss), "eight kinds and a boss fight in the waves (%s)" % ", ".join(seen.keys()))
 	for id in [WaveDirector.BASIC_UNIT, EndlessArena.BASIC_ALT, EndlessArena.SHOOTER, EndlessArena.CASTER, WaveDirector.TOUGH_UNIT,
 			EndlessArena.DARTER, WaveDirector.LARGE_UNIT, EndlessArena.LARGE_ALT]:
 		check(seen.has(id) and not GameData.unit(id).is_empty() and EndlessArena.HITS_TO_KILL.has(id), "%s fights in the waves and has a row" % id)
@@ -3201,6 +3203,12 @@ func test_mythical_roster() -> void:
 	var pit: Array = EndlessArena.wave_units(7, EndlessArena.SETTINGS[2].roster)
 	check(not EndlessArena.BASIC_ALT in ruins and ruins.has(EndlessArena.LARGE_ALT), "the Frozen Ruins send skeletons and the troll")
 	check(not EndlessArena.DARTER in pit and pit.has(WaveDirector.LARGE_UNIT), "the Burning Pit sends barbarians and the cyclops")
+	# A boss every BOSS_EVERY waves, the setting's own (phase 5); six settings in all (phase 6).
+	check(EndlessArena.wave_units(EndlessArena.BOSS_EVERY - 1).has("barb_warlord") and not EndlessArena.wave_units(0).has("barb_warlord"), "a boss joins every fifth wave")
+	check(EndlessArena.SETTINGS.size() == 6, "six arena settings")
+	for look in EndlessArena.SETTINGS:
+		var boss: String = EndlessArena.ROSTER.merged(look.get("roster", {}), true).boss
+		check(not GameData.unit(boss).is_empty() and EndlessArena.HITS_TO_KILL.has(boss), "%s has a boss with a row (%s)" % [look.name, boss])
 	# Each setting's chain look (rework plan phase 4).
 	var skin := Chain.new(_arena.player).skin
 	skin.merge(EndlessArena.SETTINGS[2].chain, true)
@@ -3482,3 +3490,25 @@ func test_audit_fixes_3() -> void:
 	e._crash()
 	Combat.killed.disconnect(on_kill)
 	check(e.is_dead() and count[0] == 1, "a wall crash that kills is reported as a kill (dead %s, reported %d)" % [e.is_dead(), count[0]])
+
+
+## Rework plan phases 6 and 7: every setting builds, and the guns shoot.
+func test_rework_settings_and_guns() -> void:
+	for i in EndlessArena.SETTINGS.size():
+		_arena.queue_free()
+		await _frames(1)
+		_arena = ENDLESS.instantiate()
+		_arena.auto_start = false
+		_arena.setting = i
+		add_child(_arena)
+		await _frames(2)
+		check(_arena.player != null and _arena.get_tree().get_nodes_in_group("ledge_anchors").size() > 0 or i == 2, "%s builds" % EndlessArena.SETTINGS[i].name)
+	var p: Player = _arena.player
+	check(WeaponMoveset.for_class("Ranged") is WeaponMoveset.Ranged and GameData.pickup_weapons().has("revolver"), "the revolver is a gun lying in the arena")
+	p.equip("revolver")
+	var shot: Projectile = p.moveset.shoot(p, 0.0, 10.0, DamageInfo.Kind.LIGHT)
+	check(shot != null and shot.velocity.length() > 100.0, "the revolver fires a fast shot")
+	var before := Combat.effects_root.get_children().filter(func(n): return n is Projectile).size()
+	p.moveset.heavy_hit(p)
+	var after := Combat.effects_root.get_children().filter(func(n): return n is Projectile).size()
+	check(after - before == 5, "its heavy fans five shots (%d)" % (after - before))

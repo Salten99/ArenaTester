@@ -98,6 +98,7 @@ static func for_class(weapon_class: String) -> WeaponMoveset:
 		"Twin": return Twin.new()
 		"Polearm": return Polearm.new()
 		"Fists": return Fists.new()
+		"Ranged": return Ranged.new()
 		_: return WeaponMoveset.new()  # Heavy
 
 
@@ -222,6 +223,43 @@ class Fists extends WeaponMoveset:
 		_smash_ahead(p, reach)
 		p.hit_targets(p.enemies_in_arc(reach, 45.0), _base(p) * p.heavy_mult(), DamageInfo.Kind.HEAVY, t.knockback_heavy, true,
 			t.hitstop_heavy, t.shake_heavy, p.global_position + p.facing * reach * 0.6, "Physical", false, false)
+
+
+## Guns (rework plan phase 7, the revolver and the rifle): a light attack fires one shot at the
+## crosshair; the heavy fans five in a spread. Thrown like any weapon with G.
+class Ranged extends WeaponMoveset:
+	const SPREAD := [-12.0, -6.0, 0.0, 6.0, 12.0]  ## the heavy's shots, degrees off the aim
+
+	func launch_scale() -> float:
+		return 1.0
+
+	func light_anims() -> Array:
+		return ["Ranged_1H_Shoot", "Ranged_1H_Shoot", "Ranged_1H_Shoot"]
+
+	func heavy_anim() -> String:
+		return "Ranged_1H_Shooting"
+
+	func idle_anim() -> String:
+		return "Ranged_1H_Aiming"
+
+	func light_hit(p: Player, _finisher: bool) -> void:
+		shoot(p, 0.0, _base(p), DamageInfo.Kind.LIGHT)
+
+	func heavy_hit(p: Player) -> void:
+		for deg in SPREAD:
+			shoot(p, deg, _base(p) * p.heavy_mult() * GameData.tuning.gun_spread_damage, DamageInfo.Kind.HEAVY)
+
+	func shoot(p: Player, deg: float, damage: float, kind: DamageInfo.Kind) -> Projectile:
+		var t: CombatTuning = GameData.tuning
+		var from := p.global_position + Vector3.UP * 1.4 + p.facing * 0.6
+		var dir := p.aim_direction(from, t.gun_bullet_speed).rotated(Vector3.UP, deg_to_rad(deg))
+		var info := p.make_hit(damage, "Physical", "Missile", null, kind)
+		info.knockback = t.knockback_light
+		var shot := Projectile.fire(from, dir, t.gun_bullet_speed, info, Color(1.0, 0.85, 0.5))
+		if shot != null:
+			shot.radius = 0.35
+			shot.lifetime = _reach(p) / t.gun_bullet_speed
+		return shot
 
 
 ## Enemies inside a capsule from `start` along `dir`.

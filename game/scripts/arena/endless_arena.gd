@@ -30,8 +30,11 @@ const LARGE_EVERY := 4
 const LARGE_ALT := "horde_troll"
 ## Your light hits it takes to kill each kind (user, 2026-11-19: 3-4 hits for the common ones).
 ## Health comes from your light hit at the start, so every weapon needs about the same count.
+## A boss joins every BOSS_EVERY waves (rework plan phase 5): the setting's roster names it.
+const BOSS_EVERY := 5
 const HEALTH_WEAPON := "warhammer"
-const HITS_TO_KILL := {WaveDirector.BASIC_UNIT: 3.5, BASIC_ALT: 3.0, SHOOTER: 3.0, CASTER: 3.0, DARTER: 4.0, WaveDirector.TOUGH_UNIT: 6.0, WaveDirector.LARGE_UNIT: 18.0, LARGE_ALT: 16.0}
+const HITS_TO_KILL := {WaveDirector.BASIC_UNIT: 3.5, BASIC_ALT: 3.0, SHOOTER: 3.0, CASTER: 3.0, DARTER: 4.0, WaveDirector.TOUGH_UNIT: 6.0, WaveDirector.LARGE_UNIT: 18.0, LARGE_ALT: 16.0,
+	"barb_warlord": 30.0, "monster_frost_giant": 30.0, "monster_magma_golem": 30.0, "horde_minigun_demon": 30.0, "monster_wendigo": 30.0, "monster_stone_giant": 30.0}
 ## Fighters that may close in on you at once (the tuning's max_attackers is 3); the rest circle and
 ## wait their turn (user, 2026-11-19: FightQuest's pacing, one foe at a time). Shooters take turns apart.
 const ATTACKERS := 1
@@ -48,19 +51,32 @@ const HAZARD_RING := 15.0 * ARENA_SCALE
 ## Who fights in each wave slot (rework plan phase 2). A setting's "roster" overrides some slots.
 ## The shield token goes on `basic`, so keep a skeleton there (only skeletons carry the hoplon).
 const ROSTER := {"basic": WaveDirector.BASIC_UNIT, "basic_alt": BASIC_ALT, "shooter": SHOOTER, "caster": CASTER,
-	"tough": WaveDirector.TOUGH_UNIT, "darter": DARTER, "large": WaveDirector.LARGE_UNIT, "large_alt": LARGE_ALT}
+	"tough": WaveDirector.TOUGH_UNIT, "darter": DARTER, "large": WaveDirector.LARGE_UNIT, "large_alt": LARGE_ALT, "boss": "barb_warlord"}
 ## Three arenas (user, 2026-11-22): one is picked each run. Each has its light, fog, obstacles and traps.
 const SETTINGS := [
 	{"name": "The Sunlit Colosseum", "light": Color(1.0, 0.95, 0.85), "energy": 1.0, "fog": Color(0.62, 0.6, 0.72), "fog_density": 0.0012,
 		"obstacles": "course", "hazards": [["fire", 45.0], ["spikes", 135.0], ["fire", 225.0], ["spikes", 315.0]]},
 	{"name": "The Frozen Ruins", "light": Color(0.7, 0.82, 1.0), "energy": 0.8, "fog": Color(0.75, 0.85, 0.95), "fog_density": 0.012,
 		"obstacles": "pillars", "stone": Color(0.72, 0.78, 0.85),
-		"roster": {"basic_alt": WaveDirector.BASIC_UNIT, "large": LARGE_ALT},
+		"roster": {"basic_alt": WaveDirector.BASIC_UNIT, "large": LARGE_ALT, "boss": "monster_frost_giant"},
 		"chain": {"color": Color(0.75, 0.9, 1.0), "glow": Color(0.3, 0.6, 0.9)}, "hazards": [["spikes", 0.0], ["spikes", 90.0], ["spikes", 180.0], ["spikes", 270.0]]},
 	{"name": "The Burning Pit", "light": Color(1.0, 0.55, 0.3), "energy": 0.7, "fog": Color(0.55, 0.22, 0.1), "fog_density": 0.008,
 		"obstacles": "boulders", "stone": Color(0.25, 0.2, 0.18),
-		"roster": {"darter": WaveDirector.TOUGH_UNIT, "large_alt": WaveDirector.LARGE_UNIT},
+		"roster": {"darter": WaveDirector.TOUGH_UNIT, "large_alt": WaveDirector.LARGE_UNIT, "boss": "monster_magma_golem"},
 		"chain": {"color": Color(0.22, 0.18, 0.16), "metallic": 0.4, "glow": Color(0.9, 0.3, 0.05)}, "hazards": [["fire", 30.0], ["fire", 90.0], ["fire", 150.0], ["fire", 210.0], ["fire", 270.0], ["fire", 330.0]]},
+	# Rework plan phase 6: the handoff's three themed levels, built from blocks and today's foes until their models come.
+	{"name": "The Western Town", "light": Color(1.0, 0.85, 0.6), "energy": 1.1, "fog": Color(0.85, 0.7, 0.5), "fog_density": 0.004,
+		"obstacles": "town", "stone": Color(0.55, 0.38, 0.22),
+		"roster": {"darter": WaveDirector.TOUGH_UNIT, "large": LARGE_ALT, "large_alt": LARGE_ALT, "boss": "horde_minigun_demon"},
+		"chain": {"color": Color(0.75, 0.6, 0.38), "metallic": 0.0, "glow": Color(0.25, 0.18, 0.1)}, "hazards": [["spikes", 90.0], ["spikes", 270.0]]},
+	{"name": "The Fantasy Forest", "light": Color(0.8, 1.0, 0.75), "energy": 0.85, "fog": Color(0.45, 0.6, 0.45), "fog_density": 0.01,
+		"obstacles": "forest", "stone": Color(0.35, 0.25, 0.16),
+		"roster": {"large": LARGE_ALT, "large_alt": LARGE_ALT, "boss": "monster_wendigo"},
+		"chain": {"color": Color(0.3, 0.6, 0.2), "metallic": 0.0, "glow": Color(0.2, 0.7, 0.25)}, "hazards": [["fire", 0.0], ["fire", 180.0]]},
+	{"name": "The Medieval Castle", "light": Color(0.95, 0.92, 0.88), "energy": 0.9, "fog": Color(0.6, 0.62, 0.68), "fog_density": 0.006,
+		"obstacles": "castle", "stone": Color(0.5, 0.5, 0.52),
+		"roster": {"boss": "monster_stone_giant"},
+		"chain": {"color": Color(0.5, 0.5, 0.55), "metallic": 0.9, "glow": Color(0.6, 0.4, 0.9)}, "hazards": [["spikes", 45.0], ["spikes", 135.0], ["spikes", 225.0], ["spikes", 315.0]]},
 ]
 const HINT := "Walk over a weapon to take it; hold G and let go to throw it through them.  Break them (gold !) and grab to finish.  Dodge just as a blow lands.  Dodge standing still to parry.\nSlide key: tap to dash, hold to slide.  While chained: right click to yank.  Throw enemies into the spikes and fire."
 
@@ -93,6 +109,8 @@ static func wave_units(index: int, roster: Dictionary = ROSTER) -> Array:
 			units.append(r.basic if i % 2 == 0 else r.basic_alt)
 	if (index + 1) % LARGE_EVERY == 0:
 		units.append(r.large if (index + 1) % (LARGE_EVERY * 2) == LARGE_EVERY else r.large_alt)
+	if (index + 1) % BOSS_EVERY == 0:
+		units.append(r.boss)
 	return units
 
 
@@ -178,6 +196,29 @@ func _build_level() -> void:
 				var a := TAU * (i + 0.5) / 6.0
 				_swing_column(Vector3(cos(a), 0.0, sin(a)) * (11.0 * ARENA_SCALE), 3.0 + i % 3, look.stone)
 				_obstacle(Vector3(cos(a), 0.0, sin(a)) * (17.0 * ARENA_SCALE), Vector3(5.0, 1.2, 1.2), a, look.stone)
+		"town":  # a main street of buildings, each with a ring on its roof's lip to sling up by
+			for side in [-1.0, 1.0]:
+				for i in 4:
+					var at := Vector3(side * 13.0, 0.0, -18.0 + 12.0 * i) * ARENA_SCALE
+					_obstacle(at, Vector3(7.0, 5.0, 8.0), 0.0, look.stone)
+					var ring := LedgeAnchor.make(self, at + Vector3(-side * 3.6, 4.7, 0.0), side * -PI * 0.5)
+					ring.landing_at = Vector3(0.0, 1.0, -2.0)
+			for i in 4:  # hitching posts down the middle of the street to swing around
+				_swing_column(Vector3(0.0, 0.0, -15.0 + 10.0 * i) * ARENA_SCALE, 2.5, look.stone.lightened(0.2))
+		"forest":  # a clearing ringed by tall trees, every one a post to swing around
+			for i in 14:
+				var a := TAU * i / 14.0 + 0.2
+				_swing_column(Vector3(cos(a), 0.0, sin(a)) * ((10.0 + 7.0 * (i % 3)) * ARENA_SCALE), 7.0, look.stone)
+		"castle":  # a ring of ramparts with rings on the lip to sling up onto, and a keep's pillars in the middle
+			for i in 8:
+				var a := TAU * i / 8.0
+				var at := Vector3(cos(a), 0.0, sin(a)) * (22.0 * ARENA_SCALE)
+				_obstacle(at, Vector3(12.0, 4.5, 3.0), -a + PI * 0.5, look.stone)
+				var ring := LedgeAnchor.make(self, at * (1.0 - 1.6 / at.length()) + Vector3.UP * 4.2, atan2(-cos(a), -sin(a)))
+				ring.landing_at = Vector3(0.0, 1.0, -2.2)
+			for i in 4:
+				var a := TAU * (i + 0.5) / 4.0
+				_swing_column(Vector3(cos(a), 0.0, sin(a)) * (6.0 * ARENA_SCALE), 5.0, look.stone)
 		"boulders":  # big rocks to break line of sight, and low ridges of rock to vault
 			for i in 10:
 				var a := TAU * i / 10.0 + 0.3

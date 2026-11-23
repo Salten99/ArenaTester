@@ -24,9 +24,9 @@ The handoff of 2026-11-22 ("Arena Game Rework: Session Handoff") planned four th
 2. **Roster per setting (done).** Move the unit ids from `EndlessArena` constants into each `SETTINGS` entry (small/medium/large, melee/missile), so a setting swaps its roster. Colosseum keeps today's roster.
 3. **Medium tie-up (done).** A medium unit hooked and swung around twice is bound (stunned) for a few seconds.
 4. **Chain skin per setting (done: colour and glow; link shapes wait for models).** `SETTINGS.chain` picks the link color/shape (chain, lasso, vine, hooked chain).
-5. **Bosses.** One per setting, each wave `BOSS_EVERY`; the minotaur first (it exists as the charger).
-6. **New settings** (Western Town, Fantasy Forest, Castle) once the user's models arrive. Buildings and walls reuse `ArenaCourse.block` and `LedgeAnchor`.
-7. **Ranged weapon class** (pistols, rifle) only if the user wants guns back; the 2026-11-20 decision removed the bow.
+5. **Bosses (done).** A boss joins every `BOSS_EVERY` (5) waves, named by the setting's roster: barbarian warlord, frost giant, magma golem, minigun demon, wendigo, stone giant.
+6. **New settings (done, grey-box).** Western Town (street of buildings with roof rings, hitching posts), Fantasy Forest (14 trees to swing round), Medieval Castle (ramparts with rings, keep pillars), each with roster, boss, chain colour and traps. Swap in models as they arrive.
+7. **Guns (done).** `WeaponMoveset.Ranged`: revolver and rifle (your own models) lie in the arena like other weapons; light fires at the crosshair, heavy fans five shots. Tuning: `gun_bullet_speed`, `gun_spread_damage`.
 
 ## Open questions for the user
 
