@@ -3208,7 +3208,7 @@ func test_mythical_roster() -> void:
 	check(EndlessArena.SETTINGS.size() == 6, "six arena settings")
 	for look in EndlessArena.SETTINGS:
 		var boss: String = EndlessArena.ROSTER.merged(look.get("roster", {}), true).boss
-		check(not GameData.unit(boss).is_empty() and EndlessArena.HITS_TO_KILL.has(boss), "%s has a boss with a row (%s)" % [look.name, boss])
+		check(GameData.text(GameData.unit(boss), "role") in ["Boss", "Miniboss"] and EndlessArena.HITS_TO_KILL.has(boss), "%s has a boss with a boss row (%s)" % [look.name, boss])
 	# Each setting's chain look (rework plan phase 4).
 	var skin := Chain.new(_arena.player).skin
 	skin.merge(EndlessArena.SETTINGS[2].chain, true)

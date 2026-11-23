@@ -982,7 +982,7 @@
  {
   "unit_id": "monster_stone_giant",
   "faction": "Beast",
-  "role": "Large",
+  "role": "Boss",
   "display_name": "Stone Giant",
   "description": "A walking heap of the hills' own rock.",
   "hp": 720,
@@ -1002,7 +1002,7 @@
  {
   "unit_id": "monster_wendigo",
   "faction": "Beast",
-  "role": "Large",
+  "role": "Boss",
   "display_name": "Wendigo",
   "description": "A gaunt antlered horror of the old forest, always hungry.",
   "hp": 520,
@@ -1122,7 +1122,7 @@
  {
   "unit_id": "monster_magma_golem",
   "faction": "Beast",
-  "role": "Large",
+  "role": "Boss",
   "display_name": "Magma Golem",
   "description": "Black rock around a molten heart.",
   "hp": 760,
@@ -1522,7 +1522,7 @@
  {
   "unit_id": "monster_frost_giant",
   "faction": "Beast",
-  "role": "Large",
+  "role": "Boss",
   "display_name": "Frost Giant",
   "description": "A blue-skinned giant with a beard of ice.",
   "hp": 700,
@@ -2102,7 +2102,7 @@
  {
   "unit_id": "horde_minigun_demon",
   "faction": "Horde",
-  "role": "Large",
+  "role": "Boss",
   "display_name": "Minigun Demon",
   "description": "A winged demon whose left arm is a spinning minigun.",
   "hp": 220,
