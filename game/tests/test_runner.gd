@@ -3328,6 +3328,13 @@ func test_hit_reactions() -> void:
 	check(swung_back and x.length() < 0.01, "the lean sways past upright, then settles")
 	await _frames(120)
 	check(e._lean == Vector3.ZERO and e._visual.quaternion.is_equal_approx(Quaternion.IDENTITY), "then it straightens up")
+	var sides: Array[float] = []
+	for i in 3:
+		e._kick_lean(Vector3.BACK, t.knockback_light)
+		sides.append(e._lean_vel.x)
+		for f in 6:
+			e._update_lean(1.0 / 60.0)
+	check(sides[1] * sides[2] < 0.0 and absf(sides[1]) > 0.1, "combo hits snap it side to side")
 	e.queue_free()
 	var ogre: Enemy = _cluster(1, 2.0, "human_hired_ogre")[0]
 	await _frames(2)
