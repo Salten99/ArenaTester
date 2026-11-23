@@ -7,10 +7,12 @@ extends EndlessArena
 const SCENE := "res://scenes/test_arena.tscn"
 ## The props to smash (Breakable kinds), on a ring this far from the middle.
 const TARGETS := ["barrel", "crate", "hay", "cart", "market_stand", "barrel", "crate", "hay"]
-const TARGET_RING := 11.0
+const TARGET_RING := 5.5  # inside every layout's open middle (castle houses stand at 11 m)
 ## Seconds before a smashed prop stands again.
 const TARGET_BACK := 3.0
 
+## The layout Test opens in (L picks the next; a restart keeps it).
+static var layout := 0
 var _targets := {}  ## ring slot -> the prop's model (freed once smashed)
 
 
@@ -22,11 +24,17 @@ func _begin() -> void:
 	loadout_picked = picked
 
 
-## The Colosseum unless a setting was picked: its pit is open for the ring of props.
+## The picked layout (the Colosseum at first) unless a setting was set.
 func _build_level() -> void:
 	if setting < 0:
-		setting = 0
+		setting = layout
 	super()
+
+
+## Starts Test over in the next layout (L).
+func next_layout() -> void:
+	layout = (setting + 1) % SETTINGS.size()
+	restart()
 
 
 func _queue_wave(_index: int) -> void:
@@ -50,7 +58,7 @@ func start_test() -> void:
 	var keys := ""
 	for i in names.size():
 		keys += "%d %s   " % [i + 1, names[i]]
-	hud.show_message("Test mode: no cooldowns, nothing hurts you.\nSwitch element: " + keys, 6.0)
+	hud.show_message("Test mode: %s (L: next layout). No cooldowns, nothing hurts you.\nSwitch element: " % SETTINGS[setting].name + keys, 6.0)
 
 
 ## Switches to the `index`th element (ArenaMenu.elements), keeping your weapon.
@@ -69,6 +77,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		var k: int = event.keycode - KEY_1
 		if k >= 0 and k < 9:
 			switch_element(k)
+		elif event.keycode == KEY_L:
+			next_layout()
 
 
 func _physics_process(_delta: float) -> void:
