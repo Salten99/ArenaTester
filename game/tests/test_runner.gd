@@ -3149,6 +3149,7 @@ func test_arena_textures() -> void:
 	await _frames(1)
 	_arena = ENDLESS.instantiate()
 	_arena.auto_start = false
+	_arena.setting = 0  # the Colosseum: the only setting on the arena model
 	add_child(_arena)
 	await _frames(2)
 	var looks := _arena.find_children("arena", "MeshInstance3D", true, false).map(func(m): return m.material_override)
@@ -3501,7 +3502,15 @@ func test_rework_settings_and_guns() -> void:
 		_arena.setting = i
 		add_child(_arena)
 		await _frames(2)
-		check(_arena.player != null and _arena.get_tree().get_nodes_in_group("ledge_anchors").size() > 0 or i == 2, "%s builds" % EndlessArena.SETTINGS[i].name)
+		check(_arena.player != null and _arena.get_tree().get_nodes_in_group("ledge_anchors").size() > 0, "%s builds" % EndlessArena.SETTINGS[i].name)
+		# Level planner layouts: solid ground where enemies come in, and the setting's own spawn ring.
+		var look: Dictionary = EndlessArena.SETTINGS[i]
+		var edge: float = look.spawn * 0.75
+		var floor_ok := true
+		for a in [0.3, 1.9, 3.5, 5.1]:
+			var y: float = _arena.waves.ground_y(cos(a) * edge, sin(a) * edge)
+			floor_ok = floor_ok and y > -0.5 and y < 12.0
+		check(floor_ok and _arena.waves.spawn_radius == look.spawn, "%s has ground where its enemies come in" % look.name)
 	var p: Player = _arena.player
 	check(WeaponMoveset.for_class("Ranged") is WeaponMoveset.Ranged and GameData.pickup_weapons().has("revolver"), "the revolver is a gun lying in the arena")
 	p.equip("revolver")

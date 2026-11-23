@@ -275,8 +275,8 @@
  {
   "unit_id": "human_hired_ogre",
   "race_id": "human",
-  "role": "Large",
-  "display_name": "Human Large",
+  "role": "Boss",
+  "display_name": "Ogre Gladiator",
   "description": "Mercenary ogre with a tree-trunk club.",
   "hp": 220,
   "damage": 27.5,
