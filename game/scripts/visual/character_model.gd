@@ -216,6 +216,8 @@ func set_hit_lean(torso: Vector3, head: Vector3) -> bool:
 		_skeleton.add_child(_hit_lean)
 	_hit_lean.torso = torso * (1.0 - GameData.tuning.enemy_hit_lean_body_share)
 	_hit_lean.head = head - torso  # only the lag: the head already rides the bent chest
+	# a blow from the side spins the torso away from it: the struck shoulder goes back
+	_hit_lean.twist = clampf(torso.dot(global_basis.x.normalized()) * GameData.tuning.enemy_hit_twist, -1.0, 1.0)
 	return true
 
 
@@ -223,6 +225,7 @@ class HitLean:
 	extends SkeletonModifier3D
 	var torso := Vector3.ZERO
 	var head := Vector3.ZERO
+	var twist := 0.0  ## radians about the spine
 	const SHARE := {"hips": 0.15, "spine": 0.35, "chest": 0.5}  # bends most high up, like a body taking a blow
 
 	func _process_modification() -> void:
@@ -231,6 +234,11 @@ class HitLean:
 			return
 		var to_skel := bones.global_basis.inverse()
 		for name: String in SHARE:
+			var i := bones.find_bone(name)
+			if i >= 0 and absf(twist) > 0.0001:
+				var g := bones.get_bone_global_pose(i)
+				g.basis = Basis(Vector3.UP, twist * float(SHARE[name])) * g.basis
+				bones.set_bone_global_pose(i, g)
 			_tip(bones, name, to_skel, torso * float(SHARE[name]))
 		_tip(bones, "head", to_skel, head + torso * 0.3)
 
