@@ -22,6 +22,13 @@ func _begin() -> void:
 	loadout_picked = picked
 
 
+## The Colosseum unless a setting was picked: its pit is open for the ring of props.
+func _build_level() -> void:
+	if setting < 0:
+		setting = 0
+	super()
+
+
 func _queue_wave(_index: int) -> void:
 	pass
 

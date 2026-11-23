@@ -83,6 +83,13 @@ var _wave_time := 0.0
 var menu: ArenaMenu
 ## True once a loadout was picked: a restart then goes straight into the fight.
 static var loadout_picked := false
+## The run so far, carried through the exit gate into the next setting (level planner):
+## {setting, wave, kills, hp, weapon}. Empty for a fresh run.
+static var carry := {}
+## Settings this run has fought in; the gate picks one not in here until all have been seen.
+static var visited: Array = []
+var _entry_wave := 0
+var gate: Area3D
 
 
 ## The units for wave `index` (0 = the first).
@@ -141,6 +148,22 @@ func _begin() -> void:
 	menu.arena = self
 	add_child(menu)
 	menu.loadout_chosen.connect(_on_loadout_chosen)
+	if not carry.is_empty():  # through the gate: the same run goes on here
+		_entry_wave = carry.wave
+		kills = carry.kills
+		player.equip(carry.weapon)
+		player.health.hp = minf(carry.hp, player.health.max_hp)
+		player.health.changed.emit(player.health.hp, player.health.max_hp)
+		waves.plan_waves.clear()
+		for i in _entry_wave:
+			waves.plan_waves.append([])
+		waves.reserve.clear()
+		_queue_wave(_entry_wave)
+		waves.wave = _entry_wave - 1  # _continue_waves resumes into the carried wave
+		carry = {}
+		if auto_start:
+			_start_fight()
+		return
 	if not auto_start:
 		return  # tests start the waves themselves
 	if not loadout_picked:
@@ -164,8 +187,14 @@ func _start_fight() -> void:
 
 ## The gladiator arena, plus walls and heights to run, climb and chain up (ArenaCourse).
 func _build_level() -> void:
-	if setting < 0:
+	if carry.has("setting"):
+		setting = carry.setting
+	elif setting < 0:
 		setting = int(RunRng.randf_range(0.0, SETTINGS.size() - 0.001))
+	if carry.is_empty():
+		visited = []
+	if not setting in visited:
+		visited.append(setting)
 	var look: Dictionary = SETTINGS[setting]
 	world_scale = look.get("model", ARENA_SCALE)
 	super()
@@ -565,7 +594,7 @@ func _leave_supplies() -> void:
 func _on_wave_started(index: int, _total: int) -> void:
 	_wave_time = 0.0
 	hud.show_message(("%s
-" % SETTINGS[setting].name if index == 0 else "") + "Wave %d" % (index + 1), 1.5)
+" % SETTINGS[setting].name if index == _entry_wave else "") + "Wave %d" % (index + 1), 1.5)
 
 
 ## Wave `index` walks in ON_FIELD at a time: none placed up front, all of it as reinforcements
@@ -577,10 +606,85 @@ func _queue_wave(index: int) -> void:
 
 func _on_wave_cleared(index: int) -> void:
 	_queue_wave(index + 1)
-	hud.show_message("Wave %d survived" % (index + 1), 1.5)
 	_leave_supplies()
+	if (index + 1) % BOSS_EVERY == 0:  # the boss is down: a gate opens to the next setting
+		hud.show_message("Wave %d survived
+A gate has opened in the middle: step through" % (index + 1), 4.0)
+		open_gate()
+		return
+	hud.show_message("Wave %d survived" % (index + 1), 1.5)
 	scatter_weapons()
 	get_tree().create_timer(WAVE_GAP, false).timeout.connect(_continue_waves)
+
+
+## The exit gate: a glowing ring standing in the middle. Walk into it to go on to the next setting.
+func open_gate() -> Area3D:
+	gate = Area3D.new()
+	gate.collision_layer = 0
+	gate.collision_mask = 0b010  # the player's layer
+	var shape := CollisionShape3D.new()
+	var cyl := CylinderShape3D.new()
+	cyl.radius = 1.4
+	cyl.height = 3.5
+	shape.shape = cyl
+	shape.position.y = 1.75
+	gate.add_child(shape)
+	var glow: Color = SETTINGS[setting].get("chain", {}).get("glow", Color(1.0, 0.75, 0.35))
+	var ring := MeshInstance3D.new()
+	var torus := TorusMesh.new()
+	torus.inner_radius = 1.6
+	torus.outer_radius = 1.95
+	ring.mesh = torus
+	ring.rotation.x = PI * 0.5
+	ring.position.y = 2.1
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = glow
+	mat.emission_enabled = true
+	mat.emission = glow
+	mat.emission_energy_multiplier = 4.0
+	ring.material_override = mat
+	gate.add_child(ring)
+	var veil := MeshInstance3D.new()
+	var disc := CylinderMesh.new()
+	disc.top_radius = 1.6
+	disc.bottom_radius = 1.6
+	disc.height = 0.05
+	veil.mesh = disc
+	veil.rotation.x = PI * 0.5
+	veil.position.y = 2.1
+	var vmat := StandardMaterial3D.new()
+	vmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	vmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	vmat.albedo_color = Color(glow.r, glow.g, glow.b, 0.35)
+	veil.material_override = vmat
+	gate.add_child(veil)
+	var light := OmniLight3D.new()
+	light.light_color = glow
+	light.light_energy = 3.0
+	light.omni_range = 8.0
+	light.position.y = 2.1
+	gate.add_child(light)
+	add_child(gate)
+	gate.global_position = Vector3(0.0, waves.ground_y(0.0, 0.0), 0.0)
+	gate.body_entered.connect(func(body): if body == player: go_through_gate())
+	return gate
+
+
+## A setting this run hasn't fought in yet (all seen: any but this one).
+func next_setting() -> int:
+	var left := range(SETTINGS.size()).filter(func(i): return not i in visited)
+	if left.is_empty():
+		visited = [setting]
+		left = range(SETTINGS.size()).filter(func(i): return i != setting)
+	return left[int(RunRng.randf_range(0.0, left.size() - 0.001))]
+
+
+## Carries the run (wave, kills, health, weapon) into the next setting.
+func go_through_gate() -> void:
+	carry = {"setting": next_setting(), "wave": waves.wave + 1, "kills": kills, "hp": player.health.hp, "weapon": player.weapon_id}
+	HitStop.clear()
+	get_tree().paused = false
+	get_tree().call_deferred("reload_current_scene")
 
 
 func _on_killed(target: Node, _info: DamageInfo) -> void:

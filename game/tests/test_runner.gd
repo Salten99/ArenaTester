@@ -52,7 +52,7 @@ func _ready() -> void:
 		"test_ability_cast", "test_fire_lance", "test_breakable_props", "test_ranged_shots_can_be_dodged", "test_aimed_ultimate", "test_ultimate_circles", "test_fire_ultimate", "test_stone_eruption", "test_spells", "test_ragdoll_death", "test_performance_40_enemies",
 		"test_sprint_and_jump", "test_slide_boost_and_crouch", "test_models_and_animations",
 		"test_one_god_per_race",
-		"test_void_mark", "test_all_movesets", "test_weapon_choice", "test_element_effects", "test_controls_rebind", "test_stamina", "test_checklist_viewer", "test_shelved_races", "test_weapons_and_classes", "test_wings", "test_own_effects", "test_stone_status", "test_race_actives", "test_race_active_fixes", "test_launches_and_ragdolls", "test_top_review_fixes", "test_throw_key_and_weapon_aura", "test_myths", "test_pin_to_wall", "test_aiming", "test_fists_pickups_and_throws", "test_weapon_launch_knocks_on", "test_paired_claws", "test_practice_picks", "test_demon_and_wings", "test_art_checklist", "test_combat_feel", "test_blood_and_falls", "test_audit_fixes", "test_audit_fixes_2", "test_hit_effects", "test_rhythm_and_charge", "test_weapon_and_spell_feel", "test_grab_crush_hurl", "test_chain_grab", "test_throwable_items", "test_body_split", "test_crowd_split", "test_strike_frames", "test_anim_library", "test_endless_waves", "test_arena_menu", "test_arena_tactics", "test_grab_aim_and_slams", "test_training_ground", "test_arena_textures", "test_arena_look", "test_mythical_roster", "test_tutorial", "test_hitstop_in_slow_motion", "test_test_arena_and_start_menu", "test_element_head", "test_pixelfx_effects", "test_hit_reactions", "test_aim_every_spell", "test_lance_flight_and_shoulder_camera", "test_walls_and_ledges", "test_audit_fixes_3", "test_rework_settings_and_guns",
+		"test_void_mark", "test_all_movesets", "test_weapon_choice", "test_element_effects", "test_controls_rebind", "test_stamina", "test_checklist_viewer", "test_shelved_races", "test_weapons_and_classes", "test_wings", "test_own_effects", "test_stone_status", "test_race_actives", "test_race_active_fixes", "test_launches_and_ragdolls", "test_top_review_fixes", "test_throw_key_and_weapon_aura", "test_myths", "test_pin_to_wall", "test_aiming", "test_fists_pickups_and_throws", "test_weapon_launch_knocks_on", "test_paired_claws", "test_practice_picks", "test_demon_and_wings", "test_art_checklist", "test_combat_feel", "test_blood_and_falls", "test_audit_fixes", "test_audit_fixes_2", "test_hit_effects", "test_rhythm_and_charge", "test_weapon_and_spell_feel", "test_grab_crush_hurl", "test_chain_grab", "test_throwable_items", "test_body_split", "test_crowd_split", "test_strike_frames", "test_anim_library", "test_endless_waves", "test_arena_menu", "test_arena_tactics", "test_grab_aim_and_slams", "test_training_ground", "test_arena_textures", "test_arena_look", "test_mythical_roster", "test_tutorial", "test_hitstop_in_slow_motion", "test_test_arena_and_start_menu", "test_element_head", "test_pixelfx_effects", "test_hit_reactions", "test_aim_every_spell", "test_lance_flight_and_shoulder_camera", "test_walls_and_ledges", "test_audit_fixes_3", "test_rework_settings_and_guns", "test_exit_gate",
 	]
 	if OS.get_environment("ONLY") != "":  # ONLY=test_mount,test_spells runs just those
 		tests = tests.filter(func(name): return name in OS.get_environment("ONLY").split(","))
@@ -3520,3 +3520,39 @@ func test_rework_settings_and_guns() -> void:
 	p.moveset.heavy_hit(p)
 	var after := Combat.effects_root.get_children().filter(func(n): return n is Projectile).size()
 	check(after - before == 5, "its heavy fans five shots (%d)" % (after - before))
+
+
+## Level planner: after each boss a gate opens; through it the run goes on in a setting not yet seen.
+func test_exit_gate() -> void:
+	_arena.queue_free()
+	await _frames(1)
+	EndlessArena.carry = {}
+	_arena = ENDLESS.instantiate()
+	_arena.auto_start = false
+	_arena.setting = 0
+	add_child(_arena)
+	await _frames(2)
+	var a: EndlessArena = _arena
+	a._on_wave_cleared(EndlessArena.BOSS_EVERY - 2)
+	check(a.gate == null, "no gate after an ordinary wave")
+	a._on_wave_cleared(EndlessArena.BOSS_EVERY - 1)
+	check(a.gate != null and a.gate.is_inside_tree(), "a gate opens once the boss wave is cleared")
+	var seen := {}
+	for i in 20:
+		seen[a.next_setting()] = true
+	check(not seen.has(0) and seen.size() == EndlessArena.SETTINGS.size() - 1, "the gate leads to a setting not yet fought in (%s)" % [seen.keys()])
+	# What the gate carries, as go_through_gate leaves it, starts the next setting mid-run.
+	EndlessArena.carry = {"setting": 2, "wave": EndlessArena.BOSS_EVERY, "kills": 37, "hp": 120.0, "weapon": "revolver"}
+	_arena.queue_free()
+	await _frames(1)
+	_arena = ENDLESS.instantiate()
+	_arena.auto_start = false
+	add_child(_arena)
+	await _frames(2)
+	a = _arena
+	check(a.setting == 2 and a.kills == 37 and a.player.weapon_id == "revolver" and absf(a.player.health.hp - 120.0) < 5.0,
+		"the run's kills, weapon and health come through the gate (%d, %d, %s, %.0f)" % [a.setting, a.kills, a.player.weapon_id, a.player.health.hp])
+	check(EndlessArena.visited.has(0) and EndlessArena.visited.has(2) and EndlessArena.carry.is_empty(), "both settings count as seen")
+	a._continue_waves()
+	check(a.waves.wave == EndlessArena.BOSS_EVERY, "the waves go on from where they were (wave %d)" % (a.waves.wave + 1))
+	EndlessArena.carry = {}

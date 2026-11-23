@@ -31,6 +31,7 @@ func _ready() -> void:
 		cam.current = true
 		cam.global_position = Vector3(0, 45, 38)
 		cam.look_at(Vector3.ZERO)
+		arena.open_gate().global_position = p.global_position + Vector3(0, 0, -6)
 		await _shot("%d_wide" % i)
 		cam.global_position = p.global_position + Vector3(0.8, 2.0, 3.5)
 		cam.look_at(p.global_position + Vector3(0, 1.2, -10))
