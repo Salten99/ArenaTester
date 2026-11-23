@@ -422,9 +422,16 @@ extends Resource
 @export_range(0.0, 1.0, 0.01) var hit_stagger := 0.18
 ## After any blow (yours or a spell's) an enemy can't land a strike for this long, large ones too (user, 2026-11-20).
 @export_range(0.0, 2.0, 0.05) var enemy_hit_attack_lock := 0.25
-## A blow rocks it back: its body leans this far (degrees) the way it was hit, straightening over this long (s).
-@export_range(0.0, 45.0, 1.0) var enemy_hit_lean_deg := 15.0
-@export_range(0.05, 1.5, 0.05) var enemy_hit_lean_time := 0.3
+## A blow rocks it back: a light hit leans it about this far (degrees) the way it was hit; heavier
+## knockback leans it further, up to the max, and combo hits stack.
+@export_range(0.0, 45.0, 1.0) var enemy_hit_lean_deg := 18.0
+@export_range(5.0, 80.0, 1.0) var enemy_hit_lean_max_deg := 40.0
+## How snappy the lean spring is (higher = whips back faster; ~2 pi / this = one sway in seconds).
+@export_range(2.0, 40.0, 0.5) var enemy_hit_lean_spring := 13.0
+## 1 = straightens with no sway; lower = overshoots upright and wobbles (0.3-0.6 feels weighty).
+@export_range(0.1, 1.5, 0.05) var enemy_hit_lean_damping := 0.45
+## Of the lean, the share that tips the whole body over its feet; the rest bends the spine.
+@export_range(0.0, 1.0, 0.05) var enemy_hit_lean_body_share := 0.3
 @export_range(0.3, 3.0, 0.05) var separation_radius := 1.2
 
 ## Outside fights you heal this % of your max health per second...

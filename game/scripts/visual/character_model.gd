@@ -201,6 +201,49 @@ func set_aim_pitch(pitch: float) -> void:
 	_aim_lean.pitch = clampf(pitch, -0.9, 0.9)
 
 
+var _hit_lean: HitLean
+
+
+## Bends the spine and chest by `torso` and the head by `head` (world-horizontal: direction the top
+## tips toward * radians), after the animation. Returns false if the rig has no spine to bend.
+func set_hit_lean(torso: Vector3, head: Vector3) -> bool:
+	if _skeleton == null or _skeleton.find_bone("spine") < 0:
+		return false
+	if _hit_lean == null:
+		if torso == Vector3.ZERO and head == Vector3.ZERO:
+			return true
+		_hit_lean = HitLean.new()
+		_skeleton.add_child(_hit_lean)
+	_hit_lean.torso = torso * (1.0 - GameData.tuning.enemy_hit_lean_body_share)
+	_hit_lean.head = head - torso  # only the lag: the head already rides the bent chest
+	return true
+
+
+class HitLean:
+	extends SkeletonModifier3D
+	var torso := Vector3.ZERO
+	var head := Vector3.ZERO
+	const SHARE := {"hips": 0.15, "spine": 0.35, "chest": 0.5}  # bends most high up, like a body taking a blow
+
+	func _process_modification() -> void:
+		var bones := get_skeleton()
+		if bones == null or (torso == Vector3.ZERO and head == Vector3.ZERO):
+			return
+		var to_skel := bones.global_basis.inverse()
+		for name: String in SHARE:
+			_tip(bones, name, to_skel, torso * float(SHARE[name]))
+		_tip(bones, "head", to_skel, head + torso * 0.3)
+
+	func _tip(bones: Skeleton3D, name: String, to_skel: Basis, lean: Vector3) -> void:
+		var i := bones.find_bone(name)
+		var axis := to_skel * Vector3.UP.cross(lean)
+		if i < 0 or axis.length() < 0.0001:
+			return
+		var g := bones.get_bone_global_pose(i)
+		g.basis = Basis(axis.normalized(), lean.length()) * g.basis
+		bones.set_bone_global_pose(i, g)
+
+
 ## Sits cross-legged (user, 2026-11-21: riding the Ice Snake's head). The rig has no sitting clip,
 ## so a modifier folds the legs over whatever the animation plays.
 func set_sitting(on: bool) -> void:

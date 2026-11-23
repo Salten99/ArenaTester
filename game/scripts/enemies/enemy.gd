@@ -253,27 +253,62 @@ func _physics_process(delta: float) -> void:
 	_think(delta)
 
 
-## A blow rocks it back the way it was hit (user, 2026-11-20): the body leans enemy_hit_lean_deg
-## that way and straightens over enemy_hit_lean_time.
-var _lean_dir := Vector3.ZERO
-var _lean_left := 0.0
+## A blow rocks it back the way it was hit (user, 2026-11-20; weighty, 2026-11-22). The lean is a
+## spring: a hit kicks it, it overshoots a little past upright and settles, and blows in a combo
+## stack up. Part tips the whole body over its feet, the rest bends the spine and chest, and the
+## head follows a beat late (overlapping action), so the hit travels up through the body.
+## Vectors are world-horizontal: direction tipped toward * radians.
+var _lean := Vector3.ZERO
+var _lean_vel := Vector3.ZERO
+var _head := Vector3.ZERO
+var _head_vel := Vector3.ZERO
 var _attack_lock := 0.0  ## s until it may strike again after being hit (enemy_hit_attack_lock)
+
+
+## Kicks the lean spring toward `away`, harder for bigger knockback, less for big enemies.
+func _kick_lean(away: Vector3, knockback: float) -> void:
+	var t: CombatTuning = GameData.tuning
+	var strength := clampf(knockback / maxf(t.knockback_light, 0.1), 0.6, 2.5) * (0.35 if is_large else 1.0)
+	_lean_vel += away * deg_to_rad(t.enemy_hit_lean_deg) * strength * t.enemy_hit_lean_spring
+
+
+## Damped spring step: pulls `x` back to zero. Returns [x, v].
+static func spring_step(x: Vector3, v: Vector3, target: Vector3, omega: float, damping: float, delta: float) -> Array:
+	v += ((target - x) * omega * omega - v * 2.0 * damping * omega) * delta
+	return [x + v * delta, v]
 
 
 func _update_lean(delta: float) -> void:
 	var t: CombatTuning = GameData.tuning
-	_lean_left = maxf(0.0, _lean_left - delta)
-	var k := _lean_left / maxf(t.enemy_hit_lean_time, 0.01)
-	if thrown or state == State.DEAD or k <= 0.0:
-		_lean_left = 0.0
-		k = 0.0
-	var axis := global_basis.inverse() * Vector3.UP.cross(_lean_dir)  # the top tips toward _lean_dir
-	_visual.quaternion = Quaternion(axis.normalized(), deg_to_rad(t.enemy_hit_lean_deg) * k * k) if axis.length() > 0.01 and k > 0.0 else Quaternion.IDENTITY
+	if thrown or state == State.DEAD:
+		_lean = Vector3.ZERO
+		_lean_vel = Vector3.ZERO
+		_head = Vector3.ZERO
+		_head_vel = Vector3.ZERO
+	else:
+		var s := spring_step(_lean, _lean_vel, Vector3.ZERO, t.enemy_hit_lean_spring, t.enemy_hit_lean_damping, delta)
+		_lean = s[0]
+		_lean_vel = s[1]
+		var cap := deg_to_rad(t.enemy_hit_lean_max_deg)
+		if _lean.length() > cap:
+			_lean = _lean.normalized() * cap
+		var h := spring_step(_head, _head_vel, _lean, t.enemy_hit_lean_spring * 0.7, t.enemy_hit_lean_damping, delta)  # slower: it lags
+		_head = h[0]
+		_head_vel = h[1]
+		if _lean.length() < 0.002 and _lean_vel.length() < 0.01 and _head.length() < 0.002:
+			_lean = Vector3.ZERO
+			_lean_vel = Vector3.ZERO
+			_head = Vector3.ZERO
+			_head_vel = Vector3.ZERO
+	var bones := model != null and model.set_hit_lean(_lean, _head)
+	var body := _lean * (t.enemy_hit_lean_body_share if bones else 1.0)  # no spine to bend: the whole body takes it
+	var axis := global_basis.inverse() * Vector3.UP.cross(body)  # the top tips toward the lean
+	_visual.quaternion = Quaternion(axis.normalized(), body.length()) if axis.length() > 0.0001 else Quaternion.IDENTITY
 
 
 func _think(delta: float) -> void:
 	_attack_lock -= delta
-	if _lean_left > 0.0 or _visual.quaternion != Quaternion.IDENTITY:
+	if _lean_vel != Vector3.ZERO or _lean != Vector3.ZERO or _visual.quaternion != Quaternion.IDENTITY:
 		_update_lean(delta)
 	if held_by != null:
 		_follow_hand()
@@ -1032,8 +1067,7 @@ func take_hit(info: DamageInfo) -> float:
 			away = global_position - (info.source as Node3D).global_position
 			away.y = 0.0
 		if away.length() > 0.01:
-			_lean_dir = away.normalized()
-			_lean_left = t.enemy_hit_lean_time
+			_kick_lean(away.normalized(), info.knockback)
 	if state == State.DEAD or thrown or held_by != null:  # on the chain it keeps hanging as it is
 		return dealt
 	if tactics:
