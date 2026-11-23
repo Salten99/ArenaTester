@@ -39,7 +39,7 @@ const HITS_TO_KILL := {WaveDirector.BASIC_UNIT: 3.5, BASIC_ALT: 3.0, SHOOTER: 3.
 ## wait their turn (user, 2026-11-19: FightQuest's pacing, one foe at a time). Shooters take turns apart.
 const ATTACKERS := 1
 ## Enemies on the field at once: a wave walks in this many at a time, the rest as they fall.
-const ON_FIELD := 4
+const ON_FIELD := 8  # 4 until 2026-11-22 (user: twice as many at once)
 ## From the second wave, the second skeleton warrior of every four carries a shield.
 const SHIELD_FROM := 1
 ## The arena's pace (user, 2026-11-19: "a little faster combat"): quicker swings and feet, stamina back sooner.
