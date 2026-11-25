@@ -840,7 +840,25 @@ func _start_light(aim_yaw: float) -> void:
 		_combo_index = 0
 	_face_yaw(aim_yaw)
 	_set_state(State.LIGHT)
+	_lunge_to_target()
 	_swing_visual(_light_duration() * GameData.tuning.light_windup_fraction, _combo_index % 2 == 0)
+
+
+## Steps you toward the nearest enemy in your swing's arc, up to hit_lunge_m, stopping hit_lunge_stop short.
+func _lunge_to_target() -> void:
+	var t: CombatTuning = GameData.tuning
+	if t.hit_lunge_m <= 0.0 or moveset == null:
+		return
+	var best: Node3D = null
+	var best_d := INF
+	for e in enemies_in_arc(moveset._reach(self) + t.hit_lunge_m, t.light_arc_degrees):
+		var d: float = ((e.global_position - global_position) * Vector3(1, 0, 1)).length()
+		if d < best_d:
+			best_d = d
+			best = e
+	var gap := best_d - t.hit_lunge_stop
+	if best != null and gap > 0.1:
+		lunge(((best.global_position - global_position) * Vector3(1, 0, 1)).normalized() * minf(gap, t.hit_lunge_m))
 
 
 func _start_heavy(aim_yaw: float) -> void:
@@ -889,6 +907,9 @@ func hit_targets(targets: Array, base: float, kind: DamageInfo.Kind, knockback: 
 		if damage_type == "Physical" and god_blast:  # your god's explosion where a weapon heavy lands, hit or miss (user, 2026-11-08); not for spells, thrown bodies or items (2026-11-19)
 			ElementFx.area(element(), impact, 2.0)  # yours (fire_explosion.tscn ...) as built, else a burst in its color
 	var landed: Array = []
+	var weapon_hit := damage_type == "Physical" and god_blast  # a weapon or fist swing, not a spell, body or item
+	if weapon_hit:
+		base *= GameData.tuning.weapon_damage_mult
 	for e in targets:
 		var info := make_hit(base, damage_type, _category(), e, kind)
 		info.knockback = knockback
@@ -901,7 +922,23 @@ func hit_targets(targets: Array, base: float, kind: DamageInfo.Kind, knockback: 
 		info.hitstop = hitstop if landed.is_empty() else 0.0
 		info.shake = shake if landed.is_empty() else 0.0
 		_after_weapon_hit(e, info, Combat.deal(e, info))
+		if weapon_hit:
+			_element_hit(e, info)
 		landed.append(e)
+
+
+## The element riding a weapon hit: a share of its damage in your god's element, its burst and status.
+func _element_hit(e: Node, hit: DamageInfo) -> void:
+	var el := element()
+	var share := GameData.tuning.element_hit_share
+	if el == "" or share <= 0.0 or not is_instance_valid(e) or e.is_dead():
+		return
+	var info := DamageInfo.make(hit.amount * share, el, DamageInfo.Kind.ABILITY, self)
+	info.category = "Magic"
+	info.no_launch = true
+	if not GameData.status(el.to_lower()).is_empty():
+		info.with_status(el.to_lower())
+	Combat.deal(e, info)
 
 
 var _jump_charging := false

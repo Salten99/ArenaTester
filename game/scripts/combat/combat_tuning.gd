@@ -5,9 +5,9 @@ extends Resource
 
 @export_group("Hit-stop")
 ## Freeze length on a light hit, in seconds of real time.
-@export_range(0.0, 0.3, 0.005) var hitstop_light := 0.04
+@export_range(0.0, 0.3, 0.005) var hitstop_light := 0.055  # 0.04 until 2026-11-25: hit harder (user)
 ## Freeze length on a heavy hit or slam.
-@export_range(0.0, 0.3, 0.005) var hitstop_heavy := 0.09
+@export_range(0.0, 0.3, 0.005) var hitstop_heavy := 0.12  # 0.09 until 2026-11-25
 ## Game speed during a freeze (0 = full stop).
 @export_range(0.0, 1.0, 0.01) var hitstop_time_scale := 0.05
 ## Slow motion after a perfect dodge and on a finisher: how long (real s) and the game speed.
@@ -23,8 +23,8 @@ extends Resource
 @export_range(0.05, 1.0, 0.05) var dash_enemy_slow_scale := 0.5  # 0.4 until 2026-11-20 (user)
 
 @export_group("Camera shake")
-@export_range(0.0, 1.0, 0.01) var shake_light := 0.12
-@export_range(0.0, 1.0, 0.01) var shake_heavy := 0.35
+@export_range(0.0, 1.0, 0.01) var shake_light := 0.16  # 0.12 until 2026-11-25
+@export_range(0.0, 1.0, 0.01) var shake_heavy := 0.45  # 0.35 until 2026-11-25
 @export_range(0.0, 1.0, 0.01) var shake_explosion := 0.25
 @export_range(0.0, 1.0, 0.01) var shake_player_hit := 0.3
 ## How fast shake fades, per second.
@@ -32,8 +32,8 @@ extends Resource
 @export_range(0.0, 2.0, 0.01) var shake_max_offset := 0.35
 
 @export_group("Knockback")
-@export_range(0.0, 30.0, 0.5) var knockback_light := 4.0
-@export_range(0.0, 30.0, 0.5) var knockback_heavy := 11.0
+@export_range(0.0, 30.0, 0.5) var knockback_light := 5.5  # 4 until 2026-11-25
+@export_range(0.0, 30.0, 0.5) var knockback_heavy := 14.5  # 11 until 2026-11-25
 @export_range(0.0, 30.0, 0.5) var knockback_explosion := 7.0
 ## Seconds an enemy stays down after a knockdown.
 @export_range(0.0, 3.0, 0.05) var knockdown_time := 1.0
@@ -175,7 +175,20 @@ extends Resource
 ## The camera's view while you hold an attack with a bow or spell weapon (it's 70 otherwise).
 @export_range(30.0, 90.0, 1.0) var aim_fov := 58.0
 ## Half-angle of the light attack arc, in degrees.
-@export_range(10.0, 180.0, 1.0) var light_arc_degrees := 70.0
+@export_range(10.0, 180.0, 1.0) var light_arc_degrees := 95.0  # 70 until 2026-11-25: swings cleave more of a crowd (user)
+## Every weapon's swings reach this far past the weapon's own length (m; 0.4 until 2026-11-25).
+@export_range(0.0, 3.0, 0.05) var swing_reach_bonus := 0.9
+## Your weapon hits (and fists) deal this many times their damage (user, 2026-11-25: hit harder).
+## Enemy health is set from the plain hit, so this makes them die in fewer hits.
+@export_range(0.5, 3.0, 0.05) var weapon_damage_mult := 1.3
+## Lunge into hits (user, 2026-11-25): a light swing carries you up to this far (m) toward the
+## nearest enemy in its arc, stopping hit_lunge_stop short of it, so combos travel. 0 = off.
+@export_range(0.0, 5.0, 0.1) var hit_lunge_m := 1.6
+@export_range(0.5, 3.0, 0.05) var hit_lunge_stop := 1.3
+## Elemental hits (user, 2026-11-25): every weapon and fist hit also deals this share of its damage in
+## your god's element, with that element's burst and status (fire burns, ice chills, lightning chains,
+## stone staggers). 0 = off.
+@export_range(0.0, 2.0, 0.05) var element_hit_share := 0.3
 ## Seconds after a light attack in which the next combo hit can start.
 @export_range(0.05, 1.5, 0.01) var combo_window := 0.45
 @export_range(0.0, 100.0, 0.5) var base_crit_chance := 5.0
@@ -531,7 +544,7 @@ extends Resource
 ## A launched person tumbles end over end this fast (radians per second).
 @export_range(0.0, 30.0, 0.5) var launch_spin := 9.0
 ## The camera's kick toward a blow you land (m); heavy hits kick twice as far.
-@export_range(0.0, 1.0, 0.01) var camera_kick := 0.1
+@export_range(0.0, 1.0, 0.01) var camera_kick := 0.14  # 0.1 until 2026-11-25
 ## Sparks from a hit on armour, and how many armour pieces may be flying at once.
 @export_range(0, 60) var metal_sparks := 14
 @export_range(0, 60) var armor_pieces_max := 20

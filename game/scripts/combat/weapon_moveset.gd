@@ -85,7 +85,7 @@ func _smash_around(p: Player, radius: float) -> void:
 
 
 func _reach(p: Player) -> float:
-	return GameData.num(p.weapon(), "weapon_range_m", 2.5) + 0.4
+	return GameData.num(p.weapon(), "weapon_range_m", 2.5) + GameData.tuning.swing_reach_bonus
 
 
 func _base(p: Player) -> float:

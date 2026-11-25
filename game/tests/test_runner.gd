@@ -47,7 +47,7 @@ func _ready() -> void:
 	await get_tree().process_frame
 	var tests := [
 		"test_data_loads", "test_data_is_consistent", "test_rng_is_deterministic", "test_damage_pipeline",
-		"test_fire_ticks", "test_dodge_iframes", "test_move_freely", "test_guardian_parry", "test_charge_throws_you",
+		"test_fire_ticks", "test_dodge_iframes", "test_move_freely", "test_hit_harder", "test_guardian_parry", "test_charge_throws_you",
 		"test_attack_tokens",
 		"test_ability_cast", "test_fire_lance", "test_breakable_props", "test_ranged_shots_can_be_dodged", "test_aimed_ultimate", "test_ultimate_circles", "test_fire_ultimate", "test_stone_eruption", "test_spells", "test_ragdoll_death", "test_performance_40_enemies",
 		"test_sprint_and_jump", "test_slide_boost_and_crouch", "test_models_and_animations",
@@ -219,6 +219,33 @@ func test_move_freely() -> void:
 	s.press("dodge")
 	await _frames(2)
 	check(p.state == Player.State.DODGE, "and a light swing")
+
+
+## Hit harder, lunge, elements (combat feel steps 2-4, user 2026-11-25).
+func test_hit_harder() -> void:
+	var p: Player = _arena.player
+	var t: CombatTuning = GameData.tuning
+	p.setup(p.race_id, "forge_god", GameData.FISTS)
+	# A light swing steps you toward the enemy in its arc.
+	var far: Enemy = _cluster(1, 3.4)[0]
+	await _frames(1)
+	var start := p.global_position
+	var gap_before := (far.global_position - start).length()
+	p._start_light(0.0)
+	await _frames(12)
+	check((far.global_position - p.global_position).length() < gap_before - 0.5, "a swing lunges you at the enemy (%.1f m closer)" % (gap_before - (far.global_position - p.global_position).length()))
+	far.queue_free()
+	await _frames(30)
+	# A fist hit does weapon_damage_mult more, plus a share in your element with its status.
+	var e: Enemy = _cluster(1, 1.5)[0]
+	await _frames(1)
+	var hp := e.health.hp
+	p.hit_targets([e], 10.0, DamageInfo.Kind.LIGHT, 0.0, false, 0.0, 0.0, e.global_position)
+	var lost := hp - e.health.hp
+	check(lost >= 10.0 * t.weapon_damage_mult * (1.0 + t.element_hit_share) - 0.01, "fists hit harder and burn: %.1f from a 10 hit" % lost)
+	check(e.statuses.has("fire"), "the Lord of the Forge's fists set it on fire")
+	e.queue_free()
+	await _frames(1)
 
 
 func test_charge_throws_you() -> void:
