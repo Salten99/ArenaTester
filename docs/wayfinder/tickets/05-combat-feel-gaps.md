@@ -1,6 +1,31 @@
 # What feels off in combat
-Type: wayfinder:grilling (HITL) · Status: open · Assignee: — · Blocked by: —
+Type: wayfinder:grilling (HITL) · Status: closed · Assignee: Salten99 · Blocked by: —
 
 ## Question
 
 After a playtest of the Colosseum, which parts of combat feel wrong or missing? Consider attacks, dodging, hit reactions, hit-stop, the camera during fights, and how enemies attack you. Rank them into the order of the combat-feel work.
+
+## Resolution (2026-11-25, with the user)
+
+**What's wrong:** after a while, combat feels **stagnant**. The player should **move more freely** and **hit harder**.
+
+**What pins you down today:**
+- Light attacks and spells cut you to 30% speed (`attack_move_factor` 0.3).
+- Heavy attacks root you completely (factor 0).
+- A dodge costs 25 of 100 stamina, and you can only dodge once an attack has ended.
+
+**The work, in order** (each step is one build with its own commit and tests; values go in combat_tuning.tres):
+
+1. **Move freely**
+   - Move while swinging: light and cast at about 70% speed; heavies move slowly instead of rooting you.
+   - Cancel any attack into a dodge.
+   - Cheaper dodges: about 15 stamina instead of 25.
+2. **Hit harder**
+   - More damage, also making up the 8% lost with the dwarf bonus.
+   - More knockback.
+   - Bigger hit feel: hit-stop, shake and camera kick.
+   - Swings cleave more of a crowd: a wider arc or reach.
+3. **Lunge into hits:** each swing carries you a step toward the enemy you're hitting, so combos travel.
+4. **Elemental hits on every weapon, fists included:** each hit deals bonus damage in your god's element and shows its burst. Fire burns, ice chills, lightning chains, stone staggers.
+
+Changes already made today count toward this: movement weight and speed, gravity and fall, bigger waves, 4 attackers, and the orc and minotaur.

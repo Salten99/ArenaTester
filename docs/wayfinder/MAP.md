@@ -27,6 +27,7 @@ A free **itch.io demo**: one polished **Colosseum** arena, a start menu with onl
 - [Clear the junk](tickets/03-clear-junk.md): screenshots moved to gitignored shots/, the dragon preview and the unused building code deleted, valley comments and the finished rework plan removed; gladiator_arena.tscn is kept because it's in use.
 - [Write the code map](tickets/04-code-map.md): docs/CODE_MAP.md, a plain-language guide to how the game works and why.
 - [Orc and Minotaur as enemies](tickets/09-race-enemies.md): the orc axe warrior is a brute from wave 2 (1 in 6); the minotaur labrys warrior is a charger from wave 4, sharing the tough slots with the berserker.
+- [What feels off in combat](tickets/05-combat-feel-gaps.md): combat goes stagnant. Build in order: (1) move freely: move while swinging, dodge-cancel, cheaper dodge; (2) hit harder: damage, knockback, hit feel, cleave; (3) lunge into hits; (4) elemental hits on every weapon.
 
 ## Not yet specified
 
