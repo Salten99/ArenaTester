@@ -47,9 +47,9 @@ extends Resource
 
 @export_group("Player movement")
 ## Walking speed, m/s (sam-movement SPEED 5.0, lowered 45% on 2026-10-22; 33% faster on 2026-11-20, and 33% again later that day).
-@export_range(1.0, 15.0, 0.05) var move_speed := 5.6  # 4.85 until 2026-11-24 (+15%)
+@export_range(1.0, 15.0, 0.05) var move_speed := 5.0  # 4.85, then 5.6 on 2026-11-24; 5.0 the same day: a strong man's quick run (user)
 ## Speed while holding Sprint (sam-movement 15, lowered 45%; 33% faster on 2026-11-20, and 33% again: was 11).
-@export_range(1.0, 40.0, 0.05) var sprint_speed := 16.1  # 14.65 until 2026-11-24 (+10%)
+@export_range(1.0, 40.0, 0.05) var sprint_speed := 13.0  # 14.65, then 16.1 on 2026-11-24; 13 the same day: just past a world-record sprint (12.4), not a car (user)
 ## Weight (user, 2026-11-24): how fast your feet change your speed on the ground, m/s per second.
 ## Higher = snappier; lower = heavier. Turning round at a sprint takes about 2 x sprint_speed / this.
 @export_range(5.0, 200.0, 1.0) var ground_accel := 70.0

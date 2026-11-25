@@ -3140,13 +3140,15 @@ func test_endless_waves() -> void:
 	check(a.waves.wave == 1 and a.waves.alive() + a.waves.reserve.size() == EndlessArena.wave_units(1).size(), "wave 2 follows, bigger (%d)" % (a.waves.alive() + a.waves.reserve.size()))
 	# Pacing: one fighter closes in at a time, and a shooter may fire beside it.
 	var d: CrowdDirector = a.director
-	var f1: Enemy = a.waves.spawn(WaveDirector.BASIC_UNIT)
-	var f2: Enemy = a.waves.spawn(WaveDirector.BASIC_UNIT)
-	var f3: Enemy = a.waves.spawn(WaveDirector.BASIC_UNIT)
+	var fighters: Array = []
+	for k in EndlessArena.ATTACKERS + 1:
+		fighters.append(a.waves.spawn(WaveDirector.BASIC_UNIT))
 	var sh: Enemy = a.waves.spawn(EndlessArena.SHOOTER)
 	await _frames(1)
 	d._holders.clear()
-	check(d.request_token(f1) and d.request_token(f2) and not d.request_token(f3) and d.request_token(sh) and d.full(), "two fighters at a time (user, 2026-11-22), and a shooter beside them")
+	var granted := fighters.filter(func(f): return d.request_token(f)).size()
+	check(granted == EndlessArena.ATTACKERS and d.request_token(sh) and d.full(),
+		"%d fighters at a time (user, 2026-11-24), the next waits, and a shooter beside them (%d got in)" % [EndlessArena.ATTACKERS, granted])
 
 
 func test_arena_textures() -> void:
@@ -3418,7 +3420,7 @@ func test_walls_and_ledges() -> void:
 	# User, 2026-11-20: 33% faster, 25% less gravity (then 20% more: 13.5), and walls to run, jump off, climb and chain up.
 	var p: Player = _arena.player
 	var t: CombatTuning = GameData.tuning
-	check(is_equal_approx(t.move_speed, 5.6) and is_equal_approx(t.sprint_speed, 16.1) and is_equal_approx(t.gravity, 20.0),
+	check(is_equal_approx(t.move_speed, 5.0) and is_equal_approx(t.sprint_speed, 13.0) and is_equal_approx(t.gravity, 20.0),
 		"33%% faster (walk %.2f, sprint %.2f), gravity (%.2f)" % [t.move_speed, t.sprint_speed, t.gravity])
 	await _until_on_floor()
 	var s := _scripted()

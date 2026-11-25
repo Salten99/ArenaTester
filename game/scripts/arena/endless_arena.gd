@@ -40,7 +40,7 @@ const HITS_TO_KILL := {WaveDirector.BASIC_UNIT: 3.5, BASIC_ALT: 3.0, SHOOTER: 3.
 	"barb_warlord": 30.0, "human_hired_ogre": 30.0, "monster_frost_giant": 30.0, "monster_magma_golem": 30.0, "horde_minigun_demon": 30.0, "monster_wendigo": 30.0, "monster_stone_giant": 30.0}
 ## Fighters that may close in on you at once (the tuning's max_attackers is 3); the rest circle and
 ## wait their turn (user, 2026-11-19: FightQuest's pacing, one foe at a time). Shooters take turns apart.
-const ATTACKERS := 2  # 1 until 2026-11-22 (user)
+const ATTACKERS := 4  # 1 until 2026-11-22, 2 until 2026-11-24 (user: more enemies at a time)
 ## Enemies on the field at once: a wave walks in this many at a time, the rest as they fall.
 const ON_FIELD := 8  # 4 until 2026-11-22 (user: twice as many at once)
 ## From the second wave, the second skeleton warrior of every four carries a shield.
