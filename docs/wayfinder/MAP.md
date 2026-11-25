@@ -26,6 +26,7 @@ A free **itch.io demo**: one polished **Colosseum** arena, a start menu with onl
 - [Elemental avatar look and feel](tickets/08-elemental-avatars.md): one shared body with a skin shader per element, aura and head ball; Fire magma skin prototyped; a per-god body slot comes later.
 - [Clear the junk](tickets/03-clear-junk.md): screenshots moved to gitignored shots/, the dragon preview and the unused building code deleted, valley comments and the finished rework plan removed; gladiator_arena.tscn is kept because it's in use.
 - [Write the code map](tickets/04-code-map.md): docs/CODE_MAP.md, a plain-language guide to how the game works and why.
+- [Orc and Minotaur as enemies](tickets/09-race-enemies.md): the orc axe warrior is a brute from wave 2 (1 in 6); the minotaur labrys warrior is a charger from wave 4, sharing the tough slots with the berserker.
 
 ## Not yet specified
 
