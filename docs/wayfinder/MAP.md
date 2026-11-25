@@ -24,6 +24,7 @@ A free **itch.io demo**: one polished **Colosseum** arena, a start menu with onl
 - [Roster inventory](tickets/01-roster-inventory.md): 4 playable gods, 16 races, fists + 6 weapons, 9 Play enemies (the ogre boss has no model; most effects are placeholders).
 - [Pick the demo roster](tickets/02-pick-roster.md): all 4 gods; the player is an elemental avatar of the chosen god; race actives are removed; Orc and Minotaur become enemies; melee weapons only; 8 current enemies stay, the ogre is cut.
 - [Elemental avatar look and feel](tickets/08-elemental-avatars.md): one shared body with a skin shader per element, aura and head ball; Fire magma skin prototyped; a per-god body slot comes later.
+- [Clear the junk](tickets/03-clear-junk.md): screenshots moved to gitignored shots/, the dragon preview and the unused building code deleted, valley comments and the finished rework plan removed; gladiator_arena.tscn is kept because it's in use.
 
 ## Not yet specified
 

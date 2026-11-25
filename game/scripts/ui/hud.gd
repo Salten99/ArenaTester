@@ -5,7 +5,7 @@ extends CanvasLayer
 var player: Player
 var waves: WaveDirector
 var director: CrowdDirector
-## Shown at the top when no waves are running ("" in the valley between fights).
+## Shown at the top when no waves are running ("" between fights).
 var idle_text := "Practice"
 
 var _reticle: Control
@@ -70,7 +70,7 @@ func _ready() -> void:
 	_stamina_bar.custom_minimum_size = Vector2(340, 9)
 
 	_wave = UiStyle.title(_label(root, "", 22), 22)
-	_place(_wave, Vector2(0.5, 0.0), Rect2(-200, 38, 400, 30))  # under the valley's compass
+	_place(_wave, Vector2(0.5, 0.0), Rect2(-200, 38, 400, 30))  # top middle
 	_wave.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
 	var dot := ColorRect.new()  # the crosshair: only while something is aimed (Player.crosshair_shown)

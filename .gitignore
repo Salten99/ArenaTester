@@ -29,3 +29,6 @@ build/
 
 # Blender backups
 *.blend1
+
+# Screenshots for checking looks (not part of the game)
+shots/

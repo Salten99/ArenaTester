@@ -2,7 +2,6 @@ class_name Enemy
 extends CharacterBody3D
 ## An arena foe built from a unit row (Army Units, Barbarians & Beasts), in the "enemies" group.
 ## It chases you, waits for an attack token, telegraphs, strikes, recovers.
-## (The valley's allies, villagers, guards and rival factions live on in Pantheon Valley.)
 
 enum State { CHASE, WAIT, WINDUP, STRIKE, RECOVER, STAGGER, DOWN, FROZEN, DEAD, CHARGE_WIND, CHARGE }
 

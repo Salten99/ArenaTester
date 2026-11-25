@@ -1,5 +1,5 @@
 # Write the code map
-Type: wayfinder:task (AFK) · Status: open · Assignee: — · Blocked by: Clear the junk
+Type: wayfinder:task (AFK) · Status: open · Assignee: Salten99 · Blocked by: Clear the junk
 
 ## Question
 

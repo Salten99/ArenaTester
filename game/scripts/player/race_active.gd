@@ -2,8 +2,8 @@ class_name RaceActive
 extends Node
 ## Your race's active skill (Races sheet: active_name, duration, active_bonus_damage,
 ## active_cooldown_s), on the V key (user, 2026-11-01). The arena plays the dwarf (Arena.START_RACE):
-## it can't be hurt for `duration` s. Any other race gets a plain blast. The other races' skills
-## live on in Pantheon Valley.
+## it can't be hurt for `duration` s. Any other race gets a plain blast.
+## shortcut: race actives are being removed from the game (roster pick, 2026-11-24); this goes with them.
 
 const BLAST_RADIUS := 8.0
 
