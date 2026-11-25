@@ -393,7 +393,7 @@ func _move(delta: float, intent: PlayerIntent, move_dir: Vector3) -> void:
 		_finish_move(delta)
 		return
 	if not on_floor:
-		velocity.y -= t.gravity * delta
+		velocity.y -= t.gravity * delta * (t.fall_gravity_mult if velocity.y < 0.0 else 1.0)  # heavier on the way down: less float
 		_fall_speed = maxf(-velocity.y, 0.0)
 	elif _fall_speed > 0.0:  # just touched down
 		if _fall_speed >= t.landing_fx_speed:

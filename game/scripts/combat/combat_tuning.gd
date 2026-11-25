@@ -57,6 +57,8 @@ extends Resource
 @export_range(1.0, 60.0, 0.5) var max_speed := 40.0
 ## Your fall, m/s per second (11.25, was 15: 25% less so jumps hang and go higher, user 2026-11-20).
 @export_range(1.0, 40.0, 0.25) var gravity := 20.0  # 13.5 until 2026-11-24: heavier, punchier jumps (user); jump speeds raised to keep the heights
+## Falling, gravity is this many times stronger than rising: the jump keeps its height but drops fast, not floaty (user, 2026-11-24).
+@export_range(1.0, 4.0, 0.05) var fall_gravity_mult := 1.8
 ## Jump velocity when standing still.
 @export_range(1.0, 30.0, 0.5) var jump_velocity_base := 9.5  # 8 until 2026-11-24, with gravity 20
 ## Extra jump velocity per m/s of horizontal speed.
