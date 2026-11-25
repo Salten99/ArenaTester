@@ -52,7 +52,7 @@ func _ready() -> void:
 		"test_ability_cast", "test_fire_lance", "test_breakable_props", "test_ranged_shots_can_be_dodged", "test_aimed_ultimate", "test_ultimate_circles", "test_fire_ultimate", "test_stone_eruption", "test_spells", "test_ragdoll_death", "test_performance_40_enemies",
 		"test_sprint_and_jump", "test_slide_boost_and_crouch", "test_models_and_animations",
 		"test_one_god_per_race",
-		"test_void_mark", "test_all_movesets", "test_weapon_choice", "test_element_effects", "test_controls_rebind", "test_stamina", "test_checklist_viewer", "test_shelved_races", "test_weapons_and_classes", "test_wings", "test_own_effects", "test_stone_status", "test_race_actives", "test_race_active_fixes", "test_launches_and_ragdolls", "test_top_review_fixes", "test_throw_key_and_weapon_aura", "test_myths", "test_pin_to_wall", "test_aiming", "test_fists_pickups_and_throws", "test_weapon_launch_knocks_on", "test_paired_claws", "test_practice_picks", "test_demon_and_wings", "test_art_checklist", "test_combat_feel", "test_blood_and_falls", "test_audit_fixes", "test_audit_fixes_2", "test_hit_effects", "test_rhythm_and_charge", "test_weapon_and_spell_feel", "test_grab_crush_hurl", "test_chain_grab", "test_throwable_items", "test_body_split", "test_crowd_split", "test_strike_frames", "test_anim_library", "test_endless_waves", "test_arena_menu", "test_arena_tactics", "test_grab_aim_and_slams", "test_training_ground", "test_arena_textures", "test_arena_look", "test_mythical_roster", "test_tutorial", "test_hitstop_in_slow_motion", "test_test_arena_and_start_menu", "test_element_head", "test_pixelfx_effects", "test_hit_reactions", "test_aim_every_spell", "test_lance_flight_and_shoulder_camera", "test_walls_and_ledges", "test_audit_fixes_3", "test_rework_settings_and_guns", "test_exit_gate", "test_test_layout_picker",
+		"test_void_mark", "test_all_movesets", "test_weapon_choice", "test_element_effects", "test_controls_rebind", "test_stamina", "test_checklist_viewer", "test_shelved_races", "test_weapons_and_classes", "test_wings", "test_own_effects", "test_stone_status", "test_launches_and_ragdolls", "test_top_review_fixes", "test_throw_key_and_weapon_aura", "test_myths", "test_pin_to_wall", "test_aiming", "test_fists_pickups_and_throws", "test_weapon_launch_knocks_on", "test_paired_claws", "test_practice_picks", "test_demon_and_wings", "test_art_checklist", "test_combat_feel", "test_blood_and_falls", "test_audit_fixes", "test_audit_fixes_2", "test_hit_effects", "test_rhythm_and_charge", "test_weapon_and_spell_feel", "test_grab_crush_hurl", "test_chain_grab", "test_throwable_items", "test_body_split", "test_crowd_split", "test_strike_frames", "test_anim_library", "test_endless_waves", "test_arena_menu", "test_arena_tactics", "test_grab_aim_and_slams", "test_training_ground", "test_arena_textures", "test_arena_look", "test_mythical_roster", "test_tutorial", "test_hitstop_in_slow_motion", "test_test_arena_and_start_menu", "test_element_head", "test_pixelfx_effects", "test_hit_reactions", "test_aim_every_spell", "test_lance_flight_and_shoulder_camera", "test_walls_and_ledges", "test_audit_fixes_3", "test_rework_settings_and_guns", "test_exit_gate", "test_test_layout_picker",
 	]
 	if OS.get_environment("ONLY") != "":  # ONLY=test_mount,test_spells runs just those
 		tests = tests.filter(func(name): return name in OS.get_environment("ONLY").split(","))
@@ -155,16 +155,16 @@ func test_damage_pipeline() -> void:
 	var p: Player = _arena.player
 	var e: Enemy = _cluster(1, 2.5, "barb_warlord")[0]
 	var cls: Dictionary = p.stats._sources.get("class", {})
-	p.stats.set_source("class", {})  # race and god only; classes have their own test
+	p.stats.set_source("class", {})  # the god only; classes have their own test
 	var info := p.make_hit(22.0, "Physical", "Melee", e, DamageInfo.Kind.LIGHT)
-	# Dwarf melee +10%, the Lord of the Forge physical +10% -> 22 * 1.2
-	check(is_equal_approx(info.amount, 26.4), "light hit = 22 x 1.2 (got %.2f)" % info.amount)
+	# The Lord of the Forge physical +10% (races give no bonus since 2026-11-24) -> 22 * 1.1
+	check(is_equal_approx(info.amount, 24.2), "light hit = 22 x 1.1 (got %.2f)" % info.amount)
 	var fire := p.make_hit(40.0, "Fire", "Magic", e, DamageInfo.Kind.ABILITY)
-	# Dwarf magic +0%, the Lord of the Forge fire +20% -> 40 * 1.2
+	# The Lord of the Forge fire +20% -> 40 * 1.2
 	check(is_equal_approx(fire.amount, 48.0), "fire ability = 40 x 1.2 (got %.2f)" % fire.amount)
 	var hp_before := e.health.hp
 	Combat.deal(e, info)
-	check(is_equal_approx(e.health.hp, hp_before - 26.4), "damage applied to enemy")
+	check(is_equal_approx(e.health.hp, hp_before - 24.2), "damage applied to enemy")
 	p.stats.set_source("class", cls)
 
 
@@ -1285,35 +1285,6 @@ func test_shelved_races() -> void:
 	check(GameData.text(GameData.god("moon_god"), "god_id") == "moon_god", "but their rows still load")
 
 
-func test_race_actives() -> void:
-	var p: Player = _arena.player
-	p.god_mode = false
-	p.setup("dwarf", "forge_god")
-	p.race_active.cooldown = 0.0
-	p.abilities.invulnerable = false
-	check(p.race_active.cast() and p.race_active.cooldown > 0.0 and not p.race_active.cast(), "the dwarf's active runs, then cools down (%s)" % p.race_active.title())
-	check(p.is_invulnerable(), "the dwarf can't be hurt while its active lasts")
-	p.race_active.invulnerable = false
-	# Any other race gets a plain blast.
-	p.setup("human", "forge_god")
-	p.race_active.cooldown = 0.0
-	var foe: Enemy = _cluster(1, 3.0)[0]
-	var hp: float = foe.health.hp
-	p.race_active.cast()
-	check(not p.is_invulnerable() and (not is_instance_valid(foe) or foe.health.hp < hp), "another race's active is a blast that hurts")
-	if is_instance_valid(foe):
-		foe.queue_free()
-	p.setup("dwarf", "forge_god")
-	var s := _scripted()
-	p.race_active.cooldown = 0.0
-	get_tree().paused = false  # a kill may have opened a level-up choice
-	p.abilities.invulnerable = false
-	s.press("race_active")
-	await _frames(3)
-	check(p.race_active.cooldown > 0.0, "the race skill has its own button")
-	p.race_active.invulnerable = false
-
-
 func test_paired_claws() -> void:
 	var m := CharacterModel.new()
 	add_child(m)
@@ -1347,32 +1318,6 @@ func test_element_head() -> void:
 	check(is_instance_valid(p.visual.head_ball), "picking up a weapon keeps the head")
 	var bone: Transform3D = p.visual._skeleton.global_transform * p.visual._skeleton.get_bone_global_pose(p.visual._skeleton.find_bone("head"))
 	check(p.visual.head_ball.global_position.distance_to(bone.origin) < 0.05, "the ball sits on the head bone")
-
-
-func test_race_active_fixes() -> void:
-	var p: Player = _arena.player
-	p.god_mode = false
-	# A frozen enemy's animations start again when it thaws.
-	var foes := _cluster(1, 6.0)
-	var e: Enemy = foes[0]
-	e.freeze(0.05)
-	await _frames(1)
-	check(e.model == null or e.model.anim == null or e.model.anim.speed_scale == 0.0, "a frozen enemy stops moving")
-	await _frames(12)
-	check(e.state != Enemy.State.FROZEN and (e.model == null or e.model.anim == null or e.model.anim.speed_scale == 1.0), "and moves again when it thaws")
-	e.queue_free()
-	check(GameData.num(GameData.race("dwarf"), "duration") == 5.0, "the race skill numbers are the user's choices")
-	# Skill timers wait out a level-up choice.
-	p.setup("dwarf", "forge_god")
-	p.race_active.cooldown = 0.0
-	p.race_active.cast()
-	var timer: SceneTreeTimer = get_tree().create_timer(0.05, false)
-	get_tree().paused = true
-	await get_tree().create_timer(0.2).timeout
-	check(timer.time_left > 0.0, "skill timers stop while the game is paused")
-	get_tree().paused = false
-	p.race_active.invulnerable = false
-	p.setup("dwarf", "forge_god")
 
 
 func test_launches_and_ragdolls() -> void:

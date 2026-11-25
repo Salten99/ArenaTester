@@ -39,7 +39,7 @@ A free **itch.io demo**: one polished **Colosseum** arena, a start menu with onl
 
 ## Out of scope
 
-- Race actives and playable races: removed from the game, see [Pick the demo roster](tickets/02-pick-roster.md).
+- Race actives and playable races: removed from the game (code removed 2026-11-24), see [Pick the demo roster](tickets/02-pick-roster.md).
 - Guns (Revolver, Rifle) in the demo.
 
 - Moving systems back to Pantheon Valley, which is a separate project.

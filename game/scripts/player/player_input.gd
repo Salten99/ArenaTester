@@ -65,7 +65,6 @@ func read() -> PlayerIntent:
 	if slide_dashes:
 		_slide_or_dash(i)
 	i.signature = Input.is_action_just_pressed("ability_signature")
-	i.race_active = Input.is_action_just_pressed("race_active")
 	i.throw = captured and Input.is_action_just_pressed("throw_weapon")
 	i.throw_held = captured and Input.is_action_pressed("throw_weapon")
 	i.movement = Input.is_action_just_pressed("ability_movement")

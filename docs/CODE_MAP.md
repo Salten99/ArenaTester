@@ -194,6 +194,6 @@ Follow one light attack on a skeleton:
 ## 13. Known rough edges
 
 - `player.gd`, `enemy.gd`, `character_model.gd` and `spells.gd` each do several jobs; they'll be split, one at a time, right before we work in them.
-- Race code (`race_active.gd`, race stats) is still in but is being removed (the player is a god's avatar now).
+- Race actives and race stat bonuses were removed (2026-11-24). A race id still picks which body file loads (always the dwarf's slot, which is your `player_body.glb`); races live on as enemy data.
 - Most effects are placeholder shapes; there is no audio.
 - Only the fire avatar has its skin; ice, storm and stone wait.

@@ -32,6 +32,5 @@ var aim_pitch := 0.0
 ## Where the camera's center points on the ground (INF = unknown: scripted input).
 var aim_point := Vector3.INF
 var wheel_back := false       ## the wheel turned back (down) this frame: reels in a hooked minion
-var race_active := false      ## just pressed: your race's active skill
 var throw := false            ## just pressed: start winding up a throw of the weapon in your hand
 var throw_held := false       ## held: the throw gathers force; let go to throw

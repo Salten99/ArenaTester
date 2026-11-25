@@ -906,8 +906,18 @@ func set_element_skin(element: String) -> void:
 		m.set_shader_parameter("glow", ELEMENT_SKINS[element][1])
 		_skins[element] = m
 	for mi in model.find_children("*", "MeshInstance3D", true, false):
-		if not mi.get_parent() is BoneAttachment3D:  # weapons ride bone attachments; skin the body only
+		if not _on_attachment(mi):  # weapons and their glow ride bone attachments; skin the body only
 			(mi as MeshInstance3D).material_override = _skins[element]
+
+
+## Whether `n` hangs from a bone attachment (a weapon, a shield, the weapon's glow) inside the model.
+func _on_attachment(n: Node) -> bool:
+	var up := n.get_parent()
+	while up != null and up != model:
+		if up is BoneAttachment3D:
+			return true
+		up = up.get_parent()
+	return false
 
 
 ## The generated models keep their colors in vertex colors; the glTF importer

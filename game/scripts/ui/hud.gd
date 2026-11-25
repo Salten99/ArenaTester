@@ -178,8 +178,7 @@ func _process(delta: float) -> void:
 	# Spells hit anything in the wider circle: their reticle is that wide.
 	_hp_bar.max_value = player.health.max_hp
 	_hp_bar.value = player.health.hp
-	_hp_label.text = "%s of %s   %d / %d" % [GameData.text(GameData.race(player.race_id), "display_name"),
-		GameData.text(GameData.god(player.god_id), "display_name"), ceili(player.health.hp), ceili(player.health.max_hp)]
+	_hp_label.text = "%s   %d / %d" % [GameData.text(GameData.god(player.god_id), "display_name"), ceili(player.health.hp), ceili(player.health.max_hp)]
 	_stamina_bar.max_value = player.max_stamina
 	_stamina_bar.value = player.stamina
 	var parts: Array = []
@@ -187,9 +186,6 @@ func _process(delta: float) -> void:
 		var a: Dictionary = player.abilities.defs.get(slot[1], {})
 		var left: float = player.abilities.ready_in(slot[1])
 		parts.append("[%s] %s %s" % [slot[0], GameData.text(a, "display_name", slot[1]), "ready" if left <= 0.0 else "%.0fs" % ceilf(left)])
-	if player.race_active != null:
-		var left: float = player.race_active.cooldown
-		parts.append("[V] %s %s" % [player.race_active.title(), "ready" if left <= 0.0 else "%.0fs" % ceilf(left)])
 	parts.append("Fists: walk over a weapon to take it" if player.weapon_id == GameData.FISTS
 		else "[G] Throw the %s" % GameData.text(player.weapon(), "display_name", player.weapon_id))
 	_abilities.text = "   ".join(parts)

@@ -23,7 +23,6 @@ var stats := PlayerStats.new()
 var health := HealthComponent.new()
 var statuses := StatusEffects.new()
 var abilities := AbilityRunner.new()
-var race_active := RaceActive.new()
 var _crosshair := Vector3.INF  ## what you're aiming at (PlayerIntent.crosshair)
 ## How far a throw is wound up (0..1) while you hold the throw key; -1 = not throwing.
 var throw_charge := -1.0
@@ -52,7 +51,6 @@ var max_stamina := 100.0
 
 var _god: Dictionary
 var _weapon: Dictionary
-var _race: Dictionary
 var _state_time := 0.0
 var _hit_done := false
 var _combo_index := 0
@@ -100,8 +98,7 @@ func _ready() -> void:
 	shape.position.y = 0.9
 	add_child(shape)
 	_build_visuals()
-	race_active.player = self
-	for c in [health, statuses, abilities, race_active]:
+	for c in [health, statuses, abilities]:
 		add_child(c)
 	if input_source == null:
 		input_source = PlayerInput.new()
@@ -112,18 +109,11 @@ func _ready() -> void:
 
 
 ## Applies race, god and weapon data. Safe to call again (pledging swaps only the god).
+## p_race only picks the body file slot now (races give no skills or stats since 2026-11-24).
 func setup(p_race: String, p_god: String, p_weapon := "") -> void:
 	race_id = p_race
 	god_id = p_god
-	_race = GameData.race(race_id)
 	_god = GameData.god(god_id)
-	var n := GameData.num
-	stats.set_source("race", {
-		"max_hp_pct": n.call(_race, "hp_mod_pct"), "melee_pct": n.call(_race, "melee_damage_mod_pct"),
-		"missile_pct": n.call(_race, "missile_damage_mod_pct"), "magic_pct": n.call(_race, "magic_damage_mod_pct"),
-		"attack_speed_pct": n.call(_race, "attack_speed_mod_pct"), "move_speed_pct": n.call(_race, "move_speed_mod_pct"),
-		"stamina_pct": n.call(_race, "stamina_mod_pct"),
-	})
 	var t: CombatTuning = GameData.tuning
 	health.setup(t.base_health * stats.mult("max_hp_pct"))
 	max_stamina = t.base_stamina * stats.mult("stamina_pct")
@@ -196,7 +186,7 @@ func is_dead() -> bool:
 
 
 func is_invulnerable() -> bool:
-	return god_mode or (state == State.DODGE and _state_time < GameData.tuning.dodge_iframes) or abilities.invulnerable or race_active.invulnerable
+	return god_mode or (state == State.DODGE and _state_time < GameData.tuning.dodge_iframes) or abilities.invulnerable
 
 
 # ---------------------------------------------------------------- frame
@@ -281,8 +271,6 @@ func _physics_process(delta: float) -> void:
 		elif intent.heavy:
 			_queued_light = false
 			_start_heavy(intent.aim_yaw)
-	if intent.race_active and state == State.FREE:
-		race_active.cast()
 	_update_throw(delta, intent)
 	if state == State.FREE and _aim_slot == "":
 		# Every spell (user, 2026-11-20): hold its key to aim (a circle on the ground where it lands),
@@ -709,9 +697,9 @@ func camera_focus() -> Vector3:
 	return global_position
 
 
-## A hit draws blood, unless you're made of wood.
+## A hit draws blood.
 func bleeds() -> bool:
-	return race_id != "treekin"
+	return true
 
 
 func floor_below(x: float, z: float, from_y: float) -> float:
