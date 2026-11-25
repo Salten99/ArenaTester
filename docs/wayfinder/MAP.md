@@ -34,6 +34,7 @@ A free **itch.io demo**: one polished **Colosseum** arena, a start menu with onl
 - **Splitting the big files:** the order and how far to split. This depends on which areas combat-feel work touches first.
 - **Hiding content in the demo build:** how to hide the Test arena, the frozen settings and the cut roster (export presets, a demo flag, or data). It depends on the roster pick and the export research.
 - **The other three skins and the per-god body slot:** ice, storm and stone looks, after the user reacts to the fire skin.
+- **Arena ambience:** the crowd, light and atmosphere. This follows the effects style.
 - **Audio:** none has been discussed. Sound for hits, music and the crowd may matter a lot for feel.
 - **Art handoff:** how the user's own models will replace the placeholders, once references arrive.
 - **Tutorial content:** what the tutorial must teach once the roster and controls are settled.
