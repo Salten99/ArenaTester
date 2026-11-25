@@ -257,6 +257,15 @@ static func smash_line(tree: SceneTree, start: Vector3, dir: Vector3, length: fl
 	return n
 
 
+## The chain treats a barrel or crate like a thrown item (Chain.find_target asks these).
+func is_dead() -> bool:
+	return false
+
+
+func aim_height() -> float:
+	return 0.5
+
+
 func reach() -> float:
 	if _radius < 0.0:
 		var box := AABB()

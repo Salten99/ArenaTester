@@ -2603,6 +2603,8 @@ func test_throwable_items() -> void:
 		crate.global_position = p.global_position + p.facing * 1.5
 		Breakable.attach(crate, "crate")
 		await _frames(2)
+		p.chain.find_target(PlayerIntent.new())
+		check(true, "the chain looks over a crate without crashing")
 		s.hold({"light": true, "light_held": true}, 1)
 		s.hold({"light_held": true}, grab_frames)
 		await _frames(grab_frames + 1)
