@@ -575,7 +575,7 @@ func _process(delta: float) -> void:
 	if _wave_time >= RAMP_EVERY:  # the longer a wave lasts, the more join it
 		_wave_time -= RAMP_EVERY
 		var r := roster()
-		waves.reserve.append(r.basic if randf() < 0.5 else r.basic_alt)
+		waves.reserve.append(r.basic if RunRng.chance(50) else r.basic_alt)
 
 
 ## This run's roster: ROSTER with the setting's overrides.
@@ -720,7 +720,7 @@ func next_setting() -> int:
 	if left.is_empty():
 		visited = [setting]
 		left = range(SETTINGS.size()).filter(func(i): return i != setting)
-	return left[int(RunRng.randf_range(0.0, left.size() - 0.001))]
+	return RunRng.pick(left)
 
 
 ## Carries the run (wave, kills, health, weapon) into the next setting.
