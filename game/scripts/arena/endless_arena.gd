@@ -8,8 +8,11 @@ extends Arena
 ## Enemies in the first wave, and how many more each wave brings (user, 2026-11-19: fewer, tougher).
 const START_SIZE := 4
 const GROWTH := 1
-## Every wave has a third more enemies than that (user, 2026-11-22), and waves grow without a cap.
-const COUNT_MULT := 1.33
+## Every wave has this many times more enemies than that, and waves grow without a cap
+## (1.33 from 2026-11-22; 3.3 from 2026-11-24, user: 2-3x more enemies).
+## Enemy health is HEALTH_MULT of its HITS_TO_KILL row (user, 2026-11-24: a little less health, for the bigger crowds).
+const HEALTH_MULT := 0.8
+const COUNT_MULT := 3.3
 ## While a wave goes on, one more enemy joins every this many seconds (user, 2026-11-22).
 const RAMP_EVERY := 12.0
 ## The arena is this much larger than the gladiator arena model (user, 2026-11-22).
@@ -132,7 +135,7 @@ func _begin() -> void:
 	waves.spawn_points = spawn_points()
 	_queue_wave(0)
 	camera_rig.first_person = true  # FightQuest's view (user, 2026-11-19); T switches back
-	waves.hit_damage = light_hit_damage()
+	waves.hit_damage = light_hit_damage() * HEALTH_MULT
 	waves.hits_to_kill = HITS_TO_KILL
 	waves.tactics = true
 	director.max_attackers = ATTACKERS

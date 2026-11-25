@@ -3104,7 +3104,7 @@ func test_training_ground() -> void:
 func test_endless_waves() -> void:
 	# Endless survival: each cleared wave brings a bigger one, kills are counted, and it never ends.
 	check(EndlessArena.wave_units(1).size() > EndlessArena.wave_units(0).size(), "each wave is bigger than the last")
-	check(EndlessArena.wave_units(0).size() == ceili(EndlessArena.START_SIZE * EndlessArena.COUNT_MULT), "a third more enemies every wave")
+	check(EndlessArena.wave_units(0).size() == ceili(EndlessArena.START_SIZE * EndlessArena.COUNT_MULT), "waves are COUNT_MULT times bigger")
 	check(EndlessArena.wave_units(30).size() > EndlessArena.wave_units(10).size(), "waves keep growing")
 	check(EndlessArena.SETTINGS.size() == 4, "four arena settings")
 	_arena.queue_free()
@@ -3132,6 +3132,7 @@ func test_endless_waves() -> void:
 	var raider: Enemy = a.waves.spawn(WaveDirector.BASIC_UNIT)
 	var hit := a.light_hit_damage()
 	var hits := ceili(raider.health.max_hp / hit)
+	check(is_equal_approx(raider.health.max_hp, hit * EndlessArena.HEALTH_MULT * EndlessArena.HITS_TO_KILL[WaveDirector.BASIC_UNIT]), "enemies have HEALTH_MULT of their hits row")
 	check(hits >= 3 and hits <= 4, "a raider takes 3-4 light hits (%d: %.0f hp, %.0f a hit)" % [hits, raider.health.max_hp, hit])
 	raider.queue_free()
 	await _frames(int(EndlessArena.WAVE_GAP * 60.0) + 10)
