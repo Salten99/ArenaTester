@@ -21,7 +21,7 @@ Tests must still pass.
 - **Comments:**
   - Removed the Pantheon Valley comments from enemy.gd and hud.gd.
   - race_active.gd now has a `shortcut:` note saying it will be removed with the race actives.
-- **Docs:** deleted `docs/REWORK_PLAN.md`. All seven of its phases are done and this map replaces it. `game/ARCHITECTURE.md` is replaced by the code map.
+- **Docs:** deleted `docs/REWORK_PLAN.md`. All seven of its phases are done and this map replaces it. `game/ARCHITECTURE.md` is kept as the technical reference Claude reads; the code map is the plain-language guide.
 - **Left alone:**
   - The "valley" lore lines in gods.json and races.json belong to a shelved god and to races, which are hidden data.
   - `ice_snake.blend` still has uncommitted changes. It's the user's file; ask before committing or discarding it.
