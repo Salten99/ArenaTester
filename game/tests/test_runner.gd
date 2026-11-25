@@ -3417,7 +3417,7 @@ func test_walls_and_ledges() -> void:
 	# User, 2026-11-20: 33% faster, 25% less gravity (then 20% more: 13.5), and walls to run, jump off, climb and chain up.
 	var p: Player = _arena.player
 	var t: CombatTuning = GameData.tuning
-	check(is_equal_approx(t.move_speed, 4.85) and is_equal_approx(t.sprint_speed, 14.65) and is_equal_approx(t.gravity, 13.5),
+	check(is_equal_approx(t.move_speed, 5.6) and is_equal_approx(t.sprint_speed, 16.1) and is_equal_approx(t.gravity, 13.5),
 		"33%% faster (walk %.2f, sprint %.2f), gravity (%.2f)" % [t.move_speed, t.sprint_speed, t.gravity])
 	await _until_on_floor()
 	var s := _scripted()

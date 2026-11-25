@@ -495,9 +495,14 @@ func _move(delta: float, intent: PlayerIntent, move_dir: Vector3) -> void:
 				# Above target speed (momentum from a slide or wall jump): keep steering, let it fade:
 				# quickly on the ground, the way feet grip (user, 2026-11-09: no sliding), slowly in the air.
 				var decay := t.ground_friction if on_floor else t.momentum_decay
-				var new_speed := maxf(current - decay * delta, target) if current > target else target
-				velocity.x = d.x * new_speed
-				velocity.z = d.z * new_speed
+				if current > target or not on_floor:
+					var new_speed := maxf(current - decay * delta, target) if current > target else target
+					velocity.x = d.x * new_speed
+					velocity.z = d.z * new_speed
+				else:  # weight (user, 2026-11-24): feet push up to speed and through turns, not instantly
+					var v := Vector2(velocity.x, velocity.z).move_toward(Vector2(d.x, d.z) * target, t.ground_accel * delta)
+					velocity.x = v.x
+					velocity.z = v.y
 			elif on_floor:
 				# No input on the ground: friction to a stop.
 				var hd := Vector2(velocity.x, velocity.z).normalized()

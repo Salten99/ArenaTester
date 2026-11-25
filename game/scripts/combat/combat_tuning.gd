@@ -47,9 +47,12 @@ extends Resource
 
 @export_group("Player movement")
 ## Walking speed, m/s (sam-movement SPEED 5.0, lowered 45% on 2026-10-22; 33% faster on 2026-11-20, and 33% again later that day).
-@export_range(1.0, 15.0, 0.05) var move_speed := 4.85
+@export_range(1.0, 15.0, 0.05) var move_speed := 5.6  # 4.85 until 2026-11-24 (+15%)
 ## Speed while holding Sprint (sam-movement 15, lowered 45%; 33% faster on 2026-11-20, and 33% again: was 11).
-@export_range(1.0, 40.0, 0.05) var sprint_speed := 14.65
+@export_range(1.0, 40.0, 0.05) var sprint_speed := 16.1  # 14.65 until 2026-11-24 (+10%)
+## Weight (user, 2026-11-24): how fast your feet change your speed on the ground, m/s per second.
+## Higher = snappier; lower = heavier. Turning round at a sprint takes about 2 x sprint_speed / this.
+@export_range(5.0, 200.0, 1.0) var ground_accel := 70.0
 ## Hard ceiling on horizontal speed, whatever the source (40, was 30: +33% with the rest, 2026-11-20).
 @export_range(1.0, 60.0, 0.5) var max_speed := 40.0
 ## Your fall, m/s per second (11.25, was 15: 25% less so jumps hang and go higher, user 2026-11-20).
