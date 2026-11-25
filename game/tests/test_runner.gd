@@ -1339,6 +1339,9 @@ func test_element_head() -> void:
 	var fire := p.visual.head_ball.find_children("*", "CPUParticles3D", true, false).size()
 	var skinned: Array = p.visual.model.find_children("*", "MeshInstance3D", true, false).filter(func(m): return m.material_override is ShaderMaterial and m.material_override.shader.resource_path.ends_with("element_skin.gdshader"))
 	check(not skinned.is_empty(), "the fire god's avatar has a magma skin")
+	var plates: Array = p.visual.armor.find_children("*", "MeshInstance3D", true, false) if p.visual.armor != null else []
+	check(plates.size() >= 14 and plates.all(func(m): return m.material_override.shader == CharacterModel.ARMOR_SHADER),
+		"the avatar wears iron armor over the magma, not magma armor (%d pieces)" % plates.size())
 	p.visual.set_head_ball("Stone")
 	check(balls.call() == 1 and fire > 0 and p.visual.head_ball.find_children("*", "CPUParticles3D", true, false).is_empty(),
 		"the fire god's head burns, the boulder doesn't, and a new god swaps it (%d heads)" % balls.call())
@@ -1605,7 +1608,7 @@ func test_fists_pickups_and_throws() -> void:
 		w.queue_free()
 	# Fists: weaker than any weapon, a punch combo and a kick.
 	p.equip(GameData.FISTS)
-	check(p.moveset is WeaponMoveset.Fists and p.visual.find_children("*", "BoneAttachment3D", true, false).filter(func(a): return not a.is_queued_for_deletion() and a.get_child_count() > 0 and a != p.visual.head_ball).is_empty(),
+	check(p.moveset is WeaponMoveset.Fists and p.visual.find_children("*", "BoneAttachment3D", true, false).filter(func(a): return not a.is_queued_for_deletion() and a.get_child_count() > 0 and a != p.visual.head_ball and not (p.visual.armor != null and p.visual.armor.is_ancestor_of(a))).is_empty(),
 		"bare fists: nothing in your hand")
 	var fist := GameData.num(GameData.weapon(GameData.FISTS), "weapon_base_damage")
 	check(GameData.pickup_weapons().all(func(w): return GameData.num(GameData.weapon(w), "weapon_base_damage") > fist), "every weapon hits harder than your fists")
