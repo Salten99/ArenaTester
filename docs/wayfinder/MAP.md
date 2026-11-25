@@ -20,6 +20,7 @@ A free **itch.io demo**: one polished **Colosseum** arena, a start menu with onl
 ## Decisions so far
 
 - Charting grilling (2026-11-24): this is a standalone learning game aiming for an itch.io demo. It uses one Colosseum arena; town, forest and castle are kept but frozen; the menu shows Tutorial and Play, with Test for development only; the roster is trimmed and polished; tickets live in markdown.
+- [How to ship to itch.io](tickets/07-itch-export.md): Windows download first (web would force the Compatibility renderer). Upload a zip; use butler later. Keep Test out with export filters and a `demo` feature tag.
 
 ## Not yet specified
 
