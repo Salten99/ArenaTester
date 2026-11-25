@@ -22,6 +22,7 @@ A free **itch.io demo**: one polished **Colosseum** arena, a start menu with onl
 - Charting grilling (2026-11-24): this is a standalone learning game aiming for an itch.io demo. It uses one Colosseum arena; town, forest and castle are kept but frozen; the menu shows Tutorial and Play, with Test for development only; the roster is trimmed and polished; tickets live in markdown.
 - [How to ship to itch.io](tickets/07-itch-export.md): Windows download first (web would force the Compatibility renderer). Upload a zip; use butler later. Keep Test out with export filters and a `demo` feature tag.
 - [Roster inventory](tickets/01-roster-inventory.md): 4 playable gods, 16 races, fists + 6 weapons, 9 Play enemies (the ogre boss has no model; most effects are placeholders).
+- [Pick the demo roster](tickets/02-pick-roster.md): all 4 gods; the player is an elemental avatar of the chosen god; race actives are removed; Orc and Minotaur become enemies; melee weapons only; 8 current enemies stay, the ogre is cut.
 
 ## Not yet specified
 
@@ -33,6 +34,9 @@ A free **itch.io demo**: one polished **Colosseum** arena, a start menu with onl
 - **Performance target:** the minimum PC the demo should run on and how many enemies it must handle.
 
 ## Out of scope
+
+- Race actives and playable races: removed from the game, see [Pick the demo roster](tickets/02-pick-roster.md).
+- Guns (Revolver, Rifle) in the demo.
 
 - Moving systems back to Pantheon Valley, which is a separate project.
 - Polishing the town, forest and castle settings before the demo.
