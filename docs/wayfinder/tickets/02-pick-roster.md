@@ -14,3 +14,5 @@ Which gods, weapons and enemy types go in the demo? Everything else stays in the
 - **Weapons:** Fists (the starting weapon), Warhammer, Sword and Shield, Twin Khopesh and Polearm. The Revolver and Rifle are hidden.
 - **Enemies:** horde_skeleton_warrior, horde_goblin_warrior, horde_goblin_archer, barb_berserker, monster_cyclops, horde_troll, barb_warlord and horde_minigun_demon, plus the Orc and Minotaur.
 - **Cut:** human_hired_ogre (no model) and the untraced "darter".
+
+**Update (2026-11-24, user):** keep the gorgon caster (`monster_gorgon`) and the goat-man darter (`arcadian_beastman`, the "darter" that was untraced) in the waves.
