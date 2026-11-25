@@ -184,86 +184,9 @@ func set_head_ball(element: String) -> void:
 
 
 func _layer_head() -> void:
-	for holder in [head_ball, armor]:
-		if holder != null:
-			for n in holder.find_children("*", "VisualInstance3D", true, false):
-				(n as VisualInstance3D).layers = _body_layers
-
-
-## The avatar's placeholder gladiator armor (user, 2026-11-24): pauldrons, a chest plate, bracers,
-## a belt with skirt strips and greaves, each riding its bone from outside the skeleton like the head
-## ball (so weapon swaps leave it) and outside `model` (so the element skin leaves it).
-## shortcut: built from primitive shapes sized by guess; replace with the user's armor model when there is one.
-var armor: Node3D
-const ARMOR_SHADER := preload("res://shaders/armor_iron.gdshader")
-
-
-func set_armor(on: bool) -> void:
-	if armor != null:
-		armor.free()
-		armor = null
-	if not on or _skeleton == null or _skeleton.find_bone("chest") < 0:
-		return
-	armor = Node3D.new()
-	armor.name = "Armor"
-	add_child(armor)
-	var mat := ShaderMaterial.new()
-	mat.shader = ARMOR_SHADER
-	for side in ["l", "r"]:
-		var dome := SphereMesh.new()  # pauldron: a round shell over the shoulder
-		dome.radius = 0.15
-		dome.height = 0.22
-		_armor_piece("upperarm." + side, dome, 0.1, Vector3.ONE, mat)
-		_armor_piece("lowerarm." + side, _tube(0.1, 0.085, 0.18), 0.5, Vector3.ONE, mat)  # bracer
-		_armor_piece("lowerleg." + side, _tube(0.115, 0.1, 0.26), 0.4, Vector3.ONE, mat)  # greave
-	var plate := CylinderMesh.new()  # breastplate: a rounded barrel round the chest
-	plate.top_radius = 0.25
-	plate.bottom_radius = 0.22
-	plate.height = 0.3
-	_armor_piece("chest", plate, 0.2, Vector3(1.0, 1.0, 0.8), mat)
-	_armor_piece("hips", _tube(0.27, 0.27, 0.09), 0.2, Vector3(1.0, 1.0, 0.85), mat)  # belt
-	for k in 7:  # skirt strips hanging from the belt, all round
-		var strip := BoxMesh.new()
-		strip.size = Vector3(0.09, 0.24, 0.02)
-		var a := k * TAU / 7.0
-		var piece := _armor_piece("hips", strip, 0.0, Vector3.ONE, mat)
-		piece.position += Vector3(sin(a) * 0.27, -0.1, cos(a) * 0.23)
-		piece.rotation.y = a
-	_layer_head()
-
-
-## An open-ended cylinder, `h` m long, wider at the top.
-static func _tube(top: float, bottom: float, h: float) -> CylinderMesh:
-	var c := CylinderMesh.new()
-	c.top_radius = top
-	c.bottom_radius = bottom
-	c.height = h
-	c.cap_top = false
-	c.cap_bottom = false
-	return c
-
-
-## One armor piece on `bone`, `along` of the way down it (bones point along their +Y).
-func _armor_piece(bone: String, mesh: Mesh, along: float, size: Vector3, mat: Material) -> MeshInstance3D:
-	var at := BoneAttachment3D.new()
-	armor.add_child(at)
-	at.use_external_skeleton = true
-	at.external_skeleton = at.get_path_to(_skeleton)
-	at.bone_name = bone
-	var mi := MeshInstance3D.new()
-	mi.mesh = mesh
-	mi.material_override = mat
-	mi.scale = size
-	mi.position = Vector3.UP * _bone_length(bone) * along
-	at.add_child(mi)
-	return mi
-
-
-## How long a bone is: the distance to its first child, or 0.25 m for an end bone.
-func _bone_length(bone: String) -> float:
-	var i := _skeleton.find_bone(bone)
-	var kids := _skeleton.get_bone_children(i) if i >= 0 else PackedInt32Array()
-	return _skeleton.get_bone_rest(kids[0]).origin.length() if not kids.is_empty() else 0.25
+	if head_ball != null:
+		for n in head_ball.find_children("*", "VisualInstance3D", true, false):
+			(n as VisualInstance3D).layers = _body_layers
 
 
 ## Leans the upper body up or down with your aim (radians, + is up). 0 stands straight.
