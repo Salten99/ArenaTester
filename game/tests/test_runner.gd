@@ -3141,8 +3141,8 @@ func test_mythical_roster() -> void:
 		for token in EndlessArena.wave_units(w):
 			seen[str(token).trim_suffix(WaveDirector.SHIELD_TAG)] = true
 	# The roster (user, 2026-11-21): skeletons and goblins, goblin archers and the gorgon, barbarians and
-	# goat-men charging, the cyclops and the troll.
-	check(seen.size() == 9 and seen.has(EndlessArena.ROSTER.boss), "eight kinds and a boss fight in the waves (%s)" % ", ".join(seen.keys()))
+	# goat-men charging, the cyclops and the troll; orcs and minotaurs (2026-11-24).
+	check(seen.size() == 11 and seen.has(EndlessArena.ROSTER.boss), "ten kinds and a boss fight in the waves (%s)" % ", ".join(seen.keys()))
 	for id in [WaveDirector.BASIC_UNIT, EndlessArena.BASIC_ALT, EndlessArena.SHOOTER, EndlessArena.CASTER, WaveDirector.TOUGH_UNIT,
 			EndlessArena.DARTER, WaveDirector.LARGE_UNIT, EndlessArena.LARGE_ALT]:
 		check(seen.has(id) and not GameData.unit(id).is_empty() and EndlessArena.HITS_TO_KILL.has(id), "%s fights in the waves and has a row" % id)
@@ -3167,6 +3167,19 @@ func test_mythical_roster() -> void:
 	skin.merge(EndlessArena.SETTINGS[1].chain, true)
 	check(skin.color == EndlessArena.SETTINGS[1].chain.color and skin.has("glow"), "the Western Town's chain is its own colour, the rest kept")
 	check(Enemy.CHARGER == WaveDirector.TOUGH_UNIT and GameData.text(GameData.unit(EndlessArena.CASTER), "role") == "Magic", "the barbarian charges and the gorgon casts")
+	# Orc and Minotaur (2026-11-24): the orc brute from wave 2, one in six, slower and harder-hitting than a
+	# skeleton; the minotaur charges and shares the tough slots from the barbarian's first wave.
+	var w1 := EndlessArena.wave_units(EndlessArena.BRUTE_FROM)
+	check(not EndlessArena.BRUTE in EndlessArena.wave_units(0) and w1.count(EndlessArena.BRUTE) >= w1.size() / 8,
+		"orcs come from wave 2, about one in six (%d of %d)" % [w1.count(EndlessArena.BRUTE), w1.size()])
+	var orc := GameData.unit(EndlessArena.BRUTE)
+	var skel := GameData.unit(WaveDirector.BASIC_UNIT)
+	check(GameData.num(orc, "move_speed") < GameData.num(skel, "move_speed") and GameData.num(orc, "damage") > GameData.num(skel, "damage"),
+		"the orc is a brute: slower than a skeleton, hits harder")
+	var wt := EndlessArena.wave_units(EndlessArena.TOUGH_FROM)
+	check(EndlessArena.TOUGH_ALT in wt and WaveDirector.TOUGH_UNIT in wt and EndlessArena.TOUGH_ALT in Enemy.CHARGERS
+		and EndlessArena.HITS_TO_KILL.has(EndlessArena.BRUTE) and EndlessArena.HITS_TO_KILL.has(EndlessArena.TOUGH_ALT),
+		"minotaurs charge and share the tough slots with the barbarians")
 	await _frames(1)
 
 

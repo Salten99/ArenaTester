@@ -36,7 +36,7 @@ const LARGE_ALT := "horde_troll"
 ## A boss joins every BOSS_EVERY waves (rework plan phase 5): the setting's roster names it.
 const BOSS_EVERY := 5
 const HEALTH_WEAPON := "warhammer"
-const HITS_TO_KILL := {WaveDirector.BASIC_UNIT: 3.5, BASIC_ALT: 3.0, SHOOTER: 3.0, CASTER: 3.0, DARTER: 4.0, WaveDirector.TOUGH_UNIT: 6.0, WaveDirector.LARGE_UNIT: 18.0, LARGE_ALT: 16.0,
+const HITS_TO_KILL := {WaveDirector.BASIC_UNIT: 3.5, BASIC_ALT: 3.0, SHOOTER: 3.0, CASTER: 3.0, DARTER: 4.0, WaveDirector.TOUGH_UNIT: 6.0, BRUTE: 5.0, TOUGH_ALT: 6.0, WaveDirector.LARGE_UNIT: 18.0, LARGE_ALT: 16.0,
 	"barb_warlord": 30.0, "human_hired_ogre": 30.0, "monster_frost_giant": 30.0, "monster_magma_golem": 30.0, "horde_minigun_demon": 30.0, "monster_wendigo": 30.0, "monster_stone_giant": 30.0}
 ## Fighters that may close in on you at once (the tuning's max_attackers is 3); the rest circle and
 ## wait their turn (user, 2026-11-19: FightQuest's pacing, one foe at a time). Shooters take turns apart.
@@ -53,7 +53,12 @@ const WAVE_GAP := 5.0
 const HAZARD_RING := 15.0 * ARENA_SCALE
 ## Who fights in each wave slot (rework plan phase 2). A setting's "roster" overrides some slots.
 ## The shield token goes on `basic`, so keep a skeleton there (only skeletons carry the hoplon).
-const ROSTER := {"basic": WaveDirector.BASIC_UNIT, "basic_alt": BASIC_ALT, "shooter": SHOOTER, "caster": CASTER,
+## From wave BRUTE_FROM + 1, every sixth enemy is an orc brute: slow, hits hard (Orc and Minotaur ticket, 2026-11-24).
+const BRUTE := "orc_axe_warrior"
+const BRUTE_FROM := 1
+## The minotaur charges like the barbarian and takes every other tough slot.
+const TOUGH_ALT := "minotaur_labrys_warrior"
+const ROSTER := {"basic": WaveDirector.BASIC_UNIT, "basic_alt": BASIC_ALT, "shooter": SHOOTER, "caster": CASTER, "brute": BRUTE, "tough_alt": TOUGH_ALT,
 	"tough": WaveDirector.TOUGH_UNIT, "darter": DARTER, "large": WaveDirector.LARGE_UNIT, "large_alt": LARGE_ALT, "boss": "barb_warlord"}
 ## The arenas (level planner, 2026-11-23): one is picked each run. Each has its light, fog, obstacles and traps.
 ## "model": the round arena model at that scale (the Colosseum only); the rest get "ground", a floor that wide.
@@ -106,7 +111,9 @@ static func wave_units(index: int, roster: Dictionary = ROSTER) -> Array:
 			units.append(r.caster if cast else r.shooter)
 			cast = false  # one caster a wave; the other ranged slots stay archers
 		elif index >= TOUGH_FROM and i % 5 == 4:
-			units.append(r.tough)
+			units.append(r.tough if i % 10 == 4 else r.tough_alt)
+		elif index >= BRUTE_FROM and i % 6 == 3:  # one in six; the third slots are the archers'
+			units.append(r.brute)
 		elif index >= DARTER_FROM and i % 4 == 3:
 			units.append(r.darter)
 		elif index >= SHIELD_FROM and i % 4 == 1:
