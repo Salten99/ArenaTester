@@ -430,14 +430,14 @@ extends Resource
 ## A blow rocks it back: a light hit leans it about this far (degrees) the way it was hit; heavier
 ## knockback leans it further, up to the max, and combo hits stack.
 @export_range(0.0, 45.0, 1.0) var enemy_hit_lean_deg := 28.0
-@export_range(5.0, 80.0, 1.0) var enemy_hit_lean_max_deg := 55.0
+@export_range(5.0, 80.0, 1.0) var enemy_hit_lean_max_deg := 65.0
 ## A blow from the side twists the torso this many times the lean, spinning the struck shoulder back.
 @export_range(0.0, 4.0, 0.1) var enemy_hit_twist := 2.0
 ## Hit again within this many seconds, it snaps to the other side: how far sideways (vs back) the
 ## snap throws it, and how much faster than a first hit it moves.
 @export_range(0.1, 2.0, 0.05) var enemy_hit_snap_window := 0.7
 @export_range(0.0, 4.0, 0.1) var enemy_hit_snap_side := 1.5
-@export_range(0.5, 3.0, 0.1) var enemy_hit_snap_speed := 1.6
+@export_range(0.5, 5.0, 0.1) var enemy_hit_snap_speed := 2.6
 ## How snappy the lean spring is (higher = whips back faster; ~2 pi / this = one sway in seconds).
 @export_range(2.0, 40.0, 0.5) var enemy_hit_lean_spring := 13.0
 ## 1 = straightens with no sway; lower = overshoots upright and wobbles (0.3-0.6 feels weighty).

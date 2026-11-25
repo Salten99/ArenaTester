@@ -217,7 +217,7 @@ func set_hit_lean(torso: Vector3, head: Vector3) -> bool:
 	_hit_lean.torso = torso * (1.0 - GameData.tuning.enemy_hit_lean_body_share)
 	_hit_lean.head = head - torso  # only the lag: the head already rides the bent chest
 	# a blow from the side spins the torso away from it: the struck shoulder goes back
-	_hit_lean.twist = clampf(torso.dot(global_basis.x.normalized()) * GameData.tuning.enemy_hit_twist, -1.0, 1.0)
+	_hit_lean.twist = clampf(torso.dot(global_basis.x.normalized()) * GameData.tuning.enemy_hit_twist, -1.3, 1.3)
 	return true
 
 
