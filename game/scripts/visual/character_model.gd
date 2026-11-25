@@ -890,6 +890,26 @@ func _show_tint(color: Color) -> void:
 		m.material_overlay = _overlay if _tinted else null
 
 
+## The elemental avatar's skin (Elemental avatar ticket, 2026-11-24): the body's meshes get
+## the element_skin shader. shortcut: only Fire has a skin; add the other elements' colors when they're done.
+const ELEMENT_SKINS := {"Fire": [Color(0.08, 0.05, 0.04), Color(1.0, 0.35, 0.05)]}
+static var _skins := {}
+
+
+func set_element_skin(element: String) -> void:
+	if model == null or not ELEMENT_SKINS.has(element):
+		return
+	if not _skins.has(element):
+		var m := ShaderMaterial.new()
+		m.shader = preload("res://shaders/element_skin.gdshader")
+		m.set_shader_parameter("base", ELEMENT_SKINS[element][0])
+		m.set_shader_parameter("glow", ELEMENT_SKINS[element][1])
+		_skins[element] = m
+	for mi in model.find_children("*", "MeshInstance3D", true, false):
+		if not mi.get_parent() is BoneAttachment3D:  # weapons ride bone attachments; skin the body only
+			(mi as MeshInstance3D).material_override = _skins[element]
+
+
 ## The generated models keep their colors in vertex colors; the glTF importer
 ## doesn't switch those on, so this does (only for meshes that have them).
 static func use_vertex_colors(node: Node) -> void:

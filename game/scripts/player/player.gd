@@ -134,6 +134,7 @@ func setup(p_race: String, p_god: String, p_weapon := "") -> void:
 		visual.set_weapon_aura(god_id)
 		if _body.get_file() == ModelRegistry.PLAYER_BODY:
 			visual.set_head_ball(element())
+			visual.set_element_skin(element())
 		visual.set_god_colors(race_id, god_id)  # shortcut: a saved run reloads in the pledged god's colors, not the starting god's
 
 

@@ -1337,6 +1337,8 @@ func test_element_head() -> void:
 		return p.visual.find_children("HeadBall", "BoneAttachment3D", true, false).size()
 	p.setup(p.race_id, "forge_god")
 	var fire := p.visual.head_ball.find_children("*", "CPUParticles3D", true, false).size()
+	var skinned: Array = p.visual.model.find_children("*", "MeshInstance3D", true, false).filter(func(m): return m.material_override is ShaderMaterial and m.material_override.shader.resource_path.ends_with("element_skin.gdshader"))
+	check(not skinned.is_empty(), "the fire god's avatar has a magma skin")
 	p.visual.set_head_ball("Stone")
 	check(balls.call() == 1 and fire > 0 and p.visual.head_ball.find_children("*", "CPUParticles3D", true, false).is_empty(),
 		"the fire god's head burns, the boulder doesn't, and a new god swaps it (%d heads)" % balls.call())
