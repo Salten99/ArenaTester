@@ -1218,8 +1218,8 @@ func test_wings() -> void:
 
 func test_weapons_and_classes() -> void:
 	var found := GameData.pickup_weapons()
-	check(found.size() == 6 and "naginata" in found and "revolver" in found and not "bow" in found, "six weapons to find with the guns (%s), no bow (rework plan phase 7)" % ", ".join(found))
-	check(GameData.rows("weapons").size() == 7 and GameData.text(GameData.weapon(GameData.FISTS), "weapon_class") == "Fists", "and your fists, seven on the sheet")
+	check(found.size() == 4 and "naginata" in found and not "revolver" in found and not "bow" in found, "four weapons to find, no guns, no bow (%s)" % ", ".join(found))
+	check(GameData.rows("weapons").size() == 5 and GameData.text(GameData.weapon(GameData.FISTS), "weapon_class") == "Fists", "and your fists, five on the sheet")
 	check(GameData.text(GameData.weapon("twin_khopesh"), "weapon_class") == "Twin" and WeaponMoveset.for_class("Twin") is WeaponMoveset.Twin, "twin blades are their own class")
 	check(ModelRegistry.weapon_model("naginata").ends_with("weapon_naginata.glb"), "the naginata has its own model")
 	check(ModelRegistry.weapon_model("naginata", "macaque") == ModelRegistry.OWN + "weapon_naginata.glb"
@@ -1229,8 +1229,6 @@ func test_weapons_and_classes() -> void:
 	var shared: Array = []
 	for r in GameData.rows("races"):
 		for w in found:
-			if GameData.text(GameData.weapon(w), "weapon_class") == "Ranged":
-				continue  # the guns are your own models, one for every race
 			if not ModelRegistry.weapon_model(w, r.race_id).contains("/%s/" % r.race_id):
 				shared.append("%s %s" % [r.race_id, w])
 	check(shared == ["macaque naginata"], "every race has its own version of every weapon; only the macaques' polearm is your naginata (%s)" % [shared])
@@ -3476,7 +3474,7 @@ func test_audit_fixes_3() -> void:
 	check(e.is_dead() and count[0] == 1, "a wall crash that kills is reported as a kill (dead %s, reported %d)" % [e.is_dead(), count[0]])
 
 
-## Rework plan phases 6 and 7: every setting builds, and the guns shoot.
+## Rework plan phases 6 and 7: every setting builds.
 func test_rework_settings_and_guns() -> void:
 	for i in EndlessArena.SETTINGS.size():
 		_arena.queue_free()
@@ -3502,16 +3500,6 @@ func test_rework_settings_and_guns() -> void:
 		var at_point := pts.any(func(p): return flat.distance_to(Vector2(p.x, p.z)) < 1.5)
 		check(pts.size() >= 8 and at_point and e.global_position.y > -0.5, "%s sends enemies in by its own ways (%s)" % [look.name, e.global_position])
 		e.queue_free()
-	var p: Player = _arena.player
-	check(WeaponMoveset.for_class("Ranged") is WeaponMoveset.Ranged and GameData.pickup_weapons().has("revolver"), "the revolver is a gun lying in the arena")
-	p.equip("revolver")
-	var shot: Projectile = p.moveset.shoot(p, 0.0, 10.0, DamageInfo.Kind.LIGHT)
-	check(shot != null and shot.velocity.length() > 100.0, "the revolver fires a fast shot")
-	var before := Combat.effects_root.get_children().filter(func(n): return n is Projectile).size()
-	p.moveset.heavy_hit(p)
-	var after := Combat.effects_root.get_children().filter(func(n): return n is Projectile).size()
-	check(after - before == 5, "its heavy fans five shots (%d)" % (after - before))
-
 
 ## Level planner: after each boss a gate opens; through it the run goes on in a setting not yet seen.
 func test_exit_gate() -> void:
@@ -3533,7 +3521,7 @@ func test_exit_gate() -> void:
 		seen[a.next_setting()] = true
 	check(not seen.has(0) and seen.size() == EndlessArena.SETTINGS.size() - 1, "the gate leads to a setting not yet fought in (%s)" % [seen.keys()])
 	# What the gate carries, as go_through_gate leaves it, starts the next setting mid-run.
-	EndlessArena.carry = {"setting": 2, "wave": EndlessArena.BOSS_EVERY, "kills": 37, "hp": 120.0, "weapon": "revolver"}
+	EndlessArena.carry = {"setting": 2, "wave": EndlessArena.BOSS_EVERY, "kills": 37, "hp": 120.0, "weapon": "naginata"}
 	_arena.queue_free()
 	await _frames(1)
 	_arena = ENDLESS.instantiate()
@@ -3541,7 +3529,7 @@ func test_exit_gate() -> void:
 	add_child(_arena)
 	await _frames(2)
 	a = _arena
-	check(a.setting == 2 and a.kills == 37 and a.player.weapon_id == "revolver" and absf(a.player.health.hp - 120.0) < 5.0,
+	check(a.setting == 2 and a.kills == 37 and a.player.weapon_id == "naginata" and absf(a.player.health.hp - 120.0) < 5.0,
 		"the run's kills, weapon and health come through the gate (%d, %d, %s, %.0f)" % [a.setting, a.kills, a.player.weapon_id, a.player.health.hp])
 	check(EndlessArena.visited.has(0) and EndlessArena.visited.has(2) and EndlessArena.carry.is_empty(), "both settings count as seen")
 	a._continue_waves()

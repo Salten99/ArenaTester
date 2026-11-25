@@ -22,7 +22,7 @@ func _ready() -> void:
 		await _frames(5)
 		var p := arena.player
 		p.god_mode = true
-		p.equip("revolver")
+		p.equip("naginata")
 		for token in EndlessArena.wave_units(EndlessArena.BOSS_EVERY - 1, arena.roster()):
 			arena.waves.spawn(token, p.global_position + Vector3(RunRng.randf_range(-8, 8), 0, -12 + RunRng.randf_range(-4, 4)))
 		await _frames(40)

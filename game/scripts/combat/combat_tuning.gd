@@ -104,9 +104,6 @@ extends Resource
 ## Column swing: hold grab on a column's ring and you swing around it at column_swing_speed (m/s);
 ## letting go flings you off along the swing with column_fling_lift (m/s) upward.
 @export_range(4.0, 40.0, 0.5) var column_swing_speed := 16.0
-## Guns: bullet speed (m/s) and each spread shot's share of a heavy hit.
-@export_range(20.0, 300.0, 5.0) var gun_bullet_speed := 120.0
-@export_range(0.1, 1.0, 0.05) var gun_spread_damage := 0.4
 @export_range(0.0, 20.0, 0.5) var column_fling_lift := 6.0
 ## Walking speed while crouched (hold Slide while standing still, then move), m/s.
 @export_range(0.5, 6.0, 0.1) var crouch_speed := 2.9  # 2.2 until 2026-11-20 (+33%)

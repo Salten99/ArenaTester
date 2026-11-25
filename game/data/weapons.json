@@ -68,33 +68,5 @@
   "heavy_attack_description": "Full-circle sweep that hits everything around you.",
   "weapon_model_file": "weapon_naginata.glb",
   "class_name": "Lancer"
- },
- {
-  "weapon_id": "revolver",
-  "display_name": "Revolver",
-  "short_description": "Quick shots at the crosshair.",
-  "weapon_class": "Ranged",
-  "attack_category": "Missile",
-  "weapon_base_damage": 10,
-  "weapon_attacks_per_sec": 3.0,
-  "weapon_range_m": 35,
-  "light_combo_hits": 3,
-  "heavy_attack_description": "Fans the hammer: five shots in a spread.",
-  "weapon_model_file": "weapon_revolver.glb",
-  "class_name": null
- },
- {
-  "weapon_id": "rifle",
-  "display_name": "Rifle",
-  "short_description": "Slow, heavy, long-range shots.",
-  "weapon_class": "Ranged",
-  "attack_category": "Missile",
-  "weapon_base_damage": 26,
-  "weapon_attacks_per_sec": 1.0,
-  "weapon_range_m": 70,
-  "light_combo_hits": 1,
-  "heavy_attack_description": "Five shots in a spread.",
-  "weapon_model_file": "weapon_gnome_rifle.glb",
-  "class_name": null
  }
 ]
