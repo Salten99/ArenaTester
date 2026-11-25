@@ -56,12 +56,12 @@ extends Resource
 ## Hard ceiling on horizontal speed, whatever the source (40, was 30: +33% with the rest, 2026-11-20).
 @export_range(1.0, 60.0, 0.5) var max_speed := 40.0
 ## Your fall, m/s per second (11.25, was 15: 25% less so jumps hang and go higher, user 2026-11-20).
-@export_range(1.0, 40.0, 0.25) var gravity := 13.5
+@export_range(1.0, 40.0, 0.25) var gravity := 20.0  # 13.5 until 2026-11-24: heavier, punchier jumps (user); jump speeds raised to keep the heights
 ## Jump velocity when standing still.
-@export_range(1.0, 30.0, 0.5) var jump_velocity_base := 8.0
+@export_range(1.0, 30.0, 0.5) var jump_velocity_base := 9.5  # 8 until 2026-11-24, with gravity 20
 ## Extra jump velocity per m/s of horizontal speed.
 @export_range(0.0, 2.0, 0.01) var jump_speed_scale := 0.25
-@export_range(1.0, 40.0, 0.5) var jump_velocity_max := 18.0
+@export_range(1.0, 40.0, 0.5) var jump_velocity_max := 22.0  # 18 until 2026-11-24, with gravity 20
 ## Landing this fast or faster (m/s down) kicks up the landing dust (models/own/fx/movement/landing.tscn).
 ## A standing jump lands at about jump_velocity_base, so the default skips those.
 @export_range(1.0, 40.0, 0.5) var landing_fx_speed := 10.0
@@ -81,7 +81,7 @@ extends Resource
 @export_range(0.0, 2.0, 0.05) var wall_jump_cooldown := 0.3
 ## Walls (user, 2026-11-20). A wall jump throws you up this fast (m/s) and out from the wall this fast,
 ## keeping your speed along it: jump between two walls to go up them.
-@export_range(0.0, 30.0, 0.5) var wall_jump_up := 10.0
+@export_range(0.0, 30.0, 0.5) var wall_jump_up := 12.0  # 10 until 2026-11-24, with gravity 20
 @export_range(0.0, 30.0, 0.5) var wall_jump_push := 7.0
 ## Wall run: in the air, moving along a wall at least wall_run_min_speed (m/s), you run on it at
 ## wall_run_speed or faster for up to wall_run_time (s), going up at wall_run_lift (m/s) as it starts,
@@ -484,7 +484,7 @@ extends Resource
 ## Every launched enemy flies this many times faster (user, 2026-11-01: 30% more).
 @export_range(0.5, 3.0, 0.05) var launch_velocity_mult := 1.3
 ## A flying enemy falls this many times harder than it rises (user, 2026-11-19: a heavier descent).
-@export_range(1.0, 4.0, 0.05) var enemy_fall_gravity_mult := 1.6
+@export_range(1.0, 4.0, 0.05) var enemy_fall_gravity_mult := 2.0  # 1.6 until 2026-11-24: launched enemies slam down harder (user)
 ## Blood drops from a hit, and from being slammed into something (x gore_amount; 24 since the
 ## combat feel plan, 2026-11-18: over the top).
 @export_range(0, 60) var blood_hit_drops := 24
