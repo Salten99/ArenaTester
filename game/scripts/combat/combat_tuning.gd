@@ -110,12 +110,14 @@ extends Resource
 ## Camera drop while sliding or crouching, in meters.
 @export_range(-2.0, 0.0, 0.05) var slide_camera_offset := -0.6
 ## Movement speed while doing a light attack or casting (fraction of walk speed).
-@export_range(0.0, 1.0, 0.05) var attack_move_factor := 0.3
+@export_range(0.0, 1.0, 0.05) var attack_move_factor := 0.7  # 0.3 until 2026-11-25: move freely while swinging (user)
+## Movement speed during a heavy attack (fraction of walk speed; 0 roots you, as until 2026-11-25).
+@export_range(0.0, 1.0, 0.05) var heavy_move_factor := 0.35
 @export_range(1.0, 40.0, 0.5) var dodge_speed := 21.5  # 16 until 2026-11-20 (+33%)
 @export_range(0.05, 1.0, 0.01) var dodge_duration := 0.22
 ## Invulnerable for this long at the start of a dodge.
 @export_range(0.0, 1.0, 0.01) var dodge_iframes := 0.2
-@export_range(0.0, 100.0, 1.0) var dodge_stamina_cost := 25.0
+@export_range(0.0, 100.0, 1.0) var dodge_stamina_cost := 15.0  # 25 until 2026-11-25: weave more (user)
 ## The dash's after-images: one left behind every this many seconds, fading out over dash_ghost_fade.
 @export_range(0.01, 0.5, 0.01) var dash_ghost_every := 0.05
 @export_range(0.05, 2.0, 0.05) var dash_ghost_fade := 0.3

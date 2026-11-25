@@ -47,7 +47,7 @@ func _ready() -> void:
 	await get_tree().process_frame
 	var tests := [
 		"test_data_loads", "test_data_is_consistent", "test_rng_is_deterministic", "test_damage_pipeline",
-		"test_fire_ticks", "test_dodge_iframes", "test_guardian_parry", "test_charge_throws_you",
+		"test_fire_ticks", "test_dodge_iframes", "test_move_freely", "test_guardian_parry", "test_charge_throws_you",
 		"test_attack_tokens",
 		"test_ability_cast", "test_fire_lance", "test_breakable_props", "test_ranged_shots_can_be_dodged", "test_aimed_ultimate", "test_ultimate_circles", "test_fire_ultimate", "test_stone_eruption", "test_spells", "test_ragdoll_death", "test_performance_40_enemies",
 		"test_sprint_and_jump", "test_slide_boost_and_crouch", "test_models_and_animations",
@@ -196,6 +196,29 @@ func test_dodge_iframes() -> void:
 	check(p.state == Player.State.FREE, "dodge ended")
 	await _frames(6)
 	check(not e._dash_slowed, "half a second later they run at full speed again")
+
+
+## Move freely (combat feel step 1, user 2026-11-25): you keep moving while you swing, a heavy slows you
+## instead of rooting you, and a dodge cuts any attack short.
+func test_move_freely() -> void:
+	var p: Player = _arena.player
+	var t: CombatTuning = GameData.tuning
+	check(t.attack_move_factor >= 0.6 and t.heavy_move_factor > 0.0 and t.dodge_stamina_cost <= 15.0, "swings keep most of your speed, heavies some, dodges are cheap")
+	var s := _scripted()
+	p.stamina = p.max_stamina
+	p._start_heavy(0.0)
+	var start := p.global_position
+	s.hold({"move": Vector2.UP, "heavy_held": true}, 10)
+	await _frames(10)
+	check(p.state == Player.State.HEAVY and p.global_position.distance_to(start) > 0.2, "you walk while winding up a heavy (%.2f m)" % p.global_position.distance_to(start))
+	s.press("dodge")
+	await _frames(2)
+	check(p.state == Player.State.DODGE, "a dodge cuts the heavy short")
+	await _frames(30)
+	p._start_light(0.0)
+	s.press("dodge")
+	await _frames(2)
+	check(p.state == Player.State.DODGE, "and a light swing")
 
 
 func test_charge_throws_you() -> void:
