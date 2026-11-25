@@ -1,0 +1,37 @@
+# Wayfinder map: Arena Game demo
+
+Label: `wayfinder:map`. Tracker: local markdown. Each ticket is a file in `docs/wayfinder/tickets/`.
+A ticket's header lists its type, status (open/closed), assignee (the claim) and blocked-by.
+**Frontier** = open tickets with no assignee whose blockers are all closed.
+
+## Destination
+
+A free **itch.io demo**: one polished **Colosseum** arena, a start menu with only Tutorial and Play, a trimmed and polished roster, waves that ramp up, a score, a death screen and restart. The map is done when nothing is left to decide before building that.
+
+## Notes
+
+- Arena Game is its own game and a learning project. It is not a testbed for Pantheon Valley.
+- Combat feel comes first.
+- The user wants thorough, plain-language "what and why" explanations. Claude writes the code and placeholder models; the user will replace the art later.
+- Cleanup: junk now. Split a big file (player.gd, enemy.gd, character_model.gd, spells.gd) only right before working in it.
+- Override: the Task tickets "Clear the junk" and "Write the code map" may carry out their work, because the user asked for both.
+- Every resolution follows the project's CLAUDE.md: run tests, tuning values go in combat_tuning.tres, commit each step.
+
+## Decisions so far
+
+- Charting grilling (2026-11-24): this is a standalone learning game aiming for an itch.io demo. It uses one Colosseum arena; town, forest and castle are kept but frozen; the menu shows Tutorial and Play, with Test for development only; the roster is trimmed and polished; tickets live in markdown.
+
+## Not yet specified
+
+- **Splitting the big files:** the order and how far to split. This depends on which areas combat-feel work touches first.
+- **Hiding content in the demo build:** how to hide the Test arena, the frozen settings and the cut roster (export presets, a demo flag, or data). It depends on the roster pick and the export research.
+- **Audio:** none has been discussed. Sound for hits, music and the crowd may matter a lot for feel.
+- **Art handoff:** how the user's own models will replace the placeholders, once references arrive.
+- **Tutorial content:** what the tutorial must teach once the roster and controls are settled.
+- **Performance target:** the minimum PC the demo should run on and how many enemies it must handle.
+
+## Out of scope
+
+- Moving systems back to Pantheon Valley, which is a separate project.
+- Polishing the town, forest and castle settings before the demo.
+- Progression or unlocks between runs, and a Steam release.
