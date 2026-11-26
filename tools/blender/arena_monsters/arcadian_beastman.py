@@ -1,6 +1,7 @@
 """The Arcadian Beastman: a goat-headed, goat-legged beast-man (the arena's tzaangor). Built by
 make_arena_monster.py; design council 2026-11-21."""
 import make_characters as mc
+from horde_goblin_warrior import helmet
 from mathutils import Vector
 
 hexc, shade, INK, SIDES, J = mc.hexc, mc.shade, mc.INK, mc.SIDES, mc.J
@@ -154,7 +155,7 @@ _clothes = mc.clothes
 
 
 def install(mc, R):
-    mc.Person.head_goat = head_goat
+    mc.Person.head_goat = lambda self: (head_goat(self), helmet(self, hexc("5a3a2a")))  # the goblins' leather helm
     mc.Person.legs = goat_legs
     mc.Person.arms = goat_arms
     mc.extras = beast_extras

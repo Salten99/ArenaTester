@@ -51,15 +51,16 @@ def head_goblin(self):
         hood(self)
 
 
-def helmet(self):
+def helmet(self, color=None):
     """A snug brown leather helm: rounded cap over the brow and back of the skull, a thick brow band and two cheek
-    guards framing the face; the ears poke out through it."""
+    guards framing the face; the ears poke out through it. Other monsters wear it too, in their own color."""
     b, hc, hw, hh = self.b, self.hc, self.hw, self.hh
-    self.head_loft(scale=1.12, z_from=0.05, shift=(0, 0.05, 0.04), color=LEATHER)
-    b.chunk((0, self.front(0.35) - 0.01, self.hz(0.42)), (hw * 2.05, 0.1, 0.1), shade(LEATHER, 0.7), bone="head",
+    color = color or LEATHER
+    self.head_loft(scale=1.12, z_from=0.05, shift=(0, 0.05, 0.04), color=color)
+    b.chunk((0, self.front(0.35) - 0.01, self.hz(0.42)), (hw * 2.05, 0.1, 0.1), shade(color, 0.7), bone="head",
             sides=8)  # brow band
     for s in (1, -1):  # cheek guards
-        b.chunk(hc + Vector((hw * 1.0 * s, self.front(-0.2) * 0.4, -hh * 0.2)), (0.08, 0.26, 0.3), LEATHER,
+        b.chunk(hc + Vector((hw * 1.0 * s, self.front(-0.2) * 0.4, -hh * 0.2)), (0.08, 0.26, 0.3), color,
                 bone="head", sides=6)
 
 

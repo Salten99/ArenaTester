@@ -3,6 +3,7 @@ Upright and human-built (the troll is the hunched one); the single great eye lea
 import math
 
 import make_characters as mc
+from horde_goblin_warrior import helmet
 from mathutils import Vector
 
 hexc, shade, INK, SIDES, J = mc.hexc, mc.shade, mc.INK, mc.SIDES, mc.J
@@ -134,5 +135,5 @@ _extras = mc.extras
 
 
 def install(mc, R):
-    mc.Person.head_cyclops = head_cyclops
+    mc.Person.head_cyclops = lambda self: (head_cyclops(self), helmet(self, LEATHER))  # the goblins' leather helm
     mc.extras = cyclops_extras
