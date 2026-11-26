@@ -23,7 +23,7 @@ const OWN_ANIMATIONS := "res://models/own/animations/"
 static func animation_files() -> Array:
 	var out: Array = []
 	if DirAccess.dir_exists_absolute(OWN_ANIMATIONS):
-		for f in DirAccess.get_files_at(OWN_ANIMATIONS):
+		for f in ResourceLoader.list_directory(OWN_ANIMATIONS):  # export-safe, unlike DirAccess (imported files are remapped)
 			if f.ends_with(".glb"):
 				out.append(OWN_ANIMATIONS + f)
 	return out + ANIMATION_FILES

@@ -4,6 +4,7 @@ extends Node
 ## The game reports events here; nothing here changes gameplay.
 
 const LOG_PATH := "user://playtest_log.txt"
+const MAX_LOG_BYTES := 1_000_000
 
 ## Tests turn this off so they never write the real log.
 var persist := true
@@ -79,7 +80,10 @@ func _log(text: String) -> void:
 	if not _session_logged:
 		_session_logged = true  # one header per session that actually does something
 		_log("session started")
-	var f := FileAccess.open(LOG_PATH, FileAccess.READ_WRITE if FileAccess.file_exists(LOG_PATH) else FileAccess.WRITE)
+	# Over MAX_LOG_BYTES the log starts fresh, so it never grows without end.
+	var f := FileAccess.open(LOG_PATH, FileAccess.READ_WRITE) if FileAccess.file_exists(LOG_PATH) else null
+	if f == null or f.get_length() >= MAX_LOG_BYTES:
+		f = FileAccess.open(LOG_PATH, FileAccess.WRITE)
 	if f == null:
 		return
 	f.seek_end()
