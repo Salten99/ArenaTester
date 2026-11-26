@@ -8,7 +8,6 @@ extends Node
 ##   Cage    press R, fly up, click to place pillars; bolts bounce between them on lightning hawks (Kaminari)
 ##   Slide   slide range_m on a trail of ice that slows (Ice Slide)
 ##   Snake   a giant ice snake you ride; it freezes what it touches, shatters what it kills (Ice Snake)
-##   Slab    a stone fist, hammer, dolphin or bull shoots up where aimed, launches what's on it (you too, unhurt), then bursts into dust (Stone Slab)
 ##   Crush   two stone rams charge and headbutt on the aimed spot (Crushing Pillars)
 ##   Magma   reach into the ground, pull out a magma ball and hurl it at the aimed spot (Magma Ball)
 ## The looks are built in code; your models/own/fx/<ability_id>.tscn plays instead once you make it.
@@ -59,8 +58,6 @@ func cast(a: Dictionary, player: Node, dir: Vector3, at: Vector3) -> bool:
 			_magma(a, player, at if at != Vector3.INF else player.global_position + dir * GameData.num(a, "range_m", 15.0))
 		"Snake":
 			_snake_ride(a, player)
-		"Slab":
-			_later(t.spell_release_delay, _slab.bind(a, player, dir, at))
 		"Crush":
 			_crush(a, player, dir, at)
 		"Rocket":  # Rocket Jump (GodMoves, 2026-11-25)
@@ -949,61 +946,6 @@ func _end_snake() -> void:
 		_snake.node.queue_free()
 	Combat.shake(GameData.tuning.shake_heavy)
 	_snake = {}
-
-
-# ---------------------------------------------------------------- Slab: Stone Slab
-
-const SLAB_SHAPES := ["Fist", "Hammer", "Dolphin", "Bull"]
-const SLAB_HEIGHT := 4.0  # about how tall each shape stands (m)
-
-
-## The slab's shape, all stone, standing on its own ground point, its front (+Z) your way: a fist
-## punching up, a war hammer, a dolphin leaping nose first or a bull's head tossing its horns.
-## Carved models from tools/blender/make_slab_shapes.py (modeler council, 2026-11-21).
-func _slab_shape(kind: String) -> Node3D:
-	var slab := (load("res://models/own/slab_%s.glb" % kind.to_lower()) as PackedScene).instantiate() as Node3D
-	for m in slab.find_children("*", "MeshInstance3D", true, false):
-		(m as MeshInstance3D).material_override = STONE_SKIN
-	return slab
-
-
-func _slab(a: Dictionary, player: Node, dir: Vector3, at: Vector3) -> void:
-	if not _alive(player):
-		return
-	var t: CombatTuning = GameData.tuning
-	var feet: Vector3 = player.global_position
-	var length := GameData.num(a, "range_m", 6.0)
-	var half_w := GameData.num(a, "radius_m", 1.5)
-	var mid: Vector3 = at if at != Vector3.INF else feet + dir * (length * 0.5 + 0.5)
-	if not _own(a):
-		var root := Vfx._root()
-		if root != null:
-			var kind: String = t.slab_shape if t.slab_shape != "Random" else SLAB_SHAPES.pick_random()
-			var slab := _slab_shape(kind)
-			root.add_child(slab)
-			slab.global_position = mid - Vector3.UP * SLAB_HEIGHT
-			slab.basis = Basis.looking_at(dir, Vector3.UP, true)
-			var tw := slab.create_tween()
-			tw.tween_property(slab, "global_position", mid, 0.12).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-			tw.tween_interval(t.slab_stay)
-			tw.tween_callback(func() -> void:
-				slab.global_position += Vector3.UP * SLAB_HEIGHT * 0.5  # the rubble comes off its middle
-				_crumble(slab)
-				ElementFx.area("Stone", slab.global_position, half_w * 1.5)
-				slab.queue_free())
-		UltimateFx._cracks(mid, Vector3.UP, half_w * 2.0)
-		ElementFx.area("Stone", mid, half_w * 1.5)
-	for e in Combat.enemies_in_radius(mid, half_w * 1.5 + 1.0):
-		var to := _flat(e.global_position - mid)
-		# what stands on the pillar's square is launched
-		if absf(to.dot(dir)) <= half_w + 0.5 and absf(to.dot(dir.cross(Vector3.UP))) <= half_w + 0.5:
-			_runner()._strike(a, player, e, feet - dir * 2.0, true)  # launched up and away from you
-	# cast under you (user, 2026-11-20): it throws you up too, without hurting you
-	var you := _flat(feet - mid)
-	if absf(you.dot(dir)) <= half_w + 0.5 and absf(you.dot(dir.cross(Vector3.UP))) <= half_w + 0.5:
-		player.velocity.y = t.slab_player_launch
-	Combat.shake(t.shake_explosion)
-	HitStop.trigger(t.hitstop_light)
 
 
 # ---------------------------------------------------------------- Crush: Crushing Pillars

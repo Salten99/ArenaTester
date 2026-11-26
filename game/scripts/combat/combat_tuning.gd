@@ -231,22 +231,15 @@ extends Resource
 ## How far away you can aim an ultimate (hold the key, release to cast). An
 ## ultimate with a longer range_m on the God Abilities sheet uses that.
 @export_range(2.0, 60.0, 0.5) var ultimate_aim_range := 20.0
-## How far a cone Movement ability (Fire Lance) lunges you before the cone bursts out.
+## How far the Lightning beam (E) lunges you before it fires.
 @export_range(0.0, 10.0, 0.25) var lance_lunge_m := 3.0
-## The Fire Lance's stab animation plays this many times longer than other casts (user, 2026-11-08: 50% slower).
-@export_range(0.5, 3.0, 0.05) var lance_stab_slow := 1.5
-## The Fire Lance's beam (user, 2026-11-19): how long it stays on, following your aim (s). It fires
-## from a magic circle this wide (m) this far in front of your forehead (m). Its length and width
-## are range_m and radius_m (half its width) on the God Abilities data.
-@export_range(0.1, 3.0, 0.05) var lance_beam_time := 0.8
+## The beam fires from a magic circle this wide (m) this far in front of your forehead (m). Its length
+## and width are range_m and radius_m (half its width) on the God Abilities data.
 @export_range(0.2, 3.0, 0.05) var lance_circle_diameter := 1.0
 @export_range(0.0, 1.5, 0.05) var lance_circle_ahead := 0.4
-## The Fire Lance's circle sits this far (m) in front of your chest instead (user, 2026-11-20), and
-## the beam and circle are tinted this color (user, 2026-11-20: deeper, but still fire: orange to red;
-## white keeps your scene's own colors).
+## The beam's circle sits this far (m) in front of your chest instead (user, 2026-11-20).
 @export_range(0.0, 3.0, 0.05) var lance_chest_ahead := 1.0
-@export var lance_tint := Color(1.0, 0.6, 0.3)
-## Fired in the air pointing down (user, 2026-11-20), the lance's push carries you: away from where
+## Fired in the air pointing down (user, 2026-11-20), the beam's push carries you: away from where
 ## it points, this fast (m/s), so aiming at the ground under you lifts you up.
 @export_range(0.0, 40.0, 0.5) var lance_fly_speed := 12.0
 ## How much faster the circle spins while the beam fires (degrees a second, on top of its own turn; user, 2026-11-19).
@@ -352,7 +345,7 @@ extends Resource
 @export_group("Spells")
 ## The arena's spells (Arena Magic Attacks sheet, user 2026-11-20; scripts/player/spells.gd).
 ## From the key press to the slam or chop that sets a spell off (s): Lava Ripple, Ring of Ice,
-## Thunder Crash, Bolt Fan, Stone Slab.
+## Thunder Crash, Bolt Fan.
 @export_range(0.0, 1.0, 0.01) var spell_release_delay := 0.22
 ## Lava Ripple and Ring of Ice: how fast the rings roll out (m/s), how many you see, the time
 ## between them (s), and how hard the edge hits next to the middle (1 = as hard).
@@ -419,12 +412,6 @@ extends Resource
 @export_range(5.0, 120.0, 1.0) var ice_breath_speed := 80.0
 @export_range(0.0, 200.0, 1.0) var ice_breath_damage := 20.0
 @export_range(0.05, 2.0, 0.05) var ice_breath_gap := 0.15
-## Stone Slab: how long the shape stands before it bursts into dust (s).
-@export_range(0.1, 5.0, 0.1) var slab_stay := 1.0
-## Stone Slab: what comes up out of the ground; Random picks one each cast.
-@export_enum("Random", "Fist", "Hammer", "Dolphin", "Bull") var slab_shape := "Random"
-## Stone Slab: how fast it throws you up when you cast it under yourself (m/s; 16 is about 8 m high).
-@export_range(0.0, 40.0, 0.5) var slab_player_launch := 16.0
 ## Crushing Pillars: how wide the clash knocks enemies out (m across; half of it each side of the spot),
 ## and how long the rams take to rise out of their circles (s). (user 2026-11-20: rams, no charge.)
 @export_range(4.0, 30.0, 0.5) var pillar_gap := 16.0

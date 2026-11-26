@@ -30,7 +30,7 @@ var _crosshair := Vector3.INF  ## what you're aiming at (PlayerIntent.crosshair)
 ## How far a throw is wound up (0..1) while you hold the throw key; -1 = not throwing.
 var throw_charge := -1.0
 var _cast_clip := "Throw"
-var _cast_slow := 1.0  ## the cast animation plays this many times longer (the Fire Lance's stab: 1.5)
+var _cast_slow := 1.0  ## the cast animation plays this many times longer (ultimates, the magma pull)
 const CAST_TIME := 0.25  ## a cast holds you this long (s)...
 const CAST_CLIP := 0.4  ## ...while its animation plays this long
 var input_source: Object  ## anything with read() -> PlayerIntent
@@ -222,7 +222,7 @@ func _physics_process(delta: float) -> void:
 	_aim_yaw = intent.aim_yaw
 	_aim_pitch = intent.aim_pitch
 	if visual != null:
-		# Holding a minion or item, or the Fire Lance's beam, your upper body aims it (user, 2026-11-19).
+		# Holding a minion or item, or the Lightning beam, your upper body aims it (user, 2026-11-19).
 		var held_aim := state == State.GRAB or abilities.beaming()
 		visual.set_aim_pitch(intent.aim_pitch if aims_with_body() or held_aim else 0.0)
 	var move_dir := _world_dir(intent.move, intent.aim_yaw)
@@ -362,7 +362,7 @@ func _move(delta: float, intent: PlayerIntent, move_dir: Vector3) -> void:
 		velocity.y = fly * 0.7 * (float(intent.jump_held) - float(intent.dodge_held))
 		_finish_move(delta)
 		return
-	if abilities.lance_push() != Vector3.ZERO:  # a Fire Lance at the ground in mid-air carries you
+	if abilities.lance_push() != Vector3.ZERO:  # a beam at the ground in mid-air carries you
 		velocity = abilities.lance_push()
 		_finish_move(delta)
 		return
@@ -514,7 +514,7 @@ func _move(delta: float, intent: PlayerIntent, move_dir: Vector3) -> void:
 	if free and _first_person():
 		# First person (user, 2026-11-19): you face where you look and strafe, so a swing lands on what's in view.
 		facing = _turn_toward(Vector3(-sin(intent.aim_yaw), 0.0, -cos(intent.aim_yaw)), 20.0 * delta)
-	if abilities.beaming():  # the Fire Lance's beam turns with your aim while the legs keep walking
+	if abilities.beaming():  # the beam turns with your aim while the legs keep walking
 		facing = _turn_toward(Vector3(-sin(intent.aim_yaw), 0.0, -cos(intent.aim_yaw)), 12.0 * delta)
 	_finish_move(delta)
 
@@ -1237,7 +1237,7 @@ func _stop_aiming() -> void:
 
 ## Whether a spell aimed now shoots forward (a beam, a thrown ball, a fan): the crosshair shows.
 func aiming_a_shot() -> bool:
-	return _aim_slot != "" and GameData.text(abilities.defs.get(_aim_slot, {}), "shape") in ["Cone", "Beam", "Magma", "Fan"]
+	return _aim_slot != "" and GameData.text(abilities.defs.get(_aim_slot, {}), "shape") in ["Beam", "Magma", "Fan"]
 
 
 ## The crosshair shows whenever something is aimed (user, 2026-11-20): your weapon wound up to throw,
@@ -1279,12 +1279,11 @@ func _cast(slot: String, aim_yaw: float, at := Vector3.INF) -> void:
 	_face_yaw(aim_yaw)
 	if abilities.cast(slot, self, facing, at):
 		spend_stamina(cost)
-		var clip := GameData.text(abilities.defs.get(slot, {}), "animation_name")  # e.g. Fire Lance stabs
+		var clip := GameData.text(abilities.defs.get(slot, {}), "animation_name")
 		if slot == "Ultimate" and not (visual != null and visual.anim != null and visual.anim.has_animation(clip)):
 			clip = "Ranged_Magic_Raise"  # you raise your weapon to open the magic circle (user, 2026-11-10)
 		_cast_clip = clip if visual != null and visual.anim != null and visual.anim.has_animation(clip) else "Throw"
-		# The Fire Lance's stab 50% slower (user, 2026-11-08), so it reads as a thrust.
-		_cast_slow = GameData.tuning.lance_stab_slow if GameData.text(abilities.defs.get(slot, {}), "shape") == "Cone" and slot == "Movement" else 1.0
+		_cast_slow = 1.0
 		if slot == "Ultimate":
 			_cast_slow = GameData.tuning.ult_raise_time / CAST_TIME
 		if GameData.text(abilities.defs.get(slot, {}), "shape") == "Magma":  # bent down pulling the ball out, until the throw

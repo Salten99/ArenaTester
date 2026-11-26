@@ -756,7 +756,7 @@ func test_spells() -> void:
 	p.abilities.cast("Movement", p, Vector3.FORWARD)
 	await _frames(int(AbilityRunner.LUNGE_TIME * hz) + 4)
 	check(p.abilities.beaming() and _hurt(line) == 2 and _hurt(off) == 0, "Lightning Beam strikes all along the line ahead, nothing behind or beside (%d of 2)" % _hurt(line))
-	check(cast_from.distance_to(p.global_position) > t.lance_lunge_m - 0.5, "it lunges you forward like the Fire Lance")
+	check(cast_from.distance_to(p.global_position) > t.lance_lunge_m - 0.5, "it lunges you forward")
 	var chest: Vector3 = p.abilities._beam_from({}, p, p.facing)
 	check(get_tree().get_nodes_in_group("magic_circle").any(func(c): return c.global_position.distance_to(chest) < 0.5), "it fires from a magic circle before your chest")
 	await _frames(int(t.lightning_beam_time * hz) + 4)
@@ -962,7 +962,6 @@ func test_breakable_props() -> void:
 			c.queue_free()
 
 
-## Fire Lance (user, 2026-11-06): lunge, stab, and a cone of fire ahead hits hard and ignites; nothing behind or beside you.
 func test_performance_40_enemies() -> void:
 	var p: Player = _arena.player
 	p.god_mode = true
@@ -3371,7 +3370,7 @@ func test_aim_every_spell() -> void:
 	p.input_source = null
 
 
-## Fired in mid-air pointing at the ground (user, 2026-11-20), the Fire Lance carries you up.
+## Rocket Jump, then the over-the-shoulder camera.
 func test_lance_flight_and_shoulder_camera() -> void:
 	# Rocket Jump (2026-11-25, replaced the Fire Lance): flame throws you up and ahead, you land in a fire blast.
 	var p: Player = _arena.player

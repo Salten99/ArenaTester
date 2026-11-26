@@ -8,23 +8,20 @@ extends Node
 ##                               the blast (or the hits, without a radius) lands at UltimateFx.impact_time()
 ##   range_m, slot Movement   -> leap forward, blast on landing
 ##   hits_or_projectiles > 1  -> repeated hits on the nearest enemy (radius 0)
-##   shape Cone               -> the Fire Lance: lunge forward (lance_lunge_m), then a beam
-##                               range_m long, radius_m wide each side, following your aim a moment
-##   shape Beam               -> the Lightning beam: the same lunge and beam, lightning_beam_time long
-##   shape Rings, Strike, Fan, Cage, Slide, Snake, Slab, Crush, Magma -> the arena's spells (spells.gd)
+##   shape Beam               -> the Lightning beam: lunge forward (lance_lunge_m), then a beam range_m
+##                               long, radius_m wide each side, following your aim for lightning_beam_time
+##   shape Rings, Strike, Fan, Cage, Slide, Snake, Crush, Magma, Rocket, Surf -> spells.gd / god_moves.gd
 ## Abilities count as Magic damage.
 
 signal cooldowns_changed
 
 const LEAP_TIME := 0.45
 const LUNGE_TIME := 0.18
-const LANCE_FX_LENGTH := 3.5  # meters of visible flame in forge_fire_lance.tscn (models/own/fx/fire/) at scale 1
-const LANCE_FX_WIDTH := 1.78  # meters across it at scale 1 (its 31 px tall frames x 0.0575 m a pixel)
 
 var defs := {}        # slot -> ability row
 var remaining := {}   # slot -> seconds left on cooldown
 var invulnerable := false
-var _beam := {}  # the Fire Lance's (or Lightning beam's) beam while it's on (user, 2026-11-19)
+var _beam := {}  # the Lightning beam while it's on (user, 2026-11-19)
 var hover_y := 0.0  # the Fire ultimate's lift: the height you hang at, for _hover_left s more
 var _hover_left := 0.0
 var spells := Spells.new()  # the shapes that aren't a plain blast (spells.gd)
@@ -96,7 +93,7 @@ func cast(slot: String, player: Node, dir: Vector3, at := Vector3.INF) -> bool:
 		at = _erupt_spot(player, dir, at, GameData.num(a, "range_m"))
 	var id := GameData.text(a, "ability_id")
 	var own := ElementFx.own_scene(id) != null
-	if own and GameData.text(a, "shape") != "Cone":  # a cone plays yours when it bursts out
+	if own:
 		var lands := slot == "Ultimate" or GameData.text(a, "shape") == "Spikes"  # the others play on you
 		ElementFx.play_own(id, at if at != Vector3.INF and lands else (player as Node3D).global_position, 1.0, dir)
 	ElementFx.quiet = own
@@ -131,7 +128,7 @@ func _cast_now(slot: String, a: Dictionary, player: Node, dir: Vector3, at: Vect
 		return true
 	if GameData.text(a, "shape") == "Spikes":
 		_erupt(a, player, at, radius)
-	elif GameData.text(a, "shape") in ["Cone", "Beam"]:
+	elif GameData.text(a, "shape") == "Beam":
 		_lance(a, player, dir, reach, radius)
 	elif slot == "Movement" and reach > 0.0:
 		_leap(a, player, dir, reach, radius, at)
@@ -298,25 +295,20 @@ func _strike(a: Dictionary, player: Node, e: Node, center: Vector3, explosive :=
 	Combat.deal(e, info)
 
 
-## Lunge forward (in the Movement slot), then the beam bursts out where you land. The Lightning
-## beam (shape Beam) moves and fires just like the Fire Lance (user, 2026-11-20), for lightning_beam_time.
+## Lunge forward (in the Movement slot), then the Lightning beam bursts out where you land, for lightning_beam_time.
 func _lance(a: Dictionary, player: Node, dir: Vector3, reach: float, half_width: float) -> void:
 	dir = Vector3(dir.x, 0.0, dir.z).normalized()
-	var lance := GameData.text(a, "shape") == "Cone"
 	var airborne: bool = player is CharacterBody3D and not player.is_on_floor()
 	var lunge: float = GameData.tuning.lance_lunge_m if a.get("slot") == "Movement" and not airborne else 0.0
 	invulnerable = lunge > 0.0
 	var start: Vector3 = player.global_position
 	# A magic circle opens in front of your chest as you lunge (user, 2026-11-19/20). The beam fires out of it.
 	var t: CombatTuning = GameData.tuning
-	var time := t.lance_beam_time if lance else t.lightning_beam_time
-	_beam = {"a": a, "player": player, "reach": reach, "width": maxf(half_width, 0.5), "circle": null, "lance": lance,
+	var time := t.lightning_beam_time
+	_beam = {"a": a, "player": player, "reach": reach, "width": maxf(half_width, 0.5), "circle": null,
 		"fx": null, "on": false, "left": time, "hit": {}, "spin": 0.0, "flicker": 0.0, "flies": airborne, "push": Vector3.ZERO}
 	_beam.circle = UltimateFx.circle(GameData.text(a, "damage_type", "Fire"), _beam_from(_beam, player, dir), dir,
 		t.lance_circle_diameter * 0.5, LUNGE_TIME + time)
-	if lance and _beam.circle != null:  # darker red (user, 2026-11-20)
-		for m: MeshInstance3D in _beam.circle.find_children("*", "MeshInstance3D", false, false):
-			(m.material_override as StandardMaterial3D).albedo_color = Color(t.lance_tint, 1.0)
 	var tw := create_tween()
 	if lunge > 0.0:  # (a lunge holds you to the ground: not in the air)
 		tw.tween_method(_leap_step.bind(player, start, start + dir * lunge, 0.0), 0.0, 1.0, LUNGE_TIME)
@@ -338,7 +330,7 @@ func _beam_dir(b: Dictionary, player: Node) -> Vector3:
 	return player.aim_direction(_beam_from(b, player, player.facing))
 
 
-## While a Fire Lance fired in the air points down: the push carrying you (Player._move), else ZERO.
+## While a beam fired in the air points down: the push carrying you (Player._move), else ZERO.
 func lance_push() -> Vector3:
 	return _beam.get("push", Vector3.ZERO) if not _beam.is_empty() else Vector3.ZERO
 
@@ -351,9 +343,8 @@ func _brow(player: Node, dir: Vector3) -> Vector3:
 	return head + Vector3.UP * 0.1 + dir * GameData.tuning.lance_circle_ahead
 
 
-## The beam (user, 2026-11-19): for lance_beam_time it fires from the circle where you aim, up and
-## down too, and burns each enemy it touches once. Your lance scene
-## (models/own/fx/fire/forge_fire_lance.tscn) is stretched to range_m long and radius_m * 2 across.
+## The beam (user, 2026-11-19): it fires from the circle where you aim, up and down too, and hits each
+## enemy it touches once.
 func _start_beam() -> void:
 	invulnerable = false
 	if _beam.is_empty() or not is_instance_valid(_beam.player):
@@ -363,8 +354,6 @@ func _start_beam() -> void:
 	b.on = true
 	var player: Node = b.player
 	var dir: Vector3 = player.facing
-	if b.lance:  # the Lightning beam is drawn fresh each moment (_update_beam)
-		b.fx = _lance_fx(GameData.text(b.a, "ability_id"), _beam_from(b, player, dir), dir, b.reach, b.width, t.lance_beam_time, t.lance_tint)
 	_update_beam(0.0)
 	Combat.shake(t.shake_explosion)
 	HitStop.trigger(t.hitstop_light)
@@ -405,49 +394,6 @@ func _update_beam(delta: float) -> void:
 			ElementFx.beam(GameData.text(b.a, "damage_type", "Lightning"), from, to)
 			Vfx.bolt(from, to, Color(1, 1, 1, 0.9), 0.06)
 	_beam_hits(b.a, player, b.hit, from, dir, b.reach, b.width)
-
-
-## Your lance scene (models/own/fx/fire/forge_fire_lance.tscn for `id`) at `from` pointing `dir`,
-## stretched to `reach` long and `half_width` * 2 across, its fade landing `time` s later; without
-## the scene, the code's beam. Returns the scene (null without).
-func _lance_fx(id: String, from: Vector3, dir: Vector3, reach: float, half_width: float, time: float, tint := Color.WHITE) -> Node3D:
-	var scene := ElementFx.own_scene(id)
-	var root := Vfx._root()
-	if scene == null or root == null:
-		ElementFx.beam("Fire", from, from + dir * reach)
-		return null
-	var fx: Node3D = scene.instantiate()
-	if tint != Color.WHITE:
-		_tint(fx, tint)
-	root.add_child(fx)
-	var across: float = half_width * 2.0 / LANCE_FX_WIDTH
-	fx.scale = Vector3(across, across, reach / LANCE_FX_LENGTH)
-	ElementFx._start(fx)
-	for ap: AnimationPlayer in fx.find_children("*", "AnimationPlayer", true, false):
-		if ap.current_animation != "":  # its fade lands at the beam's end
-			ap.speed_scale = ap.current_animation_length / time
-	fx.global_position = from
-	fx.look_at(from + dir, Vector3.UP if absf(dir.y) < 0.99 else Vector3.FORWARD)  # straight down: the boot jets
-	return fx
-
-
-## Tints a scene: its sprites, and the colors its animations give them (they'd undo a plain tint).
-## Each copy gets its own animations, so the scene itself is left as it was.
-static func _tint(fx: Node, tint: Color) -> void:
-	for ap: AnimationPlayer in fx.find_children("*", "AnimationPlayer", true, false):
-		for lib_name in ap.get_animation_library_list():
-			var lib: AnimationLibrary = ap.get_animation_library(lib_name).duplicate(true)
-			for anim_name in lib.get_animation_list():
-				var anim := lib.get_animation(anim_name)
-				for ti in anim.get_track_count():
-					if String(anim.track_get_path(ti)).ends_with(":modulate"):
-						for k in anim.track_get_key_count(ti):
-							var c: Color = anim.track_get_key_value(ti, k)
-							anim.track_set_key_value(ti, k, Color(c.r * tint.r, c.g * tint.g, c.b * tint.b, c.a))
-			ap.remove_animation_library(lib_name)
-			ap.add_animation_library(lib_name, lib)
-	for s: SpriteBase3D in fx.find_children("*", "SpriteBase3D", true, false):
-		s.modulate = Color(s.modulate.r * tint.r, s.modulate.g * tint.g, s.modulate.b * tint.b, s.modulate.a)
 
 
 ## A beam from `from` along `dir`: strikes each enemy it touches (anywhere feet to head) that isn't
