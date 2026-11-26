@@ -20,6 +20,7 @@ MOUTH = hexc("3a1a16")
 HOOF = hexc("2a201a")
 F = (math.pi / 2, 0, 0)     # turns a chunk's polygon to face forward (-Y)
 
+FACE = [TEETH, MOUTH]  # the one eye is what makes him a cyclops, so it stays; no mouth
 PROFILE = dict(mc.MONSTER, skin=SKIN, hair=HAIR, beard_color=HAIR, cloth=LOIN, cloth2=SKIN, trim=BRONZE,
                metal=BRONZE, animal="cyclops", ears="pointy_small", large="brute_cyclops", large_head=0.95,
                W=1.12, D=1.05, A=1.2, build={"shoulder": 1.4, "hunch": 0.0},

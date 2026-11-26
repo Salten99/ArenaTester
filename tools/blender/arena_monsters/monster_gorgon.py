@@ -21,6 +21,7 @@ GOLD = hexc("e0b030")
 BRONZE = hexc("8a5a2a")
 BRONZE_TIP = hexc("4a2a18")
 
+FACE = [EYE, INK, FANG, mc.MOUTH]  # plain face: the snake crown stays
 PROFILE = dict(mc.MONSTER, skin=SKIN, hair=SCALE, cloth=DRESS, cloth2=DRESS2, trim=GOLD, metal=GOLD, animal="gorgon",
                ears="none", outfit_style=None, W=0.8, D=0.78, build={"shoulder": 0.85},
                held={"monster_gorgon": "gear_skull_staff"},

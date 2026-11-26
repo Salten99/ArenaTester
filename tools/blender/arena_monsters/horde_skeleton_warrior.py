@@ -21,6 +21,7 @@ VERD = hexc("4f8a74")      # verdigris
 SHIELD = hexc("7a5228")
 INK = mc.INK  # the horde's purple undead fire (matches the archer and necromancer)
 
+FACE = [GAP, GLOW]  # plain skull: no sockets or mouth, the helm stays
 PROFILE = dict(mc.SKELETON, skin=BONE, cloth=BRONZE, cloth2=RED, metal=hexc("4a3018"), trim=RED, animal="skull",
                eyes_glow=GLOW, build={"arm": 0.9, "shoulder": 0.92, "hunch": 0.12},
                shield={}, looks={"horde_skeleton_warrior": {"outfit": "bare"}})  # the shield comes from the game, only on the skeletons that block (#shield)

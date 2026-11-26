@@ -18,6 +18,7 @@ HAIR = hexc("2c3026")
 RAG = hexc("6a5236")        # ragged hide loincloth
 ROPE = hexc("8a7650")
 
+FACE = [EYE, INK, mc.MOUTH, TUSK]  # plain face: the long nose and ears stay
 PROFILE = dict(mc.MONSTER, skin=HIDE, hair=HAIR, cloth=RAG, cloth2=HIDE, trim=RAG, metal=STONE, animal="troll",
                large="brute_troll", large_bulk=1.3, large_head=0.95, W=1.25, D=1.25, A=1.45, L=1.15,
                build={"hunch": 0.5, "arm": 1.65, "leg": 0.8, "shoulder": 1.3, "torso": 0.95},

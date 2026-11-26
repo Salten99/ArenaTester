@@ -17,6 +17,7 @@ EYE = hexc("ffb000")        # amber, with a goat's flat bar pupil
 GOLD = hexc("d4a020")
 NAIL = hexc("1b1512")
 
+FACE = [EYE, INK]  # plain face: the goat nose, horns and beard stay
 PROFILE = dict(mc.MONSTER, skin=FUR, hair=FUR_DARK, beard_color=FUR_DARK, cloth=hexc("5a3a2a"), cloth2=hexc("3f2a20"),
             trim=GOLD, metal=GOLD, animal="goat", feet="goat", outfit_style=None, ears="none",
             tail="short", W=0.82, D=0.85, A=1.05, build={"shoulder": 1.3, "hunch": 0.35},

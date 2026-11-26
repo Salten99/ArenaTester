@@ -19,6 +19,7 @@ BONE = hexc("e8dcc0")
 EYE = hexc("ff6a20")       # one hot focal point
 
 UNIT = "barb_berserker"
+FACE = [EYE, INK, BONE, SCAR, WOAD]  # plain face: the wolf hood, hair and beard stay
 PROFILE = dict(mc.BARB, skin=SKIN, hair=HAIR, cloth=LEATHER, cloth2=hexc("7a5a3c"), trim=WRAP, shield={}, outfit_style=None, hair_style="long",
                W=1.12, D=1.05, A=1.15, build={"shoulder": 1.5, "arm": 1.08, "hunch": 0.18},
                looks={UNIT: {"outfit": "simple", "bare_chest": True, "beard": "", "necklace": "teeth", "bare_feet": True}})
