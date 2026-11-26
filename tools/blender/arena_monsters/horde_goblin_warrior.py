@@ -34,41 +34,13 @@ KINDS = [(SKIN_DARK, "skin"), (DARK, "leather"), (RAG, "cloth"), (BRONZE, "metal
 def head_goblin(self):
     b, hc, hw, hh = self.b, self.hc, self.hw, self.hh
     self.head_loft()
-    for s in (1, -1):  # cheekbones: the skull is widest low, at the cheeks
-        b.chunk(hc + Vector((hw * 0.75 * s, self.front(-0.3) * 0.6, -hh * 0.3)), (0.16, 0.16, 0.14), SKIN, bone="head",
-                sides=8)
-    # heavy brow ridge over big glowing eyes
-    yb = self.front(0.25)
-    b.chunk((0, yb - 0.02, self.hz(0.3)), (hw * 1.7, 0.09, 0.08), SKIN_DARK, bone="head", sides=8)
-    for s in (1, -1):
-        e = Vector((hw * 0.4 * s, yb + 0.01, self.hz(0.12)))
-        b.chunk(e, (0.14, 0.05, 0.12), EYE, bone="head", sides=8)
-        b.box(e + Vector((0, -0.022, 0)), (0.04, 0.01, 0.06), INK, bone="head")  # big round-ish pupil
-    # a big hooked nose projecting well forward and hanging down
-    yn, zn = self.front(-0.05), self.hz(-0.05)
-    b.tube([Vector((0, yn + 0.03, zn + 0.07)), Vector((0, yn - 0.16, zn)), Vector((0, yn - 0.26, zn - 0.08)),
-            Vector((0, yn - 0.22, zn - 0.2))], [0.07, 0.075, 0.05, 0.0], 6, SKIN, bone="head")
-    for s in (1, -1):
-        b.chunk(Vector((0.04 * s, yn - 0.07, zn - 0.07)), (0.06, 0.07, 0.06), SKIN_DARK, bone="head", sides=5)
-    # a wide grin: dark mouth, a row of small pointed teeth, underbite tusks rising from the jaw
-    ym, zm = self.front(-0.5) - 0.01, self.hz(-0.5)
-    b.box((0, ym, zm), (hw * 1.4, 0.03, 0.06), GUM, bone="head")
-    for k in range(-3, 4):
-        b.cone(Vector((0.035 * k, ym - 0.012, zm + 0.03)), Vector((0.035 * k, ym - 0.014, zm - 0.005)), 0.014, 3, TOOTH,
-               bone="head")
-    b.chunk((0, ym + 0.02, self.hz(-0.75)), (hw * 1.3, 0.12, 0.1), SKIN, bone="head", sides=6)  # jutting chin
-    for s in (1, -1):
-        p = Vector((hw * 0.55 * s, ym - 0.02, zm - 0.04))
-        b.cone(p, p + Vector((0.02 * s, -0.01, 0.12)), 0.028, 4, TOOTH, bone="head")
-    # long ears swept out and back, drooping at the tip; a notch in the right, a bronze ring in the left
+    # a plain face, no features (the style the user wants); just tall ears
     for s in (1, -1):
         root = hc + Vector((hw * 0.92 * s, 0.04, 0.05 * hh))
         mid, tip = root + Vector((0.2 * s, 0.06, 0.22)), root + Vector((0.32 * s, 0.1, 0.55))  # tall, upright
         b.tube([root, mid, tip], [0.17, 0.12, 0.0], 4, SKIN, bone="head", flat=0.55, up_hint=(0, -1, 0))
         b.tube([root + Vector((0.02 * s, -0.02, 0)), mid + Vector((0, -0.02, 0))], [0.06, 0.035], 4, SKIN_DARK,
                bone="head", flat=0.4, up_hint=(0, -1, 0))
-        if s == 1:
-            b.ring(root.lerp(mid, 0.6) + Vector((0, 0, -0.06)), 0.035, 0.011, BRONZE, bone="head", axis=(0, 1, 0), segs=8)
     if self.look.get("goblin") == "warrior":
         helmet(self)
     else:
