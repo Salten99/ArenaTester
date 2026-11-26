@@ -60,14 +60,11 @@ def head_cyclops(self):
     for x, t in ((-0.14, 0.15), (0.13, -0.2)):  # lower tusks
         b.cone((x, my - 0.02, mz - 0.05), (x + t * 0.1, my - 0.03, mz + 0.05), 0.03, 4, TEETH, bone="head")
     self.ears("pointy_small")
-    # Wild dark mane: big shaggy clumps over the crown, sides and back, visible from front and side.
+    # A trimmed dark mane: shaggy clumps at the sides and back, below the helm's rim.
     for k in range(13):
         a = -2.0 + k * (4.0 / 12)
-        q = hc + Vector((hw * math.sin(a), hd * 0.55 + hd * 0.4 * math.cos(a) ** 2, hh * (0.75 - 0.25 * abs(a))))
-        b.chunk(q, (0.2, 0.2, 0.24), shade(HAIR, 1.0 + 0.12 * (k % 2)), bone="head", sides=5)
-    for k in range(4):  # tufts sticking up
-        b.cone(hc + Vector((-0.15 + 0.1 * k, 0.05, hh * 0.95)), hc + Vector((-0.22 + 0.15 * k, 0.12, hh * 1.4)), 0.06, 4,
-               HAIR, bone="head")
+        q = hc + Vector((hw * math.sin(a), hd * 0.55 + hd * 0.4 * math.cos(a) ** 2, hh * (-0.1 - 0.1 * abs(a))))
+        b.chunk(q, (0.16, 0.16, 0.18), shade(HAIR, 1.0 + 0.12 * (k % 2)), bone="head", sides=5)
     # A big beard, one merged mass in two rows, tapering to a dark point on the chest.
     for row in range(2):
         for k in range(5):
