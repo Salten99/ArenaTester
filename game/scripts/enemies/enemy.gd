@@ -1317,6 +1317,7 @@ func _update_color() -> void:
 
 func _on_died() -> void:
 	state = State.DEAD
+	Jail.unlock(unit_id)  # defeated once: it goes in its cell in the museum
 	if _broken_tag != null:
 		_broken_tag.visible = false
 	if tactics and element_status != "":

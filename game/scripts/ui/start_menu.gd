@@ -1,6 +1,6 @@
 class_name StartMenu
 extends Control
-## The start screen (user, 2026-11-20): Tutorial, Play (the endless waves), Test (TestArena) and Museum (every enemy on display).
+## The start screen (user, 2026-11-20): Tutorial, Play (the endless waves), Test (TestArena) and Jail (the enemies you have defeated, in cells).
 
 const SCENE := "res://scenes/start_menu.tscn"
 
@@ -27,7 +27,7 @@ func _ready() -> void:
 	t.text = "Arena"
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(t)
-	for b in [["Tutorial", TutorialArena.SCENE], ["Play", TutorialArena.ENDLESS_SCENE], ["Test", TestArena.SCENE], ["Museum", MuseumArena.MUSEUM_SCENE]]:
+	for b in [["Tutorial", TutorialArena.SCENE], ["Play", TutorialArena.ENDLESS_SCENE], ["Test", TestArena.SCENE], ["Jail", MuseumArena.MUSEUM_SCENE]]:
 		var button := Button.new()
 		button.text = b[0]
 		button.custom_minimum_size = Vector2(0, 48)

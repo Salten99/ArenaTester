@@ -44,6 +44,8 @@ class ScriptedInput:
 
 func _ready() -> void:
 	Playtest.persist = false
+	Jail.path = "user://jail_test.cfg"  # kills in tests stay out of the player's jail
+	DirAccess.remove_absolute(Jail.path)
 	await get_tree().process_frame
 	var tests := [
 		"test_data_loads", "test_data_is_consistent", "test_rng_is_deterministic", "test_damage_pipeline",
@@ -3272,7 +3274,7 @@ func test_test_arena_and_start_menu() -> void:
 	# Test mode (user, 2026-11-20): no enemies, switch element at will, no cooldowns, props to smash.
 	var menu: StartMenu = load(StartMenu.SCENE).instantiate()
 	add_child(menu)
-	check(menu.find_children("*", "Button", true, false).size() == 5, "the start menu has Tutorial, Play, Test, Museum and Quit")
+	check(menu.find_children("*", "Button", true, false).size() == 5, "the start menu has Tutorial, Play, Test, Jail and Quit")
 	menu.queue_free()
 	_arena.queue_free()
 	await _frames(1)
@@ -3298,8 +3300,11 @@ func test_test_arena_and_start_menu() -> void:
 	check(a._targets.size() == TestArena.TARGETS.size() - 1, "a smashed prop is gone")
 
 
-## The museum (user, 2026-11-26): every enemy Play sends stands still on a ring, named.
+## The jail (user, 2026-11-26): a barred cell per enemy Play sends; only the ones you defeated stand inside.
 func test_museum() -> void:
+	DirAccess.remove_absolute(Jail.path)
+	Jail.unlock(EndlessArena.BASIC_ALT)
+	check(Jail.unlocked() == [EndlessArena.BASIC_ALT], "a defeated enemy is saved")
 	_arena.queue_free()
 	await _frames(1)
 	_arena = load(MuseumArena.MUSEUM_SCENE).instantiate()
@@ -3310,9 +3315,14 @@ func test_museum() -> void:
 	a.start_test()
 	await _frames(3)
 	var shown := get_tree().get_nodes_in_group("enemies")
-	check(shown.size() == EndlessArena.HITS_TO_KILL.size(), "every enemy type stands in the museum")
-	check(shown.all(func(e): return not e.is_physics_processing() and e.global_position.distance_to(a.player.global_position) > 5.0), "they stand still, away from you")
-	check(shown.all(func(e): return e.find_children("*", "Label3D", false, false).size() == 1), "each wears its name")
+	check(shown.size() == 1 and shown[0].unit_id == EndlessArena.BASIC_ALT, "only the defeated enemy stands in its cell")
+	check(not shown[0].is_physics_processing() and shown[0].global_position.distance_to(a.player.global_position) > 5.0, "it stands still, away from you")
+	var signs := a.find_children("*", "Label3D", true, false)
+	check(signs.size() == EndlessArena.HITS_TO_KILL.size() and signs.filter(func(l): return l.text == "?").size() == signs.size() - 1, "every enemy has a cell; the uncaught ones are empty")
+	var e: Enemy = shown[0]
+	DirAccess.remove_absolute(Jail.path)
+	e.health.take(99999.0)
+	check(EndlessArena.BASIC_ALT in Jail.unlocked(), "killing an enemy unlocks it")
 
 
 ## Enemy hit reactions (user, 2026-11-20): a blow rocks the body back the way it was hit, and for a
