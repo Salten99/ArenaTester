@@ -20,8 +20,8 @@ ROPE = hexc("a08a5a")
 WARRIOR, ARCHER = "horde_goblin_warrior", "horde_goblin_archer"
 
 PROFILE = dict(mc.MONSTER, skin=SKIN, hair=DARK, cloth=DARK, cloth2=DARK, trim=RAG, metal=BRONZE, animal="goblin",
-               ears="none", eyes_glow=EYE, W=0.68, D=0.66, A=1.1, hs=1.4, head=(1.35, 1.0, 0.9),
-               build={"hunch": 0.35, "arm": 1.15, "leg": 0.86, "shoulder": 0.86},
+               ears="none", eyes_glow=EYE, W=0.68, D=0.66, A=1.1, hs=1.75, head=(1.35, 1.05, 0.95),
+               build={"hunch": 0.3, "arm": 1.15, "leg": 0.78, "shoulder": 0.86},
                hats={}, held={WARRIOR: "gear_saber", ARCHER: "weapon_bow"},
                looks={WARRIOR: {"outfit": "patch", "bare_chest": True, "bare_arms": True, "bare_feet": True, "goblin": "warrior"},
                       ARCHER: {"outfit": "leather", "bare_arms": True, "bare_feet": True, "goblin": "archer"}})
@@ -41,8 +41,8 @@ def head_goblin(self):
     b.chunk((0, yb - 0.02, self.hz(0.3)), (hw * 1.7, 0.09, 0.08), SKIN_DARK, bone="head", sides=6)
     for s in (1, -1):
         e = Vector((hw * 0.4 * s, yb + 0.01, self.hz(0.12)))
-        b.chunk(e, (0.1, 0.04, 0.075), EYE, bone="head", sides=6)
-        b.box(e + Vector((0, -0.022, 0)), (0.022, 0.01, 0.05), INK, bone="head")  # slit pupil
+        b.chunk(e, (0.14, 0.05, 0.12), EYE, bone="head", sides=6)
+        b.box(e + Vector((0, -0.022, 0)), (0.04, 0.01, 0.06), INK, bone="head")  # big round-ish pupil
     # a big hooked nose projecting well forward and hanging down
     yn, zn = self.front(-0.05), self.hz(-0.05)
     b.tube([Vector((0, yn + 0.03, zn + 0.07)), Vector((0, yn - 0.16, zn)), Vector((0, yn - 0.26, zn - 0.08)),
@@ -62,8 +62,8 @@ def head_goblin(self):
     # long ears swept out and back, drooping at the tip; a notch in the right, a bronze ring in the left
     for s in (1, -1):
         root = hc + Vector((hw * 0.92 * s, 0.04, 0.05 * hh))
-        mid, tip = root + Vector((0.22 * s, 0.12, 0.06)), root + Vector((0.42 * s, 0.26, 0.02))
-        b.tube([root, mid, tip], [0.13, 0.1, 0.0], 4, SKIN, bone="head", flat=0.55, up_hint=(0, 0, 1))
+        mid, tip = root + Vector((0.28 * s, 0.12, 0.1)), root + Vector((0.55 * s, 0.24, 0.08))
+        b.tube([root, mid, tip], [0.17, 0.13, 0.0], 4, SKIN, bone="head", flat=0.55, up_hint=(0, 0, 1))
         b.tube([root + Vector((0.02 * s, -0.02, 0)), mid + Vector((0, -0.02, 0))], [0.06, 0.035], 4, SKIN_DARK,
                bone="head", flat=0.4, up_hint=(0, 0, 1))
         if s == 1:
@@ -112,7 +112,7 @@ def goblin_arms(self, c):
         b.tube([el, el.lerp(wr, 0.3), wr], [0.055 * A, 0.06 * A, 0.045 * A], 7, SKIN, bone=f"lowerarm.{side}")
         b.seg(el.lerp(wr, 0.6), el.lerp(wr, 0.75), 0.05 * A, 0.05 * A, DARK, bone=f"lowerarm.{side}")
         hc = J(f"hand.{side}").lerp(J(f"hand.{side}", 1), 0.4)
-        b.chunk(hc + Vector((0, -0.005, -0.008)), (0.11 * A, 0.1 * A, 0.12 * A), SKIN, bone=f"hand.{side}", rot=(0, 1.5708, 0))
+        b.chunk(hc + Vector((0, -0.005, -0.008)), (0.15 * A, 0.13 * A, 0.15 * A), SKIN, bone=f"hand.{side}", rot=(0, 1.5708, 0))
         b.chunk(hc + Vector((-0.03 * s, -0.055 * A, -0.015)), (0.05 * A, 0.04, 0.055), SKIN_DARK, bone=f"hand.{side}")
 
 
@@ -129,7 +129,7 @@ def goblin_legs(self, c, feet):
         b.seg(knee.lerp(ankle, 0.55), knee.lerp(ankle, 0.85), 0.07 * L, 0.065 * L, DARK, bone=f"lowerleg.{side}")  # wrap
         x = ankle.x
         heel = Vector((x, ankle.y + 0.04, 0.05))
-        b.tube([ankle + Vector((0, 0, 0.02)), heel, Vector((x, -0.14, 0.04))], [0.055, 0.06, 0.045], 6, SKIN,
+        b.tube([ankle + Vector((0, 0, 0.02)), heel, Vector((x, -0.14, 0.04))], [0.07, 0.08, 0.06], 6, SKIN,
                bone=f"foot.{side}")
         for k in (-1, 0, 1):  # three long toes, each with a dark claw
             t0, t1 = Vector((x + 0.03 * k, -0.13, 0.035)), Vector((x + 0.06 * k, -0.24, 0.025))
