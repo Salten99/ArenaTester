@@ -34,6 +34,10 @@ KINDS = [(SKIN_DARK, "skin"), (DARK, "leather"), (RAG, "cloth"), (BRONZE, "metal
 def head_goblin(self):
     b, hc, hw, hh = self.b, self.hc, self.hw, self.hh
     self.head_loft()
+    # one long pointed nose, the only feature on the face
+    yn, zn = self.front(0.0), self.hz(0.0)
+    b.tube([Vector((0, yn + 0.04, zn + 0.04)), Vector((0, yn - 0.12, zn - 0.02)), Vector((0, yn - 0.24, zn - 0.08))],
+           [0.075, 0.055, 0.0], 6, SKIN, bone="head")
     # a plain face, no features (the style the user wants); just tall ears
     for s in (1, -1):
         root = hc + Vector((hw * 0.92 * s, 0.04, 0.05 * hh))
