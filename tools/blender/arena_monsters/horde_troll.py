@@ -2,7 +2,7 @@
 drooping nose and underbite tusks. Built by make_arena_monster.py; the game draws it big and puts a club in its hand.
 Reads apart from the cyclops (tan, upright, one eye) by its stooped silhouette, knuckle-low arms and cold colors."""
 import make_characters as mc
-from horde_goblin_warrior import helmet
+from helmets import horned_iron
 from mathutils import Vector
 
 hexc, shade, INK, SIDES, J = mc.hexc, mc.shade, mc.INK, mc.SIDES, mc.J
@@ -158,7 +158,7 @@ _clothes = mc.clothes
 
 
 def install(mc, R):
-    mc.Person.head_troll = lambda self: (head_troll(self), helmet(self, RAG))  # the goblins' leather helm
+    mc.Person.head_troll = lambda self: (head_troll(self), horned_iron(self))
     mc.Person.arms = troll_arms
     mc.Person.legs = troll_legs
     mc.extras = troll_extras

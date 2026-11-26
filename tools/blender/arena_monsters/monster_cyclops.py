@@ -3,7 +3,7 @@ Upright and human-built (the troll is the hunched one); the single great eye lea
 import math
 
 import make_characters as mc
-from horde_goblin_warrior import helmet
+from helmets import spangen
 from mathutils import Vector
 
 hexc, shade, INK, SIDES, J = mc.hexc, mc.shade, mc.INK, mc.SIDES, mc.J
@@ -44,10 +44,7 @@ def head_cyclops(self):
     b.box((0.05, ey - 0.135, ez + 0.035), (0.03, 0.01, 0.03), EYE, bone="head")  # glint
     for x, z, r in ((-0.13, 0.04, 0.5), (0.13, -0.05, -0.4), (-0.1, -0.08, -0.6)):  # red veins
         b.box((x, ey - 0.1, ez + z), (0.06, 0.01, 0.012), IRIS, bone="head", rot=(0, r, 0))
-    # One heavy, curved brow arching over the eye.
-    brow = [Vector((x, ey - 0.06 - 0.05 * (1 - abs(x) / 0.3), ez + 0.2 + 0.06 * (1 - abs(x) / 0.3) ** 0.5))
-            for x in (-0.3, -0.15, 0, 0.15, 0.3)]
-    b.tube(brow, [0.05, 0.07, 0.075, 0.07, 0.05], 6, HAIR, bone="head")
+    # No brow: the war-helm's band (helmets.spangen) shades the eye instead.
     # Broad flat nose under the eye, then a wide mouth with a few crooked teeth.
     b.chunk((0, self.front(-0.1) - 0.1, self.hz(-0.1)), (0.2, 0.14, 0.14), shade(SKIN, 0.88), bone="head",
             taper=0.6)
@@ -132,5 +129,5 @@ _extras = mc.extras
 
 
 def install(mc, R):
-    mc.Person.head_cyclops = lambda self: (head_cyclops(self), helmet(self, LEATHER))  # the goblins' leather helm
+    mc.Person.head_cyclops = lambda self: (head_cyclops(self), spangen(self))  # a pointed bronze war-helm
     mc.extras = cyclops_extras

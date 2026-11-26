@@ -53,7 +53,7 @@ def head_goblin(self):
 
 def helmet(self, color=None):
     """A snug brown leather helm: rounded cap over the brow and back of the skull, a thick brow band and two cheek
-    guards framing the face; the ears poke out through it. Other monsters wear it too, in their own color."""
+    guards framing the face; the ears poke out through it."""
     b, hc, hw, hh = self.b, self.hc, self.hw, self.hh
     color = color or LEATHER
     self.head_loft(scale=1.12, z_from=0.05, shift=(0, 0.05, 0.04), color=color)
