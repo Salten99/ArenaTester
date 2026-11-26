@@ -189,6 +189,39 @@ extends Resource
 ## your god's element, with that element's burst and status (fire burns, ice chills, lightning chains,
 ## stone staggers). 0 = off.
 @export_range(0.0, 2.0, 0.05) var element_hit_share := 0.3
+
+@export_group("God moves")
+## Each god's moves built into your dodge, combo finisher, heavy and hits (GodMoves, user 2026-11-25).
+## Base damage of a dodge touching an enemy (Ember Dash, Frost Dash, Bolt Step), before your bonuses.
+@export_range(0.0, 100.0, 1.0) var god_move_dash_damage := 8.0
+## How close an enemy must be to your dodge to be touched (m).
+@export_range(0.5, 4.0, 0.1) var god_move_dash_radius := 1.6
+## Frost Dash through a chilled enemy shatters it: this many times the dash damage.
+@export_range(1.0, 10.0, 0.5) var god_move_shatter_mult := 4.0
+## Bolt Step: the Storm Caller's dodge is this many times faster (so farther).
+@export_range(1.0, 3.0, 0.05) var god_move_bolt_step_speed := 1.6
+## Rock Armor: seconds after a Lord of Beasts dodge with no knockback and staggering hits.
+@export_range(0.0, 10.0, 0.25) var god_move_armor_time := 3.0
+## Combo finishers (Flame Uppercut, Flash Freeze, Marked Strike, Fissure Stomp): base damage.
+@export_range(0.0, 200.0, 1.0) var god_move_finisher_damage := 18.0
+## How hard finishers and pillars launch (x the launch speed).
+@export_range(0.0, 3.0, 0.05) var god_move_launch := 1.2
+@export_range(0.5, 8.0, 0.1) var god_move_zone_radius := 3.5
+@export_range(0.0, 5.0, 0.1) var god_move_freeze_time := 1.5
+@export_range(1.0, 20.0, 0.5) var god_move_fissure_length := 8.0
+## Bursts (Overheat, Static Charge, Glacier Wall, Pillar Vault, Rocket Jump landing): base damage and radius.
+@export_range(0.0, 200.0, 1.0) var god_move_burst_damage := 25.0
+@export_range(0.5, 10.0, 0.1) var god_move_burst_radius := 4.0
+## Overheat: weapon hits that charge the Forge's next heavy into a blast.
+@export_range(1, 30) var god_move_overheat_hits := 6
+## Static Charge: seconds of sprinting to fill it.
+@export_range(0.2, 10.0, 0.1) var god_move_static_time := 1.5
+## Rocket Jump: launch speeds (m/s).
+@export_range(0.0, 40.0, 0.5) var god_move_rocket_up := 16.0
+@export_range(0.0, 40.0, 0.5) var god_move_rocket_forward := 9.0
+## Earth Surf: how long the ride takes (s) and how far, as a multiple of the ability's range.
+@export_range(0.1, 2.0, 0.05) var god_move_surf_time := 0.5
+@export_range(0.5, 4.0, 0.1) var god_move_surf_range_mult := 1.5
 ## Seconds after a light attack in which the next combo hit can start.
 @export_range(0.05, 1.5, 0.01) var combo_window := 0.45
 @export_range(0.0, 100.0, 0.5) var base_crit_chance := 5.0

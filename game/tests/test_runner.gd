@@ -47,9 +47,9 @@ func _ready() -> void:
 	await get_tree().process_frame
 	var tests := [
 		"test_data_loads", "test_data_is_consistent", "test_rng_is_deterministic", "test_damage_pipeline",
-		"test_fire_ticks", "test_dodge_iframes", "test_move_freely", "test_hit_harder", "test_guardian_parry", "test_charge_throws_you",
+		"test_fire_ticks", "test_dodge_iframes", "test_move_freely", "test_hit_harder", "test_god_moves", "test_guardian_parry", "test_charge_throws_you",
 		"test_attack_tokens",
-		"test_ability_cast", "test_fire_lance", "test_breakable_props", "test_ranged_shots_can_be_dodged", "test_aimed_ultimate", "test_ultimate_circles", "test_fire_ultimate", "test_stone_eruption", "test_spells", "test_ragdoll_death", "test_performance_40_enemies",
+		"test_ability_cast", "test_breakable_props", "test_ranged_shots_can_be_dodged", "test_aimed_ultimate", "test_ultimate_circles", "test_fire_ultimate", "test_stone_eruption", "test_spells", "test_ragdoll_death", "test_performance_40_enemies",
 		"test_sprint_and_jump", "test_slide_boost_and_crouch", "test_models_and_animations",
 		"test_one_god_per_race",
 		"test_void_mark", "test_all_movesets", "test_weapon_choice", "test_element_effects", "test_controls_rebind", "test_stamina", "test_checklist_viewer", "test_shelved_races", "test_weapons_and_classes", "test_wings", "test_own_effects", "test_stone_status", "test_launches_and_ragdolls", "test_top_review_fixes", "test_throw_key_and_weapon_aura", "test_myths", "test_pin_to_wall", "test_aiming", "test_fists_pickups_and_throws", "test_weapon_launch_knocks_on", "test_paired_claws", "test_practice_picks", "test_demon_and_wings", "test_art_checklist", "test_combat_feel", "test_blood_and_falls", "test_audit_fixes", "test_audit_fixes_2", "test_hit_effects", "test_rhythm_and_charge", "test_weapon_and_spell_feel", "test_grab_crush_hurl", "test_chain_grab", "test_throwable_items", "test_body_split", "test_crowd_split", "test_strike_frames", "test_anim_library", "test_endless_waves", "test_arena_menu", "test_arena_tactics", "test_grab_aim_and_slams", "test_training_ground", "test_arena_textures", "test_arena_look", "test_mythical_roster", "test_tutorial", "test_hitstop_in_slow_motion", "test_test_arena_and_start_menu", "test_element_head", "test_pixelfx_effects", "test_hit_reactions", "test_aim_every_spell", "test_lance_flight_and_shoulder_camera", "test_walls_and_ledges", "test_audit_fixes_3", "test_rework_settings_and_guns", "test_exit_gate", "test_test_layout_picker",
@@ -245,6 +245,59 @@ func test_hit_harder() -> void:
 	check(lost >= 10.0 * t.weapon_damage_mult * (1.0 + t.element_hit_share) - 0.01, "fists hit harder and burn: %.1f from a 10 hit" % lost)
 	check(e.statuses.has("fire"), "the Lord of the Forge's fists set it on fire")
 	e.queue_free()
+	await _frames(1)
+
+
+## Each god's moves built into dodge, finisher, heavy and hits (GodMoves, user 2026-11-25).
+func test_god_moves() -> void:
+	var p: Player = _arena.player
+	var gm: GodMoves = p.god_moves
+	var hurt := func(e: Enemy) -> bool: return e.health.hp < e.health.max_hp
+	# Lord of the Forge: Ember Dash burns what you dodge through.
+	p.setup(p.race_id, "forge_god", p.weapon_id)
+	await _frames(20)
+	var a: Enemy = _dummy(Vector3(0, 0, -1.2))
+	p.stamina = p.max_stamina
+	p._start_dodge(Vector3.FORWARD)
+	await _frames(4)
+	check(hurt.call(a), "Ember Dash burns what you dodge through")
+	a.queue_free()
+	await _frames(30)
+	# Warden of Winter: a Frost Dash through a chilled one shatters it, far harder than the chill.
+	p.setup(p.race_id, "snow_god", p.weapon_id)
+	var plain: Enemy = _dummy(Vector3(-0.8, 0, -1.2))
+	var chilled: Enemy = _dummy(Vector3(0.8, 0, -1.2))
+	Combat.apply_status(chilled, "ice", 1, p)
+	p._start_dodge(Vector3.FORWARD)
+	await _frames(4)
+	var lost_plain := plain.health.max_hp - plain.health.hp
+	var lost_chilled := chilled.health.max_hp - chilled.health.hp
+	check(lost_chilled > lost_plain * 2.0 and lost_plain > 0.0, "Frost Dash chills, and shatters the chilled (%.0f vs %.0f)" % [lost_chilled, lost_plain])
+	_free_all([plain, chilled])
+	await _frames(30)
+	# Storm Caller: Bolt Step dodges faster; light hits mark, the finisher strikes every mark.
+	p.setup(p.race_id, "storm_god", p.weapon_id)
+	p._start_dodge(Vector3.FORWARD)
+	check(p.dodge_speed_mult > 1.0, "Bolt Step dodges farther")
+	await _frames(30)
+	var m: Enemy = _dummy(Vector3(0, 0, -6))
+	p.hit_targets([m], 1.0, DamageInfo.Kind.LIGHT, 0.0, false, 0.0, 0.0, m.global_position)
+	check(m.has_meta(GodMoves.MARK), "a light hit marks it")
+	var before := m.health.hp
+	gm.on_finisher()
+	check(not m.has_meta(GodMoves.MARK) and m.health.hp < before, "the finisher strikes every marked one")
+	m.queue_free()
+	# Lord of Beasts: Rock Armor after a dodge; Fissure Stomp launches a line ahead.
+	p.setup(p.race_id, "animal_god", p.weapon_id)
+	p._start_dodge(Vector3.FORWARD)
+	check(gm.armored(), "Rock Armor after a dodge")
+	await _frames(30)
+	var line: Enemy = _dummy(p.facing * 5.0)
+	var side: Enemy = _dummy(p.facing.cross(Vector3.UP) * 5.0)
+	gm.on_finisher()
+	check(hurt.call(line) and not hurt.call(side), "Fissure Stomp cracks a line ahead, not beside you")
+	_free_all([line, side])
+	p.setup(p.race_id, "forge_god", p.weapon_id)
 	await _frames(1)
 
 
@@ -800,25 +853,18 @@ func test_spells() -> void:
 	await _frames(int(t.cage_time * hz) + 6)
 	await _frames(int(2.0 * hz))  # back down before the next spell
 
-	# Stone Slab: launches what's in front.
+	# Earth Surf (2026-11-25, replaced Stone Slab): a slab carries you forward, knocking aside what it meets.
 	p.abilities.load_for("animal_god")
-	var slabbed := _dummy(Vector3(0, 0, -3))
+	var surfed := _dummy(Vector3(0, 0, -3))
 	var safe := _dummy(Vector3(0, 0, 3))
+	var surf_from := p.global_position
 	p.abilities.cast("Movement", p, Vector3.FORWARD)
-	await _frames(int(t.spell_release_delay * hz) + 6)
-	check(slabbed.health.hp < slabbed.health.max_hp and safe.health.hp == safe.health.max_hp, "Stone Slab erupts in front of you")
-	for kind in p.abilities.spells.SLAB_SHAPES:
-		var shape: Node3D = p.abilities.spells._slab_shape(kind)
-		check(not shape.find_children("*", "MeshInstance3D", true, false).is_empty(), "Stone Slab can come up as a stone %s" % kind.to_lower())
-		shape.free()
-	_free_all([slabbed, safe])
-	p.abilities.remaining["Movement"] = 0.0
-	var hp_before: float = p.health.hp
-	p.abilities.cast("Movement", p, Vector3.FORWARD, p.global_position)
-	await _frames(int(t.spell_release_delay * hz) + 6)
-	check(p.velocity.y > 0.0 and p.health.hp == hp_before, "cast under you, Stone Slab throws you up unhurt (%.1f m/s)" % p.velocity.y)
-	await _frames(int(2.5 * hz))  # back down before the next spell
-	await _until_on_floor()  # lighter gravity (2026-11-20): the throw can hang longer than 2.5 s
+	await _frames(int((t.spell_release_delay + t.god_move_surf_time) * hz) + 6)
+	check(p.global_position.distance_to(surf_from) > 4.0 and surfed.health.hp < surfed.health.max_hp and safe.health.hp == safe.health.max_hp,
+		"Earth Surf rides you %.1f m and knocks aside what's in the way" % p.global_position.distance_to(surf_from))
+	_free_all([surfed, safe])
+	p.global_position = surf_from
+	await _until_on_floor()
 
 	# Crushing Pillars: two circles, then the pillars meet on the aimed spot.
 	var crushed := _dummy(Vector3(0, 0, -12))
@@ -917,69 +963,6 @@ func test_breakable_props() -> void:
 
 
 ## Fire Lance (user, 2026-11-06): lunge, stab, and a cone of fire ahead hits hard and ignites; nothing behind or beside you.
-func test_fire_lance() -> void:
-	var p: Player = _arena.player
-	check(GameData.text(p.abilities.defs.Movement, "ability_id") == "forge_fire_lance", "the forge god's Movement is Fire Lance")
-	var start := p.global_position
-	var ahead: Array = []
-	for z in [-6.0, -20.0, -45.0]:  # in a line, within the 50 m beam (user, 2026-11-19)
-		var e: Enemy = _arena.waves.spawn("barb_warlord")
-		e.global_position = start + Vector3(0, 0, z)
-		ahead.append(e)
-	var far: Enemy = _arena.waves.spawn("barb_warlord")
-	far.global_position = start + Vector3(0, 0, -60.0)
-	var behind: Enemy = _arena.waves.spawn("barb_warlord")
-	behind.global_position = start + Vector3(0, 0, 3.0)
-	var beside: Enemy = _arena.waves.spawn("barb_warlord")
-	beside.global_position = start + Vector3(6.0, 0, -3.5)
-	var s := _scripted()
-	s.press("movement")
-	await _frames(25)
-	check(p.global_position.z < start.z - 2.0, "you lunge forward (%.1f m)" % (start.z - p.global_position.z))
-	check(is_equal_approx(p._cast_slow, GameData.tuning.lance_stab_slow), "the stab plays 50% slower (user, 2026-11-08)")
-	var hurt := ahead.filter(func(e): return e.health.hp <= e.health.max_hp - 60.0).size()
-	check(hurt == 3, "the lance hits all 3 enemies ahead hard (got %d)" % hurt)
-	check(ahead.filter(func(e): return e.statuses.has("fire")).size() == 3, "and sets them on Fire")
-	check(behind.health.hp == behind.health.max_hp and beside.health.hp == beside.health.max_hp, "enemies behind and beside you are untouched")
-	check(far.health.hp == far.health.max_hp, "nor one past the beam's 50 m")
-	var chest: Vector3 = p.global_position + Vector3.UP * 1.25 + p.facing * GameData.tuning.lance_chest_ahead
-	var circles := get_tree().get_nodes_in_group("magic_circle").filter(func(c): return c.global_position.distance_to(chest) < 0.5)
-	check(circles.size() == 1 and absf(circles[0].scale.x - 0.5) < 0.05, "the beam fires from one 1 m magic circle 1 m before your chest (user, 2026-11-20)")
-	var tint: Color = GameData.tuning.lance_tint
-	var fx: Node3D = p.abilities._beam.get("fx")
-	var sprites: Array = fx.find_children("*", "SpriteBase3D", true, false) if fx != null else []
-	check(fx == null or sprites.all(func(sp): return sp.modulate.g <= tint.g + 0.01), "and the lance is darker red")
-	# The beam stays on and follows your aim (user, 2026-11-19): turn right and it sweeps onto the one beside.
-	check(p.abilities.beaming() and p.state == Player.State.CAST, "the beam stays on a moment, and you keep casting")
-	check(float(p.abilities._beam.get("spin", 0.0)) > 0.5, "the circle whirls faster while the beam fires (user, 2026-11-19)")
-	s.aim_yaw = -PI / 2.0
-	await _frames(20)
-	check(p.facing.x > 0.9, "your body turns with your aim while it's on")
-	check(beside.health.hp < beside.health.max_hp, "and the beam sweeps onto the enemy beside you")
-	await _frames(int(GameData.tuning.lance_beam_time * Engine.physics_ticks_per_second))
-	check(not p.abilities.beaming() and p.state == Player.State.FREE, "then the beam ends and you're free")
-	s.aim_yaw = 0.0
-	await _frames(20)
-	# Under a low roof (a cave): the lunge stays under it (playtest 2026-11-08: it put you on the ceiling).
-	var roof := StaticBody3D.new()
-	var box := CollisionShape3D.new()
-	box.shape = BoxShape3D.new()
-	(box.shape as BoxShape3D).size = Vector3(20, 1, 20)
-	roof.add_child(box)
-	_arena.add_child(roof)
-	roof.global_position = p.global_position + Vector3.UP * 4.0
-	await _frames(2)
-	var floor_y := p.global_position.y
-	p.stamina = p.max_stamina
-	p.abilities._lance(p.abilities.defs.Movement, p, p.facing, 8.0, 3.0)
-	var highest := floor_y
-	for f in 20:
-		await _frames(1)
-		highest = maxf(highest, p.global_position.y)
-	check(highest < floor_y + 2.0, "lunging under a low roof keeps you under it (%.1f m up)" % (highest - floor_y))
-	roof.queue_free()
-
-
 func test_performance_40_enemies() -> void:
 	var p: Player = _arena.player
 	p.god_mode = true
@@ -3390,23 +3373,25 @@ func test_aim_every_spell() -> void:
 
 ## Fired in mid-air pointing at the ground (user, 2026-11-20), the Fire Lance carries you up.
 func test_lance_flight_and_shoulder_camera() -> void:
+	# Rocket Jump (2026-11-25, replaced the Fire Lance): flame throws you up and ahead, you land in a fire blast.
 	var p: Player = _arena.player
 	var kept: Dictionary = p.abilities.defs
 	p.abilities.load_for("forge_god")
+	p.setup(p.race_id, "forge_god", p.weapon_id)
 	await _until_on_floor()
-	var s := _scripted()
-	p.global_position += Vector3.UP * 6.0  # mid-jump
-	p.velocity = Vector3.ZERO
+	var below: Enemy = _dummy(p.facing * 5.0)
+	p.abilities.remaining["Movement"] = 0.0
+	p.abilities.cast("Movement", p, p.facing)
+	await _frames(int(GameData.tuning.spell_release_delay * 60.0) + 3)
+	check(p.velocity.y > 5.0 and not p.is_on_floor(), "Rocket Jump throws you up (%.1f m/s)" % p.velocity.y)
+	var ground_y := below.global_position.y
+	while p.velocity.y > -2.0 and not p.is_on_floor():  # on the way down: stand it where you'll land
+		await _frames(1)
+	below.global_position = Vector3(p.global_position.x, ground_y, p.global_position.z) + p.facing * 1.0
+	await _until_on_floor()
 	await _frames(2)
-	check(not p.is_on_floor(), "in the air")
-	var y0 := p.global_position.y
-	s.hold({"movement": true, "aim_pitch": -1.4}, 1)
-	s.hold({"aim_pitch": -1.4}, int((AbilityRunner.LUNGE_TIME + 0.4) * 60.0))
-	await _frames(int((AbilityRunner.LUNGE_TIME + 0.4) * 60.0))
-	check(p.abilities.beaming() and p.abilities.lance_push().y > 5.0, "the lance points at the ground and pushes you up")
-	check(p.global_position.y > y0 + 1.0, "you fly up on it (%.1f m)" % (p.global_position.y - y0))
-	await _frames(int(GameData.tuning.lance_beam_time * 60.0) + 10)
-	check(p.abilities.lance_push() == Vector3.ZERO, "then it ends and you fall")
+	check(below.health.hp < below.health.max_hp, "and you land in a fire blast")
+	below.queue_free()
 	p.abilities.defs = kept
 	p.input_source = null
 	await _until_on_floor()

@@ -23,6 +23,9 @@ var stats := PlayerStats.new()
 var health := HealthComponent.new()
 var statuses := StatusEffects.new()
 var abilities := AbilityRunner.new()
+var god_moves := GodMoves.new()  ## your god's moves built into dodge, finisher, heavy and hits
+var dodge_speed_mult := 1.0  ## Storm Caller's Bolt Step dodges farther (GodMoves)
+var _sprinting := false
 var _crosshair := Vector3.INF  ## what you're aiming at (PlayerIntent.crosshair)
 ## How far a throw is wound up (0..1) while you hold the throw key; -1 = not throwing.
 var throw_charge := -1.0
@@ -98,7 +101,8 @@ func _ready() -> void:
 	shape.position.y = 0.9
 	add_child(shape)
 	_build_visuals()
-	for c in [health, statuses, abilities]:
+	god_moves.player = self
+	for c in [health, statuses, abilities, god_moves]:
 		add_child(c)
 	if input_source == null:
 		input_source = PlayerInput.new()
@@ -397,8 +401,8 @@ func _move(delta: float, intent: PlayerIntent, move_dir: Vector3) -> void:
 		_finish_move(delta)
 		return
 	if state == State.DODGE:
-		velocity.x = _dodge_dir.x * t.dodge_speed
-		velocity.z = _dodge_dir.z * t.dodge_speed
+		velocity.x = _dodge_dir.x * t.dodge_speed * dodge_speed_mult
+		velocity.z = _dodge_dir.z * t.dodge_speed * dodge_speed_mult
 		_finish_move(delta)
 		return
 
@@ -407,6 +411,7 @@ func _move(delta: float, intent: PlayerIntent, move_dir: Vector3) -> void:
 	var chained := state == State.CHAIN  # the chain never slows you (user, 2026-11-19)
 	var factor := 1.0 if free or chained else (t.attack_move_factor if state in [State.LIGHT, State.CAST] else (t.heavy_move_factor if state == State.HEAVY else (t.grab_move_factor if state == State.GRAB else 0.0)))
 	var sprinting := intent.sprint and (free or chained) and _can_sprint()
+	_sprinting = sprinting and move_dir.length() > 0.1
 	if sprinting and move_dir.length() > 0.1:
 		spend_stamina(t.sprint_stamina * delta)
 	var skip_update := false
@@ -869,13 +874,22 @@ func _start_heavy(aim_yaw: float) -> void:
 
 
 func _do_light_hit() -> void:
-	moveset.light_hit(self, _combo_index >= _combo_hits() - 1)
+	var finisher := _combo_index >= _combo_hits() - 1
+	moveset.light_hit(self, finisher)
+	if finisher:
+		god_moves.on_finisher()
 
 
 func _do_heavy_hit() -> void:
 	if visual != null:
 		visual.release_strike()
 	moveset.heavy_hit(self)
+	god_moves.on_heavy(global_position + facing * 2.0)
+
+
+## Whether you're sprinting and moving this frame (Storm Caller's Static Charge builds on it).
+func is_sprinting() -> bool:
+	return _sprinting
 
 
 ## Heavy damage multiplier, with the charge.
@@ -924,6 +938,7 @@ func hit_targets(targets: Array, base: float, kind: DamageInfo.Kind, knockback: 
 		_after_weapon_hit(e, info, Combat.deal(e, info))
 		if weapon_hit:
 			_element_hit(e, info)
+			god_moves.on_weapon_hit(e, info)
 		landed.append(e)
 
 
@@ -1101,6 +1116,7 @@ func _start_dodge(dir: Vector3) -> void:
 	_reset_visual()
 	statuses.consume("void")  # dodging shakes off one Void stack
 	_slow_near()
+	god_moves.on_dodge(_dodge_dir)
 
 
 ## Your dash slows the enemies and enemy shots within dash_slow_radius for dash_enemy_slow_time (user, 2026-11-20).
@@ -1304,8 +1320,8 @@ func take_hit(info: DamageInfo) -> float:
 	var dealt := health.take(amount)
 	if dealt > 0.0:
 		_last_hurt_msec = Combat.now_msec()
-		_knock = info.knockback_dir * info.knockback * 0.5
-		if info.knockdown:  # only a charge knocks you down: it throws you the way it ran
+		_knock = info.knockback_dir * info.knockback * (0.0 if god_moves.armored() else 0.5)  # Rock Armor stands firm
+		if info.knockdown and not god_moves.armored():  # only a charge knocks you down: it throws you the way it ran
 			var away := Vector3(info.knockback_dir.x, 0.0, info.knockback_dir.z).normalized()
 			_knock = away * GameData.tuning.charge_throw_speed
 			facing = -away  # facing the charger, so the fall goes backward along the throw

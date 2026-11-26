@@ -43,3 +43,25 @@ References: the Hades boons (an elemental dash, Tidal Dash, Mistral Dash), Spell
 - Fissure Stomp: a crack races forward and launches everything in its path.
 - Rock Armor: you resist knockback and your hits stagger more.
 - Pillar Vault: launches you, or launches enemies.
+
+## Built (2026-11-25/26, the user's rules)
+
+The rules: **ultimates unchanged**; signatures kept but made better; everything else built into your existing actions, with no new keys. The code is `scripts/player/god_moves.gd`, and its values are under "God moves" in the tuning.
+
+| God | Dodge | Combo finisher | Heavy / passive | E |
+|---|---|---|---|---|
+| Forge | Ember Dash | Flame Uppercut | Overheat (6 hits charge a heavy blast) | **Rocket Jump** (replaced Fire Lance) |
+| Winter | Frost Dash (shatters the chilled) | Flash Freeze | Glacier Wall | Ice Slide (kept) |
+| Storm | Bolt Step (1.6x dodge) | Marked Strike (light hits mark) | Static Charge (sprint 1.5 s); electrified chain | Lightning Beam (kept) |
+| Beasts | Rock Armor (3 s) | Fissure Stomp | Pillar Vault | **Earth Surf** (replaced Stone Slab) |
+
+**Signatures:**
+- Cooldowns: Magma Ball 8→5.5 s, Thunder Crash 7→5 s, Ring of Ice 7→5 s, Stone Special 8→5.5 s.
+- Damage: Ring of Ice 40→50, Stone Special 35→44.
+
+**Not built:**
+- The Ice Rail (Ice Slide already covers it).
+- The charge meter (it would change the ultimates).
+- New cast animations (they wait for the animation pack).
+
+**Leftover:** the Fire Lance (Cone) code and the Stone Slab code no longer run. They could be deleted, or reused.

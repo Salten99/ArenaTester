@@ -1,0 +1,234 @@
+class_name GodMoves
+extends Node
+## Each god's elemental moves built into the actions you already use (user, 2026-11-25: magic in every
+## second of a fight, no new keys; the ultimates stay as they are). A child of the Player.
+##   Lord of the Forge  dodge: Ember Dash (a burning trail)    finisher: Flame Uppercut (a fire pillar launches them)
+##                      heavy: Overheat (hits charge a blast) E: Rocket Jump (flame launches you; land in a shockwave)
+##   Warden of Winter   dodge: Frost Dash (chills; a chilled one shatters)  finisher: Flash Freeze (a zone that freezes)
+##                      heavy: Glacier Wall (an ice wall bursts up ahead and throws them back)
+##   Storm Caller       dodge: Bolt Step (farther, faster, shocks what you pass)  light hits mark; finisher: Marked
+##                      Strike (lightning on every marked one)  sprinting builds Static Charge; a hooked enemy shocks those near it
+##   Lord of Beasts     dodge: Rock Armor (no knockback, hits stagger)  finisher: Fissure Stomp (a crack launches a line)
+##                      heavy: Pillar Vault (a pillar launches them)  E: Earth Surf (ride a slab, knocking them aside)
+## Every number is in the tuning (god_move_*).
+
+var player: Player
+var _dash_hit: Array = []  ## enemies this dodge already touched
+var _overheat := 0  ## Forge: weapon hits since the last Overheat blast
+var _static := 0.0  ## Storm: 0..1, built by sprinting, spent by the next hit
+var _armor_left := 0.0  ## Beasts: seconds of Rock Armor left
+var _rocket := false  ## Forge: in the air from a Rocket Jump
+var _rocket_time := 0.0
+var _shock_tick := 0.0
+const MARK := "storm_mark"  ## meta on an enemy your light hits marked
+
+
+func element() -> String:
+	return player.element() if player != null else ""
+
+
+func _t() -> CombatTuning:
+	return GameData.tuning
+
+
+## Your blow of `base` in `el` on `e`: your bonuses apply, it can launch (lift) and leaves the element's status.
+func _hit(e: Node, base: float, el: String, lift := 0.0, status := true) -> void:
+	if not is_instance_valid(e) or e.is_dead():
+		return
+	var info := DamageInfo.make(player._boosted(base, el, "Magic", e), el, DamageInfo.Kind.ABILITY, player)
+	info.category = "Magic"
+	info.no_launch = lift <= 0.0
+	info.launch_scale = maxf(lift, 0.01)
+	var away: Vector3 = (e.global_position - player.global_position) * Vector3(1, 0, 1)
+	info.knockback_dir = away.normalized() if away.length() > 0.05 else player.facing
+	info.knockback = 4.0 if lift > 0.0 else 0.0
+	if status and not GameData.status(el.to_lower()).is_empty():
+		info.with_status(el.to_lower())
+	Combat.deal(e, info)
+
+
+func _near(at: Vector3, radius: float) -> Array:
+	return Combat.enemies_in_radius(at, radius)
+
+
+# ---------------------------------------------------------------- the dodge
+
+func on_dodge(_dir: Vector3) -> void:
+	_dash_hit = []
+	player.dodge_speed_mult = _t().god_move_bolt_step_speed if element() == "Lightning" else 1.0
+	if element() == "Stone":  # Rock Armor
+		_armor_left = _t().god_move_armor_time
+		Vfx.burst(player.global_position + Vector3.UP, 1.2, Color(ElementFx.color("Stone"), 0.6), 0.3)
+
+
+## Rock Armor: no knockback, and your hits stagger harder.
+func armored() -> bool:
+	return _armor_left > 0.0
+
+
+func _update_dash() -> void:
+	var el := element()
+	if el == "Stone":
+		return
+	for e in _near(player.global_position, _t().god_move_dash_radius):
+		if e in _dash_hit:
+			continue
+		_dash_hit.append(e)
+		match el:
+			"Fire":  # Ember Dash
+				_hit(e, _t().god_move_dash_damage, "Fire")
+			"Ice":  # Frost Dash: a chilled one shatters
+				if e.statuses.has("ice"):
+					_hit(e, _t().god_move_dash_damage * _t().god_move_shatter_mult, "Ice", 0.6)
+					ElementFx.kill("Ice", e.global_position + Vector3.UP)
+				else:
+					_hit(e, _t().god_move_dash_damage, "Ice")
+			"Lightning":  # Bolt Step
+				_hit(e, _t().god_move_dash_damage, "Lightning")
+	if el == "Fire" and Engine.get_physics_frames() % 3 == 0:  # the burning trail
+		ElementFx.area("Fire", player.global_position, 0.8)
+
+
+# ---------------------------------------------------------------- weapon hits, finishers, heavies
+
+## Every weapon hit: Storm marks it and spends Static Charge; Forge counts toward Overheat.
+func on_weapon_hit(e: Node, hit: DamageInfo) -> void:
+	match element():
+		"Lightning":
+			if hit.kind == DamageInfo.Kind.LIGHT and is_instance_valid(e):
+				e.set_meta(MARK, true)
+			if _static >= 1.0:  # Static Charge lets go
+				_static = 0.0
+				ElementFx.area("Lightning", e.global_position, _t().god_move_burst_radius)
+				for n in _near(e.global_position, _t().god_move_burst_radius):
+					_hit(n, _t().god_move_burst_damage, "Lightning")
+		"Fire":
+			_overheat += 1
+		"Stone":
+			if armored() and is_instance_valid(e) and e is Enemy and not e.is_dead():
+				e.knock_down()  # Rock Armor: your blows stagger
+
+
+## The last hit of a light combo.
+func on_finisher() -> void:
+	var t := _t()
+	var front := player.global_position + player.facing * 2.0
+	match element():
+		"Fire":  # Flame Uppercut: a pillar of fire launches what's in front of you
+			ElementFx.area("Fire", front, 1.8)
+			for e in _near(front, 2.2):
+				_hit(e, t.god_move_finisher_damage, "Fire", t.god_move_launch)
+		"Ice":  # Flash Freeze: a zone that freezes what it chills
+			ElementFx.area("Ice", front, t.god_move_zone_radius)
+			for e in _near(front, t.god_move_zone_radius):
+				var chilled: bool = e.statuses.has("ice")
+				_hit(e, t.god_move_finisher_damage, "Ice")
+				if chilled and is_instance_valid(e) and not e.is_dead():
+					e.freeze(t.god_move_freeze_time)
+		"Lightning":  # Marked Strike: lightning on every marked enemy
+			for e in _near(player.global_position, 18.0):
+				if e.has_meta(MARK):
+					e.remove_meta(MARK)
+					ElementFx.beam("Lightning", e.global_position + Vector3.UP * 12.0, e.global_position)
+					_hit(e, t.god_move_finisher_damage, "Lightning")
+		"Stone":  # Fissure Stomp: a crack runs forward and launches a line of them
+			var steps := 6
+			for k in steps:
+				var at := player.global_position + player.facing * (1.5 + k * t.god_move_fissure_length / steps)
+				Vfx.chunk(at, Vector3.UP * 4.0 + player.facing, ElementFx.color("Stone"), 0.3)
+			for e in _near(player.global_position, t.god_move_fissure_length + 1.0):
+				var to: Vector3 = (e.global_position - player.global_position) * Vector3(1, 0, 1)
+				var along := to.dot(player.facing)
+				if along > 0.0 and (to - player.facing * along).length() < 1.5:
+					_hit(e, t.god_move_finisher_damage, "Stone", t.god_move_launch)
+
+
+## A heavy blow landing at `impact`.
+func on_heavy(impact: Vector3) -> void:
+	var t := _t()
+	match element():
+		"Fire":  # Overheat: enough hits since the last one and the heavy blows up
+			if _overheat >= t.god_move_overheat_hits:
+				_overheat = 0
+				ElementFx.area("Fire", impact, t.god_move_burst_radius)
+				for e in _near(impact, t.god_move_burst_radius):
+					_hit(e, t.god_move_burst_damage, "Fire", 0.8)
+		"Ice":  # Glacier Wall: ice bursts up ahead and throws them back
+			var wall := player.global_position + player.facing * 2.5
+			player.abilities.spells._icicles(wall, 2.0, 8)
+			for e in _near(wall, 2.5):
+				_hit(e, t.god_move_burst_damage, "Ice", 1.0)
+		"Stone":  # Pillar Vault: a pillar launches them
+			Vfx.chunk(impact, Vector3.UP * 6.0, ElementFx.color("Stone"), 0.5)
+			for e in _near(impact, 2.5):
+				_hit(e, t.god_move_burst_damage, "Stone", t.god_move_launch * 1.3)
+
+
+# ---------------------------------------------------------------- E moves that replace the old ones
+
+## Forge's E: Rocket Jump. Flame launches you up and ahead; you land in a fire shockwave.
+func rocket_jump(dir: Vector3) -> void:
+	var t := _t()
+	player.velocity = Vector3(dir.x, 0.0, dir.z).normalized() * t.god_move_rocket_forward + Vector3.UP * t.god_move_rocket_up
+	_rocket = true
+	_rocket_time = 0.0
+	ElementFx.area("Fire", player.global_position, 1.5)
+
+
+## Beasts' E: Earth Surf. A slab carries you `range` m, knocking aside whatever it meets.
+func earth_surf(a: Dictionary, dir: Vector3) -> void:
+	var t := _t()
+	var flat := Vector3(dir.x, 0.0, dir.z).normalized()
+	var length := GameData.num(a, "range_m", 6.0) * t.god_move_surf_range_mult
+	_dash_hit = []
+	var tw := player.create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	var last := [0.0]
+	tw.tween_method(func(f: float) -> void:
+		var mask := player.collision_mask
+		player.collision_mask = 0b001  # over the enemies, not into them
+		player.move_and_collide(flat * length * (f - last[0]))
+		player.collision_mask = mask
+		last[0] = f
+		Vfx.chunk(player.global_position, Vector3.UP * 2.0 - flat, ElementFx.color("Stone"), 0.2)
+		for e in _near(player.global_position, 1.8):
+			if not e in _dash_hit:
+				_dash_hit.append(e)
+				_hit(e, GameData.num(a, "base_damage", 30.0), "Stone", 0.7, false)
+	, 0.0, 1.0, t.god_move_surf_time)
+
+
+# ---------------------------------------------------------------- every frame
+
+func _physics_process(delta: float) -> void:
+	if player == null:
+		return
+	var t := _t()
+	_armor_left = maxf(0.0, _armor_left - delta)
+	if player.state == Player.State.DODGE:
+		_update_dash()
+	if element() == "Lightning":
+		if player.is_sprinting() and _static < 1.0:  # Static Charge
+			_static = minf(1.0, _static + delta / t.god_move_static_time)
+			if _static >= 1.0:
+				Vfx.burst(player.global_position + Vector3.UP, 0.8, Color(ElementFx.color("Lightning"), 0.7), 0.2)
+		_shock_tick -= delta
+		var hooked: Node3D = player.chain.target if player.chain.active() else null
+		if hooked is Enemy and _shock_tick <= 0.0:  # an electrified chain
+			_shock_tick = 0.5
+			for e in _near(hooked.global_position, 3.0):
+				if e != hooked:
+					ElementFx.beam("Lightning", hooked.global_position + Vector3.UP, e.global_position + Vector3.UP)
+					_hit(e, t.god_move_dash_damage, "Lightning")
+	if _rocket:
+		_rocket_time += delta
+		if _rocket_time > 0.25 and player.is_on_floor():  # landed: the shockwave
+			_rocket = false
+			ElementFx.area("Fire", player.global_position, t.god_move_burst_radius)
+			Combat.shake(0.3)
+			for e in _near(player.global_position, t.god_move_burst_radius):
+				_hit(e, t.god_move_burst_damage, "Fire", 0.8)
+
+
+## Storm: 0..1 Static Charge (the HUD or tests can read it).
+func static_charge() -> float:
+	return _static
