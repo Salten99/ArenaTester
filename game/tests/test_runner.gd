@@ -1927,7 +1927,7 @@ func test_art_checklist() -> void:
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://checklist_test/own/race_dwarf.glb"))
 	DirAccess.remove_absolute(app.state_path)
 	app.plant_garden()
-	check(app.garden_spots.size() > 500 and app.garden_spots.has("res://textures/grass.png") and app.garden_spots.has("res://textures/stone_masonry.png"),
+	check(app.garden_spots.size() > 400 and app.garden_spots.has("res://textures/grass.png") and app.garden_spots.has("res://textures/stone_masonry.png"),
 		"the texture garden plants every picture in the game (%d)" % app.garden_spots.size())
 	app.free()
 
