@@ -85,7 +85,7 @@ var _wall_climbable := false
 var _wall_grace := 0.0  ## s since touching it still counts: a jump just after leaving a wall still works
 const WALL_GRACE := 0.15
 
-## The Guardian's shield (tools/blender/make_shield.py; your own models/own/gear_shield.glb wins).
+## The Guardian's shield (generated in Pantheon Valley; your own models/own/gear_shield.glb wins).
 const SHIELD := "gear_shield.glb"
 
 

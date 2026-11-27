@@ -2,12 +2,12 @@ class_name ModelRegistry
 extends RefCounted
 ## Which model, weapon and scale each race, weapon, unit and beast uses.
 ##
-## Every model is named in the spreadsheet (Races player_model_file, Weapons
+## Every model is named in data/*.json (Races player_model_file, Weapons
 ## weapon_model_file, Army Units / Tribe Members / Champions / Mounts /
 ## Barbarians & Beasts model_file). The game looks for that file in:
-##   1. game/models/own/  YOUR models: they always win (docs/ART_SWAP.md).
-##   2. game/models/gen/  the generated low-poly set (tools/blender/make_*.py).
-##   3. game/models/free/ free animated animals (Quaternius, CC0; tools/blender/make_free_animals.py).
+##   1. game/models/own/  YOUR models: they always win (Pantheon Valley's docs/ART_SWAP.md).
+##   2. game/models/gen/  the generated low-poly set (Pantheon Valley's tools/blender/make_*.py).
+##   3. game/models/free/ free animated animals (Quaternius, CC0; Pantheon Valley's tools/blender/make_free_animals.py).
 ## Generated people hold the weapon listed for them in models/gen/held.json.
 
 const OWN := "res://models/own/"
@@ -147,7 +147,7 @@ static func own_unit(unit_id: String) -> Dictionary:
 static var _barb_races: Dictionary = {}  ## barbarian model file -> its race versions that exist
 
 
-## `file`, or for a barbarian one of the race versions made of it (make_characters.py BARB_UNITS).
+## `file`, or for a barbarian one of the race versions made of it (Pantheon Valley's make_characters.py BARB_UNITS).
 static func barbarian_of_any_race(file: String) -> String:
 	if not file.begins_with("barb_") or ResourceLoader.exists(OWN + file):
 		return file  # a barbarian model of your own wins over the race versions (the arena's berserker)

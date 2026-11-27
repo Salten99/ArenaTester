@@ -1049,7 +1049,7 @@ func scale_of_rig() -> float:
 # ---------------------------------------------------------------- wings
 
 ## Winged people (angels, bird and owl people, the harpy, the gargoyle; user, 2026-11-05) have
-## two bones per wing (wing1/wing2 .l/.r, made by make_characters.py). While `flapping` (in the
+## two bones per wing (wing1/wing2 .l/.r, made by Pantheon Valley's make_characters.py). While `flapping` (in the
 ## air) they beat them with the little demon's own wing beat: how far its wing bones turn over
 ## its "movement" clip, read once from its model (beast_little_demon.glb).
 const FLAP_MODEL := "beast_little_demon.glb"

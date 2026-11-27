@@ -501,7 +501,7 @@ func bleeds() -> bool:
 
 
 ## Whether this unit's model shows metal (user, 2026-11-18: every armoured model sparks and loses
-## pieces). The generated people wear plate or mail by role (make_characters.py: Melee "heavy",
+## pieces). The generated people wear plate or mail by role (Pantheon Valley's make_characters.py: Melee "heavy",
 ## Cavalry "medium", Champion "champion" outfits); barbarians wear patches, the dead and beasts none.
 ## shortcut: role-based, not read from the model; upgrade to a per-model flag when the user's own art lands.
 func wears_metal() -> bool:

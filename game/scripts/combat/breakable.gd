@@ -2,7 +2,7 @@ class_name Breakable
 extends Node3D
 ## A wooden prop (barrel, crate, hay, cart, market stand) that breaks when hit (user,
 ## 2026-11-08): it's swapped for its chunks (models/gen/world/<name>_broken.glb, made by
-## tools/blender/make_props.py), which fly off from the hit, lie a while, then shrink away.
+## Pantheon Valley's tools/blender/make_props.py), which fly off from the hit, lie a while, then shrink away.
 ## Hits come from your swings, abilities and blasts (smash_near).
 
 const KINDS := ["barrel", "crate", "hay", "cart", "market_stand"]

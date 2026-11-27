@@ -7,7 +7,7 @@ extends Node3D
 ## breaks when it lands. Large enemies pick them up and throw them at you too (Enemy._try_item).
 
 const KINDS := ["barrel", "crate", "boulder", "branch"]
-## Your own models win (docs/ART_SWAP.md): models/own/world/<kind>.glb.
+## Your own models win (Pantheon Valley's docs/ART_SWAP.md): models/own/world/<kind>.glb.
 const OWN := "res://models/own/world/"
 
 var kind := ""
@@ -202,7 +202,7 @@ func _build_model() -> Node3D:
 		if biggest > 0.01 and path != own:
 			model.scale = Vector3.ONE * want / biggest
 		return model
-	# shortcut: a branch built in code (a bough and a twig); upgrade to a generated model in make_props.py.
+	# shortcut: a branch built in code (a bough and a twig); upgrade to a generated model in Pantheon Valley's make_props.py.
 	model = Node3D.new()
 	add_child(model)
 	for part in [[Vector3(0.08, 2.2, 0.08), Vector3(0, 0.1, 0), Vector3(0, 0, PI * 0.5)], [Vector3(0.05, 0.8, 0.05), Vector3(0.3, 0.3, 0), Vector3(0, 0, 0.8)]]:

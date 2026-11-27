@@ -5,7 +5,7 @@ extends RefCounted
 ## Both skeletons are posed in a reference T-pose; for every frame, each bone's world
 ## rotation change from that pose is copied onto its partner bone, and the hips' movement
 ## is scaled by the two hip heights. Bones without a partner keep their T-pose angle.
-## Used by tools/retarget_ual.bat (Quaternius Universal Animation Library 1 and 2).
+## Used by Pantheon Valley's tools/retarget_ual.bat (Quaternius Universal Animation Library 1 and 2).
 
 ## Rig_Medium bone -> source bone. Missing ones (clavicles, neck, spine_02, fingers) are
 ## folded in: the child's world rotation already includes them.

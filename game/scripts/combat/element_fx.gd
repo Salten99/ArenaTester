@@ -32,7 +32,7 @@ const STYLES := {
 	"Stone": [Color(0.62, 0.57, 0.5), Color(0.36, 0.31, 0.27), "cube", "splash"],  # rock chunks thrown up, falling back (was Radiate)
 	"Void": [Color(0.5, 0.2, 0.8), Color(0.04, 0.0, 0.1), "orb", "implode"],
 }
-## Your own effects win (user, 2026-11-06; docs/MAGIC_EFFECTS.md), like your models in models/own:
+## Your own effects win (user, 2026-11-06; Pantheon Valley's docs/MAGIC_EFFECTS.md), like your models in models/own:
 ##   models/own/fx/<element>_<moment>.tscn   a whole effect: hit, heavy (a heavy attack landing), kill, blast, burst, beam, aura, bolt
 ##   models/own/fx/<ability_id>.tscn          a god ability's effect (God Abilities sheet ids)
 ##   models/own/fx/fx_<element>.glb           one particle piece used in place of the code's shape
