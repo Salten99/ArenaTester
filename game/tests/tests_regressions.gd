@@ -1,0 +1,117 @@
+extends "res://tests/test_base.gd"
+## Regressions tests (run by test_runner.gd).
+
+
+## The six worst bugs of the 2026-11-03 code review stay fixed.
+func test_top_review_fixes() -> void:
+	var p: Player = _arena.player
+	p.god_mode = true
+	await _until_on_floor()
+	var foe: Enemy = _cluster(1, 4.0)[0]
+	foe.health.setup(9999.0)
+	# A full Void mark leaves no aura behind.
+	var marks := int(GameData.num(GameData.status("void"), "max_stacks", 5))
+	p.statuses.clear()
+	p.statuses.apply("void", marks, foe)
+	check(not p.statuses.has("void") and not p.statuses.auras.has("void"), "a full Void mark ends with no aura left on you")
+	# Limp bodies are hit where they are.
+	foe.global_position = p.global_position + Vector3(0, 0.2, -6)
+	await _frames(1)
+	foe.throw(Vector3(0, 6, -14), p)
+	check(foe.thrown and foe._throw_ragdoll, "a thrown person goes limp")
+	check(foe.collision_layer == 0, "its capsule isn't in your way while it flies")
+	for i in 25:
+		get_tree().paused = false
+		await _frames(1)
+	var body: Vector3 = foe.model.ragdoll_hips().global_position
+	var gap := foe.global_position.distance_to(body)
+	check(gap < 2.0 and foe.global_position.distance_to(p.global_position) > 8.0, "the unit stays with its flying body (%.1f m)" % gap)
+	check(foe in Combat.enemies_in_radius(body, 2.0), "and a blast at the body hits it")
+	for i in 240:
+		get_tree().paused = false
+		await _frames(1)
+		if not foe.thrown:
+			break
+	check(not foe.thrown and foe.collision_layer != 0, "getting up makes it solid again")
+	# A pinned animal gets up where it was pinned, not where it was launched.
+	var wolf: Enemy = _arena.waves.spawn("beast_dire_wolf", p.global_position + Vector3(6, 0, 0))
+	await _frames(2)
+	wolf.health.setup(9999.0)
+	var launched_at := wolf.global_position
+	wolf.throw(Vector3(0, 3, -14), p)
+	check(wolf.model is BeastModel and wolf._throw_ragdoll, "an animal goes limp too")
+	for i in 25:
+		get_tree().paused = false
+		await _frames(1)
+	var pinned_at: Vector3 = wolf.model.ragdoll_hips().global_position
+	wolf._pin_to(pinned_at, Vector3(0, 0, 1))
+	wolf._pinned_left = 0.05
+	for i in 60:
+		get_tree().paused = false
+		await _frames(1)
+		if not wolf.thrown:
+			break
+	var flat := Vector2(wolf.global_position.x - pinned_at.x, wolf.global_position.z - pinned_at.z).length()
+	check(not wolf.thrown and flat < 2.0 and pinned_at.distance_to(launched_at) > 3.0, "a pinned animal gets up at the wall (%.1f m off)" % flat)
+
+## The code audit of 2026-11-16: each check fails if its fix is undone.
+func test_audit_fixes() -> void:
+	var p: Player = _arena.player
+	var d: CrowdDirector = _arena.director
+	# Units freed alive (debug next-wave) leave the crowd, or the stride counts them forever.
+	var gone: Array = []
+	for i in 150:
+		var e := Enemy.new()
+		e.setup("barb_raider", p, d)
+		_arena.add_child(e)
+		gone.append(e)
+	await _frames(1)
+	for e in gone:
+		e.queue_free()
+	await _frames(2)
+	d.separation(p)
+	check(d.enemies.size() < 100 and Enemy.crowd_stride == 1, "freed warriors leave the crowd (%d left, stride %d)" % [d.enemies.size(), Enemy.crowd_stride])
+	# Hit searches use the crowd grid: they find a unit spawned and moved this very frame.
+	var fresh: Enemy = _arena.waves.spawn("barb_raider")
+	fresh.global_position = p.global_position + Vector3(30, 0, 30)
+	check(fresh in Combat.enemies_in_radius(fresh.global_position, 1.0) and not fresh in Combat.enemies_in_radius(p.global_position, 3.0),
+		"hit searches find who is near, through the crowd grid")
+
+## The second audit (2026-11-17).
+func test_audit_fixes_2() -> void:
+	var p: Player = _arena.player
+	# A dodge during a sword lunge keeps passing through enemies.
+	p.collision_mask = 0b001
+	p._lunge_step(0.5, Vector3.ZERO)
+	check(p.collision_mask == 0b001, "a lunge step keeps the dodge's collision mask")
+	p.collision_mask = 0b101
+	# An enemy's arrow hits you.
+	var godly: bool = p.god_mode
+	p.god_mode = false
+	var hp := p.health.hp
+	var shot := Projectile.fire(p.global_position + Vector3(0, 1, -3), Vector3(0, 0, 1), 30.0, DamageInfo.make(5.0, "Physical", DamageInfo.Kind.ENEMY, null), Color.WHITE)
+	shot.hostile = true
+	shot.player = p
+	await _frames(30)
+	check(p.health.hp < hp, "an enemy arrow hits you (%.0f -> %.0f)" % [hp, p.health.hp])
+	p.god_mode = godly
+	# Rigs that rest their shoulders differently get their own animation library (the cat's and the minotaur's).
+	var rigs: Array = []
+	for race in ["cat", "minotaur"]:
+		var n: Node = (load(ModelRegistry.own(GameData.race(race).get("player_model_file"))) as PackedScene).instantiate()
+		rigs.append(CharacterModel._shape_key(n.find_children("*", "Skeleton3D", true, false)[0]))
+		n.free()
+	check(rigs[0] != rigs[1], "the cat's and the minotaur's rigs don't share animations")
+
+## The repo audit of 2026-11-20: each check fails if its fix is undone.
+func test_audit_fixes_3() -> void:
+	# A minotaur that dies crashing its charge into a wall is a kill like any other (score, playtest).
+	var e: Enemy = _arena.waves.spawn(WaveDirector.TOUGH_UNIT)
+	await _frames(2)
+	e.health.hp = 1.0
+	var count := [0]
+	var on_kill := func(t, _i): if t == e: count[0] += 1
+	Combat.killed.connect(on_kill)
+	e._crash()
+	Combat.killed.disconnect(on_kill)
+	check(e.is_dead() and count[0] == 1, "a wall crash that kills is reported as a kill (dead %s, reported %d)" % [e.is_dead(), count[0]])

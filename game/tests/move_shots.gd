@@ -1,4 +1,4 @@
-extends "res://tests/test_runner.gd"
+extends "res://tests/test_base.gd"
 ## Pictures of your moves in the practice arena, run by hand in a window (not part of the tests):
 ##   <godot_console.exe> --path game res://tests/move_shots.tscn -- --out=<folder>
 ## A sheet per move (a light swing, a charged heavy, grab and crush, grab and throw), one picture

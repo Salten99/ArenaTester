@@ -39,7 +39,7 @@ game/
   shaders/       small GPU programs: the arena floor, blood overlay, magma skin, ice snake
   models/        own/ (your models: they win), gen/ (generated stand-ins), free/ (free packs),
                  kaykit/ (the shared animations)
-  tests/         test_runner.gd (the automated tests) and hand-run picture tools (*_shots)
+  tests/         test_runner.gd runs the suites tests_*.gd (arena, player, combat, spells, regressions; helpers in test_base.gd) and hand-run picture tools (*_shots)
 tools/           run_tests.bat, Blender scripts that build stand-in models
 docs/            this map, the Wayfinder plan
 ```
@@ -173,7 +173,7 @@ Follow one light attack on a skeleton:
 
 ## 11. The tests
 
-- `tools\run_tests.bat` opens the game **headless** (no window) at a fixed 60 fps and runs `tests/test_runner.gd`: about 100 test functions, 930+ checks, that really play the game: spawn enemies, swing, dodge, chain, run waves, and check what happened.
+- `tools\run_tests.bat` opens the game **headless** (no window) at a fixed 60 fps and runs `tests/test_runner.gd` (the suites in `tests/tests_*.gd`): about 100 test functions, 930+ checks, that really play the game: spawn enemies, swing, dodge, chain, run waves, and check what happened.
 - It also fails if Godot prints an unexpected error.
 - **Why it matters:** with a game this size, a change in one place (say, gravity) can quietly break another (the wall climb). The tests catch that in a couple of minutes. Every change ends with the tests passing.
 - **Picture tools** (`tests/*_shots.tscn`) are run by hand in a window to photograph moves, clips or settings for checking looks.
