@@ -606,24 +606,27 @@ func test_tutorial() -> void:
 	check(a.step == 0 and p.god_mode, "the tutorial begins at the first lesson and nothing hurts you")
 	check(a._foes.size() == TutorialArena.FOES, "skeletons stand by to practise on")
 	check(not a.hud._message.text.contains("{"), "the prompt shows your keys")
-	for mode in [Chain.Mode.HOOKED, Chain.Mode.REEL]:
-		p.chain.mode = mode
-		await _frames(2)
+	p.chain.mode = Chain.Mode.ROPE
+	await _frames(2)
 	p.chain.mode = Chain.Mode.OFF
+	p.state = Player.State.GRAB
+	await _frames(2)
+	p.state = Player.State.FREE
 	check(a.step == 2, "hooking and reeling pass their lessons")
 	p.grabber._throw = 0.0
 	await _frames(2)
 	p.grabber._throw = -1.0
 	check(a.step == 3, "a hurl passes its lesson")
-	for mode in [Chain.Mode.YANK, Chain.Mode.SLAM, Chain.Mode.SWING, Chain.Mode.DRAG]:
+	for mode in [Chain.Mode.YANK, Chain.Mode.ROPE]:
 		p.chain.mode = mode
 		await _frames(2)
 	p.chain.mode = Chain.Mode.OFF
-	check(a.step == 7 and is_instance_valid(a._cyclops), "the chain moves pass, and a cyclops comes for the drop kick")
+	await _frames(2)
+	check(a.step == 5 and is_instance_valid(a._cyclops), "the chain moves pass, and a cyclops comes for the drop kick")
 	p.chain.mode = Chain.Mode.PULL
 	await _frames(2)
 	p.chain.mode = Chain.Mode.OFF
-	check(a.step == 8 and get_tree().get_nodes_in_group("weapon_pickups").size() > 0, "the drop kick passes, and a weapon lies ready")
+	check(a.step == 6 and get_tree().get_nodes_in_group("weapon_pickups").size() > 0, "the drop kick passes, and a weapon lies ready")
 	p.equip("warhammer")
 	await _frames(2)
 	p.throw_weapon(0.0)

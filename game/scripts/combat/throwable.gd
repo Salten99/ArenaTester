@@ -19,6 +19,7 @@ var _hit: Array = []
 var _air := 0.0
 var _broken := false
 var _model: Node3D
+var roped := false  ## on the chain's rope: it flies, but the chain steers it (Chain._rope)
 
 
 ## A loose item of `kind` on the ground at `pos`, under `parent`.
@@ -111,7 +112,10 @@ func _physics_process(delta: float) -> void:
 	var hit := space.intersect_ray(q)
 	global_position = hit.position if hit else next
 	_strike(Combat.enemies_in_radius(global_position, 1.1, _hit) if is_instance_valid(_thrower) and _thrower is Player else _foes_near(1.2))
-	if hit or _air > 4.0:
+	if hit and _vel.length() < GameData.tuning.item_break_speed:  # a soft knock (on the rope): it bumps along, whole
+		global_position = hit.position + hit.normal * 0.05
+		_vel = _vel.slide(hit.normal) * 0.6
+	elif hit or (_air > 4.0 and not roped):
 		_shatter()
 
 

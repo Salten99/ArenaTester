@@ -588,6 +588,8 @@ func grab_by(by: Node3D) -> void:
 		model.unragdoll()
 	thrown = false
 	_throw_ragdoll = false
+	_hurled = false
+	_hurl_soft = false
 	held_by = by
 	_held_layer = collision_layer if collision_layer != 0 else 0b100
 	collision_layer = 0  # it doesn't push you or the crowd while it hangs in your hand
@@ -624,8 +626,22 @@ var bound := 0.0
 ## and bursts against a wall, hurting everyone within hurl_burst_radius.
 func hurl(vel: Vector3, by: Node) -> void:
 	_hurled = true
+	_hurl_soft = false
 	_hurl_hit = [self]
 	throw(vel, by)
+
+
+## On the chain's rope, or just let go of it (chain rework, user 2026-11-27): a hurl where impact speed
+## decides everything, what it hits and the wall alike (no burst that kills it outright).
+var _hurl_soft := false
+
+
+func chain_flung(by: Node) -> void:
+	if not _hurl_soft:
+		_hurl_hit = [self]
+	_hurled = true
+	_hurl_soft = true
+	_thrower = by
 
 
 func _update_hurl() -> void:
@@ -638,7 +654,7 @@ func _update_hurl() -> void:
 		var fresh: Array = Combat.enemies_in_radius(at, 1.2, _hurl_hit)
 		if not fresh.is_empty():
 			_hurl_hit.append_array(fresh)
-			_hurl_blow(p, fresh, at)
+			_hurl_blow(p, fresh, at, v.length())
 	var t: CombatTuning = GameData.tuning
 	var wall := false
 	if flat > 2.0:  # a wall (not the ground) right ahead of it
@@ -646,7 +662,9 @@ func _update_hurl() -> void:
 		var q := PhysicsRayQueryParameters3D.create(at, at + ahead * maxf(0.9, flat * 0.05), 0b001)
 		var hit := get_world_3d().direct_space_state.intersect_ray(q)
 		wall = hit and hit.normal.y < 0.5
-	if wall:
+	if wall and _hurl_soft:
+		pass  # off the chain: the wall hurts it by the speed it loses (_impact), no burst
+	elif wall:
 		_hurled = false  # hit a wall: it bursts
 		if p != null:
 			_hurl_blow(p, Combat.enemies_in_radius(at, t.hurl_burst_radius, _hurl_hit), at)
@@ -657,14 +675,19 @@ func _update_hurl() -> void:
 			Combat.deal(self, DamageInfo.make(health.hp + 1.0, "Physical", DamageInfo.Kind.STATUS, _thrower if is_instance_valid(_thrower) else null))
 	elif flat < 1.5 and _throw_time > 0.3:
 		_hurled = false
+		_hurl_soft = false
 
 
-func _hurl_blow(p: Player, targets: Array, at: Vector3) -> void:
+func _hurl_blow(p: Player, targets: Array, at: Vector3, speed := -1.0) -> void:
 	if targets.is_empty():
 		return
 	var t: CombatTuning = GameData.tuning
-	p.hit_targets(targets, p.moveset._base(p) * t.heavy_multiplier, DamageInfo.Kind.HEAVY, t.knockback_heavy, false,
-		t.hitstop_heavy, t.shake_heavy, at, "Physical", false, false)
+	# Off the chain, by how fast it hit them: a slow bump barely hurts, a whip at full tilt knocks them flying.
+	var k := clampf(speed / t.hurl_speed, 0.0, 2.0) if _hurl_soft and speed >= 0.0 else 1.0
+	if k < 0.15:
+		return
+	p.hit_targets(targets, p.moveset._base(p) * t.heavy_multiplier * k, DamageInfo.Kind.HEAVY, t.knockback_heavy * k, false,
+		t.hitstop_heavy, t.shake_heavy * minf(k, 1.0), at, "Physical", false, false, true, _hurl_soft)
 	Enemy.bowled_over(targets)
 
 
@@ -964,8 +987,11 @@ func _impact(speed: float) -> void:
 			var at: Vector3 = model.ragdoll_hips().global_position if _throw_ragdoll and model.ragdoll_hips() != null else global_position + Vector3.UP
 			Vfx.blood(at, Vector3.UP, t.blood_slam_drops)
 			Vfx.blood_splat(Vector3(at.x, global_position.y + 0.03, at.z), 0.5 + lost * 0.08)
-		Combat.deal(self, DamageInfo.make(lost * t.throw_impact_damage, "Physical", DamageInfo.Kind.STATUS,
-			_thrower if is_instance_valid(_thrower) else null))
+		var hit := DamageInfo.make(lost * t.throw_impact_damage, "Physical", DamageInfo.Kind.STATUS,
+			_thrower if is_instance_valid(_thrower) else null)
+		Combat.deal(self, hit)
+		if _hurl_soft and is_instance_valid(_thrower) and _thrower is Player:
+			_thrower._element_hit(self, hit)  # the chain's element rides the smash
 
 
 func _get_up(at: Vector3) -> void:
@@ -973,6 +999,7 @@ func _get_up(at: Vector3) -> void:
 	bound = 0.0
 	thrown = false
 	_hurled = false
+	_hurl_soft = false
 	if _throw_ragdoll:
 		collision_layer = 0b100
 		model.unragdoll()

@@ -1,53 +1,41 @@
 class_name Chain
 extends RefCounted
-## The chain grab (combat feel plan, user 2026-11-18, from their fifth reel). The same held light
-## attack as the hand grab: with no minion in reach but a target in the crosshair within
-## chain_range, a chain shoots from your free hand and hooks it, even mid-air. No cooldown.
-## With empty hands it also takes a weapon (lying, or stuck in a wall) and pulls it into your hand.
-## With a minion hooked, still holding light attack:
-##   - scroll the wheel: reel it in; if a light hit would kill it you punch it apart, else it's in
-##     your hand (the hand grab: crush or hurl);
-##   - right click: rip it to you into a kick (a heavy hit that launches it);
-##   - flick the mouse down: yank it up and slam it down, a burst where it lands;
-##   - sweep the mouse sideways: swing it around you, hitting all it sweeps; let go to fling it;
-##   - let go without swinging: the chain lets go and it drops;
-##   - walk away from it: the chain goes taut and drags it limp along the ground, hurting it as it goes.
-## What you pull in knocks enemies in its path aside (chain_plow_knockback).
-## On a Large unit or boss the chain holds fast; right click (or the wheel) pulls you to it for a drop kick (a heavy):
-## it's launched only if the kick kills it, else it slides back on its feet (chain_kick_push).
-## On a gold ring on a tall wall's lip (a LedgeAnchor, user 2026-11-20) it slings you up and over onto the top.
-## On a ring on a column (LedgeAnchor.swing) it swings you around the column; let go to fling off along the swing.
-## (user, 2026-11-27) Enemies in the cone come first, the one nearest the crosshair; then items; then any bare
-## surface (a Spot): above you, you swing from it (PENDULUM, wheel back to ZIP to it); below you, ZIP straight there.
-## The hook lands a light hit; a kill pierces on to the next enemy or surface in line, within chain_range.
-## A hooked minion hangs still chain_hang_time s, then every throw goes chain_throw_speed_mult as fast.
-## Every chain hit carries your element.
-enum Mode { OFF, FLYING, HOOKED, REEL, SLAM, SWING, PULL, KICK, YANK, DRAG, ANCHOR, SLING, ORBIT, PENDULUM, ZIP }
-const YANK_TIME := 0.165  ## s for a yanked minion to fly into your blow
-const WALL_SLAM_DAMAGE := 1.4  ## swinging it into a wall: x a heavy hit
+## The chain grab (combat feel plan, user 2026-11-18). The same held light attack as the hand grab:
+## with no minion in reach but a target in the cone within chain_range, a chain shoots from your free
+## hand, even mid-air. No cooldown. Enemies in the cone come first (the one nearest the crosshair), then
+## items, weapons (empty hands) and gold rings, then any bare surface (a Spot). The hook lands a light
+## hit in your element; a kill pierces on to the next enemy or surface in line, within chain_range.
+##
+## The rope (chain rework, user 2026-11-27): a hooked minion or item is a real body on a rope, no set
+## moves. It goes limp (a ragdoll) the moment it's hooked; the chain's near end sits chain_lever m out
+## along your aim, and the body may get no farther from it than the chain that's out. Whip your view and
+## that end whips, and the rope hauls the body after it: circles swing it, a flick down slams it, walking
+## off drags it. Heavier units (size_scale) answer the pull slower. Holding light attack:
+##   - scroll the wheel: reel the rope in; all the way in, it's in your hand (or punched apart);
+##   - right click: a hard yank toward you, and a kick if it arrives in reach;
+##   - let go: it flies off with the speed it has, hurting what it hits by impact speed;
+##   - swing it round you chain_bind_turns times first and it lies tied up where it lands.
+## On a Large unit or boss the chain holds fast; right click (or the wheel) pulls you to it for a drop kick.
+## On a gold ring on a tall wall's lip (a LedgeAnchor) it slings you up and over onto the top; on a ring on
+## a column (LedgeAnchor.swing) it swings you around the column. On a bare surface above you, you swing from
+## it (PENDULUM, wheel back to ZIP to it); below you, ZIP straight there.
+enum Mode { OFF, FLYING, ROPE, YANK, PULL, KICK, ANCHOR, SLING, ORBIT, PENDULUM, ZIP }
+const YANK_TIME := 0.6  ## s a yank has to bring it into kicking reach
 
 var player: Player
 var mode := Mode.OFF
-var target: Node3D  ## what the chain is after (a hooked minion, or the big one pulling you)
+var target: Node3D  ## what the chain is after (a hooked minion or item, or the big one pulling you)
 var _time := 0.0
-var _swing_angle := 0.0
-var _swing_dir := 1.0
-var _swing_hit: Array = []
-var _slam_from := Vector3.ZERO
-var _last_yaw := INF
-var _last_pitch := INF
-var _hold_at := Vector3.ZERO  ## where a hooked minion hangs while nothing moves it
+var _swing_hit: Array = []  ## what the hook has already hit this throw (pierced bodies)
 var _line: MultiMeshInstance3D
 var _kick_started := false
-var _vel := Vector3.ZERO  ## a hanging minion's fall speed
-var _spin := 0.0  ## the swing's spin now (radians/s): it winds up, a heavy thing takes time to get going
-var _swing_turned := 0.0  ## radians swung so far this swing
-var _length := 0.0  ## how much chain is out (m, along the ground): walk farther than this and it drags
+var _length := 0.0  ## m of rope out, from its near end to the body
+var _last_anchor := Vector3.INF  ## the rope's near end last frame
+var _turned := 0.0  ## radians the body has gone round you on the rope (signed)
+var _last_angle := INF
 var _drag_tick := 0.0  ## s until the next scrape of drag damage
 var _orbit_r := 0.0  ## m from the column you swing around
 var _orbit_dir := 1.0  ## which way round
-var _queued := ""  ## a throw asked for during the hang, done when it ends
-var _hold_vel := Vector3.ZERO  ## a swung body's speed, carried into its fling and bounce
 var _pv := Vector3.ZERO  ## your velocity swinging from a surface
 var _anchor_len := 0.0  ## m of chain to that surface
 const GRAVITY := 20.0  ## the same fall as thrown things
@@ -138,10 +126,7 @@ func fire(e: Node3D) -> void:
 	mode = Mode.FLYING
 	_time = 0.0
 	_kick_started = false
-	_last_yaw = INF
-	_last_pitch = INF
 	_swing_hit = [e]
-	_hold_vel = Vector3.ZERO
 	_show_line(true)
 
 
@@ -149,10 +134,6 @@ func fire(e: Node3D) -> void:
 func update(delta: float, intent: PlayerIntent) -> bool:
 	var t: CombatTuning = GameData.tuning
 	_time += delta
-	var yaw_rate := 0.0 if _last_yaw == INF else angle_difference(_last_yaw, intent.aim_yaw) / maxf(delta, 0.001)
-	var pitch_rate := 0.0 if _last_pitch == INF else (intent.aim_pitch - _last_pitch) / maxf(delta, 0.001)
-	_last_yaw = intent.aim_yaw
-	_last_pitch = intent.aim_pitch
 	if not is_instance_valid(target) or (target.is_dead() and mode not in [Mode.KICK]):
 		return _end()
 	match mode:
@@ -196,137 +177,41 @@ func update(delta: float, intent: PlayerIntent) -> bool:
 				if pulls_you(target):
 					mode = Mode.ANCHOR  # it holds on a big one until you pull yourself in
 				else:
-					mode = Mode.HOOKED
-					_time = 0.0  # the hang starts
-					_queued = ""
-					_hold_at = target.global_position
-					_vel = Vector3.ZERO
-					_length = _flat_gap(_hold_at)
-					target.grab_by(player)
+					_hook(intent)
 					Vfx.sparks(_target_point(), hand() - _target_point(), 6)
 					Combat.shake(t.shake_heavy * 0.3)  # the jolt as the chain goes taut on its weight
 				Vfx.burst(_target_point() - Vector3.UP * 0.6, 0.7, Color(1, 1, 1, 0.85), 0.08)  # the white flash where it hooks
-		Mode.HOOKED:
+		Mode.ROPE, Mode.YANK:
 			if not intent.light_held:
-				return _end()
-			var act := "reel" if intent.wheel_back else ("yank" if intent.heavy else ("slam" if pitch_rate <= -t.chain_flick_rate
-				else ("swing" if absf(yaw_rate) >= t.chain_swing_rate else "")))
-			if _time < t.chain_hang_time:  # it hangs still; what you ask for now waits for the hang to end
-				if _queued == "" and act != "":
-					_queued = act
-					_swing_dir = signf(yaw_rate)
-				_update_line(delta)
-				return true
-			if act == "":
-				act = _queued
-			elif act == "swing":
-				_swing_dir = signf(yaw_rate)
-			_queued = ""
-			if act == "reel":
-				mode = Mode.REEL
-			elif act == "yank":
-				mode = Mode.YANK  # right click: rip it toward you into a kick (user, 2026-11-19)
+				return _end()  # it flies off with the speed it has
+			if intent.wheel_back:
+				_length = maxf(_length - t.chain_reel_speed * delta, 0.0)
+			if mode == Mode.ROPE and intent.heavy:  # right click: a hard yank toward you
+				mode = Mode.YANK
 				_time = 0.0
+				var v := _body_vel()
+				_set_body_vel(v + (hand() - _body_pos()).normalized() * t.chain_yank_speed / _weight() + Vector3.UP * 2.0)
 				if player.visual != null:
-					player.visual.play_strike("Melee_Unarmed_Attack_Kick", _yank_time(), _yank_time() + 0.35)
-			elif act == "slam":
-				mode = Mode.SLAM
-				_slam_from = target.global_position
-				_time = 0.0
-				if player.visual != null:  # the overhead chop lands as the minion hits the ground
-					player.visual.play_strike("Melee_2H_Attack_Chop", 0.24 / t.chain_throw_speed_mult, 0.45)
-			elif act == "swing":
-				mode = Mode.SWING
-				var to: Vector3 = target.global_position - player.global_position
-				_swing_angle = atan2(to.x, to.z)
-				_swing_hit = [target]
-				_spin = 0.0
-				_swing_turned = 0.0
-			elif target is Enemy and _flat_gap(_hold_at) > _length + 0.5:
-				mode = Mode.DRAG  # you walked off with it: the chain goes taut
-				_drag_tick = 0.0
-				var e: Enemy = target
-				e.release_grab()
-				e.throw((player.global_position - _hold_at).normalized() * 2.0, player)  # it goes limp, off its feet
-			else:  # it hangs where it was hooked, falling to the ground
-				_vel.y -= GRAVITY * delta
-				_hold_at.y = maxf(_hold_at.y + _vel.y * delta, _ground_y(_hold_at))
-		Mode.YANK:
-			var meet: Vector3 = player.global_position + player.facing * 1.3 + Vector3.UP * 1.0
-			var from := _hold_at
-			_hold_at = from.lerp(meet, clampf(delta / maxf(_yank_time() - _time + delta, 0.001), 0.0, 1.0))
-			_plow()
-			if _time >= _yank_time() or _hold_at.distance_to(meet) < 0.4:
+					player.visual.play_strike("Melee_Unarmed_Attack_Kick", 0.1, 0.45)
+			_pull_rope(delta, intent)
+			var gap := _flat_gap(_body_pos())
+			if mode == Mode.YANK:
+				_length = minf(_length, _anchor(intent).distance_to(_body_pos()))  # what it gains, it keeps
+				if gap <= t.chain_kick_reach + t.chain_lever:  # it arrived (the rope's near end is chain_lever out): the kick
+					var e := target
+					_let_go()
+					_stop()
+					if is_instance_valid(e) and not e.is_dead():
+						kick(e)
+					return false
+				if _time > YANK_TIME:
+					mode = Mode.ROPE
+			elif _length <= 0.5 and _body_pos().distance_to(_anchor(intent)) < 1.5:  # reeled all the way in: it's in your hand
 				var e := target
-				_release_target(false)
-				_stop()
-				if is_instance_valid(e) and not e.is_dead():
-					kick(e, t.chain_throw_speed_mult)
-				return false
-		Mode.REEL:
-			if not intent.light_held:
-				return _end()
-			_hold_at = _hold_at.move_toward(player.grabber.hold_point(), t.chain_reel_speed * delta)
-			_plow()
-			if _hold_at.distance_to(player.grabber.hold_point()) < 0.3:
-				var e := target
-				_release_target(false)
+				_let_go(false)
 				_stop()
 				player._take_into_hand(e)
 				return true
-		Mode.SLAM:
-			var up := 0.135 / t.chain_throw_speed_mult  # 0.18 until 2026-11-20 (slam 33% faster)
-			if _time < up:  # ripped up fast, slowing at the top as its weight catches up
-				var u := _time / up
-				_hold_at = _slam_from.lerp(_slam_from + Vector3.UP * t.chain_slam_height, 1.0 - (1.0 - u) * (1.0 - u))
-			else:  # then it comes down faster and faster
-				var fall := clampf((_time - up) / (0.105 / t.chain_throw_speed_mult), 0.0, 1.0)
-				var top := _slam_from + Vector3.UP * t.chain_slam_height
-				var land := Vector3(_slam_from.x, _ground_y(_slam_from), _slam_from.z)
-				_hold_at = top.lerp(land, fall * fall)
-				if fall >= 1.0:
-					_slam(land)
-					return _end()
-		Mode.SWING:
-			if not intent.light_held:
-				var e := target
-				if _swing_turned >= TAU * t.chain_bind_turns and e is Enemy:  # wound round it: it lies tied up where it lands
-					e.bound = t.chain_bind_time
-				_release_target(true)
-				# Wherever you look, up and down too (user, 2026-11-19): aim high to launch it, low to spike it.
-				var look := Vector3(-sin(intent.aim_yaw) * cos(intent.aim_pitch), sin(intent.aim_pitch), -cos(intent.aim_yaw) * cos(intent.aim_pitch))
-				e.hurl((look * t.hurl_speed + Vector3.UP * t.hurl_lift) * Grabber.THROW_BOOST * t.chain_swing_throw_scale * swing_power() * t.chain_throw_speed_mult
-					+ _hold_vel * t.chain_momentum_carry, player)  # it keeps the swing's own speed too
-				return _end()
-			var top := minf(t.chain_swing_spin + t.chain_swing_spin_per_turn * floorf(_swing_turned / TAU), t.chain_swing_spin_max)
-			_spin = move_toward(_spin, maxf(absf(yaw_rate), top), t.chain_swing_windup * delta)
-			_swing_angle += _swing_dir * _spin * delta
-			_swing_turned += _spin * delta  # every full turn it goes faster
-			var circle := player.global_position + Vector3(sin(_swing_angle), 0.0, cos(_swing_angle)) * t.chain_swing_radius + Vector3.UP * 1.0
-			# The body trails behind where the chain pulls it, as a weight does.
-			var swung := _hold_at.lerp(circle, 1.0 - exp(-t.chain_swing_pull * delta))
-			var wall := _wall_between(_hold_at, swung)
-			if wall.is_empty():
-				wall = _wall_between(player.global_position + Vector3.UP * 1.0, swung)
-			if not wall.is_empty():
-				_wall_slam(wall.position, wall.normal, (swung - _hold_at).normalized())
-				return false
-			_hold_vel = (swung - _hold_at) / maxf(delta, 0.001)
-			_hold_at = swung
-			var fresh: Array = Combat.enemies_in_radius(_hold_at, 1.3, _swing_hit)
-			if not fresh.is_empty():
-				_swing_hit.append_array(fresh)
-				player.hit_targets(fresh, player.moveset._base(player) * t.heavy_multiplier * swing_power(), DamageInfo.Kind.HEAVY, t.knockback_heavy * swing_power(),
-					false, t.hitstop_heavy, t.shake_heavy * 0.5, _hold_at, "Physical", false, false, true, true)
-		Mode.DRAG:
-			if not intent.light_held:
-				return _end()  # it lies there, then gets up
-			if intent.wheel_back:  # reel it in off the ground
-				_hold_at = target.global_position
-				target.grab_by(player)
-				mode = Mode.REEL
-			else:
-				_drag(delta)
 		Mode.ANCHOR:
 			if not intent.light_held:
 				return _end()
@@ -383,13 +268,131 @@ func update(delta: float, intent: PlayerIntent) -> bool:
 	return true
 
 
+## On the rope from here on: an enemy goes limp, an item takes to the air; the rope is as long as the gap now.
+func _hook(intent: PlayerIntent) -> void:
+	mode = Mode.ROPE
+	_time = 0.0
+	_turned = 0.0
+	_last_angle = INF
+	_last_anchor = Vector3.INF
+	if target is Enemy:
+		var e: Enemy = target
+		e.throw(Vector3.UP * 0.5, player)
+		e.chain_flung(player)
+	else:
+		target.hurl(Vector3.ZERO, player)
+		target.roped = true
+	_length = _anchor(intent).distance_to(_body_pos())
+
+
+## The rope's near end: chain_lever m out from your hand along where you look, so whipping your view whips it.
+func _anchor(intent: PlayerIntent) -> Vector3:
+	var look := Vector3(-sin(intent.aim_yaw) * cos(intent.aim_pitch), sin(intent.aim_pitch), -cos(intent.aim_yaw) * cos(intent.aim_pitch))
+	return hand() + look * GameData.tuning.chain_lever
+
+
+## The rope's pull on the body this frame. It never gets farther from the near end than the rope that's
+## out: any speed outward (against the near end's own motion) is taken away, and a stretched rope hauls
+## it back in, a heavy body slower.
+func _pull_rope(delta: float, intent: PlayerIntent) -> void:
+	var t: CombatTuning = GameData.tuning
+	var a := _anchor(intent)
+	var a_vel := Vector3.ZERO if _last_anchor == Vector3.INF else (a - _last_anchor) / maxf(delta, 0.001)
+	_last_anchor = a
+	var at := _body_pos()
+	var v := _body_vel()
+	var gap := at - a
+	var d := gap.length()
+	if d > _length and d > 0.01:
+		var n := gap / d
+		var w := _weight()
+		var out := (v - a_vel).dot(n)
+		if out > 0.0:
+			v -= n * out * minf(1.0, 1.0 / w)
+		v -= n * (d - _length) * t.chain_rope_pull / w
+		_set_body_vel(v)
+	if target is Enemy:
+		var e: Enemy = target
+		if not e.thrown:
+			e.throw(Vector3.UP, player)  # it got its feet back: limp again
+		e.chain_flung(player)
+		e._throw_time = minf(e._throw_time, 1.0)  # and it doesn't get up while it's on the rope
+		e._throw_speed = v.length()  # only what it hits slows it, not the rope's pull
+		var speed := Vector2(v.x, v.z).length()
+		_drag_tick -= delta
+		if speed > 1.5 and at.y < player.global_position.y + 0.6 and _drag_tick <= 0.0:  # scraping along the ground
+			_drag_tick = 0.25
+			var scrape := DamageInfo.make(player.moveset._base(player) * t.chain_drag_damage * 0.25, "Physical", DamageInfo.Kind.STATUS, player)
+			Combat.deal(e, scrape)
+			player._element_hit(e, scrape)
+			if e.bleeds():
+				Vfx.blood_stains(Vector3(at.x, player.global_position.y, at.z), Vector3(v.x, 0.0, v.z), 1, 0.6)
+	var angle := atan2(at.x - player.global_position.x, at.z - player.global_position.z)
+	if _last_angle != INF:
+		_turned += angle_difference(_last_angle, angle)
+	_last_angle = angle
+
+
+## How heavy the body is to the rope: 1 for a man-sized unit, by size_scale squared; items 1.
+func _weight() -> float:
+	return maxf(0.2, target.size_scale * target.size_scale) if target is Enemy else 1.0
+
+
+## The hooked body's limp hips, or null.
+func _hips() -> PhysicsBody3D:
+	var e := target as Enemy
+	return e.model.ragdoll_hips() if e != null and e.model != null and e.model.is_ragdoll() else null
+
+
+func _body_pos() -> Vector3:
+	var hips := _hips()
+	if hips != null:
+		return hips.global_position
+	return target.global_position + Vector3.UP * (1.0 if target is Enemy else 0.0)
+
+
+func _body_vel() -> Vector3:
+	var hips := _hips()
+	if hips != null:
+		return hips.linear_velocity
+	return target._throw_vel if target is Enemy else target._vel
+
+
+## The whole body takes the change, every bone alike, or the limbs would drag the hips back.
+func _set_body_vel(v: Vector3) -> void:
+	var hips := _hips()
+	if hips != null:
+		var dv: Vector3 = v - hips.linear_velocity
+		var bones: Node = target.model.get("_ragdoll")  # a person's bones; a beast is one body
+		if bones == null:
+			hips.linear_velocity = v
+		for pb in bones.get_children() if bones != null else []:
+			if pb is PhysicalBone3D:
+				pb.linear_velocity += dv
+	elif target is Enemy:
+		target._throw_vel = v
+	else:
+		target._vel = v
+
+
+## Off the rope: it flies on with whatever speed it has. Wound round you enough and it lands tied up.
+func _let_go(flying := true) -> void:
+	if not is_instance_valid(target) or mode not in [Mode.ROPE, Mode.YANK]:
+		return
+	if target is Enemy:
+		if flying and absf(_turned) >= TAU * GameData.tuning.chain_bind_turns:
+			target.bound = GameData.tuning.chain_bind_time
+	else:
+		target.roped = false
+
+
 ## Your kick (user, 2026-11-19): a heavy hit. A small one is launched; a Large unit or boss only if
 ## it dies, else it's driven back at pace and stays on its feet.
-func kick(e: Node3D, boost := 1.0) -> void:
+func kick(e: Node3D) -> void:
 	var t: CombatTuning = GameData.tuning
 	var big := pulls_you(e)
 	player.hit_targets([e], player.moveset._base(player) * player.heavy_mult(), DamageInfo.Kind.HEAVY,
-		t.knockback_heavy * 1.5 * boost, true, t.hitstop_heavy, t.shake_heavy, e.global_position + Vector3.UP,
+		t.knockback_heavy * 1.5, true, t.hitstop_heavy, t.shake_heavy, e.global_position + Vector3.UP,
 		"Physical", false, true, not big, true)
 	Vfx.burst(e.global_position + Vector3.UP, 1.1, Color(1.0, 0.85, 0.4, 0.9), 0.1)
 	if not big or not is_instance_valid(e):
@@ -402,15 +405,8 @@ func kick(e: Node3D, boost := 1.0) -> void:
 		e._knock = away * t.chain_kick_push
 
 
-## How hard the swing hits and throws for how fast it spins: 1 at the starting spin, up to
-## 1 + chain_swing_speed_bonus at the cap.
-func swing_power() -> float:
-	var t: CombatTuning = GameData.tuning
-	var u := clampf((_spin - t.chain_swing_spin) / maxf(t.chain_swing_spin_max - t.chain_swing_spin, 0.01), 0.0, 1.0)
-	return 1.0 + t.chain_swing_speed_bonus * u
-
-
-## While pulling you to a big one, or slinging you up a wall: your velocity (the Player's _move uses it). ZERO otherwise.
+## While the chain moves you (to a big one, up a wall, round a column, from a surface): your velocity
+## (the Player's _move uses it). ZERO otherwise.
 func pull_velocity() -> Vector3:
 	if mode == Mode.PENDULUM:
 		return _pv
@@ -430,10 +426,6 @@ func pull_velocity() -> Vector3:
 		return Vector3.ZERO
 	var to: Vector3 = target.global_position + Vector3.UP * 0.5 - player.global_position
 	return to.normalized() * GameData.tuning.chain_pull_speed
-
-
-func _yank_time() -> float:
-	return YANK_TIME / GameData.tuning.chain_throw_speed_mult
 
 
 ## The hook killed what it hit: on along the same line to the next enemy or surface, within chain_range
@@ -466,12 +458,7 @@ func _pierce() -> bool:
 	return true
 
 
-## Where a hooked minion is now (Enemy._follow_hand), or INF when it isn't on the chain.
-func point_for(e: Node3D) -> Vector3:
-	return _hold_at if e == target and mode in [Mode.HOOKED, Mode.REEL, Mode.SLAM, Mode.SWING, Mode.YANK] else Vector3.INF
-
-
-## Ends it from outside (a dodge, death): a hooked minion drops.
+## Ends it from outside (a dodge, death): whatever's on the rope flies on.
 func cancel() -> void:
 	if mode != Mode.OFF:
 		_end()
@@ -486,138 +473,12 @@ func _flat_gap(at: Vector3) -> float:
 	return Vector2(at.x - player.global_position.x, at.z - player.global_position.z).length()
 
 
-## A limp body on the chain (user, 2026-11-19): it never gets farther from you than the chain that's
-## out, so walking away drags it along the ground, and every moment it scrapes along it hurts.
-func _drag(delta: float) -> void:
-	var t: CombatTuning = GameData.tuning
-	var e: Enemy = target
-	if not e.thrown:
-		e.throw(Vector3.UP, player)  # it got its feet back: down it goes again
-	e._throw_time = minf(e._throw_time, 1.0)  # and it doesn't get up while you drag it
-	var hips: PhysicsBody3D = _hips()
-	var at: Vector3 = hips.global_position if hips != null else e.global_position
-	var v: Vector3 = hips.linear_velocity if hips != null else e._throw_vel
-	var to := Vector3(player.global_position.x - at.x, 0.0, player.global_position.z - at.z)
-	var gap := to.length()
-	if gap > _length and gap > 0.01:  # taut: haul it after you
-		var dir := to / gap
-		var want := (gap - _length) * t.chain_drag_pull
-		var along := v.dot(dir)
-		if along < want:
-			v += dir * (want - along)
-		if hips != null:
-			hips.linear_velocity = v
-		else:
-			e._throw_vel = v
-	var speed := Vector2(v.x, v.z).length()
-	_drag_tick -= delta
-	if speed > 1.5 and _drag_tick <= 0.0:
-		_drag_tick = 0.25
-		var scrape := DamageInfo.make(player.moveset._base(player) * t.chain_drag_damage * 0.25, "Physical", DamageInfo.Kind.STATUS, player)
-		Combat.deal(e, scrape)
-		player._element_hit(e, scrape)
-		if e.bleeds():
-			Vfx.blood_stains(Vector3(at.x, player.global_position.y, at.z), Vector3(v.x, 0.0, v.z), 1, 0.6)
-
-
-## A dragged body's hips while it's limp, or null.
-func _hips() -> PhysicsBody3D:
-	var e := target as Enemy
-	return e.model.ragdoll_hips() if e != null and e.model != null and e.model.is_ragdoll() else null
-
-
-func _slam(land: Vector3) -> void:
-	var t: CombatTuning = GameData.tuning
-	var e := target
-	_release_target(true)
-	if not is_instance_valid(e):
-		return
-	e.global_position = land
-	var near: Array = Combat.enemies_in_radius(land, t.hurl_burst_radius, [e])
-	player.hit_targets(([e] if e is Enemy else []) + near, player.moveset._base(player) * t.heavy_multiplier, DamageInfo.Kind.HEAVY, t.knockback_heavy,
-		true, t.hitstop_heavy, t.shake_heavy, land, "Physical", false, false, true, true)
-	if e is Throwable:
-		e._shatter()  # an item breaks where it lands
-	ElementFx.area("Physical", land, t.hurl_burst_radius)
-	if e.bleeds():
-		Vfx.blood(land + Vector3.UP * 0.5, Vector3.UP, t.blood_kill_drops)
-		Vfx.blood_stains(land, player.facing, t.blood_stains_per_hit * 2, 1.4)
-
-
-## What you pull in (user, 2026-11-19) knocks down and hurts each enemy in its path, once each,
-## as the swing does, and knocks it aside out of the way, not back.
-func _plow() -> void:
-	var t: CombatTuning = GameData.tuning
-	var fresh: Array = Combat.enemies_in_radius(_hold_at, 1.3, _swing_hit)
-	if fresh.is_empty():
-		return
-	_swing_hit.append_array(fresh)
-	var pull := Vector3(player.global_position.x - _hold_at.x, 0.0, player.global_position.z - _hold_at.z).normalized()
-	var side := pull.cross(Vector3.UP)
-	for e in fresh:
-		var info := player.make_hit(player.moveset._base(player) * t.heavy_multiplier, "Physical", "Melee", e, DamageInfo.Kind.HEAVY)
-		info.knockback = t.chain_plow_knockback
-		info.knockdown = true
-		info.no_launch = true
-		info.knockback_dir = side if (e.global_position - _hold_at).dot(side) >= 0.0 else -side  # out the side it stands on
-		info.hitstop = t.hitstop_heavy if e == fresh[0] else 0.0
-		info.shake = t.shake_heavy * 0.5 if e == fresh[0] else 0.0
-		Combat.deal(e, info)
-		player._element_hit(e, info)
-		if is_instance_valid(e) and not e.is_large:  # it flies off to the side, limp (a big one is only shoved)
-			e.throw(info.knockback_dir * t.chain_plow_knockback + Vector3.UP * t.launch_lift, player)
-
-
-## A wall (not the ground) between `a` and `b`: the ray's hit {position, normal}, or {} if none.
-func _wall_between(a: Vector3, b: Vector3) -> Dictionary:
-	if a.distance_to(b) < 0.01 or not player.is_inside_tree():
-		return {}
-	var q := PhysicsRayQueryParameters3D.create(a, b, 0b001)
-	q.exclude = [player.get_rid()]
-	var hit := player.get_world_3d().direct_space_state.intersect_ray(q)
-	return hit if not hit.is_empty() and hit.normal.y < 0.5 else {}
-
-
-## The swung minion smashes into a wall (user, 2026-11-19): a heavy blow, and it drops limp off the
-## wall in a ragdoll, bouncing back toward you.
-func _wall_slam(at: Vector3, normal: Vector3, moving: Vector3) -> void:
-	var t: CombatTuning = GameData.tuning
-	var e := target
-	_release_target(true)
-	_stop()
-	if not is_instance_valid(e):
-		return
-	e.global_position = at + normal * 0.5 - Vector3.UP * 1.0
-	if e is Enemy:
-		var info := player.make_hit(player.moveset._base(player) * t.heavy_multiplier * WALL_SLAM_DAMAGE, "Physical", "Melee", e, DamageInfo.Kind.HEAVY)
-		info.no_launch = true
-		info.hitstop = t.hitstop_heavy
-		info.shake = t.shake_heavy
-		Combat.deal(e, info)
-		player._element_hit(e, info)
-		if e.bleeds():
-			Vfx.blood(at, normal, t.blood_kill_drops)
-			Vfx.blood_stains(e.global_position, moving, t.blood_stains_per_hit * 2, 1.4)
-		e.throw(normal * maxf(4.0, _hold_vel.length() * t.chain_momentum_carry) + Vector3.UP * 2.0, player)  # bounces back as hard as it came; dead or alive, the body goes limp off the wall
-		Enemy.bowled_over(Combat.enemies_in_radius(at, 1.5, [e]))
-	else:
-		e.hurl(moving * 2.0, player)  # an item: it breaks on the wall
-	Vfx.burst(at, 1.0, Color(0.9, 0.85, 0.75, 0.9), 0.12)
-	Combat.shake(t.shake_heavy)
-
-
-func _release_target(_flying: bool) -> void:
-	if is_instance_valid(target) and target.has_method("release_grab"):
-		target.release_grab()
-
-
 static func _flat(v: Vector3) -> Vector3:
 	return Vector3(v.x, 0.0, v.z)
 
 
 func _end() -> bool:
-	if mode in [Mode.HOOKED, Mode.REEL, Mode.SLAM, Mode.SWING, Mode.YANK]:
-		_release_target(false)
+	_let_go()
 	_stop()
 	return false
 
@@ -625,7 +486,7 @@ func _end() -> bool:
 func _stop() -> void:
 	if mode in [Mode.PULL, Mode.SLING]:
 		player.collision_mask = 0b101  # solid to enemies again
-	if target is Spot:
+	if is_instance_valid(target) and target is Spot:
 		target.queue_free()
 	mode = Mode.OFF
 	_kick_started = false
@@ -634,17 +495,9 @@ func _stop() -> void:
 
 
 func _target_point() -> Vector3:
-	if mode in [Mode.HOOKED, Mode.REEL, Mode.SLAM, Mode.SWING, Mode.YANK]:
-		return _hold_at + Vector3.UP * 1.0
-	if mode == Mode.DRAG and _hips() != null:
-		return _hips().global_position
+	if mode in [Mode.ROPE, Mode.YANK]:
+		return _body_pos()
 	return target.global_position + Vector3.UP * (target.aim_height() if target.has_method("aim_height") else 1.0)
-
-
-func _ground_y(at: Vector3) -> float:
-	var space := player.get_world_3d().direct_space_state
-	var hit := space.intersect_ray(PhysicsRayQueryParameters3D.create(at + Vector3.UP * 3.0, at + Vector3.DOWN * 30.0, 0b001))
-	return hit.position.y if hit else player.global_position.y
 
 
 # ---------------------------------------------------------------- the chain you see
@@ -699,7 +552,7 @@ var _rope_prev := PackedVector3Array()
 
 func _step_rope(a: Vector3, b: Vector3, delta: float) -> void:
 	var n := _rope.size()
-	var slack := 1.0 if mode in [Mode.FLYING, Mode.DRAG] else GameData.tuning.chain_slack  # flying out or dragging it's pulled straight
+	var slack := 1.0 if mode == Mode.FLYING else GameData.tuning.chain_slack  # flying out it's pulled straight
 	var seg := a.distance_to(b) * slack / (n - 1)
 	var floor_y := player.global_position.y + LINK_WIDTH  # it lies on the ground, not through it
 	for i in range(1, n - 1):

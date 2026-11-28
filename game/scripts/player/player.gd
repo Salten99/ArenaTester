@@ -771,7 +771,7 @@ var chain := Chain.new(self)
 func hold_point_for(e: Node3D) -> Vector3:
 	if grabber.held == e:
 		return grabber.hold_point()
-	return chain.point_for(e)
+	return Vector3.INF  # what's on the chain is a body on a rope, not held
 
 
 ## A minion the chain reeled in lands in your hand: the hand grab from here on.
@@ -1245,7 +1245,7 @@ func aiming_a_shot() -> bool:
 ## a minion or item in your hand or swinging on the chain, a spell that shoots forward, a beam firing.
 func crosshair_shown() -> bool:
 	return aims_with_body() or state == State.GRAB or aiming_a_shot() or abilities.beaming() or abilities.spells.holding_magma() \
-		or (state == State.CHAIN and chain.mode in [Chain.Mode.HOOKED, Chain.Mode.SWING])
+		or (state == State.CHAIN and chain.mode in [Chain.Mode.ROPE, Chain.Mode.YANK])
 
 
 ## A spell's second move (the Magma ball's throw): you stay casting `seconds` more, the clip's
@@ -1493,8 +1493,6 @@ func _update_animation() -> void:
 						visual.play("Jump_Idle")
 				Chain.Mode.SLING, Chain.Mode.ORBIT, Chain.Mode.PENDULUM, Chain.Mode.ZIP:
 					visual.play("Jump_Idle")
-				Chain.Mode.SWING:
-					visual.play("Melee_2H_Attack_Spinning")
 		State.FREE:
 			var speed := Vector2(velocity.x, velocity.z).length()
 			visual.flapping = not is_on_floor()  # winged races beat their wings

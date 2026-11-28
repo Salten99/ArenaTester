@@ -591,50 +591,25 @@ extends Resource
 @export_range(3.0, 40.0, 0.5) var chain_range := 25.0  # 15 until 2026-11-27
 @export_range(1.0, 30.0, 0.5) var chain_cone_deg := 20.0  # 8 until 2026-11-27
 @export_range(10.0, 200.0, 1.0) var chain_speed := 93.0  # 70 until 2026-11-20 (+33%)
-## Scrolling the wheel back reels a hooked minion in this fast (m/s).
+## Scrolling the wheel back reels the rope in this fast (m/s); all the way in, it's in your hand.
 @export_range(2.0, 80.0, 1.0) var chain_reel_speed := 29.0  # 22 until 2026-11-20 (+33%)
-## What you pull in (reel or yank) throws enemies in its path aside this fast (m/s; a heavy launch is launch_speed).
-@export_range(0.0, 60.0, 0.5) var chain_plow_knockback := 22.0
-## A flick of the mouse down this fast (radians/s of camera pitch) yanks it into a slam, this high (m).
-@export_range(0.5, 20.0, 0.1) var chain_flick_rate := 3.0
-@export_range(0.5, 10.0, 0.1) var chain_slam_height := 4.5  # 3 until 2026-11-20 (+50%)
-## A sweep of the mouse sideways this fast (radians/s of camera turn) swings it around you, at
-## this radius (m) and at least this spin (radians/s).
-@export_range(0.5, 20.0, 0.1) var chain_swing_rate := 4.0
-@export_range(1.0, 8.0, 0.1) var chain_swing_radius := 3.5
-@export_range(1.0, 30.0, 0.5) var chain_swing_spin := 12.0
-## Each full turn of the swing (user, 2026-11-19) adds this much spin (radians/s), up to the cap.
-@export_range(0.0, 10.0, 0.25) var chain_swing_spin_per_turn := 3.25
-@export_range(1.0, 60.0, 0.5) var chain_swing_spin_max := 32.0
-## Let go mid-swing (user, 2026-11-20): it flies at hurl_speed times this, and the faster it spins
-## the harder it goes: at the spin cap both the throw and the hits it lands are this much stronger
-## (1 = double), scaling up from nothing at the starting spin.
-@export_range(0.5, 4.0, 0.05) var chain_swing_throw_scale := 1.5
-@export_range(0.0, 3.0, 0.05) var chain_swing_speed_bonus := 1.0
-## The chain's weight (user, 2026-11-19). The swing winds up to speed this fast (radians/s each
-## second: lower is heavier); the body follows the chain's pull this hard (lower trails farther
-## behind); and the chain is this much longer than the gap it spans (1 = taut, more = more sag).
-@export_range(5.0, 200.0, 1.0) var chain_swing_windup := 53.0
-@export_range(2.0, 60.0, 0.5) var chain_swing_pull := 14.0
+## The rope (chain rework, user 2026-11-27). Its near end sits this far (m) out from your hand along your
+## aim, so whipping your view whips it; a stretched rope hauls the body back in this hard (higher is a
+## stiffer, snappier chain; a heavy unit answers it slower); right click yanks the body at you this fast
+## (m/s, less for a heavy one). The links hang this much longer than the gap they span (1 = taut, more = sag).
+@export_range(0.5, 6.0, 0.1) var chain_lever := 2.5
+@export_range(1.0, 60.0, 0.5) var chain_rope_pull := 14.0
+@export_range(2.0, 60.0, 0.5) var chain_yank_speed := 22.0
 @export_range(1.0, 1.3, 0.01) var chain_slack := 1.04
 ## Tie-up: swing a hooked enemy round chain_bind_turns full turns before letting go and the chain
 ## winds round it; it lies tied up chain_bind_time s longer where it lands.
 @export_range(0.5, 6.0, 0.5) var chain_bind_turns := 2.0
 @export_range(0.0, 10.0, 0.5) var chain_bind_time := 3.0
-## Walk away from a hooked minion and you drag it limp along the ground: the chain hauls it this hard
-## (higher keeps it closer behind you), and while it's moving it takes this much damage a second
-## (x your base hit).
-@export_range(1.0, 40.0, 0.5) var chain_drag_pull := 12.0
+## Scraping along the ground on the rope it takes this much damage a second (x your base hit).
 @export_range(0.0, 5.0, 0.05) var chain_drag_damage := 0.6
-## On a Large unit or boss the chain pulls you this fast (m/s) to within this reach (m) for the drop kick.
-## A hooked minion hangs still this long (s) before you can throw it; what you do meanwhile waits for it.
-## Then every chain throw (swing fling, yank kick, slam) goes this many times as fast (user, 2026-11-27).
-@export_range(0.0, 3.0, 0.05) var chain_hang_time := 0.5  # 1 until 2026-11-27
-@export_range(0.5, 3.0, 0.05) var chain_throw_speed_mult := 1.5
-## Momentum (user, 2026-11-27): this share of a swung body's speed carries into the fling and its wall bounce.
-@export_range(0.0, 2.0, 0.05) var chain_momentum_carry := 0.5
 ## Chain on a bare surface above you: you swing from it; your move keys pump the swing this hard (m/s each second).
 @export_range(0.0, 40.0, 0.5) var chain_pendulum_pump := 12.0
+## On a Large unit or boss the chain pulls you this fast (m/s) to within this reach (m) for the drop kick.
 @export_range(5.0, 80.0, 1.0) var chain_pull_speed := 28.0
 @export_range(0.5, 5.0, 0.1) var chain_kick_reach := 2.2
 ## The chain kick (user, 2026-11-19) sends a Large unit or boss it doesn't kill sliding back on its
@@ -642,6 +617,8 @@ extends Resource
 @export_range(0.0, 60.0, 1.0) var chain_kick_push := 28.0
 
 @export_group("Throwable items")
+## An item hitting something slower than this (m/s) bumps along whole; faster, it breaks.
+@export_range(0.0, 40.0, 0.5) var item_break_speed := 8.0
 ## Barrels, crates, loose boulders and branches (user, 2026-11-18). Large enemies pick one up within
 ## this reach (m), lift it this long (s), throw it at targets this far away (m), then wait this long (s).
 @export_range(1.0, 10.0, 0.5) var item_pickup_reach := 4.0

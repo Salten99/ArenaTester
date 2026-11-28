@@ -753,9 +753,11 @@ func test_grab_crush_hurl() -> void:
 	check(bystander.health.hp < by_hp or bystander.is_dead() or bystander.thrown, "and hurts whoever stands by the wall")
 	wall.queue_free()
 
-## Combat feel plan, part 5: the chain grab. A held light attack with no minion in reach hooks
-## one in the crosshair up to chain_range away; wheel back reels it in, a flick down slams it, a
-## sweep sideways swings it (let go to fling), letting go drops it; a big one pulls you in for a drop kick.
+## The chain (combat feel plan part 5; the rope, chain rework, user 2026-11-27). A held light attack
+## with no minion in reach hooks one in the cone up to chain_range away. It's a limp body on a rope from
+## then on: whipping your view hauls it, letting go throws it at the speed it has, and what it hits hurts
+## by impact speed; the wheel reels it into your hand; right click yanks it into a kick; a big one pulls
+## you in for a drop kick.
 func test_chain_grab() -> void:
 	var p: Player = _arena.player
 	var t: CombatTuning = GameData.tuning
@@ -766,49 +768,82 @@ func test_chain_grab() -> void:
 	var s := _scripted()
 	var grab_frames := ceili(t.grab_hold_time * 60.0) + 2
 	var fly_frames := ceili(10.0 / t.chain_speed * 60.0) + 3
-	var hang_frames := ceili(t.chain_hang_time * 60.0) + 2
 	var hook := func(e: Enemy) -> void:
 		if e.health.hp > 1.0:
 			e.health.hp = maxf(e.health.hp, 10000.0)  # the hook's own light hit kills a fresh raider (and pierces)
 		e.global_position = p.global_position + p.facing * 8.0
 		await _frames(2)
 		s.hold({"light": true, "light_held": true}, 1)
-		s.hold({"light_held": true}, grab_frames + fly_frames + hang_frames)
-		await _frames(grab_frames + fly_frames + hang_frames)
-	# Reel in.
+		s.hold({"light_held": true}, grab_frames + fly_frames)
+		await _frames(grab_frames + fly_frames)
+	var drop := func(e: Node) -> void:
+		s.hold({}, 2)
+		await _frames(3)
+		if is_instance_valid(e):
+			e.queue_free()
+		await _frames(2)
+	# Hooked: limp on the rope at once, no hang.
 	var foe: Enemy = _cluster(1, 8.0)[0]
-	foe.health.hp = 10000.0  # a light hit wouldn't kill it, so it lands in your hand
 	await hook.call(foe)
-	check(p.state == Player.State.CHAIN and p.chain.mode == Chain.Mode.HOOKED and foe.held_by == p, "a held light attack hooks a minion 8 m away")
-	var blow := DamageInfo.make(1.0, "Physical", DamageInfo.Kind.HEAVY, p)
-	blow.knockback = 10.0
-	blow.knockback_dir = Vector3.RIGHT
-	Combat.deal(foe, blow)
-	foe.throw(Vector3(6, 4, 0), p)  # what a launching blow or a body flying into it does
-	s.hold({"light_held": true}, 3)
-	await _frames(3)
-	check(foe.held_by == p and not foe.thrown and (foe.model == null or not foe.model.is_ragdoll()) and p.chain.mode == Chain.Mode.HOOKED,
-		"hit while on the chain, it stays on the chain (user, 2026-11-20)")
+	check(p.state == Player.State.CHAIN and p.chain.mode == Chain.Mode.ROPE and foe.thrown, "a held light attack hooks a minion 8 m away, limp on the rope (mode %d)" % p.chain.mode)
+	s.hold({"light_held": true}, 40)
+	await _frames(40)
+	var aim := PlayerIntent.new()
+	aim.aim_yaw = s.aim_yaw
+	var held_off: float = p.chain._anchor(aim).distance_to(p.chain._body_pos())
+	check(held_off < p.chain._length + 1.0 and foe.thrown, "the rope holds it: no farther than the rope that's out (%.1f of %.1f m), and it doesn't get up" % [held_off, p.chain._length])
 	var links: int = p.chain._line.multimesh.visible_instance_count if p.chain._line != null else 0
 	check(p.chain._line != null and p.chain._line.visible and links >= 30, "you see the chain: %d links from hand to hook" % links)
-	var in_way: Enemy = _cluster(1, 8.0)[0]
-	var right := p.facing.cross(Vector3.UP)
-	in_way.global_position = p.global_position + p.facing * 4.0 + right * 0.3
-	in_way.health.hp = 10000.0
-	var in_way_hp := in_way.health.hp
-	var in_way_from := in_way.global_position
-	s.hold({"light_held": true, "wheel_back": true}, 1)
-	s.hold({"light_held": true}, 40)
-	await _frames(41)
-	check(p.state == Player.State.GRAB and p.grabber.held == foe, "the wheel reels it into your hand (state %d)" % p.state)
-	check(in_way.health.hp < in_way_hp and (in_way.state == Enemy.State.DOWN or in_way.thrown), "and it knocks down and hurts the one in its path (state %d)" % in_way.state)
-	var shoved: Vector3 = in_way.global_position - in_way_from
-	check(shoved.dot(right) > 3.0 and shoved.dot(right) > absf(shoved.dot(p.facing)), "knocked aside, not back (%.1f m aside, %.1f m along)" % [shoved.dot(right), shoved.dot(p.facing)])
+	# Whip your view and the rope hauls it round.
+	var from: Vector3 = p.chain._body_pos()
+	var yaw := s.aim_yaw
+	for i in 30:
+		yaw += 0.12
+		s.hold({"light_held": true, "aim_yaw": yaw}, 1)
+	await _frames(30)
+	var moved: float = p.chain._body_pos().distance_to(from)
+	check(moved > 2.5, "whip your view and the chain hauls it after (%.1f m)" % moved)
+	# Let go: it flies on at the speed it has, and lies until it comes to rest.
+	var v: Vector3 = p.chain._body_vel()
 	s.hold({}, 2)
 	await _frames(3)
-	foe.queue_free()  # out of the way: a minion at your feet would be grabbed by hand next
-	in_way.queue_free()
+	check(p.state == Player.State.FREE and foe.thrown and v.length() > 3.0, "let go and it flies off with its speed (%.1f m/s)" % v.length())
+	for i in 300:
+		await _frames(1)
+		if not foe.thrown:
+			break
+	check(not foe.thrown, "it gets up once it comes to rest")
+	await drop.call(foe)
+	# Flung into a wall it's hurt by the speed it loses; flung into another enemy, that one's hurt too.
+	var wall := StaticBody3D.new()
+	var col := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(30.0, 12.0, 1.0)
+	col.shape = box
+	wall.add_child(col)
+	wall.collision_layer = 0b001
+	_arena.add_child(wall)
+	wall.global_position = p.global_position + p.facing * 12.0
+	var smashed: Enemy = _cluster(1, 8.0)[0]
+	await hook.call(smashed)
+	var struck: Enemy = _dummy(p.facing * 10.0)  # held still: no walking off or blocking
+	struck.health.hp = 10000.0
+	struck.global_position = p.global_position + p.facing * 10.0 + Vector3.UP * 0.0
+	s.hold({}, 2)
+	await _frames(3)  # let go first: on the rope, the rope would stop it flying off
+	var smash_hp := smashed.health.hp
+	var struck_hp := struck.health.hp
+	struck.global_position = Vector3(smashed.global_position.x, struck.global_position.y, smashed.global_position.z) + p.facing * 2.0  # right in its path
+	if smashed.model != null and smashed.model.is_ragdoll():
+		smashed.model.push_ragdoll(p.facing * 20.0)
+	else:
+		smashed._throw_vel = p.facing * 20.0
 	await _frames(40)
+	check(smashed.health.hp < smash_hp, "flung into the wall, it's hurt by the impact (%.0f -> %.0f, at %s, wall at %s)" % [smash_hp, smashed.health.hp, smashed.global_position, wall.global_position])
+	check(struck.health.hp < struck_hp or struck.thrown, "and the one in its way is hit too (%.0f hp, body at %s, it at %s)" % [struck.health.hp, smashed.global_position, struck.global_position])
+	wall.queue_free()
+	await drop.call(smashed)
+	await drop.call(struck)
 	# The hook lands a light hit: one it kills, the chain goes through to the next in line (user, 2026-11-27).
 	var weak: Enemy = _cluster(1, 8.0)[0]
 	var behind: Enemy = _cluster(1, 8.0)[0]
@@ -816,45 +851,32 @@ func test_chain_grab() -> void:
 	behind.health.hp = 10000.0
 	behind.global_position = p.global_position + p.facing * 11.0
 	await hook.call(weak)
-	check(weak.is_dead() and p.chain.target == behind and p.chain.mode == Chain.Mode.HOOKED and behind.health.hp < 10000.0,
-		"the hook kills a weak one and pierces on to hook the one behind (mode %d dead %s target %s hp %.0f)" % [p.chain.mode, weak.is_dead(), p.chain.target, behind.health.hp])
-	s.hold({}, 2)
+	check(weak.is_dead() and p.chain.target == behind and p.chain.mode == Chain.Mode.ROPE and behind.health.hp < 10000.0,
+		"the hook kills a weak one and pierces on to hook the one behind (mode %d)" % p.chain.mode)
+	await drop.call(behind)
+	# Reel in: the wheel shortens the rope until it's in your hand.
+	var reeled: Enemy = _cluster(1, 8.0)[0]
+	await hook.call(reeled)
+	s.hold({"light_held": true, "wheel_back": true}, 90)
+	for i in 90:
+		await _frames(1)
+		if p.state == Player.State.GRAB:
+			break
+	check(p.state == Player.State.GRAB and p.grabber.held == reeled, "the wheel reels it into your hand (state %d)" % p.state)
+	s.queue.clear()
+	await drop.call(reeled)
 	await _frames(30)
-	behind.queue_free()
-	await _frames(2)
-	# The hang: right click during it waits for it to end (user, 2026-11-27).
-	var hung: Enemy = _cluster(1, 8.0)[0]
-	hung.health.hp = 10000.0
-	hung.global_position = p.global_position + p.facing * 8.0
-	await _frames(2)
-	s.hold({"light": true, "light_held": true}, 1)
-	s.hold({"light_held": true}, grab_frames + fly_frames)
-	s.hold({"light_held": true, "heavy": true}, 1)
-	s.hold({"light_held": true}, 20)
-	await _frames(grab_frames + fly_frames + 21)
-	check(p.chain.mode == Chain.Mode.HOOKED and p.chain._queued == "yank" and hung.held_by == p, "during the hang it stays hooked, the kick waiting")
-	s.hold({"light_held": true}, hang_frames + 20)
-	await _frames(hang_frames + 20)
-	check(hung.thrown and hung.held_by == null, "then the waiting kick lands")
-	s.hold({}, 2)
-	await _frames(60)
-	if is_instance_valid(hung):
-		hung.queue_free()
-	await _frames(2)
-	# Right click: a kick that launches a small one.
+	# Right click: a hard yank at you, and a kick when it arrives.
 	var kicked: Enemy = _cluster(1, 8.0)[0]
-	kicked.health.hp = 10000.0
 	await hook.call(kicked)
+	var kick_hp := kicked.health.hp
 	s.hold({"light_held": true, "heavy": true}, 1)
-	s.hold({"light_held": true}, 20)
-	await _frames(21)
-	check(kicked.health.hp < 10000.0 and kicked.thrown and kicked.held_by == null, "right click kicks it: hurt and launched")
-	s.hold({}, 2)
-	await _frames(60)
-	if is_instance_valid(kicked):
-		kicked.queue_free()
-	await _frames(2)
-	# Let go: it drops.
+	s.hold({"light_held": true}, 40)
+	await _frames(41)
+	check(kicked.health.hp < kick_hp and kicked.thrown and p.chain.mode == Chain.Mode.OFF, "right click yanks it in to a kick: hurt and launched (%.0f of %.0f hp, thrown %s, mode %d)" % [kicked.health.hp, kick_hp, kicked.thrown, p.chain.mode])
+	await drop.call(kicked)
+	await _frames(30)
+	# The chain sags under its weight.
 	var loose: Enemy = _cluster(1, 8.0)[0]
 	await hook.call(loose)
 	s.hold({"light_held": true}, 30)
@@ -862,103 +884,14 @@ func test_chain_grab() -> void:
 	var mid: Vector3 = p.chain._rope[Chain.ROPE_NODES / 2]
 	var straight: Vector3 = (p.chain.hand() + p.chain._target_point()) * 0.5
 	check(mid.y < straight.y - 0.1, "the chain sags under its weight (%.2f m)" % (straight.y - mid.y))
-	s.hold({}, 2)
-	await _frames(3)
-	check(loose.held_by == null and p.state == Player.State.FREE and not loose.is_dead(), "let go and the chain drops it")
-	loose.queue_free()
-	await _frames(30)
-	# Slam: a flick down.
-	var slammed: Enemy = _cluster(1, 8.0)[0]
-	var near: Enemy = _cluster(1, 8.0)[0]
-	await hook.call(slammed)
-	near.global_position = slammed.global_position + Vector3(1.0, 0, 0)
-	var near_hp := near.health.hp
-	s.hold({"light_held": true, "aim_pitch": 0.0}, 1)
-	s.hold({"light_held": true, "aim_pitch": -0.25}, 1)
-	s.hold({"light_held": true, "aim_pitch": -0.25}, 30)
-	await _frames(32)
-	check(p.state == Player.State.FREE and slammed.held_by == null, "a flick down slams it")
-	check(near.health.hp < near_hp or near.is_dead() or near.thrown, "and the burst hurts the one beside it")
-	s.hold({}, 2)
-	await _frames(40)
-	for e in [slammed, near]:
-		if is_instance_valid(e):
-			e.queue_free()
-	await _frames(2)
-	# Swing and fling.
-	var swung: Enemy = _cluster(1, 8.0)[0]
-	var swept: Enemy = _cluster(1, 8.0)[0]
-	swept.global_position = p.global_position - p.facing * t.chain_swing_radius
-	await hook.call(swung)
-	var swept_hp := swept.health.hp
-	var yaw := s.aim_yaw
-	for i in 40:
-		yaw += 0.15
-		s.hold({"light_held": true, "aim_yaw": yaw}, 1)
-	await _frames(40)
-	check(p.chain.mode == Chain.Mode.SWING, "a sweep sideways swings it around you")
-	check(swept.health.hp < swept_hp or swept.is_dead() or swept.thrown, "and it hits what it sweeps")
-	p.chain._swing_turned = TAU * 3.0  # three turns in
-	s.hold({"light_held": true, "aim_yaw": yaw}, 30)
-	await _frames(30)
-	check(p.chain._spin > t.chain_swing_spin + 2.0 * t.chain_swing_spin_per_turn, "every turn of the swing spins it faster (%.1f rad/s)" % p.chain._spin)
-	check(p.chain.swing_power() > 1.0, "and the faster it spins, the harder it hits and throws (x%.2f)" % p.chain.swing_power())
-	s.hold({"aim_yaw": yaw, "aim_pitch": 1.0}, 2)
-	await _frames(3)
-	check(swung._hurled and swung.held_by == null, "let go mid-swing and it's flung")
-	var hips: PhysicsBody3D = swung.model.ragdoll_hips() if swung.model != null else null
-	var flung: Vector3 = hips.linear_velocity if hips != null else swung._throw_vel
-	check(flung.y > 5.0, "where you look, up too: looking up launches it skyward (%.1f m/s up)" % flung.y)
-	await _frames(60)
-	for e in [swung, swept]:
-		if is_instance_valid(e):
-			e.queue_free()
-	await _frames(2)
-	# Walk away with it hooked: it's dragged limp along the ground, and it hurts.
-	var dragged: Enemy = _cluster(1, 8.0)[0]
-	await hook.call(dragged)
-	var drag_hp := dragged.health.hp
-	var drag_from := dragged.global_position
-	p.global_position -= p.facing * 3.0
-	s.hold({"light_held": true}, 40)
-	await _frames(40)
-	check(p.chain.mode == Chain.Mode.DRAG and dragged.thrown, "walk away and the chain drags it, off its feet")
-	check(dragged.global_position.distance_to(drag_from) > 1.5, "it's hauled after you (%.1f m)" % dragged.global_position.distance_to(drag_from))
-	check(dragged.health.hp < drag_hp, "and the ground hurts it")
-	s.hold({}, 2)
-	await _frames(3)
-	check(p.state == Player.State.FREE and dragged.held_by == null, "let go and it's left lying there")
-	if is_instance_valid(dragged):
-		dragged.queue_free()
-	await _frames(30)
-	# Jump and slide with a minion on the chain; reel it in mid-slide and throw it.
-	var hopper: Enemy = _cluster(1, 8.0)[0]
-	hopper.health.hp = 10000.0
-	await hook.call(hopper)
+	# You can jump with one on the rope.
 	s.hold({"light_held": true, "jump": true, "jump_held": true}, 1)
-	s.hold({"light_held": true}, 150)  # 90 until 2026-11-20: with 25% less gravity a jump hangs ~1.5 s
+	s.hold({"light_held": true}, 20)
 	await _frames(15)
 	check(p.state == Player.State.CHAIN and not p.is_on_floor(), "you can jump with a minion on the chain")
+	await drop.call(loose)
 	await _until_on_floor()
-	s.queue.clear()
-	s.hold({"light_held": true, "move": Vector2.UP, "slide": true, "slide_held": true}, 1)
-	s.hold({"light_held": true, "move": Vector2.UP, "slide_held": true}, 3)
-	await _frames(4)
-	check(p.state == Player.State.CHAIN and p.is_sliding, "and slide with it")
-	s.hold({"light_held": true, "move": Vector2.UP, "slide_held": true, "wheel_back": true}, 1)
-	s.hold({"light_held": true}, 40)
-	await _frames(41)
-	check(p.state == Player.State.GRAB and p.grabber.held == hopper, "the wheel still reels it in (state %d)" % p.state)
-	s.hold({"light_held": true, "heavy": true}, 1)
-	s.hold({"light_held": true}, 30)
-	await _frames(31)
-	check(hopper._hurled and hopper.held_by == null, "and right click still throws it")
-	s.hold({}, 2)
-	await _frames(60)
-	if is_instance_valid(hopper):
-		hopper.queue_free()
 	t.crush_time = crush_was
-	await _frames(2)
 	# A big one: the chain holds fast, and right click pulls you in for a drop kick.
 	var ogre: Enemy = _cluster(1, 8.0, "human_hired_ogre")[0]
 	check(Chain.pulls_you(ogre), "an ogre is too big to hook")
@@ -969,7 +902,7 @@ func test_chain_grab() -> void:
 	s.hold({"light_held": true}, 10)
 	await _frames(10)
 	check(p.chain.mode == Chain.Mode.ANCHOR and p.global_position.distance_to(start) < 1.0, "the chain holds on it and waits")
-	ogre.global_position = p.global_position + p.facing * 8.0  # it walked at you during the hang
+	ogre.global_position = p.global_position + p.facing * 8.0
 	s.hold({"light_held": true, "heavy": true}, 1)
 	s.hold({"light_held": true}, 40)
 	await _frames(41)
@@ -983,9 +916,7 @@ func test_chain_grab() -> void:
 	check(p.state == Player.State.FREE, "and you're free again")
 	p.god_mode = false
 
-## Combat feel plan, part 6: throwable items. Grabbed like minions (nearest the crosshair wins),
-## hurled for a heavy hit, broken where they land; a village barrel or crate turns into one;
-## a held item shields you; Large enemies throw them at you.
+
 ## The chain (user, 2026-11-27): an enemy in the cone beats an item nearer the crosshair; with nothing
 ## in the cone it bites into any surface: one above you swings you, one below pulls you there.
 func test_chain_surfaces() -> void:
@@ -1320,26 +1251,16 @@ func test_grab_aim_and_slams() -> void:
 	p._set_state(Player.State.FREE)
 	HitStop.clear()
 
-	# Chained and swung into a wall: a heavy blow, and it goes limp.
-	var swung: Enemy = a.waves.spawn(WaveDirector.BASIC_UNIT)
-	swung.health.setup(10000.0)
-	swung.global_position = p.global_position + p.facing * 4.0
-	await _frames(1)
-	p.chain.target = swung
-	p.chain.mode = Chain.Mode.SWING
-	swung.grab_by(p)
-	p.chain._wall_slam(swung.global_position + Vector3.UP, -p.facing, p.facing)
-	check(swung.thrown and swung.health.hp < 10000.0 and p.chain.mode == Chain.Mode.OFF, "swung into a wall: hurt, limp, and the chain lets go")
 	check(Chain.LINK_WIDTH <= 0.06, "the chain is thin")
-	# Tie-up (rework plan phase 3): swung round twice, then let go, it's bound and lies longer once down.
+	# Tie-up (rework plan phase 3): swung round twice on the rope, then let go, it's bound and lies longer once down.
 	var tied: Enemy = a.waves.spawn(WaveDirector.BASIC_UNIT)
 	tied.health.setup(10000.0)
 	tied.global_position = p.global_position + p.facing * 4.0
 	await _frames(1)
 	p.chain.target = tied
-	p.chain.mode = Chain.Mode.SWING
-	tied.grab_by(p)
-	p.chain._swing_turned = TAU * GameData.tuning.chain_bind_turns
+	p.chain._hook(PlayerIntent.new())
+	check(p.chain._weight() > 0.0 and tied.thrown, "on the rope it's a limp body with a weight")
+	p.chain._turned = TAU * GameData.tuning.chain_bind_turns
 	var let_go := PlayerIntent.new()
 	p.chain.update(0.016, let_go)
 	check(tied.bound == GameData.tuning.chain_bind_time and tied.thrown, "swung round twice and let go: it flies tied up")
