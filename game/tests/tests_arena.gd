@@ -880,6 +880,18 @@ func test_field_battle() -> void:
 	await _frames(60)
 	print("      field battle, 220 soldiers: %.2f ms per frame (headless)" % ((Time.get_ticks_usec() - start) / 60.0 / 1000.0))
 	check(foe.global_position.z > -60.0 - 0.5 or foe.is_dead(), "the regiments march toward the river")
+	check(f.regiments.size() == FieldBattle.REGIMENTS + 1, "ten enemy regiments and your band")
+	var band: FieldBattle.Regiment = f.regiments[0]
+	var near_slot := band.living().filter(func(e): return e.slot.distance_to(e.global_position) < 2.5)
+	check(near_slot.size() >= band.living().size() * 0.8, "your band keeps its block near you")
+	var reg: FieldBattle.Regiment = f.regiments[1]
+	for e: Enemy in reg.living():
+		e.march.clear()  # as if across the river
+		e.global_position = Vector3(e.slot.x, e.global_position.y, e.slot.z)
+	await _frames(40)
+	check(reg.goal != Vector3.INF and reg.living().all(func(e): return e.slot.distance_to(e.global_position) < 2.5 or e.target != null and e.global_position.distance_to(e.target.global_position) < GameData.tuning.formation_break + 1.0), "a regiment picks one target together and its men keep their slots")
+	var front: Vector3 = reg.living()[0].slot
+	check(reg.living().all(func(e): return e.slot.distance_to(front) < FieldBattle.SPACING * 6.0), "the block holds together while it advances")
 	for e: Enemy in f.alive(0).slice(0, 170):
 		Combat.deal(e, DamageInfo.make(99999.0, "Physical", DamageInfo.Kind.LIGHT, f.player))
 	await _frames(2)

@@ -644,3 +644,11 @@ extends Resource
 ## in the air at once (0 = none), and their color.
 @export_range(0, 1000, 10) var arena_motes := 240
 @export var arena_mote_color := Color(1.0, 0.78, 0.4)
+
+@export_group("Field battle formations")
+## Regiments (FieldBattle) fight as blocks: each soldier keeps its slot and breaks from it only to
+## strike a foe within formation_break metres. The block walks at formation_speed and picks its
+## target together every formation_retarget seconds.
+@export_range(0.5, 10.0, 0.1) var formation_break := 3.0
+@export_range(0.5, 8.0, 0.1) var formation_speed := 2.5
+@export_range(0.1, 3.0, 0.05) var formation_retarget := 0.5

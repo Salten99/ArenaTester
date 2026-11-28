@@ -37,6 +37,36 @@ const BRIDGE_HALF := 6.0
 const CROSSINGS := [0.0, 0.0, -FORD_X, 0.0, FORD_X, 0.0, 0.0, -FORD_X, 0.0, FORD_X]
 
 var armies := [[], []]  ## team -> its soldiers
+var regiments: Array[Regiment] = []
+var _regroup := 0.0
+
+
+## A block of soldiers that thinks as one: a center, a facing, and each man's slot offset in it.
+class Regiment:
+	var team := 0
+	var men: Array = []  ## Enemy
+	var offsets: Array = []  ## Vector3 slot per man, in block space (-z = front)
+	var center := Vector3.ZERO
+	var facing := Vector3.FORWARD
+	var goal := Vector3.INF  ## where the block heads (the enemy group it picked), INF = hold
+
+	func living() -> Array:
+		return men.filter(func(e): return is_instance_valid(e) and not e.is_dead())
+
+	func centroid() -> Vector3:
+		var sum := Vector3.ZERO
+		var alive := living()
+		for e: Enemy in alive:
+			sum += e.global_position
+		return sum / alive.size() if not alive.is_empty() else center
+
+	## Slots follow the moving center, turned to the facing.
+	func place() -> void:
+		var turn := Basis(Vector3.UP, atan2(-facing.x, -facing.z))
+		for i in men.size():
+			var e: Enemy = men[i]
+			if is_instance_valid(e):
+				e.slot = center + turn * (offsets[i] as Vector3)
 var won := false
 
 
@@ -53,18 +83,29 @@ func _exit_tree() -> void:
 func _begin() -> void:
 	super()
 	Enemy.wade_below = WATER_Y + 0.1
+	var band := Regiment.new()
+	band.team = 1
 	for i in ALLIES:  # your band, in a block behind you
-		var at := Vector3((i % 5 - 2) * SPACING, 0.0, player_start.z + 3.0 + float(i / 5) * SPACING)
-		armies[1].append(spawn_soldier(1, ALLY, at))
+		var off := Vector3((i % 5 - 2) * SPACING, 0.0, float(i / 5) * SPACING)
+		band.men.append(spawn_soldier(1, ALLY, Vector3(0.0, 0.0, player_start.z + 3.0) + off))
+		band.offsets.append(off)
+	armies[1].append_array(band.men)
+	regiments.append(band)
 	for r in REGIMENTS:
 		var center := Vector3((r % 5 - 2) * 30.0, 0.0, -60.0 - float(r / 5) * 25.0)
 		var cross: float = CROSSINGS[r]
+		var reg := Regiment.new()
+		reg.center = center
+		reg.facing = Vector3.BACK  # toward the south bank
 		for i in REG_COLS * REG_ROWS:
 			var slot := Vector3((i % REG_COLS - (REG_COLS - 1) * 0.5) * SPACING, 0.0, -float(i / REG_COLS) * SPACING)
 			var e := spawn_soldier(0, FOES[r % FOES.size()], center + slot)
 			# In step over the river: to the near bank, then across, keeping their place in the block.
 			e.march = [Vector3(cross, 0.0, -RIVER_HALF - 6.0) + slot, Vector3(cross, 0.0, RIVER_HALF + 6.0) + slot]
 			armies[0].append(e)
+			reg.men.append(e)
+			reg.offsets.append(Vector3(-slot.x, 0.0, -slot.z))  # the spawn slot seen from a block that faces +z
+		regiments.append(reg)
 	hud.show_message("Hold the valley! Their army is crossing the river. Rout them.", 5.0)
 
 
@@ -205,6 +246,64 @@ func _physics_process(_delta: float) -> void:
 	var left := alive(0)
 	if left.size() <= roundi(armies[0].size() * (1.0 - ROUT_AT)):
 		rout(left)
+		return
+	_update_regiments(_delta)
+
+
+## Each regiment thinks once every formation_retarget seconds (not every soldier): it picks the
+## nearest group of foes; between thinks its center walks there and its men keep their slots.
+func _update_regiments(delta: float) -> void:
+	var t: CombatTuning = GameData.tuning
+	_regroup -= delta
+	var think := _regroup <= 0.0
+	if think:
+		_regroup = t.formation_retarget
+	for reg in regiments:
+		if reg.living().is_empty():
+			continue
+		if reg.team == 1:  # your band holds a few steps behind you, facing their army
+			if think:
+				var foe := _nearest(alive(0), player.global_position)
+				if foe != null:
+					var to: Vector3 = foe.global_position - player.global_position
+					reg.facing = Vector3(to.x, 0.0, to.z).normalized() if Vector3(to.x, 0.0, to.z).length() > 0.1 else reg.facing
+			reg.center = player.global_position - reg.facing * 3.0
+		else:
+			if reg.men.any(func(e): return is_instance_valid(e) and not e.march.is_empty()):
+				reg.center = reg.centroid()  # still crossing in step: the march leads
+				reg.goal = Vector3.INF
+			elif think:
+				if reg.center.distance_to(reg.centroid()) > 6.0:
+					reg.center = reg.centroid()  # the men fell behind: the block waits for them
+				var foes := alive(1)
+				foes.append(player)
+				var foe := _nearest(foes, reg.center)
+				if foe != null:
+					var group := director.near(foe.global_position, 6.0).filter(func(e): return e is Enemy and e.team == 1 and not e.is_dead())
+					group.append(foe)
+					var sum := Vector3.ZERO
+					for g: Node3D in group:
+						sum += g.global_position
+					reg.goal = sum / group.size()
+			if reg.goal != Vector3.INF:
+				var to := reg.goal - reg.center
+				to.y = 0.0
+				if to.length() > 0.5:
+					reg.facing = to.normalized()
+					reg.center += reg.facing * minf(t.formation_speed * delta, to.length())
+		reg.place()
+
+
+func _nearest(pool: Array, from: Vector3) -> Node3D:
+	var best: Node3D = null
+	var best_d := INF
+	for n: Node3D in pool:
+		if is_instance_valid(n) and not n.is_dead():
+			var d := from.distance_squared_to(n.global_position)
+			if d < best_d:
+				best = n
+				best_d = d
+	return best
 
 
 ## Their army breaks: the rest run off and are gone after FLEE_TIME. You win.
@@ -213,6 +312,7 @@ func rout(left: Array) -> void:
 	for e: Enemy in left:
 		e.fleeing = true
 		e.march.clear()
+		e.slot = Vector3.INF
 		e.target = null
 		get_tree().create_timer(FLEE_TIME, false).timeout.connect(func(): if is_instance_valid(e): e.queue_free())
 	hud.show_message("Victory! Their army breaks and runs.", 0.0)

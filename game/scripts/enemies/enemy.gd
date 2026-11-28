@@ -35,6 +35,8 @@ var fleeing := false
 ## Field battle regiments: points it marches through in turn (a bridge, a ford), fighting only a foe within MARCH_ENGAGE.
 var march: Array = []
 const MARCH_ENGAGE := 8.0
+## Field battle regiments: where its slot in the block is now (INF = no block); it breaks from it only for a foe within formation_break.
+var slot := Vector3.INF
 ## Below this height it wades (FieldBattle's river: -INF elsewhere) and moves at WADE_SLOW speed.
 static var wade_below := -INF
 const WADE_SLOW := 0.45
@@ -429,6 +431,11 @@ func _think(delta: float) -> void:
 	if fleeing and state == State.CHASE:
 		desired = Vector3.FORWARD * speed
 	var marching := false
+	if slot != Vector3.INF and not fleeing and state == State.CHASE and (target == null or dist > t.formation_break):
+		var to_slot := slot - global_position
+		to_slot.y = 0.0
+		desired = to_slot.normalized() * minf(speed, to_slot.length() * 2.0) if to_slot.length() > 0.3 else Vector3.ZERO
+		marching = to_slot.length() > 1.0  # walking to its place: it faces where it goes
 	if not march.is_empty() and state == State.CHASE and (target == null or dist > MARCH_ENGAGE):
 		var to: Vector3 = march[0] - global_position
 		to.y = 0.0
