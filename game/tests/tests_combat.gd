@@ -493,6 +493,8 @@ func test_fists_pickups_and_throws() -> void:
 	for e in foes:
 		e.free()
 	foes.clear()
+	for e in Combat.enemies_in_radius(p.global_position, 60.0):
+		e.free()  # the chain goes for enemies first (user, 2026-11-27)
 	var stuck: Array = _arena.find_children("StuckWeapon", "", false, false)
 	p.equip(GameData.FISTS)
 	p._set_state(Player.State.FREE)
@@ -766,6 +768,8 @@ func test_chain_grab() -> void:
 	var fly_frames := ceili(10.0 / t.chain_speed * 60.0) + 3
 	var hang_frames := ceili(t.chain_hang_time * 60.0) + 2
 	var hook := func(e: Enemy) -> void:
+		if e.health.hp > 1.0:
+			e.health.hp = maxf(e.health.hp, 10000.0)  # the hook's own light hit kills a fresh raider (and pierces)
 		e.global_position = p.global_position + p.facing * 8.0
 		await _frames(2)
 		s.hold({"light": true, "light_held": true}, 1)
@@ -965,6 +969,7 @@ func test_chain_grab() -> void:
 	s.hold({"light_held": true}, 10)
 	await _frames(10)
 	check(p.chain.mode == Chain.Mode.ANCHOR and p.global_position.distance_to(start) < 1.0, "the chain holds on it and waits")
+	ogre.global_position = p.global_position + p.facing * 8.0  # it walked at you during the hang
 	s.hold({"light_held": true, "heavy": true}, 1)
 	s.hold({"light_held": true}, 40)
 	await _frames(41)
@@ -996,7 +1001,8 @@ func test_chain_surfaces() -> void:
 	await _frames(2)
 	check(p.chain.find_target(aim) == foe, "an enemy in the cone beats an item right under the crosshair")
 	foe.queue_free()
-	rock.queue_free()
+	for old in get_tree().get_nodes_in_group("throwables") + get_tree().get_nodes_in_group("breakables"):
+		old.queue_free()  # items beat a bare surface: the practice arena's own, out of the way
 	await _frames(2)
 	var wall := StaticBody3D.new()
 	var col := CollisionShape3D.new()
@@ -1007,10 +1013,11 @@ func test_chain_surfaces() -> void:
 	wall.collision_layer = 0b001
 	_arena.add_child(wall)
 	wall.global_position = p.global_position + p.facing * 10.0
+	await _frames(2)  # into the physics world
 	var eye := p.global_position + Vector3.UP * 1.4
 	aim.crosshair = eye + p.facing * 9.5 + Vector3.UP * 6.0
 	var spot: Node3D = p.chain.find_target(aim)
-	check(spot is Chain.Spot and spot.global_position.y > p.global_position.y + 4.0, "with nothing in the cone it bites into the wall")
+	check(spot is Chain.Spot and spot.global_position.y > p.global_position.y + 4.0, "with nothing in the cone it bites into the wall (%s at %s, you at %s)" % [spot, spot.global_position if spot != null else Vector3.ZERO, p.global_position])
 	var start := p.global_position
 	p._set_state(Player.State.CHAIN)
 	p.chain.fire(spot)
@@ -1029,7 +1036,7 @@ func test_chain_surfaces() -> void:
 	p.chain.fire(low)
 	s.hold({"light_held": true}, 40)
 	await _frames(40)
-	check(p.global_position.distance_to(start) > 3.0, "a spot below you pulls you there (%.1f m)" % p.global_position.distance_to(start))
+	check(p.global_position.distance_to(start) > 3.0, "a spot below you pulls you there (%.1f m, spot %s, you %s, mode %d, vel %s)" % [p.global_position.distance_to(start), low.global_position if low != null else Vector3.INF, p.global_position, p.chain.mode, p.velocity])
 	s.hold({}, 2)
 	await _frames(3)
 	wall.queue_free()

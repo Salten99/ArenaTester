@@ -396,7 +396,7 @@ func _move(delta: float, intent: PlayerIntent, move_dir: Vector3) -> void:
 	var speed_mult := stats.mult("move_speed_pct") * (1.0 - statuses.slow_fraction())
 	var h := Vector2(velocity.x, velocity.z)
 
-	if state == State.CHAIN and chain.mode in [Chain.Mode.PULL, Chain.Mode.SLING, Chain.Mode.ORBIT]:  # the chain hauls you to a big one, or up a wall
+	if state == State.CHAIN and chain.mode in [Chain.Mode.PULL, Chain.Mode.SLING, Chain.Mode.ORBIT, Chain.Mode.PENDULUM, Chain.Mode.ZIP]:  # the chain hauls you to a big one, or up a wall
 		velocity = chain.pull_velocity()
 		_finish_move(delta)
 		return
@@ -915,7 +915,7 @@ func spend_stamina(amount: float) -> void:
 
 ## Deals one swing's damage to every target. Used by every weapon moveset.
 func hit_targets(targets: Array, base: float, kind: DamageInfo.Kind, knockback: float, knockdown: bool,
-		hitstop: float, shake: float, impact: Vector3, damage_type := "Physical", explosive := false, god_blast := true, launch := true) -> void:
+		hitstop: float, shake: float, impact: Vector3, damage_type := "Physical", explosive := false, god_blast := true, launch := true, with_element := false) -> void:
 	if kind == DamageInfo.Kind.HEAVY:  # a charged heavy hits harder and knocks farther (user, 2026-11-05)
 		knockback *= 1.0 + heavy_charge * GameData.tuning.heavy_charge_knockback
 		if damage_type == "Physical" and god_blast:  # your god's explosion where a weapon heavy lands, hit or miss (user, 2026-11-08); not for spells, thrown bodies or items (2026-11-19)
@@ -936,8 +936,9 @@ func hit_targets(targets: Array, base: float, kind: DamageInfo.Kind, knockback: 
 		info.hitstop = hitstop if landed.is_empty() else 0.0
 		info.shake = shake if landed.is_empty() else 0.0
 		_after_weapon_hit(e, info, Combat.deal(e, info))
-		if weapon_hit:
+		if weapon_hit or with_element:  # the chain carries your element too (user, 2026-11-27)
 			_element_hit(e, info)
+		if weapon_hit:
 			god_moves.on_weapon_hit(e, info)
 		landed.append(e)
 
@@ -1468,7 +1469,7 @@ func _update_animation() -> void:
 		trail.tint(element())
 	# The body split (combat feel plan, 2026-11-18): moving during any move, the legs keep walking.
 	var flat_speed := Vector2(velocity.x, velocity.z).length()
-	var acting := throw_charge >= 0.0 or state in [State.LIGHT, State.HEAVY, State.CAST, State.PARRY, State.GRAB] 		or (state == State.CHAIN and chain.mode not in [Chain.Mode.PULL, Chain.Mode.KICK, Chain.Mode.SLING, Chain.Mode.ORBIT])
+	var acting := throw_charge >= 0.0 or state in [State.LIGHT, State.HEAVY, State.CAST, State.PARRY, State.GRAB] 		or (state == State.CHAIN and chain.mode not in [Chain.Mode.PULL, Chain.Mode.KICK, Chain.Mode.SLING, Chain.Mode.ORBIT, Chain.Mode.PENDULUM, Chain.Mode.ZIP])
 	if acting and flat_speed > 0.6 and is_on_floor():
 		visual.set_split(_legs_clip(flat_speed))
 	else:
@@ -1490,7 +1491,7 @@ func _update_animation() -> void:
 				Chain.Mode.PULL:
 					if not chain.kicking():
 						visual.play("Jump_Idle")
-				Chain.Mode.SLING, Chain.Mode.ORBIT:
+				Chain.Mode.SLING, Chain.Mode.ORBIT, Chain.Mode.PENDULUM, Chain.Mode.ZIP:
 					visual.play("Jump_Idle")
 				Chain.Mode.SWING:
 					visual.play("Melee_2H_Attack_Spinning")

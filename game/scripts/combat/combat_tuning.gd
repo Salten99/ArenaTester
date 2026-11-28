@@ -588,8 +588,8 @@ extends Resource
 @export_range(0.0, 1.0, 0.05) var grab_move_factor := 0.6
 ## The chain grab (user, 2026-11-18): it reaches this far (m, user: 15) at what's within this many
 ## degrees of your crosshair, and flies this fast (m/s). No cooldown.
-@export_range(3.0, 40.0, 0.5) var chain_range := 15.0
-@export_range(1.0, 30.0, 0.5) var chain_cone_deg := 8.0
+@export_range(3.0, 40.0, 0.5) var chain_range := 25.0  # 15 until 2026-11-27
+@export_range(1.0, 30.0, 0.5) var chain_cone_deg := 20.0  # 8 until 2026-11-27
 @export_range(10.0, 200.0, 1.0) var chain_speed := 93.0  # 70 until 2026-11-20 (+33%)
 ## Scrolling the wheel back reels a hooked minion in this fast (m/s).
 @export_range(2.0, 80.0, 1.0) var chain_reel_speed := 29.0  # 22 until 2026-11-20 (+33%)
@@ -627,6 +627,14 @@ extends Resource
 @export_range(1.0, 40.0, 0.5) var chain_drag_pull := 12.0
 @export_range(0.0, 5.0, 0.05) var chain_drag_damage := 0.6
 ## On a Large unit or boss the chain pulls you this fast (m/s) to within this reach (m) for the drop kick.
+## A hooked minion hangs still this long (s) before you can throw it; what you do meanwhile waits for it.
+## Then every chain throw (swing fling, yank kick, slam) goes this many times as fast (user, 2026-11-27).
+@export_range(0.0, 3.0, 0.05) var chain_hang_time := 0.5  # 1 until 2026-11-27
+@export_range(0.5, 3.0, 0.05) var chain_throw_speed_mult := 1.5
+## Momentum (user, 2026-11-27): this share of a swung body's speed carries into the fling and its wall bounce.
+@export_range(0.0, 2.0, 0.05) var chain_momentum_carry := 0.5
+## Chain on a bare surface above you: you swing from it; your move keys pump the swing this hard (m/s each second).
+@export_range(0.0, 40.0, 0.5) var chain_pendulum_pump := 12.0
 @export_range(5.0, 80.0, 1.0) var chain_pull_speed := 28.0
 @export_range(0.5, 5.0, 0.1) var chain_kick_reach := 2.2
 ## The chain kick (user, 2026-11-19) sends a Large unit or boss it doesn't kill sliding back on its
