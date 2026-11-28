@@ -896,3 +896,23 @@ func test_field_battle() -> void:
 		Combat.deal(e, DamageInfo.make(99999.0, "Physical", DamageInfo.Kind.LIGHT, f.player))
 	await _frames(2)
 	check(f.won and f.alive(0).all(func(e): return e.fleeing), "they rout once most have fallen: the rest run")
+
+
+func test_field_battle_400() -> void:
+	# Big battles (user, 2026-11-28: grow to 300-500): 400 soldiers must stay under a frame budget headless.
+	_arena.queue_free()
+	await _frames(1)
+	_arena = load(FieldBattle.SCENE).instantiate()
+	_arena.auto_start = false
+	add_child(_arena)
+	await _frames(2)
+	var f: FieldBattle = _arena
+	f.player.god_mode = true
+	for i in 180:  # nine more regiments' worth, behind the others
+		f.armies[0].append(f.spawn_soldier(0, FieldBattle.FOES[i % 2], Vector3((i % 30 - 15) * FieldBattle.SPACING, 0.0, -120.0 - float(i / 30) * FieldBattle.SPACING)))
+	await _frames(10)
+	var start := Time.get_ticks_usec()
+	await _frames(60)
+	var ms := (Time.get_ticks_usec() - start) / 60.0 / 1000.0
+	print("      field battle, %d soldiers: %.2f ms per frame (headless)" % [f.alive(0).size() + f.alive(1).size(), ms])
+	check(ms < 20.0, "400 soldiers run under 20 ms a frame headless (%.1f)" % ms)
