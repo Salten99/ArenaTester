@@ -638,6 +638,10 @@ extends Resource
 ## In a crowd bigger than this, only this many nearest you fight at full rate; the rest take turns
 ## (combat feel plan, 2026-11-18: 150 crushable minions at 60 fps).
 @export_range(10, 300) var crowd_full_fighters := 80
+## Big battles (user, 2026-11-28: 300-500 soldiers): past this many metres from you, a unit thinks,
+## moves and animates crowd_far_stride_mult times less often than the rest of the crowd.
+@export_range(20.0, 200.0, 1.0) var crowd_far_range := 45.0
+@export_range(1, 4) var crowd_far_stride_mult := 2
 
 @export_group("Arena look")
 ## Glowing motes of magic drifting over the arena floor (fantasy pivot, 2026-11-19): how many are

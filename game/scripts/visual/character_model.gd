@@ -1140,7 +1140,8 @@ func _thin_animation(delta: float) -> void:
 	if anim == null:
 		return
 	var cam := get_viewport().get_camera_3d() if Enemy.crowd_stride > 1 else null
-	var far := cam != null and (in_crowd or global_position.distance_squared_to(cam.global_position) > FULL_ANIM_RANGE * FULL_ANIM_RANGE)
+	var d2 := global_position.distance_squared_to(cam.global_position) if cam != null else 0.0
+	var far := cam != null and (in_crowd or d2 > FULL_ANIM_RANGE * FULL_ANIM_RANGE)
 	if not far:
 		if anim.callback_mode_process == AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL:
 			anim.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_IDLE
@@ -1151,7 +1152,8 @@ func _thin_animation(delta: float) -> void:
 	_anim_time += delta
 	_anim_skip -= 1
 	if _anim_skip <= 0:
-		_anim_skip = Enemy.crowd_stride
+		var very_far: float = GameData.tuning.crowd_far_range
+		_anim_skip = Enemy.crowd_stride * (GameData.tuning.crowd_far_stride_mult if d2 > very_far * very_far else 1)
 		anim.advance(_anim_time)
 		_anim_time = 0.0
 

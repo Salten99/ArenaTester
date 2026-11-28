@@ -251,13 +251,15 @@ func _physics_process(delta: float) -> void:
 		delta *= GameData.tuning.dash_enemy_slow_scale
 	if model != null:
 		model.in_crowd = in_crowd
+	var d2 := global_position.distance_squared_to(player.global_position) if is_instance_valid(player) else 0.0
 	if crowd_stride > 1 and not thrown and state != State.DEAD and not _pinning and held_by == null and is_instance_valid(player) \
-			and (in_crowd or global_position.distance_squared_to(player.global_position) > FULL_RATE_RANGE * FULL_RATE_RANGE):
+			and (in_crowd or d2 > FULL_RATE_RANGE * FULL_RATE_RANGE):
 		_skipped += delta
 		_skip_left -= 1
 		if _skip_left > 0:
 			return
-		_skip_left = crowd_stride
+		var far: float = GameData.tuning.crowd_far_range
+		_skip_left = crowd_stride * (GameData.tuning.crowd_far_stride_mult if d2 > far * far else 1)
 		delta = _skipped
 	_skipped = 0.0
 	_think(delta)
