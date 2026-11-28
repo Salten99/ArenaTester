@@ -27,7 +27,7 @@ func _ready() -> void:
 	t.text = "Arena"
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(t)
-	for b in [["Tutorial", TutorialArena.SCENE], ["Play", TutorialArena.ENDLESS_SCENE], ["Test", TestArena.SCENE], ["Jail", MuseumArena.MUSEUM_SCENE]]:
+	for b in [["Tutorial", TutorialArena.SCENE], ["Play", TutorialArena.ENDLESS_SCENE], ["Field Battle", FieldBattle.SCENE], ["Test", TestArena.SCENE], ["Jail", MuseumArena.MUSEUM_SCENE]]:
 		var button := Button.new()
 		button.text = b[0]
 		button.custom_minimum_size = Vector2(0, 48)

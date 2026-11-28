@@ -639,7 +639,7 @@ func test_test_arena_and_start_menu() -> void:
 	# Test mode (user, 2026-11-20): no enemies, switch element at will, no cooldowns, props to smash.
 	var menu: StartMenu = load(StartMenu.SCENE).instantiate()
 	add_child(menu)
-	check(menu.find_children("*", "Button", true, false).size() == 5, "the start menu has Tutorial, Play, Test, Jail and Quit")
+	check(menu.find_children("*", "Button", true, false).size() == 6, "the start menu has Tutorial, Play, Field Battle, Test, Jail and Quit")
 	menu.queue_free()
 	_arena.queue_free()
 	await _frames(1)
@@ -857,3 +857,26 @@ func test_test_layout_picker() -> void:
 	await _frames(2)
 	check(_arena.setting == 3 and _arena.get_tree().get_nodes_in_group("ledge_anchors").size() > 0, "Test opens in the picked layout (%d)" % _arena.setting)
 	TestArena.layout = 0
+
+func test_field_battle() -> void:
+	# Field battle (user, 2026-11-28): 100 a side, each fights the nearest foe, rout them to win.
+	_arena.queue_free()
+	await _frames(1)
+	_arena = load(FieldBattle.SCENE).instantiate()
+	_arena.auto_start = false
+	add_child(_arena)
+	await _frames(2)
+	var f: FieldBattle = _arena
+	f.player.god_mode = true
+	check(f.alive(0).size() == FieldBattle.PER_SIDE and f.alive(1).size() == FieldBattle.PER_SIDE, "100 soldiers a side")
+	var ally: Enemy = f.armies[1][0]
+	var foe: Enemy = f.armies[0][0]
+	check(ally.is_in_group("allies") and not ally.is_in_group("enemies") and foe.is_in_group("enemies"), "your soldiers are out of your swings' search")
+	check(ally._pick_target() is Enemy and (ally._pick_target() as Enemy).team == 0, "your soldier picks a foe from their army")
+	var start := Time.get_ticks_usec()
+	await _frames(60)
+	print("      field battle, 200 soldiers: %.2f ms per frame (headless)" % ((Time.get_ticks_usec() - start) / 60.0 / 1000.0))
+	for e: Enemy in f.alive(0).slice(0, 85):
+		Combat.deal(e, DamageInfo.make(99999.0, "Physical", DamageInfo.Kind.LIGHT, f.player))
+	await _frames(2)
+	check(f.won and f.alive(0).all(func(e): return e.fleeing), "they rout once most have fallen: the rest run")

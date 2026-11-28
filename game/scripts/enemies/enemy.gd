@@ -28,6 +28,10 @@ var state: State = State.CHASE
 var target: Node3D
 var player: Node3D
 var director: CrowdDirector
+## Field battle side (FieldBattle): -1 = the arena (it fights you only), 0 = the enemy army, 1 = your army.
+var team := -1
+## Routed: it runs off toward its own side (-z) and fights no more.
+var fleeing := false
 
 var _state_time := 0.0
 var _state_len := 0.0
@@ -118,7 +122,7 @@ func setup(p_unit_id: String, p_player: Node3D, p_director: CrowdDirector) -> vo
 
 func _ready() -> void:
 	collision_mask = 0b001   # world only; crowding is handled by separation
-	add_to_group("enemies")
+	add_to_group("allies" if team == 1 else "enemies")  # your swings only search "enemies"
 	collision_layer = 0b100  # layer 3: enemies
 	var shape := CollisionShape3D.new()
 	var capsule := CapsuleShape3D.new()
@@ -416,6 +420,8 @@ func _think(delta: float) -> void:
 					model.set_speed(1.0)  # thawed: animations run again
 				state = State.CHASE
 
+	if fleeing and state == State.CHASE:
+		desired = Vector3.FORWARD * speed
 	if _detour_time > 0.0 and state in [State.CHASE, State.WAIT]:
 		_detour_time -= delta
 		desired = _detour * maxf(desired.length(), speed * 0.5)
@@ -1043,7 +1049,30 @@ func aim_height() -> float:
 
 ## Who to fight: you, while you live.
 func _pick_target() -> Node3D:
+	if fleeing:
+		return null
+	if team >= 0:
+		return _nearest_foe()
 	return player if director != null and is_instance_valid(player) and not player.is_dead() else null
+
+
+## The closest living unit of the other army (the enemy army counts you too): nearby first, then anyone.
+func _nearest_foe() -> Node3D:
+	var best: Node3D = player if team == 0 and is_instance_valid(player) and not player.is_dead() else null
+	var best_d := global_position.distance_squared_to(best.global_position) if best != null else INF
+	if director == null:
+		return best
+	for pool: Array in [director.near(global_position, NEAR_FOE), director.enemies]:
+		for e: Node in pool:
+			if e is Enemy and is_instance_valid(e) and e.team >= 0 and e.team != team and not e.is_dead():
+				var d := global_position.distance_squared_to(e.global_position)
+				if d < best_d:
+					best = e
+					best_d = d
+		if best_d < NEAR_FOE * NEAR_FOE:
+			break  # found close by: no need to walk the whole field
+	return best
+const NEAR_FOE := 15.0
 
 
 func _strike(reach: float, to_target: Vector3, dist: float) -> void:
@@ -1356,6 +1385,7 @@ func _on_died() -> void:
 	# Statuses stay until the body is removed, so on-kill godly gifts can still see them
 	# (e.g. Kiln Heart: "killing a burning enemy"). Ticks on a dead enemy deal nothing.
 	remove_from_group("enemies")
+	remove_from_group("allies")
 	if director != null:
 		director.unregister(self)
 	collision_layer = 0

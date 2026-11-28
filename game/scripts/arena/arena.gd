@@ -20,6 +20,9 @@ const ARENA_GROUND := preload("res://materials/arena_ground.tres")
 @export var auto_start := true
 ## The arena model is scaled by this (EndlessArena makes it larger).
 var world_scale := 1.0
+## The plain box level's floor size and whether it has walls (FieldBattle: a big open field).
+var floor_size := ARENA_SIZE
+var walls := true
 
 var player: Player
 var camera_rig: CameraRig
@@ -227,7 +230,9 @@ func _build_world() -> void:
 	sun.light_energy = 1.2
 	add_child(sun)
 
-	_box(Vector3(0, -0.5, 0), Vector3(ARENA_SIZE, 1.0, ARENA_SIZE), Color(0.42, 0.45, 0.35))
+	_box(Vector3(0, -0.5, 0), Vector3(floor_size, 1.0, floor_size), Color(0.42, 0.45, 0.35))
+	if not walls:
+		return
 	var half := ARENA_SIZE * 0.5
 	var wall_color := Color(0.5, 0.47, 0.42)
 	_box(Vector3(0, 1.5, -half), Vector3(ARENA_SIZE, 3, 1), wall_color)
