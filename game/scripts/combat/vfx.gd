@@ -236,11 +236,15 @@ static func armor_piece(pos: Vector3, vel: Vector3) -> void:
 
 
 ## A piece of something broken (a boulder, a branch) that flies, lies a while and shrinks away.
+const CHUNKS_MAX := 80  ## flying pieces at once; past it new ones are skipped so a smashing spree stays smooth
+
+
 static func chunk(pos: Vector3, vel: Vector3, color: Color, size: float) -> void:
 	var root := _root()
-	if root == null:
+	if root == null or root.get_tree().get_nodes_in_group("chunks").size() >= CHUNKS_MAX:
 		return
 	var body := RigidBody3D.new()
+	body.add_to_group("chunks")
 	body.collision_layer = 0
 	body.collision_mask = 0b001
 	var mesh_node := MeshInstance3D.new()

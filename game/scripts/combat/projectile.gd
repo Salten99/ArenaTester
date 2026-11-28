@@ -97,6 +97,8 @@ func _physics_process(delta: float) -> void:
 			return
 	global_position = next
 	for e in _targets():
+		if template == null:
+			break  # a shot with no damage only flies
 		var info := Combat._copy(template)
 		info.knockback_dir = velocity.normalized()
 		info.shot = true

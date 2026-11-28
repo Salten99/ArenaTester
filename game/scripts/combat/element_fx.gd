@@ -78,8 +78,6 @@ static func hit(element: String, pos: Vector3, strength := 1.0, toward := Vector
 	if play_own(element.to_lower() + "_hit", pos, strength) != null:
 		return
 	var p := _particles(element, int(14 * strength), 0.5 + 0.15 * strength)
-	if p == null:
-		return
 	p.one_shot = true
 	p.explosiveness = 0.9
 	_motion(p, element, strength)
@@ -101,8 +99,6 @@ static func kill(element: String, pos: Vector3) -> void:
 	if play_own(element.to_lower() + "_kill", pos) != null:
 		return
 	var p := _particles(element, 22, 0.8)
-	if p == null:
-		return
 	p.one_shot = true
 	p.explosiveness = 0.95
 	_motion(p, element, 2.0)
@@ -124,8 +120,6 @@ static func area(element: String, center: Vector3, radius: float, moment := "bla
 	Vfx.burst(center, radius, Color(color(element), 0.55))
 	Vfx.ring(center, radius, color(element))
 	var p := _particles(element, int(clampf(radius * 8.0, 12.0, 60.0)), 0.8)
-	if p == null:
-		return false
 	p.one_shot = true
 	p.explosiveness = 0.85
 	p.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
@@ -199,6 +193,8 @@ static func bolt_arc(from: Vector3, to: Vector3) -> bool:
 	for i in ARC_SEGMENTS:
 		var a: Vector3 = pts[i]
 		var b: Vector3 = pts[i + 1]
+		if a.distance_to(b) < 0.01:
+			continue  # two foes on one spot: no segment to draw
 		var quad := QuadMesh.new()
 		quad.size = Vector2(ARC_WIDTH, a.distance_to(b) * 1.15)
 		var mat := StandardMaterial3D.new()
@@ -238,8 +234,6 @@ static func aura(element: String, size := 1.0) -> CPUParticles3D:
 		own.position = Vector3.UP * 1.0 * size
 		return own
 	var p := _particles(element, 10, 0.9)
-	if p == null:
-		p = CPUParticles3D.new()
 	p.name = "Aura_" + element
 	p.amount = int(8 * size) + 4
 	p.lifetime = 0.9
@@ -269,8 +263,6 @@ static func trail(element: String) -> CPUParticles3D:
 	if own != null:
 		return own
 	var p := _particles(element, 16, 0.35)
-	if p == null:
-		return null
 	p.local_coords = false
 	p.direction = Vector3.BACK
 	p.spread = 15.0

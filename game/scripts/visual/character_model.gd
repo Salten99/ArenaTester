@@ -367,6 +367,9 @@ func _build_weapon_aura() -> void:
 func set_weapon(weapon_path: String) -> void:
 	_set_weapon_model(weapon_path)
 	_build_weapon_aura()
+	if _tinted:  # a hit or blood tint covers the new weapon too
+		for m in find_children("*", "MeshInstance3D", true, false):
+			m.material_overlay = _overlay
 
 
 func _set_weapon_model(weapon_path: String) -> void:

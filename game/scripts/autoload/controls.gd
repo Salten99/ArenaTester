@@ -48,7 +48,8 @@ func reset_to_defaults(save := true) -> void:
 		InputMap.action_add_event(action, ev)
 	if save:
 		var cfg := ConfigFile.new()
-		cfg.save(SAVE_PATH)
+		if cfg.save(SAVE_PATH) != OK:
+			push_warning("Couldn't save your controls to " + SAVE_PATH)
 
 
 ## Binds `action` to one key or mouse button (replacing its bindings) and saves.
@@ -133,7 +134,8 @@ func _save() -> void:
 	var cfg := ConfigFile.new()
 	for pair in REBINDABLE:
 		cfg.set_value("bindings", pair[0], InputMap.action_get_events(pair[0]))
-	cfg.save(SAVE_PATH)
+	if cfg.save(SAVE_PATH) != OK:
+		push_warning("Couldn't save your controls to " + SAVE_PATH)
 
 
 static func _same(a: InputEvent, b: InputEvent) -> bool:

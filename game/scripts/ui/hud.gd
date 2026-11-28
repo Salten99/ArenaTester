@@ -217,14 +217,18 @@ func flash(color: Color, seconds := 0.12) -> void:
 	tw.tween_callback(func(): _screen_flash.visible = false)
 
 
+var _message_serial := 0  ## each message's number, so an older one's timer can't clear a newer one
+
+
 func show_message(text: String, seconds := 2.5) -> void:
 	_message.text = text
+	_message_serial += 1
 	if seconds > 0.0:
-		get_tree().create_timer(seconds, true, false, true).timeout.connect(_clear_message.bind(text))
+		get_tree().create_timer(seconds, true, false, true).timeout.connect(_clear_message.bind(_message_serial))
 
 
-func _clear_message(text: String) -> void:
-	if _message.text == text:
+func _clear_message(serial: int) -> void:
+	if serial == _message_serial:
 		_message.text = ""
 
 

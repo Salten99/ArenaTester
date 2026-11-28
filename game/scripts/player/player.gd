@@ -15,8 +15,6 @@ enum State { FREE, LIGHT, HEAVY, DODGE, CAST, PARRY, DEAD, GRAB, CHAIN }
 @export var god_id := "forge_god"
 ## Picked with the race at run start; pledging to a new god keeps it.
 @export var weapon_id := GameData.FISTS  ## what's in your hand: fists, or a weapon you picked up
-## Drop a character model (.glb / .tscn) here to replace the capsule.
-@export var model_scene: PackedScene
 
 
 var stats := PlayerStats.new()
@@ -738,7 +736,7 @@ func _light_duration() -> float:
 	# Melee light attacks are light_speed_mult faster (combat feel plan, 2026-11-18); each class keeps
 	# its own pace from the sheet (Twin fastest, Heavy slowest).
 	var quick: float = GameData.tuning.light_speed_mult
-	return 1.0 / (aps * stats.mult("attack_speed_pct") * moveset.swing_speed() * quick)
+	return 1.0 / maxf(aps * stats.mult("attack_speed_pct") * moveset.swing_speed() * quick, 0.01)  # a 0 in the data can't stall the swing
 
 
 ## 0..1 while you're charging a heavy or winding up a throw (the HUD's charge bar), -1 otherwise.
@@ -750,11 +748,11 @@ func charge_shown() -> float:
 
 ## The heavy's windup and recovery, quicker with a quicker moveset (swords).
 func _heavy_windup() -> float:
-	return GameData.tuning.heavy_windup / (stats.mult("attack_speed_pct") * moveset.swing_speed())
+	return GameData.tuning.heavy_windup / maxf(stats.mult("attack_speed_pct") * moveset.swing_speed(), 0.01)
 
 
 func _heavy_recovery() -> float:
-	return GameData.tuning.heavy_recovery / moveset.swing_speed()
+	return GameData.tuning.heavy_recovery / maxf(moveset.swing_speed(), 0.01)
 
 
 var grabber := Grabber.new(self)
@@ -1369,9 +1367,6 @@ func _world_dir(move: Vector2, aim_yaw: float) -> Vector3:
 
 
 func _build_visuals() -> void:
-	if model_scene != null:
-		add_child(model_scene.instantiate())
-		return
 	var m := CharacterModel.new()
 	m.name = "Model"
 	add_child(m)

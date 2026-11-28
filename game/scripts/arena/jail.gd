@@ -20,4 +20,5 @@ static func unlock(unit_id: String) -> void:
 	have.append(unit_id)
 	var cfg := ConfigFile.new()
 	cfg.set_value("jail", "defeated", have)
-	cfg.save(path)
+	if cfg.save(path) != OK:
+		push_warning("Couldn't save the jail to " + path)

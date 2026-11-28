@@ -48,6 +48,8 @@ static func play(element: String, spot: Vector3, radius: float, strike := true) 
 ## long as an ultimate.
 static func circle(element: String, center: Vector3, up: Vector3, radius: float, lasts := -1.0) -> Node3D:
 	var root := Vfx._root()
+	if root == null:
+		return null
 	var t: CombatTuning = GameData.tuning
 	var cols: Array = CIRCLE_COLORS.get(element, [ElementFx.color(element), Color.WHITE])
 	var mat := StandardMaterial3D.new()  # its own, so this circle fades alone

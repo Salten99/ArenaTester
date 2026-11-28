@@ -463,7 +463,7 @@ func _start_cage(a: Dictionary, player: Node, pillars: Array, glows: Array, lift
 	var spot := Vector3.ZERO
 	for p: Vector3 in pillars:
 		spot += p
-	spot /= pillars.size()
+	spot /= maxf(pillars.size(), 1)
 	var radius := 0.0  # inside: within the pillars' average distance from their middle
 	for p: Vector3 in pillars:
 		radius += _flat(p - spot).length() / pillars.size()

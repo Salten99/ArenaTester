@@ -28,6 +28,11 @@ var waves: WaveDirector
 var hud: Hud
 
 
+func _exit_tree() -> void:
+	if Combat.effects_root == self:
+		Combat.effects_root = null  # a freed root in a typed var would error on the next effect
+
+
 func _ready() -> void:
 	HitStop.clear()
 	_prepare_run()

@@ -76,7 +76,9 @@ func _go_to(index: int) -> void:
 		_cyclops = waves.spawn(WaveDirector.LARGE_UNIT, player.global_position)
 	if puts == "weapon" and player.weapon_id == GameData.FISTS:
 		var at := player.global_position + player.facing * 4.0
-		WeaponPickup.make(GameData.pickup_weapons()[0], self, at + Vector3.UP)
+		var kinds := GameData.pickup_weapons()
+		if not kinds.is_empty():  # weapons.json lost its rows: fists only (GameData printed why)
+			WeaponPickup.make(kinds[0], self, at + Vector3.UP)
 
 
 func _physics_process(_delta: float) -> void:
