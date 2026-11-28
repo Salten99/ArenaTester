@@ -597,7 +597,7 @@ extends Resource
 ## aim, so whipping your view whips it; a stretched rope hauls the body back in this hard (higher is a
 ## stiffer, snappier chain; a heavy unit answers it slower); right click yanks the body at you this fast
 ## (m/s, less for a heavy one). The links hang this much longer than the gap they span (1 = taut, more = sag).
-@export_range(0.5, 6.0, 0.1) var chain_lever := 2.5
+@export_range(0.5, 6.0, 0.1) var chain_lever := 1.2  # 2.5 until 2026-11-28: the kick lands closer
 @export_range(1.0, 60.0, 0.5) var chain_rope_pull := 14.0
 @export_range(2.0, 60.0, 0.5) var chain_yank_speed := 22.0
 @export_range(1.0, 1.3, 0.01) var chain_slack := 1.04
