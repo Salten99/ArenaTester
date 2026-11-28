@@ -859,7 +859,7 @@ func test_test_layout_picker() -> void:
 	TestArena.layout = 0
 
 func test_field_battle() -> void:
-	# Field battle (user, 2026-11-28): 100 a side, each fights the nearest foe, rout them to win.
+	# Field battle (user, 2026-11-28): a small band against regiments crossing a river valley; rout them to win.
 	_arena.queue_free()
 	await _frames(1)
 	_arena = load(FieldBattle.SCENE).instantiate()
@@ -868,15 +868,19 @@ func test_field_battle() -> void:
 	await _frames(2)
 	var f: FieldBattle = _arena
 	f.player.god_mode = true
-	check(f.alive(0).size() == FieldBattle.PER_SIDE and f.alive(1).size() == FieldBattle.PER_SIDE, "100 soldiers a side")
+	check(f.alive(1).size() == FieldBattle.ALLIES and f.alive(0).size() == FieldBattle.REGIMENTS * FieldBattle.REG_COLS * FieldBattle.REG_ROWS, "20 of yours against 200 of theirs")
 	var ally: Enemy = f.armies[1][0]
 	var foe: Enemy = f.armies[0][0]
 	check(ally.is_in_group("allies") and not ally.is_in_group("enemies") and foe.is_in_group("enemies"), "your soldiers are out of your swings' search")
 	check(ally._pick_target() is Enemy and (ally._pick_target() as Enemy).team == 0, "your soldier picks a foe from their army")
+	check(foe.march.size() == 2 and absf(foe.march[1].z) > FieldBattle.RIVER_HALF, "a regiment marches over the river")
+	check(FieldBattle.height(0, 0) < FieldBattle.WATER_Y - 2.0 and FieldBattle.height(FieldBattle.FORD_X, 0) > FieldBattle.FORD_DEPTH - 0.1, "the river is deep but the fords are shallow")
+	check(absf(f.waves.ground_y(0, 0)) < 0.1, "the bridge spans the river level with its banks")
 	var start := Time.get_ticks_usec()
 	await _frames(60)
-	print("      field battle, 200 soldiers: %.2f ms per frame (headless)" % ((Time.get_ticks_usec() - start) / 60.0 / 1000.0))
-	for e: Enemy in f.alive(0).slice(0, 85):
+	print("      field battle, 220 soldiers: %.2f ms per frame (headless)" % ((Time.get_ticks_usec() - start) / 60.0 / 1000.0))
+	check(foe.global_position.z > -60.0 - 0.5 or foe.is_dead(), "the regiments march toward the river")
+	for e: Enemy in f.alive(0).slice(0, 170):
 		Combat.deal(e, DamageInfo.make(99999.0, "Physical", DamageInfo.Kind.LIGHT, f.player))
 	await _frames(2)
 	check(f.won and f.alive(0).all(func(e): return e.fleeing), "they rout once most have fallen: the rest run")

@@ -32,6 +32,12 @@ var director: CrowdDirector
 var team := -1
 ## Routed: it runs off toward its own side (-z) and fights no more.
 var fleeing := false
+## Field battle regiments: points it marches through in turn (a bridge, a ford), fighting only a foe within MARCH_ENGAGE.
+var march: Array = []
+const MARCH_ENGAGE := 8.0
+## Below this height it wades (FieldBattle's river: -INF elsewhere) and moves at WADE_SLOW speed.
+static var wade_below := -INF
+const WADE_SLOW := 0.45
 
 var _state_time := 0.0
 var _state_len := 0.0
@@ -358,7 +364,7 @@ func _think(delta: float) -> void:
 	else:
 		target = null
 	var reach := GameData.num(unit, "attack_range_m", 2.0) + 0.4 * size_scale
-	var speed := GameData.num(unit, "move_speed", 5.0) * t.enemy_speed_scale * (1.0 - statuses.slow_fraction())
+	var speed := GameData.num(unit, "move_speed", 5.0) * t.enemy_speed_scale * (1.0 - statuses.slow_fraction()) * (WADE_SLOW if global_position.y < wade_below else 1.0)
 	var desired := Vector3.ZERO
 	var at_player := target != null and target == player
 	if is_large and _carry_item(delta, to_target, dist):
@@ -422,6 +428,15 @@ func _think(delta: float) -> void:
 
 	if fleeing and state == State.CHASE:
 		desired = Vector3.FORWARD * speed
+	var marching := false
+	if not march.is_empty() and state == State.CHASE and (target == null or dist > MARCH_ENGAGE):
+		var to: Vector3 = march[0] - global_position
+		to.y = 0.0
+		if to.length() < 2.0:
+			march.pop_front()
+		else:
+			desired = to.normalized() * speed
+			marching = true
 	if _detour_time > 0.0 and state in [State.CHASE, State.WAIT]:
 		_detour_time -= delta
 		desired = _detour * maxf(desired.length(), speed * 0.5)
@@ -430,6 +445,8 @@ func _think(delta: float) -> void:
 	var face := to_target if target != null and state in [State.CHASE, State.WAIT, State.WINDUP, State.CHARGE_WIND] else Vector3(desired.x, 0.0, desired.z)
 	if tactics and _kites() and state == State.CHASE and target != null:
 		face = to_target  # backing off, it keeps its eyes (and sling) on you
+	if marching:
+		face = desired
 	if state == State.WINDUP and _aim_at != Vector3.INF:
 		face = Vector3(_aim_at.x - global_position.x, 0.0, _aim_at.z - global_position.z)
 	if face.length() > 0.1:

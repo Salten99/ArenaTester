@@ -20,9 +20,6 @@ const ARENA_GROUND := preload("res://materials/arena_ground.tres")
 @export var auto_start := true
 ## The arena model is scaled by this (EndlessArena makes it larger).
 var world_scale := 1.0
-## The plain box level's floor size and whether it has walls (FieldBattle: a big open field).
-var floor_size := ARENA_SIZE
-var walls := true
 
 var player: Player
 var camera_rig: CameraRig
@@ -209,6 +206,20 @@ func restart() -> void:
 
 
 func _build_world() -> void:
+	_build_sky()
+	_box(Vector3(0, -0.5, 0), Vector3(ARENA_SIZE, 1.0, ARENA_SIZE), Color(0.42, 0.45, 0.35))
+	var half := ARENA_SIZE * 0.5
+	var wall_color := Color(0.5, 0.47, 0.42)
+	_box(Vector3(0, 1.5, -half), Vector3(ARENA_SIZE, 3, 1), wall_color)
+	_box(Vector3(0, 1.5, half), Vector3(ARENA_SIZE, 3, 1), wall_color)
+	_box(Vector3(-half, 1.5, 0), Vector3(1, 3, ARENA_SIZE), wall_color)
+	_box(Vector3(half, 1.5, 0), Vector3(1, 3, ARENA_SIZE), wall_color)
+	for p in [Vector3(-12, 2, -12), Vector3(12, 2, -12), Vector3(-12, 2, 12), Vector3(12, 2, 12)]:
+		_box(p, Vector3(2, 4, 2), wall_color.darkened(0.15))
+
+
+## Sky, ambient light and sun for a level built in code.
+func _build_sky() -> void:
 	var env := WorldEnvironment.new()
 	var e := Environment.new()
 	var sky := Sky.new()
@@ -230,20 +241,8 @@ func _build_world() -> void:
 	sun.light_energy = 1.2
 	add_child(sun)
 
-	_box(Vector3(0, -0.5, 0), Vector3(floor_size, 1.0, floor_size), Color(0.42, 0.45, 0.35))
-	if not walls:
-		return
-	var half := ARENA_SIZE * 0.5
-	var wall_color := Color(0.5, 0.47, 0.42)
-	_box(Vector3(0, 1.5, -half), Vector3(ARENA_SIZE, 3, 1), wall_color)
-	_box(Vector3(0, 1.5, half), Vector3(ARENA_SIZE, 3, 1), wall_color)
-	_box(Vector3(-half, 1.5, 0), Vector3(1, 3, ARENA_SIZE), wall_color)
-	_box(Vector3(half, 1.5, 0), Vector3(1, 3, ARENA_SIZE), wall_color)
-	for p in [Vector3(-12, 2, -12), Vector3(12, 2, -12), Vector3(-12, 2, 12), Vector3(12, 2, 12)]:
-		_box(p, Vector3(2, 4, 2), wall_color.darkened(0.15))
 
-
-func _box(pos: Vector3, size: Vector3, color: Color) -> void:
+func _box(pos: Vector3, size: Vector3, color: Color) -> StaticBody3D:
 	var body := StaticBody3D.new()
 	body.collision_layer = 0b001
 	var shape := CollisionShape3D.new()
@@ -261,6 +260,7 @@ func _box(pos: Vector3, size: Vector3, color: Color) -> void:
 	body.add_child(mesh)
 	add_child(body)
 	body.position = pos
+	return body
 
 
 ## The average color of a picture (linear), to even out the ground textures' brightness.
