@@ -310,6 +310,15 @@ func _pull_rope(delta: float, intent: PlayerIntent) -> void:
 		if out > 0.0:
 			v -= n * out * minf(1.0, 1.0 / w)
 		v -= n * (d - _length) * t.chain_rope_pull / w
+		# Exaggerated strength (user, 2026-11-28): a taut rope spins the body round you chain_whip_gain times
+		# faster than your aim turns, hard and fast (chain_whip_accel), lighter ones quicker; what it hits is real.
+		var r := a - player.global_position
+		if r.length_squared() > 0.01:
+			var spin := r.cross(a_vel) / r.length_squared()
+			var want: Vector3 = spin.cross(at - player.global_position) * t.chain_whip_gain
+			var tang := v - n * v.dot(n)
+			v += (want - tang).limit_length(t.chain_whip_accel / w * delta)
+		v = v.limit_length(t.chain_swing_max)
 		_set_body_vel(v)
 	if target is Enemy:
 		var e: Enemy = target
