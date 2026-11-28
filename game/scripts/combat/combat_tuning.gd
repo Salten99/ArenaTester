@@ -164,9 +164,8 @@ extends Resource
 @export_range(0.0, 3.0, 0.05) var heavy_charge_time := 1.0
 @export_range(0.0, 3.0, 0.05) var heavy_charge_bonus := 1.0
 @export_range(0.0, 100.0, 1.0) var heavy_charge_stamina := 30.0
-## A full charge also knocks back this much harder (1 = double), and sends a heavy shot this much faster.
+## A full charge also knocks back this much harder (1 = double).
 @export_range(0.0, 3.0, 0.05) var heavy_charge_knockback := 1.0
-@export_range(0.0, 3.0, 0.05) var heavy_charge_speed := 0.6
 ## Holding jump (user, 2026-11-05): a tap jumps 100%, held it rises to jump_charge_max after jump_charge_time seconds.
 @export_range(0.0, 5.0, 0.1) var jump_charge_time := 2.0
 @export_range(1.0, 2.0, 0.05) var jump_charge_max := 1.3

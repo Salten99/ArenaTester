@@ -592,14 +592,20 @@ func _build_hazards() -> void:
 
 
 ## The pause after a wave: a health orb and a barrel to throw, somewhere near the middle.
+var _supplies: Array = []  ## last wave's orb and barrel
+
+
 func _leave_supplies() -> void:
+	for n in _supplies:  # last pause's leftovers go, so an endless run doesn't pile them up
+		if is_instance_valid(n) and not (n is Throwable and (n.held_by != null or n._flying or n.roped)):
+			n.queue_free()
 	var a := RunRng.randf_range(0.0, TAU)
 	var at := Vector3(cos(a), 0.0, sin(a)) * RunRng.randf_range(5.0, 9.0)
 	at.y = waves.ground_y(at.x, at.z)
-	ArenaPickup.make(self, at)
+	var orb := ArenaPickup.make(self, at)
 	var b := at + Vector3(cos(a + 1.2), 0.0, sin(a + 1.2)) * 2.5
 	b.y = waves.ground_y(b.x, b.z)
-	Throwable.make("barrel", self, b, a)
+	_supplies = [orb, Throwable.make("barrel", self, b, a)]
 
 
 func _on_wave_started(index: int, _total: int) -> void:
@@ -724,7 +730,13 @@ func next_setting() -> int:
 
 
 ## Carries the run (wave, kills, health, weapon) into the next setting.
+var _leaving := false
+
+
 func go_through_gate() -> void:
+	if _leaving:
+		return  # walking back in before the reload doesn't re-roll the setting
+	_leaving = true
 	carry = {"setting": next_setting(), "wave": waves.wave + 1, "kills": kills, "hp": player.health.hp, "weapon": player.weapon_id}
 	HitStop.clear()
 	get_tree().paused = false
@@ -739,5 +751,4 @@ func _on_killed(target: Node, _info: DamageInfo) -> void:
 func _on_player_died() -> void:
 	Playtest.death()
 	hud.show_message("You fell on wave %d with %d kills." % [waves.wave + 1, kills], 0.0)
-	Run.end()
 	hud.show_action("Try again", restart)

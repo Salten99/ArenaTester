@@ -32,18 +32,3 @@ func randi_range(from: int, to: int) -> int:
 
 func pick(items: Array):
 	return null if items.is_empty() else items[rng.randi_range(0, items.size() - 1)]
-
-
-## Picks one item; `weight_of` returns each item's weight.
-func weighted_pick(items: Array, weight_of: Callable):
-	var total := 0.0
-	for item in items:
-		total += weight_of.call(item)
-	if total <= 0.0:
-		return pick(items)
-	var roll := rng.randf() * total
-	for item in items:
-		roll -= weight_of.call(item)
-		if roll <= 0.0:
-			return item
-	return items.back()

@@ -614,11 +614,6 @@ func look_direction() -> Vector3:
 	return Vector3(-sin(_aim_yaw) * cos(_aim_pitch), sin(_aim_pitch), -cos(_aim_yaw) * cos(_aim_pitch))
 
 
-## What the crosshair is on (INF: nothing).
-func aim_point() -> Vector3:
-	return _crosshair
-
-
 ## Winding up a throw, you lean with where you look: the crosshair shows and the view narrows.
 func aims_with_body() -> bool:
 	return throw_charge >= 0.0
@@ -1323,6 +1318,8 @@ func take_hit(info: DamageInfo) -> float:
 		_knock = info.knockback_dir * info.knockback * (0.0 if god_moves.armored() else 0.5)  # Rock Armor stands firm
 		if info.knockdown and not god_moves.armored():  # only a charge knocks you down: it throws you the way it ran
 			var away := Vector3(info.knockback_dir.x, 0.0, info.knockback_dir.z).normalized()
+			if away == Vector3.ZERO:
+				away = -facing  # a knockdown with no direction throws you backward
 			_knock = away * GameData.tuning.charge_throw_speed
 			facing = -away  # facing the charger, so the fall goes backward along the throw
 			_thrown = true
@@ -1353,6 +1350,7 @@ func _set_state(s: State) -> void:
 		if s not in [State.GRAB, State.CHAIN]:  # grabbing or chaining keeps your slide going (user, 2026-11-19)
 			is_sliding = false
 		is_crouching = false
+		_jump_charging = false  # a jump gathered before an attack or dodge doesn't fire after it
 	state = s
 	_state_time = 0.0
 	_hit_done = false

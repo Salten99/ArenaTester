@@ -501,7 +501,6 @@ func ragdoll(impulse: Vector3) -> bool:
 		_left_ik.active = false
 	var sim := PhysicalBoneSimulator3D.new()
 	_skeleton.add_child(sim)
-	var scale_m := global_basis.get_scale().x
 	for entry in RAGDOLL_BONES:
 		var i := _skeleton.find_bone(entry[0])
 		if i < 0:

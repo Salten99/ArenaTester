@@ -725,6 +725,7 @@ func _snake_ride(a: Dictionary, player: Node) -> void:
 	_snake = {"a": a, "player": player, "left": t.ice_snake_time, "ground": feet.y, "trail": trail,
 		"gap": gap, "touched": {}, "node": null, "pieces": [] as Array[Node3D], "breath_at": 0}
 	_runner().invulnerable = true
+	_sit(player, true)
 	var root := Vfx._root()
 	if not _own(a) and root != null:
 		var node := Node3D.new()
@@ -944,8 +945,15 @@ func _end_snake() -> void:
 			Vfx.chunk(piece.global_position, Vector3(randf_range(-3, 3), randf_range(2, 5), randf_range(-3, 3)), ElementFx.color("Ice"), 0.25)
 	if is_instance_valid(_snake.node):
 		_snake.node.queue_free()
+	_sit(_snake.player, false)
 	Combat.shake(GameData.tuning.shake_heavy)
 	_snake = {}
+
+
+## Cross-legged on the snake's head while riding (CharacterModel.set_sitting).
+static func _sit(player: Node, on: bool) -> void:
+	if is_instance_valid(player) and player.get("visual") != null and player.visual.has_method("set_sitting"):
+		player.visual.set_sitting(on)
 
 
 # ---------------------------------------------------------------- Crush: Crushing Pillars
@@ -1064,12 +1072,6 @@ func _lean(ram: Node3D, face: Basis, k: float, deg: float, hoof: Vector3) -> voi
 	var b := (face * Basis(Vector3.RIGHT, deg_to_rad(-deg))).scaled(Vector3.ONE * k)
 	ram.basis = b
 	ram.global_position = hoof - b * RAM_HOOF
-
-
-## A slab breaks into rubble.
-func _crumble(pillar: Node3D) -> void:
-	for k in 6:
-		Vfx.chunk(pillar.global_position + UltimateFx._in_disc(1.0), Vector3(randf_range(-3, 3), randf_range(2, 6), randf_range(-3, 3)), UltimateFx.STONE, 0.4)
 
 
 ## The rams meet: what's between them takes it all and goes down; the rest at the edges is knocked out.

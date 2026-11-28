@@ -686,7 +686,16 @@ func test_museum() -> void:
 	var e: Enemy = shown[0]
 	DirAccess.remove_absolute(Jail.path)
 	e.health.take(99999.0)
-	check(EndlessArena.BASIC_ALT in Jail.unlocked(), "killing an enemy unlocks it")
+	check(Jail.unlocked().is_empty(), "a kill outside Play (Test, Tutorial, the jail) doesn't unlock it")
+	_arena.queue_free()
+	await _frames(1)
+	_arena = ENDLESS.instantiate()
+	_arena.auto_start = false
+	add_child(_arena)
+	await _frames(2)
+	_arena.waves.spawn(EndlessArena.BASIC_ALT, _arena.player.global_position + Vector3(6.0, 0.0, 0.0)).health.take(99999.0)
+	check(EndlessArena.BASIC_ALT in Jail.unlocked(), "killing an enemy in Play unlocks it")
+	DirAccess.remove_absolute(Jail.path)
 
 func test_walls_and_ledges() -> void:
 	# User, 2026-11-20: 33% faster, 25% less gravity (then 20% more: 13.5), and walls to run, jump off, climb and chain up.

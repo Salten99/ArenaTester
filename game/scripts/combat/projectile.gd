@@ -58,8 +58,14 @@ static func fire(from: Vector3, direction: Vector3, speed: float, p_template: Da
 		p.add_child(trail)
 	root.add_child(p)
 	p.global_position = from
-	p.look_at(from + p.velocity, Vector3.UP)
+	_face(p, p.velocity)
 	return p
+
+
+## Points `p` along `dir`; straight up or down needs another up axis, and no speed keeps its look.
+static func _face(p: Node3D, dir: Vector3) -> void:
+	if dir.length() > 0.001:
+		p.look_at(p.global_position + dir, Vector3.UP if absf(dir.normalized().y) < 0.99 else Vector3.RIGHT)
 
 
 func _physics_process(delta: float) -> void:
@@ -73,10 +79,10 @@ func _physics_process(delta: float) -> void:
 		var axis := have.cross(want)
 		if angle > 0.001 and axis.length() > 0.0001:
 			velocity = have.rotated(axis.normalized(), minf(angle, deg_to_rad(pull_deg) * delta)) * velocity.length()
-			look_at(global_position + velocity, Vector3.UP)
+			_face(self, velocity)
 	if drop > 0.0:
 		velocity.y -= drop * delta
-		look_at(global_position + velocity, Vector3.UP)
+		_face(self, velocity)
 	var next := global_position + velocity * delta
 	if is_inside_tree():  # every shot stops at walls, enemies' too
 		var q := PhysicsRayQueryParameters3D.create(global_position, next, 0b001)

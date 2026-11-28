@@ -297,6 +297,8 @@ func _strike(a: Dictionary, player: Node, e: Node, center: Vector3, explosive :=
 
 ## Lunge forward (in the Movement slot), then the Lightning beam bursts out where you land, for lightning_beam_time.
 func _lance(a: Dictionary, player: Node, dir: Vector3, reach: float, half_width: float) -> void:
+	if beaming():
+		return  # one beam at a time: a second would orphan the first one's circle
 	dir = Vector3(dir.x, 0.0, dir.z).normalized()
 	var airborne: bool = player is CharacterBody3D and not player.is_on_floor()
 	var lunge: float = GameData.tuning.lance_lunge_m if a.get("slot") == "Movement" and not airborne else 0.0
@@ -306,7 +308,7 @@ func _lance(a: Dictionary, player: Node, dir: Vector3, reach: float, half_width:
 	var t: CombatTuning = GameData.tuning
 	var time := t.lightning_beam_time
 	_beam = {"a": a, "player": player, "reach": reach, "width": maxf(half_width, 0.5), "circle": null,
-		"fx": null, "on": false, "left": time, "hit": {}, "spin": 0.0, "flicker": 0.0, "flies": airborne, "push": Vector3.ZERO}
+		"on": false, "left": time, "hit": {}, "spin": 0.0, "flicker": 0.0, "flies": airborne, "push": Vector3.ZERO}
 	_beam.circle = UltimateFx.circle(GameData.text(a, "damage_type", "Fire"), _beam_from(_beam, player, dir), dir,
 		t.lance_circle_diameter * 0.5, LUNGE_TIME + time)
 	var tw := create_tween()
@@ -352,8 +354,6 @@ func _start_beam() -> void:
 	var t: CombatTuning = GameData.tuning
 	var b := _beam
 	b.on = true
-	var player: Node = b.player
-	var dir: Vector3 = player.facing
 	_update_beam(0.0)
 	Combat.shake(t.shake_explosion)
 	HitStop.trigger(t.hitstop_light)
@@ -363,15 +363,13 @@ func _start_beam() -> void:
 func _update_beam(delta: float) -> void:
 	var b := _beam
 	var player: Node = b.player
-	var fx: Node3D = b.fx if is_instance_valid(b.fx) else null
 	var circle: Node3D = b.circle if is_instance_valid(b.circle) else null
 	if b.on:
 		b.left -= delta
 		b.spin += deg_to_rad(GameData.tuning.lance_circle_beam_spin) * delta  # it whirls while firing
 	if b.left <= 0.0 or not is_instance_valid(player) or player.is_dead():
-		for n in [fx, circle]:
-			if n != null:
-				n.queue_free()
+		if circle != null:
+			circle.queue_free()
 		_beam = {}
 		return
 	var dir := _beam_dir(b, player)
@@ -383,10 +381,7 @@ func _update_beam(delta: float) -> void:
 		circle.quaternion = Quaternion(Vector3.UP, dir) * Quaternion(Vector3.UP, b.spin)
 	if not b.on:
 		return
-	if fx != null:
-		fx.global_position = from
-		fx.look_at(from + dir, Vector3.UP if absf(dir.y) < 0.99 else Vector3.FORWARD)
-	elif fx == null and GameData.text(b.a, "shape") == "Beam":
+	if GameData.text(b.a, "shape") == "Beam":
 		b.flicker -= delta
 		if b.flicker <= 0.0:  # a crackling bolt redrawn every moment, round a white-hot core
 			b.flicker = 0.04

@@ -69,11 +69,6 @@ func _on_killed(target: Node, _info: DamageInfo) -> void:
 		kills += 1
 
 
-## A line in the playtest log from anywhere in the game.
-func note_event(text: String) -> void:
-	_log(text)
-
-
 func _log(text: String) -> void:
 	if not persist:
 		return

@@ -227,8 +227,3 @@ func _physics_process(delta: float) -> void:
 			Combat.shake(0.3)
 			for e in _near(player.global_position, t.god_move_burst_radius):
 				_hit(e, t.god_move_burst_damage, "Fire", 0.8)
-
-
-## Storm: 0..1 Static Charge (the HUD or tests can read it).
-func static_charge() -> float:
-	return _static

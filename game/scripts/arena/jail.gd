@@ -12,6 +12,8 @@ static func unlocked() -> Array:
 
 
 static func unlock(unit_id: String) -> void:
+	if FileAccess.file_exists(path) and ConfigFile.new().load(path) != OK:
+		return  # unreadable: keep it rather than overwrite every earlier kill
 	var have := unlocked()
 	if unit_id in have:
 		return

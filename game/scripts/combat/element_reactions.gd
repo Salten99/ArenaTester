@@ -44,7 +44,7 @@ static func react(target: Enemy, info: DamageInfo) -> String:
 				return _popup(at, "IGNITE", "Fire")
 		"Lightning":
 			if s.has("water") or s.has("ice"):
-				s.remove("water")
+				s.remove("water" if s.has("water") else "ice")
 				for e in Combat.enemies_in_radius(at, ARC_RADIUS, [target]):
 					var soaked: bool = e.statuses.has("water") or e.statuses.has("ice")
 					if soaked or e.global_position.distance_to(at) <= ARC_RADIUS * 0.5:

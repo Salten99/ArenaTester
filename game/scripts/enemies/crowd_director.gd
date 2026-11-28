@@ -140,11 +140,6 @@ func _rank_crowd() -> void:
 		by_distance[i][1].in_crowd = i >= n
 
 
-## Units in the crowd right now (tests, the benchmark).
-func crowd_count() -> int:
-	return enemies.filter(func(u): return is_instance_valid(u) and u.in_crowd).size()
-
-
 func _build_grid() -> void:
 	_grid_frame = Engine.get_physics_frames()
 	_grid.clear()

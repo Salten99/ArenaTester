@@ -1311,7 +1311,7 @@ func _enter(s: State, length: float) -> void:
 	_state_len = length
 	if model == null:
 		return
-	model.set_speed(0.0 if s == State.FROZEN else 1.0)
+	model.set_speed(0.0 if s == State.FROZEN else (GameData.tuning.dash_enemy_slow_scale if _dash_slowed else 1.0))
 	match s:
 		State.WINDUP:  # the chop lands about halfway through, right when the strike happens
 			model.play("Melee_1H_Attack_Chop", length * 2.0, true)
@@ -1344,7 +1344,11 @@ func _update_color() -> void:
 
 func _on_died() -> void:
 	state = State.DEAD
-	Jail.unlock(unit_id)  # defeated once: it goes in its cell in the museum
+	var arena := get_parent()
+	while arena != null and not arena is Arena:
+		arena = arena.get_parent()
+	if arena is EndlessArena and not (arena is TestArena or arena is TutorialArena):
+		Jail.unlock(unit_id)  # defeated in Play: it goes in its cell in the jail
 	if _broken_tag != null:
 		_broken_tag.visible = false
 	if tactics and element_status != "":

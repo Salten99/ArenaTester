@@ -190,7 +190,6 @@ func _continue_waves() -> void:
 func _on_player_died() -> void:
 	Playtest.death()
 	hud.show_message("You fell.", 0.0)
-	Run.end()
 	hud.show_action("Try again", restart)
 
 
