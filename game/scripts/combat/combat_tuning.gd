@@ -600,7 +600,7 @@ extends Resource
 @export_range(1.0, 60.0, 0.5) var chain_rope_pull := 14.0
 @export_range(2.0, 60.0, 0.5) var chain_yank_speed := 22.0
 ## How many times faster than your aim turns a taut rope spins the body round you (exaggerated swings).
-@export_range(1.0, 6.0, 0.1) var chain_whip_gain := 2.5
+@export_range(1.0, 6.0, 0.1) var chain_whip_gain := 3.5  # 2.5 until 2026-11-28
 ## m/s² the rope can speed a man-sized body up by while you whip it (heavier ones less).
 @export_range(10.0, 400.0, 5.0) var chain_whip_accel := 160.0
 ## m/s top speed of a body on the rope.
