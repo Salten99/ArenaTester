@@ -613,7 +613,7 @@ extends Resource
 ## Scraping along the ground on the rope it takes this much damage a second (x your base hit).
 @export_range(0.0, 5.0, 0.05) var chain_drag_damage := 0.6
 ## Chain on a bare surface above you: you swing from it; your move keys pump the swing this hard (m/s each second).
-@export_range(0.0, 40.0, 0.5) var chain_pendulum_pump := 12.0
+@export_range(0.0, 40.0, 0.5) var chain_pendulum_pump := 18.0  # 12 until 2026-11-28
 ## On a Large unit or boss the chain pulls you this fast (m/s) to within this reach (m) for the drop kick.
 @export_range(5.0, 80.0, 1.0) var chain_pull_speed := 38.0  # 28 until 2026-11-28
 @export_range(0.5, 5.0, 0.1) var chain_kick_reach := 1.6  # 2.2 until 2026-11-28
