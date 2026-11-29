@@ -563,7 +563,7 @@ extends Resource
 ## A launched person tumbles end over end this fast (radians per second).
 @export_range(0.0, 30.0, 0.5) var launch_spin := 9.0
 ## The camera's kick toward a blow you land (m); heavy hits kick twice as far.
-@export_range(0.0, 1.0, 0.01) var camera_kick := 0.14  # 0.1 until 2026-11-25
+@export_range(0.0, 1.0, 0.01) var camera_kick := 0.2  # 0.1 until 2026-11-25, 0.14 until 2026-11-28 (the kick stopped building up each frame)
 ## Sparks from a hit on armour, and how many armour pieces may be flying at once.
 @export_range(0, 60) var metal_sparks := 14
 @export_range(0, 60) var armor_pieces_max := 20
