@@ -433,7 +433,7 @@ func _think(delta: float) -> void:
 	if fleeing and state == State.CHASE:
 		desired = Vector3.FORWARD * speed
 	var marching := false
-	if slot != Vector3.INF and not fleeing and state == State.CHASE and (target == null or dist > t.formation_break):
+	if slot != Vector3.INF and not fleeing and state == State.CHASE and (target == null or dist > maxf(t.formation_break, reach)):  # archers and mages break out to shoot
 		var to_slot := slot - global_position
 		to_slot.y = 0.0
 		desired = to_slot.normalized() * minf(speed, to_slot.length() * 2.0) if to_slot.length() > 0.3 else Vector3.ZERO
@@ -1137,7 +1137,7 @@ func _shoot(info: DamageInfo, damage_type: String) -> void:
 		Combat.deal(target, info)  # no effects layer: hit as before
 		return
 	p.hostile = true
-	p.player = player
+	p.player = target if team >= 0 else player  # a field battle's shot flies at whoever it aims at
 	p.lifetime = (from.distance_to(at) + 12.0) / speed
 	if magic:
 		p.homing = target

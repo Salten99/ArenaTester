@@ -874,19 +874,31 @@ func test_field_battle() -> void:
 	await _frames(2)
 	var f: FieldBattle = _arena
 	f.player.god_mode = true
-	check(f.alive(1).size() == FieldBattle.ALLIES and f.alive(0).size() == FieldBattle.REGIMENTS * FieldBattle.REG_COLS * FieldBattle.REG_ROWS, "20 of yours against 200 of theirs")
+	check(f.alive(1).size() == FieldBattle.ALLIES * FieldBattle.LINE_BLOCKS and f.alive(0).size() == FieldBattle.REGIMENTS * FieldBattle.REG_COLS * FieldBattle.REG_ROWS, "a battle line of 100 against 400 of theirs")
 	var ally: Enemy = f.armies[1][0]
 	var foe: Enemy = f.armies[0][0]
 	check(ally.is_in_group("allies") and not ally.is_in_group("enemies") and foe.is_in_group("enemies"), "your soldiers are out of your swings' search")
 	check(ally._pick_target() is Enemy and (ally._pick_target() as Enemy).team == 0, "your soldier picks a foe from their army")
 	check(foe.march.size() == 2 and absf(foe.march[1].z) > FieldBattle.RIVER_HALF, "a regiment marches over the river")
+	var roles := {}
+	for e: Enemy in f.armies[0]:
+		roles[GameData.text(e.unit, "role")] = true
+	check(roles.has("Ranged") and roles.has("Magic") and roles.has("Large"), "their army has archers, mages and large units (%s)" % ", ".join(roles.keys()))
+	var archer: Enemy = f.armies[0].filter(func(e): return GameData.text(e.unit, "role") == "Ranged")[0]
+	archer.target = ally
+	var arrow_count := get_tree().get_nodes_in_group("projectiles").size()
+	archer._shoot(DamageInfo.make(1.0, "Physical", DamageInfo.Kind.ENEMY, archer), "Physical")
+	var arrows := get_tree().get_nodes_in_group("projectiles")
+	check(arrows.size() == arrow_count + 1 and arrows[-1].player == ally, "an archer's arrow flies at the soldier it aims at")
 	check(FieldBattle.height(0, 0) < FieldBattle.WATER_Y - 2.0 and FieldBattle.height(FieldBattle.FORD_X, 0) > FieldBattle.FORD_DEPTH - 0.1, "the river is deep but the fords are shallow")
 	check(absf(f.waves.ground_y(0, 0)) < 0.1, "the bridge spans the river level with its banks")
 	var start := Time.get_ticks_usec()
 	await _frames(60)
-	print("      field battle, 220 soldiers: %.2f ms per frame (headless)" % ((Time.get_ticks_usec() - start) / 60.0 / 1000.0))
+	print("      field battle, %d soldiers: %.2f ms per frame (headless)" % [f.armies[0].size() + f.armies[1].size(), (Time.get_ticks_usec() - start) / 60.0 / 1000.0])
 	check(foe.global_position.z > -100.0 - 0.5 or foe.is_dead(), "the regiments march toward the river")
-	check(f.regiments.size() == FieldBattle.REGIMENTS + 1, "ten enemy regiments and your band")
+	check(f.regiments.size() == FieldBattle.REGIMENTS + FieldBattle.LINE_BLOCKS, "twenty enemy regiments and your five blocks")
+	var flank: FieldBattle.Regiment = f.regiments[1]
+	check(flank.hold != Vector3.INF and flank.center.distance_to(flank.hold) < 1.0 and absf(flank.hold.x) > 1.0, "a line block holds its place beside you until foes come near")
 	var band: FieldBattle.Regiment = f.regiments[0]
 	var near_slot := band.living().filter(func(e): return e.slot.distance_to(e.global_position) < 2.5)
 	check(near_slot.size() >= band.living().size() * 0.8, "your band keeps its block near you")
@@ -898,14 +910,14 @@ func test_field_battle() -> void:
 	check(reg.goal != Vector3.INF and reg.living().all(func(e): return e.slot.distance_to(e.global_position) < 2.5 or e.target != null and e.global_position.distance_to(e.target.global_position) < GameData.tuning.formation_break + 1.0), "a regiment picks one target together and its men keep their slots")
 	var front: Vector3 = reg.living()[0].slot
 	check(reg.living().all(func(e): return e.slot.distance_to(front) < FieldBattle.SPACING * 6.0), "the block holds together while it advances")
-	for e: Enemy in f.alive(0).slice(0, 170):
+	for e: Enemy in f.alive(0).slice(0, roundi(f.armies[0].size() * 0.85)):
 		Combat.deal(e, DamageInfo.make(99999.0, "Physical", DamageInfo.Kind.LIGHT, f.player))
 	await _frames(2)
 	check(f.won and f.alive(0).all(func(e): return e.fleeing), "they rout once most have fallen: the rest run")
 
 
 func test_field_battle_400() -> void:
-	# Big battles (user, 2026-11-28: grow to 300-500): 400 soldiers must stay under a frame budget headless.
+	# Big battles (user, 2026-11-28: 400 enemies and your 20): the full battle must stay under a frame budget headless.
 	_arena.queue_free()
 	await _frames(1)
 	_arena = load(FieldBattle.SCENE).instantiate()
@@ -914,11 +926,9 @@ func test_field_battle_400() -> void:
 	await _frames(2)
 	var f: FieldBattle = _arena
 	f.player.god_mode = true
-	for i in 180:  # nine more regiments' worth, behind the others
-		f.armies[0].append(f.spawn_soldier(0, FieldBattle.FOES[i % 2], Vector3((i % 30 - 15) * FieldBattle.SPACING, 0.0, -120.0 - float(i / 30) * FieldBattle.SPACING)))
 	await _frames(10)
 	var start := Time.get_ticks_usec()
 	await _frames(60)
 	var ms := (Time.get_ticks_usec() - start) / 60.0 / 1000.0
 	print("      field battle, %d soldiers: %.2f ms per frame (headless)" % [f.alive(0).size() + f.alive(1).size(), ms])
-	check(ms < 20.0, "400 soldiers run under 20 ms a frame headless (%.1f)" % ms)
+	check(ms < 25.0, "500 soldiers (400 and your line of 100) run under 25 ms a frame headless (%.1f)" % ms)

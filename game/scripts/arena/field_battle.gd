@@ -6,11 +6,30 @@ extends Arena
 ## (Enemy.team); rout their army to win.
 
 const SCENE := "res://scenes/field_battle.tscn"
-const ALLIES := 20
+const ALLIES := 20  ## soldiers per block of yours
+## Your army: LINE_BLOCKS blocks in a battle line across the valley, LINE_GAP apart; the middle one
+## follows you, the others hold their place until a foe comes within LINE_ENGAGE of it.
+const LINE_BLOCKS := 5
+const LINE_GAP := 14.0
+const LINE_ENGAGE := 25.0
 const ALLY := "human_man_at_arms"
 const FOES := ["horde_skeleton_warrior", "orc_axe_warrior"]
+## Who fills each kind of regiment (taken in turn), and how far apart its men stand.
+const KINDS := {
+	"foot": {"units": FOES, "spacing": SPACING},
+	"archers": {"units": ["horde_goblin_archer"], "spacing": SPACING},
+	"mages": {"units": ["monster_gorgon"], "spacing": 2.4},
+	"large": {"units": ["horde_troll", "monster_cyclops"], "spacing": 3.6},
+}
+## The enemy's regiments, five to a line from the front (user, 2026-11-28: 400, with archers, mages and large units).
+const ORDER := [
+	"foot", "foot", "large", "foot", "foot",
+	"foot", "foot", "foot", "foot", "foot",
+	"archers", "mages", "foot", "mages", "archers",
+	"archers", "foot", "archers", "foot", "archers",
+]
 ## The enemy: REGIMENTS blocks of REG_COLS x REG_ROWS soldiers.
-const REGIMENTS := 10
+const REGIMENTS := 20
 const REG_COLS := 5
 const REG_ROWS := 4
 const SPACING := 1.8  ## metres between soldiers in a block
@@ -51,6 +70,7 @@ class Regiment:
 	var center := Vector3.ZERO
 	var facing := Vector3.FORWARD
 	var goal := Vector3.INF  ## where the block heads (the enemy group it picked), INF = hold
+	var hold := Vector3.INF  ## a line block's place in the battle line, INF = none
 
 	func living() -> Array:
 		return men.filter(func(e): return is_instance_valid(e) and not e.is_dead())
@@ -85,23 +105,31 @@ func _exit_tree() -> void:
 func _begin() -> void:
 	super()
 	Enemy.wade_below = WATER_Y + 0.1
-	var band := Regiment.new()
-	band.team = 1
-	for i in ALLIES:  # your band, in a block behind you
-		var off := Vector3((i % 5 - 2) * SPACING, 0.0, float(i / 5) * SPACING)
-		band.men.append(spawn_soldier(1, ALLY, Vector3(0.0, 0.0, player_start.z + 3.0) + off))
-		band.offsets.append(off)
-	armies[1].append_array(band.men)
-	regiments.append(band)
+	var mid := LINE_BLOCKS / 2
+	for b in [mid] + range(LINE_BLOCKS).filter(func(k): return k != mid):  # your band (behind you) first
+		var block := Regiment.new()
+		block.team = 1
+		block.center = Vector3((b - mid) * LINE_GAP, 0.0, player_start.z + 3.0)
+		if b != mid:
+			block.hold = block.center
+		for i in ALLIES:
+			var off := Vector3((i % 5 - 2) * SPACING, 0.0, float(i / 5) * SPACING)
+			block.men.append(spawn_soldier(1, ALLY, block.center + off))
+			block.offsets.append(off)
+		armies[1].append_array(block.men)
+		regiments.append(block)
 	for r in REGIMENTS:
-		var center := Vector3((r % 5 - 2) * 12.0, 0.0, -100.0 - float(r / 5) * 40.0)
-		var cross: float = CROSSINGS[r]
+		var center := Vector3((r % 5 - 2) * 16.0, 0.0, -100.0 - float(r / 5) * 40.0)
+		var cross: float = CROSSINGS[r % CROSSINGS.size()]
+		var kind: Dictionary = KINDS[ORDER[r]]
+		var units: Array = kind.units
+		var gap: float = kind.spacing
 		var reg := Regiment.new()
 		reg.center = center
 		reg.facing = Vector3.BACK  # toward the south bank
 		for i in REG_COLS * REG_ROWS:
-			var slot := Vector3((i % REG_COLS - (REG_COLS - 1) * 0.5) * SPACING, 0.0, -float(i / REG_COLS) * SPACING)
-			var e := spawn_soldier(0, FOES[r % FOES.size()], center + slot)
+			var slot := Vector3((i % REG_COLS - (REG_COLS - 1) * 0.5) * gap, 0.0, -float(i / REG_COLS) * gap)
+			var e := spawn_soldier(0, units[i % units.size()], center + slot)
 			# In step over the river: to the near bank, then across, keeping their place in the block.
 			e.march = [Vector3(cross, 0.0, -RIVER_HALF - 6.0) + slot, Vector3(cross, 0.0, RIVER_HALF + 6.0) + slot]
 			armies[0].append(e)
@@ -264,7 +292,7 @@ func _update_regiments(delta: float) -> void:
 	for reg in regiments:
 		if reg.living().is_empty():
 			continue
-		if reg.team == 1:  # your band holds a few steps behind you, facing their army
+		if reg == regiments[0]:  # your band holds a few steps behind you, facing their army
 			if think:
 				var foe := _nearest(alive(0), player.global_position)
 				if foe != null:
@@ -278,11 +306,14 @@ func _update_regiments(delta: float) -> void:
 			elif think:
 				if reg.center.distance_to(reg.centroid()) > 6.0:
 					reg.center = reg.centroid()  # the men fell behind: the block waits for them
-				var foes := alive(1)
-				foes.append(player)
+				var foes := alive(1 - reg.team)
+				if reg.team == 0:
+					foes.append(player)
 				var foe := _nearest(foes, reg.center)
-				if foe != null:
-					var group := director.near(foe.global_position, 6.0).filter(func(e): return e is Enemy and e.team == 1 and not e.is_dead())
+				if foe != null and reg.hold != Vector3.INF and foe.global_position.distance_to(reg.hold) > LINE_ENGAGE:
+					reg.goal = reg.hold  # nothing near: back to its place in the line
+				elif foe != null:
+					var group := director.near(foe.global_position, 6.0).filter(func(e): return e is Enemy and e.team == 1 - reg.team and not e.is_dead())
 					group.append(foe)
 					var sum := Vector3.ZERO
 					for g: Node3D in group:
@@ -294,6 +325,8 @@ func _update_regiments(delta: float) -> void:
 				if to.length() > 0.5:
 					reg.facing = to.normalized()
 					reg.center += reg.facing * minf(t.formation_speed * delta, to.length())
+				elif reg.goal == reg.hold:
+					reg.facing = Vector3.FORWARD  # back in line: face their army
 		reg.place()
 
 
