@@ -598,7 +598,7 @@ extends Resource
 ## (m/s, less for a heavy one). The links hang this much longer than the gap they span (1 = taut, more = sag).
 @export_range(0.5, 6.0, 0.1) var chain_lever := 1.2  # 2.5 until 2026-11-28: the kick lands closer
 @export_range(1.0, 60.0, 0.5) var chain_rope_pull := 20.0  # 14 until 2026-11-28
-@export_range(2.0, 60.0, 0.5) var chain_yank_speed := 22.0
+@export_range(2.0, 60.0, 0.5) var chain_yank_speed := 30.0  # 22 until 2026-11-28
 ## How many times faster than your aim turns a taut rope spins the body round you (exaggerated swings).
 @export_range(1.0, 6.0, 0.1) var chain_whip_gain := 3.5  # 2.5 until 2026-11-28
 ## m/s² the rope can speed a man-sized body up by while you whip it (heavier ones less).
