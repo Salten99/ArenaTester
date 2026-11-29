@@ -150,8 +150,8 @@ func _begin() -> void:
 	player.parry_for_all = true
 	player.no_stamina = true  # a fight and movement training ground: no stamina for now (user, 2026-11-19)
 	hud._stamina_bar.visible = false
-	if not self is TestArena:
-		hud.idle_text = "Get ready"  # before wave 1; "Practice" is the test arena's
+	if not (self is TestArena or self is TutorialArena):
+		hud.idle_text = "Get ready"  # before wave 1; "Practice" is the test arena's, the tutorial has none
 	if player.input_source is PlayerInput:
 		player.input_source.slide_dashes = true  # the slide key: tap to dash, hold to slide
 	player.stats.set_source("arena_pace", PACE)  # a little faster combat (user, 2026-11-19)

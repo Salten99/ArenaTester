@@ -108,6 +108,7 @@ func _begin() -> void:
 	var menu := ArenaMenu.new()  # Esc: pause, restart, controls, main menu
 	menu.arena = self
 	add_child(menu)
+	hud.idle_text = ""  # the waves line counts the wave director's units, which this battle doesn't use
 	var mid := LINE_BLOCKS / 2
 	for b in [mid] + range(LINE_BLOCKS).filter(func(k): return k != mid):  # your band (behind you) first
 		var block := Regiment.new()

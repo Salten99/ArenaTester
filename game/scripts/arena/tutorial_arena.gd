@@ -45,6 +45,7 @@ func _begin() -> void:
 	loadout_picked = true
 	super()
 	loadout_picked = picked
+	hud.idle_text = ""  # no waves here: no wave line
 
 
 func _queue_wave(_index: int) -> void:

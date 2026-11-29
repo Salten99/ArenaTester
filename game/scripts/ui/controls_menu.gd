@@ -12,6 +12,9 @@ var _note: Label
 
 
 static func open(parent: Node) -> ControlsMenu:
+	for c in parent.get_children():
+		if c is ControlsMenu and not c.is_queued_for_deletion():
+			return c  # already open: a second click doesn't stack another
 	var m := ControlsMenu.new()
 	parent.add_child(m)
 	return m
