@@ -803,6 +803,11 @@ func test_chain_grab() -> void:
 	await _frames(30)
 	var moved: float = p.chain._body_pos().distance_to(from)
 	check(moved > 2.5, "whip your view and the chain hauls it after (%.1f m)" % moved)
+	# Exaggerated swings (user, 2026-11-28): it goes round faster than a rigid stick turned by your aim would.
+	var around: Vector3 = p.chain._body_pos() - p.global_position
+	var rigid := 0.12 * 60.0 * Vector2(around.x, around.z).length()
+	var whipped: float = p.chain._body_vel().length()
+	check(whipped > rigid, "whipped, it outruns your aim (%.1f m/s vs %.1f)" % [whipped, rigid])
 	# Let go: it flies on at the speed it has, and lies until it comes to rest.
 	var v: Vector3 = p.chain._body_vel()
 	s.hold({}, 2)
