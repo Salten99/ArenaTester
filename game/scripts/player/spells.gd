@@ -452,6 +452,7 @@ func _update_placing(delta: float) -> void:
 	_fill_round(held)
 	var r := _runner()
 	r.remaining["Ultimate"] = r.cooldown_of("Ultimate", player)
+	player.spend_stamina(GameData.tuning.ultimate_stamina)  # paid like a cast with the last click
 	r.cooldowns_changed.emit()
 	_start_cage(held.a, player, held.pillars, held.glows, held.lift)
 
@@ -724,7 +725,6 @@ func _snake_ride(a: Dictionary, player: Node) -> void:
 		trail.append(feet - Vector3.UP * gap * (t.ice_snake_segments - i))
 	_snake = {"a": a, "player": player, "left": t.ice_snake_time, "ground": feet.y, "trail": trail,
 		"gap": gap, "touched": {}, "node": null, "pieces": [] as Array[Node3D], "breath_at": 0}
-	_runner().invulnerable = true
 	_sit(player, true)
 	var root := Vfx._root()
 	if not _own(a) and root != null:
@@ -938,7 +938,6 @@ func _end_snake() -> void:
 	var player: Node = _snake.player
 	if is_instance_valid(player):
 		player.collision_mask = 0b101  # Player._move let you pass through enemies while riding
-	_runner().invulnerable = false
 	for piece: Node3D in _snake.pieces:
 		if is_instance_valid(piece) and piece.global_position.y > _snake.ground - 0.5:
 			ElementFx.hit("Ice", piece.global_position, 0.8)

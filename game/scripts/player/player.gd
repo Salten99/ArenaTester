@@ -188,7 +188,8 @@ func is_dead() -> bool:
 
 
 func is_invulnerable() -> bool:
-	return god_mode or (state == State.DODGE and _state_time < GameData.tuning.dodge_iframes) or abilities.invulnerable
+	return god_mode or (state == State.DODGE and _state_time < GameData.tuning.dodge_iframes) or abilities.invulnerable \
+		or abilities.spells.riding()  # the snake keeps its own: a slide or leap ending mid-ride can't clear it
 
 
 # ---------------------------------------------------------------- frame
@@ -1209,6 +1210,8 @@ func _update_pillar_aim(intent: PlayerIntent) -> void:
 	_show_aim_ring("Ultimate", point)
 	if not intent.light:
 		return
+	if abilities.spells.pillars_placed() + 1 >= GameData.tuning.cage_pillars and stamina < GameData.tuning.ultimate_stamina:
+		return  # too tired for the last pillar: placing it would start the cage unpaid
 	var to := point - global_position
 	var yaw := atan2(-to.x, -to.z) if Vector2(to.x, to.z).length() > 0.5 else intent.aim_yaw
 	if not abilities.spells.place_pillar(point):

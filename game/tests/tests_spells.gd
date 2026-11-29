@@ -228,6 +228,8 @@ func test_spells() -> void:
 		get_tree().paused = false  # a kill can open a level-up choice
 		await _frames(1)
 	check(p.abilities.spells.riding() and p.is_invulnerable() and p.global_position.y > lift + 1.0, "the Ice Snake lifts you up and carries you")
+	p.abilities.invulnerable = false  # what an Ice Slide or leap ending mid-ride does
+	check(p.is_invulnerable(), "a slide or leap ending mid-ride doesn't make you hittable on the snake")
 	check(p.global_position.x - home.x > 4.0, "it keeps going without input (%.1f m)" % (p.global_position.x - home.x))
 	check(cold.state == Enemy.State.FROZEN and cold.health.hp < cold.health.max_hp, "what it touches is hurt and frozen")
 	check(weak.is_dead() and not weak.visible, "what it kills shatters")
