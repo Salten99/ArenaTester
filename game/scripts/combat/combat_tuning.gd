@@ -604,7 +604,7 @@ extends Resource
 ## m/s² the rope can speed a man-sized body up by while you whip it (heavier ones less).
 @export_range(10.0, 400.0, 5.0) var chain_whip_accel := 160.0
 ## m/s top speed of a body on the rope.
-@export_range(10.0, 80.0, 1.0) var chain_swing_max := 45.0
+@export_range(10.0, 80.0, 1.0) var chain_swing_max := 60.0  # 45 until 2026-11-28
 @export_range(1.0, 1.3, 0.01) var chain_slack := 1.04
 ## Tie-up: swing a hooked enemy round chain_bind_turns full turns before letting go and the chain
 ## winds round it; it lies tied up chain_bind_time s longer where it lands.
