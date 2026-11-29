@@ -681,6 +681,8 @@ func test_museum() -> void:
 	var shown := get_tree().get_nodes_in_group("enemies")
 	check(shown.size() == 1 and shown[0].unit_id == EndlessArena.BASIC_ALT, "only the defeated enemy stands in its cell")
 	check(not shown[0].is_physics_processing() and shown[0].global_position.distance_to(a.player.global_position) > 5.0, "it stands still, away from you")
+	var to_mid := -Vector3(shown[0].global_position.x, 0, shown[0].global_position.z).normalized()
+	check(Vector3(sin(shown[0].rotation.y), 0, cos(shown[0].rotation.y)).dot(to_mid) > 0.99, "it faces the middle of the ring")
 	var signs := a.find_children("*", "Label3D", true, false)
 	check(signs.size() == EndlessArena.HITS_TO_KILL.size() and signs.filter(func(l): return l.text == "?").size() == signs.size() - 1, "every enemy has a cell; the uncaught ones are empty")
 	var e: Enemy = shown[0]

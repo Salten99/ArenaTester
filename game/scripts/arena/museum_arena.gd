@@ -63,7 +63,7 @@ func exhibit(id: String, at: Vector3, a: float) -> Enemy:
 	add_child(e)
 	e.set_physics_process(false)  # no AI: it only stands
 	e.global_position = at + Vector3.UP * 0.1
-	e.rotation.y = -a - PI / 2.0  # face the middle
+	e.rotation.y = atan2(-cos(a), -sin(a))  # face the middle, the way Enemy turns to a target
 	if e.model != null:
 		e.model.play("Idle_A")
 	return e
