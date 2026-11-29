@@ -70,6 +70,14 @@ func exhibit(id: String, at: Vector3, a: float) -> Enemy:
 
 
 func _bars(c: Node3D, from: Vector3, to: Vector3) -> void:
+	var wall := StaticBody3D.new()  # one solid box per side (layer 1, the world): you can't walk through the bars
+	var box := CollisionShape3D.new()
+	box.shape = BoxShape3D.new()
+	box.shape.size = Vector3(from.distance_to(to) + 0.1, CELL.y, 0.1)
+	wall.add_child(box)
+	wall.position = from.lerp(to, 0.5) + Vector3.UP * CELL.y * 0.5
+	wall.rotation.y = atan2(-(to - from).z, (to - from).x)
+	c.add_child(wall)
 	var n := int(from.distance_to(to) / BAR_GAP)
 	for k in n + 1:
 		var bar := MeshInstance3D.new()

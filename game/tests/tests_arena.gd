@@ -683,6 +683,10 @@ func test_museum() -> void:
 	check(not shown[0].is_physics_processing() and shown[0].global_position.distance_to(a.player.global_position) > 5.0, "it stands still, away from you")
 	var to_mid := -Vector3(shown[0].global_position.x, 0, shown[0].global_position.z).normalized()
 	check(Vector3(sin(shown[0].rotation.y), 0, cos(shown[0].rotation.y)).dot(to_mid) > 0.99, "it faces the middle of the ring")
+	var mid := Vector3(0, shown[0].global_position.y + 1.0, 0)
+	var ray := PhysicsRayQueryParameters3D.create(mid, shown[0].global_position + Vector3.UP, 0b001)
+	var hit := a.get_world_3d().direct_space_state.intersect_ray(ray)
+	check(not hit.is_empty() and hit.collider is StaticBody3D and hit.position.distance_to(shown[0].global_position) < 2.0, "the bars are solid: the cell door blocks the way in")
 	var signs := a.find_children("*", "Label3D", true, false)
 	check(signs.size() == EndlessArena.HITS_TO_KILL.size() and signs.filter(func(l): return l.text == "?").size() == signs.size() - 1, "every enemy has a cell; the uncaught ones are empty")
 	var e: Enemy = shown[0]
