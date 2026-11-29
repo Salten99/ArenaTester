@@ -23,6 +23,7 @@ func start_test() -> void:
 	for i in ids.size():
 		cell(TAU * i / ids.size(), ids[i], ids[i] in have)
 		caught += int(ids[i] in have)
+	hud.idle_text = ""  # the caged ones aren't the wave director's: no "Practice · 0 enemies"
 	hud.show_message("The jail: %d of %d enemies caught. Defeat one in Play to lock it up here." % [caught, ids.size()], 6.0)
 
 
