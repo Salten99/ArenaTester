@@ -76,6 +76,18 @@ func test_audit_fixes() -> void:
 	fresh.global_position = p.global_position + Vector3(30, 0, 30)
 	check(fresh in Combat.enemies_in_radius(fresh.global_position, 1.0) and not fresh in Combat.enemies_in_radius(p.global_position, 3.0),
 		"hit searches find who is near, through the crowd grid")
+	# The audit of 2026-11-28: a token holder freed alive no longer keeps the attack slots full.
+	var tokens := CrowdDirector.new()
+	var holders: Array = []
+	for i in tokens.attacker_limit():
+		var h: Enemy = _arena.waves.spawn("barb_raider")
+		tokens.request_token(h)
+		holders.append(h)
+	var was_full := tokens.full()
+	holders[0].queue_free()
+	await _frames(1)
+	check(was_full and not tokens.full(), "a freed token holder frees its attack slot")
+	tokens.free()
 
 ## The second audit (2026-11-17).
 func test_audit_fixes_2() -> void:

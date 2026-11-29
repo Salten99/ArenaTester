@@ -67,7 +67,8 @@ func release(e: Node) -> void:
 
 
 func attackers() -> int:
-	return _holders.size()
+	# A holder freed without dying never releases its token: don't count it.
+	return _holders.filter(func(h): return is_instance_valid(h) and not h.is_dead()).size()
 
 
 ## True when no more fighters may close in on you: the rest wait on the ring.
