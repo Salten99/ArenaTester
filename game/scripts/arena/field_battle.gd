@@ -19,16 +19,18 @@ const ROUT_AT := 0.8
 ## Seconds the routed run before they are gone.
 const FLEE_TIME := 6.0
 
-## The valley: FIELD metres square, flat within VALLEY_FLOOR of the middle, hills HILL_HIGH tall at the edge.
-const FIELD := 400.0
-const VALLEY_FLOOR := 70.0
+## The valley (user, 2026-11-28: thin and long): FIELD_W metres across (x) by FIELD_L long (z),
+## flat within VALLEY_FLOOR of the middle, hills HILL_HIGH tall at the sides.
+const FIELD_W := 160.0
+const FIELD_L := 700.0
+const VALLEY_FLOOR := 35.0
 const HILL_HIGH := 30.0
 ## The river: RIVER_HALF wide each side of z = 0, RIVER_DEPTH deep, water at WATER_Y.
 const RIVER_HALF := 9.0
 const RIVER_DEPTH := -3.5
 const WATER_Y := -0.4
 ## Two fords at x = +-FORD_X, FORD_HALF wide each side, only FORD_DEPTH deep (you wade, slowly).
-const FORD_X := 60.0
+const FORD_X := 25.0
 const FORD_HALF := 7.0
 const FORD_DEPTH := -0.9
 ## The bridge: BRIDGE_HALF wide each side of x = 0, deck level with the banks.
@@ -92,7 +94,7 @@ func _begin() -> void:
 	armies[1].append_array(band.men)
 	regiments.append(band)
 	for r in REGIMENTS:
-		var center := Vector3((r % 5 - 2) * 30.0, 0.0, -60.0 - float(r / 5) * 25.0)
+		var center := Vector3((r % 5 - 2) * 12.0, 0.0, -100.0 - float(r / 5) * 40.0)
 		var cross: float = CROSSINGS[r]
 		var reg := Regiment.new()
 		reg.center = center
@@ -123,7 +125,7 @@ func spawn_soldier(team: int, unit_id: String, at: Vector3) -> Enemy:
 
 ## Ground height of the valley at (x, z): hills at the sides, the river trench, the fords.
 static func height(x: float, z: float) -> float:
-	var ground := smoothstep(VALLEY_FLOOR, FIELD * 0.5, absf(x)) * HILL_HIGH
+	var ground := smoothstep(VALLEY_FLOOR, FIELD_W * 0.5, absf(x)) * HILL_HIGH
 	var ford := 1.0 - smoothstep(FORD_HALF - 3.0, FORD_HALF, absf(absf(x) - FORD_X))
 	var bed := lerpf(RIVER_DEPTH, FORD_DEPTH, ford)
 	return lerpf(ground, bed, 1.0 - smoothstep(RIVER_HALF - 3.0, RIVER_HALF, absf(z)))
@@ -140,14 +142,14 @@ func _build_level() -> void:
 ## The valley floor: a mesh every CELL metres, and a 1 m heightmap for collision.
 const CELL := 2.0
 func _build_ground() -> void:
-	var half := FIELD * 0.5
-	var n := int(FIELD / CELL)
+	var half := FIELD_W * 0.5
+	var half_l := FIELD_L * 0.5
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for iz in n:
-		for ix in n:
+	for iz in int(FIELD_L / CELL):
+		for ix in int(FIELD_W / CELL):
 			var x0 := -half + ix * CELL
-			var z0 := -half + iz * CELL
+			var z0 := -half_l + iz * CELL
 			for c: Vector2 in [Vector2(0, 0), Vector2(1, 0), Vector2(0, 1), Vector2(1, 0), Vector2(1, 1), Vector2(0, 1)]:
 				var x := x0 + c.x * CELL
 				var z := z0 + c.y * CELL
@@ -162,15 +164,16 @@ func _build_ground() -> void:
 	mesh.mesh = st.commit()
 	add_child(mesh)
 
-	var size := int(FIELD) + 1
+	var map_w := int(FIELD_W) + 1
+	var d := int(FIELD_L) + 1
 	var map := PackedFloat32Array()
-	map.resize(size * size)
-	for iz in size:
-		for ix in size:
-			map[iz * size + ix] = height(ix - half, iz - half)
+	map.resize(map_w * d)
+	for iz in d:
+		for ix in map_w:
+			map[iz * map_w + ix] = height(ix - half, iz - half_l)
 	var shape := HeightMapShape3D.new()
-	shape.map_width = size
-	shape.map_depth = size
+	shape.map_width = map_w
+	shape.map_depth = d
 	shape.map_data = map
 	var body := StaticBody3D.new()
 	body.collision_layer = 0b001
@@ -181,7 +184,7 @@ func _build_ground() -> void:
 
 	var water := MeshInstance3D.new()
 	var plane := PlaneMesh.new()
-	plane.size = Vector2(FIELD, RIVER_HALF * 2.0)
+	plane.size = Vector2(FIELD_W, RIVER_HALF * 2.0)
 	var wmat := StandardMaterial3D.new()
 	wmat.albedo_color = Color(0.15, 0.35, 0.55, 0.7)
 	wmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA

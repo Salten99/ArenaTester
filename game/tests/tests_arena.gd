@@ -879,7 +879,7 @@ func test_field_battle() -> void:
 	var start := Time.get_ticks_usec()
 	await _frames(60)
 	print("      field battle, 220 soldiers: %.2f ms per frame (headless)" % ((Time.get_ticks_usec() - start) / 60.0 / 1000.0))
-	check(foe.global_position.z > -60.0 - 0.5 or foe.is_dead(), "the regiments march toward the river")
+	check(foe.global_position.z > -100.0 - 0.5 or foe.is_dead(), "the regiments march toward the river")
 	check(f.regiments.size() == FieldBattle.REGIMENTS + 1, "ten enemy regiments and your band")
 	var band: FieldBattle.Regiment = f.regiments[0]
 	var near_slot := band.living().filter(func(e): return e.slot.distance_to(e.global_position) < 2.5)
