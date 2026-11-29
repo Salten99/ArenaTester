@@ -288,7 +288,7 @@ func _kick_lean(away: Vector3, knockback: float) -> void:
 	var t: CombatTuning = GameData.tuning
 	var strength := clampf(knockback / maxf(t.knockback_light, 0.1), 0.6, 2.5) * (0.35 if is_large else 1.0)
 	var kick := away * deg_to_rad(t.enemy_hit_lean_deg) * strength * t.enemy_hit_lean_spring
-	var now := Time.get_ticks_msec()
+	var now := Combat.now_msec()  # game time: slow motion stretches the combo window too
 	var combo := now - _last_hit_ms < int(t.enemy_hit_snap_window * 1000.0)
 	_last_hit_ms = now
 	if combo:
@@ -1034,7 +1034,8 @@ func _get_up(at: Vector3) -> void:
 	_hurl_soft = false
 	if _throw_ragdoll:
 		collision_layer = 0b100
-		model.unragdoll()
+		if model != null:  # a capsule pinned alive was marked limp too
+			model.unragdoll()
 		global_position = Vector3(at.x, global_position.y + 0.1, at.z)
 	_throw_ragdoll = false
 	velocity = Vector3.ZERO
@@ -1088,15 +1089,17 @@ func _nearest_foe() -> Node3D:
 	var best_d := global_position.distance_squared_to(best.global_position) if best != null else INF
 	if director == null:
 		return best
-	for pool: Array in [director.near(global_position, NEAR_FOE), director.enemies]:
+	# Widening rings, so armies far apart don't each walk the whole field every retarget.
+	for radius: float in [NEAR_FOE, NEAR_FOE * 3.0, NEAR_FOE * 9.0, INF]:
+		var pool: Array = director.enemies if radius == INF else director.near(global_position, radius)
 		for e: Node in pool:
 			if e is Enemy and is_instance_valid(e) and e.team >= 0 and e.team != team and not e.is_dead():
 				var d := global_position.distance_squared_to(e.global_position)
 				if d < best_d:
 					best = e
 					best_d = d
-		if best_d < NEAR_FOE * NEAR_FOE:
-			break  # found close by: no need to walk the whole field
+		if best_d < radius * radius:
+			break  # found within this ring: nothing outside it is closer
 	return best
 const NEAR_FOE := 15.0
 

@@ -256,7 +256,7 @@ func _physics_process(delta: float) -> void:
 		else:
 			_light_hold = -1.0
 			light_now = true
-	elif intent.light and intent.light_held and _can_grab() and (state == State.FREE or (state == State.LIGHT and _hit_done)):
+	elif intent.light and intent.light_held and (state == State.FREE or (state == State.LIGHT and _hit_done)):
 		_light_hold = 0.0
 		light_now = false
 	if intent.dodge and (parries() or (parry_for_all and not intent.dash and move_dir.length() < 0.1)):
@@ -354,6 +354,9 @@ func _update_state(delta: float, intent: PlayerIntent) -> void:
 func _move(delta: float, intent: PlayerIntent, move_dir: Vector3) -> void:
 	var t: CombatTuning = GameData.tuning
 	var on_floor := is_on_floor()
+	# Solid to enemies again after a dodge cut short (a parry) or the Ice Snake's ride.
+	if not abilities.spells.riding() and state not in [State.DODGE, State.CHAIN]:
+		collision_mask = 0b101
 	if flying:
 		var fly := FLY_SPEED * (3.0 if intent.sprint else 1.0)
 		velocity = move_dir.normalized() * fly
@@ -800,11 +803,6 @@ func _punch_apart(e: Enemy) -> void:
 
 
 var _light_hold := -1.0  ## seconds light attack has been held since its press (a grab?), -1 = not waiting
-
-
-## Whether a held light attack may become a grab: always (fists or a weapon).
-func _can_grab() -> bool:
-	return true
 
 
 ## Grabs the minion in reach, if there is one; else fires the chain at what's in the crosshair.

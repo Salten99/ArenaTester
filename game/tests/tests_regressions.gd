@@ -88,6 +88,17 @@ func test_audit_fixes() -> void:
 	await _frames(1)
 	check(was_full and not tokens.full(), "a freed token holder frees its attack slot")
 	tokens.free()
+	# A dodge cut short (by a parry) or the Ice Snake's ride left you passing through enemies.
+	p.collision_mask = 0b001
+	await _frames(2)
+	check(p.collision_mask == 0b101, "you're solid to enemies again after a dodge cut short")
+	# A capsule enemy (no model) pinned alive got up through a null model.
+	var capsule: Enemy = _arena.waves.spawn("barb_raider")
+	capsule.model = null
+	capsule._throw_ragdoll = true
+	capsule._get_up(capsule.global_position)
+	check(capsule.state == Enemy.State.DOWN and capsule.collision_layer == 0b100, "a capsule enemy gets up after a pin")
+	capsule.free()  # no model and no capsule mesh: it can't draw itself, so gone before the next tick
 
 ## The second audit (2026-11-17).
 func test_audit_fixes_2() -> void:
