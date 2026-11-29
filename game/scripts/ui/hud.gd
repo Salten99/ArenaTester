@@ -201,6 +201,7 @@ func _process(delta: float) -> void:
 
 
 var _screen_flash: ColorRect
+var _flash_tween: Tween
 
 
 ## One frame of color over the whole screen, fading fast (the crush's red flash, user 2026-11-18).
@@ -212,7 +213,10 @@ func flash(color: Color, seconds := 0.12) -> void:
 		add_child(_screen_flash)
 	_screen_flash.color = color
 	_screen_flash.visible = true
+	if _flash_tween != null:
+		_flash_tween.kill()  # else its end hides this newer flash early
 	var tw := _screen_flash.create_tween()
+	_flash_tween = tw
 	tw.tween_property(_screen_flash, "color:a", 0.0, seconds)
 	tw.tween_callback(func(): _screen_flash.visible = false)
 

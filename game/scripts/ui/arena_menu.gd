@@ -51,14 +51,17 @@ func open_pause() -> void:
 	_button(box, "Resume", close)
 	_button(box, "Restart", func(): arena.restart())
 	_button(box, "Tutorial", open_tutorial)
-	_button(box, "Change element", func(): open_loadout(Flow.practice_god if Flow.practice_god != "" else Arena.START_GOD))
-	_button(box, "Main menu", func(): get_tree().change_scene_to_file(StartMenu.SCENE))
+	if arena is EndlessArena:  # only it answers the loadout's Fight! (the field battle has none)
+		_button(box, "Change element", func(): open_loadout(Flow.practice_god if Flow.practice_god != "" else Arena.START_GOD))
+	_button(box, "Controls", func(): ControlsMenu.open(_root))
+	_button(box, "Main menu", func(): Engine.time_scale = 1.0; get_tree().change_scene_to_file(StartMenu.SCENE))
 	_button(box, "Quit game", func(): get_tree().quit())
 
 
 ## The tutorial scene (TutorialArena): every chain attack, the grab and hurl, weapons.
 func open_tutorial() -> void:
 	get_tree().paused = false
+	Engine.time_scale = 1.0  # a slow-motion left running doesn't follow you out
 	get_tree().change_scene_to_file(TutorialArena.SCENE)
 
 
@@ -112,14 +115,6 @@ func _clear() -> void:
 	if is_instance_valid(_panel):
 		_panel.queue_free()
 	_panel = null
-
-
-func _heading(text: String) -> Label:
-	var l := Label.new()
-	l.text = text
-	l.add_theme_color_override("font_color", UiStyle.GOLD)
-	l.add_theme_font_size_override("font_size", 18)
-	return l
 
 
 func _button(parent: Node, text: String, action: Callable) -> Button:

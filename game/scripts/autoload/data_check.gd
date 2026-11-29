@@ -6,6 +6,9 @@ extends RefCounted
 
 static func run() -> Array:
 	var problems: Array = []
+	for table in ["weapons", "gods", "races", "god_abilities", "status_effects", "army_units"]:
+		if GameData.rows(table).is_empty():  # a renamed or broken sheet would pass every check below
+			problems.append("%s: no rows (missing or renamed data/%s.json?)" % [table, table])
 	var gods := _ids("gods")
 	var races := _ids("races")
 	var statuses := _ids("status_effects")

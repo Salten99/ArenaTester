@@ -392,7 +392,7 @@ func _set_weapon_model(weapon_path: String) -> void:
 	slot.add_child(weapon)
 	weapon.scale *= weapon_size(weapon_path)
 	use_vertex_colors(weapon)
-	if weapon_path.get_file().get_basename() in PAIRED and skeleton[0].find_bone("handslot.l") >= 0:
+	if weapon_path.get_file().get_basename() in PAIRED and skeleton[0].find_bone("handslot.l") >= 0 and skeleton[0].find_bone("handslot.r") >= 0:
 		var other := BoneAttachment3D.new()
 		other.bone_name = "handslot.l"
 		skeleton[0].add_child(other)
@@ -458,7 +458,7 @@ func weapon_tip() -> Node3D:
 
 
 func _hold_with_both_hands(skeleton: Skeleton3D, weapon: Node3D, handle_up: float) -> void:
-	if skeleton.find_bone("wrist.l") < 0 or skeleton.find_bone("lowerarm.l") < 0:
+	if skeleton.find_bone("wrist.l") < 0 or skeleton.find_bone("lowerarm.l") < 0 or skeleton.find_bone("upperarm.l") < 0:
 		return
 	# The handle runs down the weapon's -Y from the right hand to the pommel.
 	var low := 0.0
@@ -500,6 +500,8 @@ func ragdoll(impulse: Vector3) -> bool:
 		return false
 	if anim != null:
 		anim.stop()
+	if _upper != null:
+		_upper.stop()  # a split body's upper half goes limp too
 	if _left_ik != null:
 		_left_ik.active = false
 	var sim := PhysicalBoneSimulator3D.new()
@@ -849,6 +851,8 @@ func _upper_body_library(full: AnimationLibrary) -> AnimationLibrary:
 func set_speed(scale_factor: float) -> void:
 	if anim != null:
 		anim.speed_scale = scale_factor
+	if _upper != null:
+		_upper.speed_scale = scale_factor
 
 
 ## The move playing: the upper body's while the body is split (set_split), else the whole body's.
@@ -1098,7 +1102,7 @@ static func flap_curve() -> Array:
 			for k in 2:
 				var bone := "wing%d.l" % (k + 1)
 				for t in a.get_track_count():
-					if a.track_get_type(t) == Animation.TYPE_ROTATION_3D and str(a.track_get_path(t)).ends_with(":" + bone):
+					if a.track_get_type(t) == Animation.TYPE_ROTATION_3D and str(a.track_get_path(t)).ends_with(":" + bone) and sk.find_bone(bone) >= 0:
 						var rest := sk.get_bone_rest(sk.find_bone(bone)).basis.get_rotation_quaternion()
 						var ref := Vector3.ZERO
 						var angles := PackedFloat32Array()

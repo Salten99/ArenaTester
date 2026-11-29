@@ -256,7 +256,11 @@ static func _cracks(spot: Vector3, up: Vector3, radius: float) -> void:
 	var mat := Vfx.material(CRACK)
 	m.material_override = mat
 	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	Vfx._root().add_child(m)
+	var root := Vfx._root()
+	if root == null:  # no effects layer (a scene change): no cracks
+		m.free()
+		return
+	root.add_child(m)
 	m.global_transform = Transform3D(Basis(Quaternion(Vector3.UP, up)), spot + up * 0.04)
 	var tw := m.create_tween()
 	tw.tween_interval(GameData.tuning.erupt_crack_time)

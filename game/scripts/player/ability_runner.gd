@@ -20,7 +20,8 @@ const LUNGE_TIME := 0.18
 
 var defs := {}        # slot -> ability row
 var remaining := {}   # slot -> seconds left on cooldown
-var invulnerable := false
+var invulnerable := false  ## the beam's lunge (_lance)
+var leaping := 0  ## leaps and Ice Slides in flight: each keeps you invulnerable on its own (a beam ending can't clear it)
 var _beam := {}  # the Lightning beam while it's on (user, 2026-11-19)
 var hover_y := 0.0  # the Fire ultimate's lift: the height you hang at, for _hover_left s more
 var _hover_left := 0.0
@@ -239,7 +240,7 @@ func _burn_ground(a: Dictionary, player: Node, land: Vector3, r: float) -> void:
 			flames.emitting = true
 
 func _leap(a: Dictionary, player: Node, dir: Vector3, reach: float, radius: float, at := Vector3.INF) -> void:
-	invulnerable = true
+	leaping += 1
 	var start: Vector3 = player.global_position
 	var goal := at if at != Vector3.INF else start + dir * reach  # where you aimed it
 	var tw := create_tween()
@@ -257,7 +258,7 @@ func _leap_step(f: float, player: Node, start: Vector3, goal: Vector3, height :=
 
 
 func _land(a: Dictionary, player: Node, radius: float) -> void:
-	invulnerable = false
+	leaping = maxi(leaping - 1, 0)
 	if is_instance_valid(player) and radius > 0.0:
 		_blast(a, player, player.global_position, radius)
 

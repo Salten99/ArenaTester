@@ -681,14 +681,14 @@ func caging() -> bool:
 func _slide(a: Dictionary, player: Node, dir: Vector3, at := Vector3.INF) -> void:
 	var t: CombatTuning = GameData.tuning
 	var r := _runner()
-	r.invulnerable = true
+	r.leaping += 1
 	var start: Vector3 = player.global_position
 	var goal := at if at != Vector3.INF else start + dir * GameData.num(a, "range_m", 9.0)
 	var trail := {"last": start}
 	_ice_patch(a, player, start)
 	var tw := create_tween()
 	tw.tween_method(_slide_step.bind(a, player, start, goal, trail), 0.0, 1.0, t.slide_time)
-	tw.tween_callback(func(): r.invulnerable = false)
+	tw.tween_callback(func(): r.leaping = maxi(r.leaping - 1, 0))
 
 
 ## One step of the slide; a patch of ice every 1.5 m.

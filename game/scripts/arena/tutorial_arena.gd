@@ -51,6 +51,10 @@ func _queue_wave(_index: int) -> void:
 	pass
 
 
+func _build_hazards() -> void:
+	pass  # no spike walls or fire pits while you learn
+
+
 func _start_fight() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	start_tutorial()

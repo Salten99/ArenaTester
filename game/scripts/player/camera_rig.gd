@@ -76,7 +76,9 @@ func _process(delta: float) -> void:
 		_shoulder = lerpf(_shoulder, t.aim_shoulder_offset if aims and not first_person else 0.0, clampf(6.0 * delta, 0.0, 1.0))
 		# Moved, not h_offset: the crosshair ray from the camera's middle must stay true.
 		var goal := focus + Vector3.UP * (height + _low_offset) + Vector3(cos(_view_yaw), 0.0, -sin(_view_yaw)) * _shoulder
-		global_position = global_position.lerp(goal, clampf(follow_speed * delta, 0.0, 1.0)) + _kick
+		# The kick is an offset on top of the follow, swapped each frame, so its size doesn't depend on the frame rate.
+		global_position = (global_position - _kick_shown).lerp(goal, clampf(follow_speed * delta, 0.0, 1.0)) + _kick
+		_kick_shown = _kick
 	_kick = _kick.lerp(Vector3.ZERO, clampf(18.0 * delta, 0.0, 1.0))
 	var k := clampf(look_smoothing * delta, 0.0, 1.0)
 	_view_yaw = lerp_angle(_view_yaw, yaw, k)
@@ -97,6 +99,7 @@ func add_trauma(amount: float) -> void:
 
 
 var _kick := Vector3.ZERO
+var _kick_shown := Vector3.ZERO  ## the kick in global_position now
 
 
 ## A short push of the view toward a blow you landed (user, 2026-11-18), on top of the shake.
@@ -108,6 +111,7 @@ func kick(dir: Vector3, amount: float) -> void:
 func snap_to_target() -> void:
 	if target != null:
 		global_position = target.global_position + Vector3.UP * height
+	_kick_shown = Vector3.ZERO
 	_view_yaw = yaw
 	_view_pitch = pitch
 

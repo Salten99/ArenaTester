@@ -34,6 +34,11 @@ func _ready() -> void:
 		button.add_theme_font_size_override("font_size", 20)
 		button.pressed.connect(open.bind(b[1]))
 		box.add_child(button)
+	var controls := Button.new()
+	controls.text = "Controls"
+	controls.custom_minimum_size = Vector2(0, 40)
+	controls.pressed.connect(func(): ControlsMenu.open(self))
+	box.add_child(controls)
 	var quit := Button.new()
 	quit.text = "Quit"
 	quit.custom_minimum_size = Vector2(0, 40)
@@ -43,4 +48,5 @@ func _ready() -> void:
 
 func open(scene: String) -> void:
 	EndlessArena.loadout_picked = false  # Play always asks for your element first
+	Engine.time_scale = 1.0
 	get_tree().change_scene_to_file(scene)

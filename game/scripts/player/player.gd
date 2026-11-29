@@ -188,7 +188,7 @@ func is_dead() -> bool:
 
 
 func is_invulnerable() -> bool:
-	return god_mode or (state == State.DODGE and _state_time < GameData.tuning.dodge_iframes) or abilities.invulnerable \
+	return god_mode or (state == State.DODGE and _state_time < GameData.tuning.dodge_iframes) or abilities.invulnerable or abilities.leaping > 0 \
 		or abilities.spells.riding()  # the snake keeps its own: a slide or leap ending mid-ride can't clear it
 
 

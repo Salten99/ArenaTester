@@ -150,6 +150,8 @@ func _begin() -> void:
 	player.parry_for_all = true
 	player.no_stamina = true  # a fight and movement training ground: no stamina for now (user, 2026-11-19)
 	hud._stamina_bar.visible = false
+	if not self is TestArena:
+		hud.idle_text = "Get ready"  # before wave 1; "Practice" is the test arena's
 	if player.input_source is PlayerInput:
 		player.input_source.slide_dashes = true  # the slide key: tap to dash, hold to slide
 	player.stats.set_source("arena_pace", PACE)  # a little faster combat (user, 2026-11-19)
@@ -596,8 +598,13 @@ var _supplies: Array = []  ## last wave's orb and barrel
 
 
 func _leave_supplies() -> void:
+	var in_use: Array = []  # a barrel in your hand or in the air stays, and goes next pause
 	for n in _supplies:  # last pause's leftovers go, so an endless run doesn't pile them up
-		if is_instance_valid(n) and not (n is Throwable and (n.held_by != null or n._flying or n.roped)):
+		if not is_instance_valid(n):
+			continue
+		if n is Throwable and (n.held_by != null or n._flying or n.roped):
+			in_use.append(n)
+		else:
 			n.queue_free()
 	var a := RunRng.randf_range(0.0, TAU)
 	var at := Vector3(cos(a), 0.0, sin(a)) * RunRng.randf_range(5.0, 9.0)
@@ -605,7 +612,7 @@ func _leave_supplies() -> void:
 	var orb := ArenaPickup.make(self, at)
 	var b := at + Vector3(cos(a + 1.2), 0.0, sin(a + 1.2)) * 2.5
 	b.y = waves.ground_y(b.x, b.z)
-	_supplies = [orb, Throwable.make("barrel", self, b, a)]
+	_supplies = in_use + [orb, Throwable.make("barrel", self, b, a)]
 
 
 func _on_wave_started(index: int, _total: int) -> void:
@@ -749,6 +756,7 @@ func _on_killed(target: Node, _info: DamageInfo) -> void:
 
 
 func _on_player_died() -> void:
+	waves.running = false  # no more reinforcements, ramps or wave-cleared gifts behind "You fell"
 	Playtest.death()
 	hud.show_message("You fell on wave %d with %d kills." % [waves.wave + 1, kills], 0.0)
 	hud.show_action("Try again", restart)

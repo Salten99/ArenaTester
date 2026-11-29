@@ -639,7 +639,7 @@ func test_test_arena_and_start_menu() -> void:
 	# Test mode (user, 2026-11-20): no enemies, switch element at will, no cooldowns, props to smash.
 	var menu: StartMenu = load(StartMenu.SCENE).instantiate()
 	add_child(menu)
-	check(menu.find_children("*", "Button", true, false).size() == 6, "the start menu has Tutorial, Play, Field Battle, Test, Jail and Quit")
+	check(menu.find_children("*", "Button", true, false).size() == 7, "the start menu has Tutorial, Play, Field Battle, Test, Jail, Controls and Quit")
 	menu.queue_free()
 	_arena.queue_free()
 	await _frames(1)

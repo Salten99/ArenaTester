@@ -79,7 +79,8 @@ func _update_dash() -> void:
 				_hit(e, _t().god_move_dash_damage, "Fire")
 			"Ice":  # Frost Dash: a chilled one shatters
 				if e.statuses.has("ice"):
-					_hit(e, _t().god_move_dash_damage * _t().god_move_shatter_mult, "Ice", 0.6)
+					e.statuses.remove("ice")
+					_hit(e, _t().god_move_dash_damage * _t().god_move_shatter_mult, "Ice", 0.6, false)  # the shatter spends the chill
 					ElementFx.kill("Ice", e.global_position + Vector3.UP)
 				else:
 					_hit(e, _t().god_move_dash_damage, "Ice")

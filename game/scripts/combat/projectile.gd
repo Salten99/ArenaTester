@@ -23,12 +23,6 @@ var pull_deg := 0.0
 var drop := 0.0
 ## Your shots stop at the ground, walls, trees and rocks, and only hit what they reach in height too.
 var aimed := false
-## Your shots glow and leave a bright streak, so you can follow them (user, 2026-11-05).
-var bright := false:
-	set(on):
-		bright = on
-		if on:
-			_streak()
 ## Arrows and bolts stay stuck where they land, in the ground or in whoever they hit, this long (s).
 const STICK_SECONDS := 4.0
 ## Your dash slows enemy shots near you (Player._slow_near): until this physics frame it flies slow.
@@ -129,29 +123,6 @@ func _stick(at: Vector3, holder: Node) -> void:
 	stuck.global_position = at - dir * 0.25  # half of it in, half sticking out
 	stuck.look_at(stuck.global_position + dir, Vector3.UP if absf(dir.y) < 0.99 else Vector3.RIGHT)
 	stuck.get_tree().create_timer(STICK_SECONDS).timeout.connect(stuck.queue_free)
-
-
-## A long glowing streak behind the shot.
-func _streak() -> void:
-	if _mesh == null:
-		return
-	var glow := (_mesh.material_override as StandardMaterial3D).duplicate() as StandardMaterial3D
-	glow.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	glow.emission_enabled = true
-	glow.emission = glow.albedo_color
-	glow.emission_energy_multiplier = 3.0
-	_mesh.material_override = glow
-	var streak := MeshInstance3D.new()
-	var box := BoxMesh.new()
-	box.size = Vector3(0.07, 0.07, 3.0)
-	streak.mesh = box
-	var mat := glow.duplicate() as StandardMaterial3D
-	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	mat.albedo_color = Color(glow.albedo_color, 0.55)
-	mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
-	streak.material_override = mat
-	streak.position = Vector3(0, 0, 1.8)  # behind it: the shot looks down -Z
-	add_child(streak)
 
 
 func _targets() -> Array:

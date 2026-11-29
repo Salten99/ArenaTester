@@ -86,6 +86,10 @@ func _input(event: InputEvent) -> void:
 		or (event is InputEventMouseButton and event.pressed)
 	if not pressed:
 		return
+	if event is InputEventMouseButton and get_viewport().gui_get_hovered_control() is Button:
+		_waiting = ""  # a click on Done, Reset or another row is that button, not a binding
+		_refresh()
+		return
 	get_viewport().set_input_as_handled()
 	if event is InputEventKey and (event as InputEventKey).physical_keycode == KEY_ESCAPE:
 		_waiting = ""  # Esc cancels (it stays the pause key)

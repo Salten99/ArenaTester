@@ -138,3 +138,27 @@ func test_audit_fixes_3() -> void:
 	e._crash()
 	Combat.killed.disconnect(on_kill)
 	check(e.is_dead() and count[0] == 1, "a wall crash that kills is reported as a kill (dead %s, reported %d)" % [e.is_dead(), count[0]])
+
+
+## The whole-repo audit (2026-11-28).
+func test_audit_fixes_4() -> void:
+	var p: Player = _arena.player
+	# A beam (or its end) clears only its own flag: a leap or Ice Slide in flight keeps you invulnerable.
+	p.abilities.leaping = 1
+	p.abilities.invulnerable = false
+	check(p.is_invulnerable(), "a beam ending mid-leap doesn't make you hittable")
+	p.abilities.leaping = 0
+	check(not p.is_invulnerable() or p.god_mode, "no leap, no beam: hittable again")
+	# Every sheet the data check reads has rows (a renamed one used to pass silently).
+	var empty := DataCheck.run().filter(func(s): return "no rows" in s)
+	check(empty.is_empty(), "every checked data sheet loads (%s)" % ", ".join(empty))
+	# Frost Dash: the shatter spends the chill, so the next dash doesn't shatter it again.
+	var god: String = p.god_id
+	p.setup(p.race_id, "snow_god")
+	var e: Enemy = _cluster(1, 1.0)[0]
+	e.health.setup(9999.0)
+	Combat.apply_status(e, "ice", 1, p)
+	p.god_moves._dash_hit.clear()
+	p.god_moves._update_dash()
+	check(e in p.god_moves._dash_hit and not e.statuses.has("ice"), "Frost Dash's shatter spends the chill")
+	p.setup(p.race_id, god)

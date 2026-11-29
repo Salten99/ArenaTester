@@ -105,6 +105,9 @@ func _exit_tree() -> void:
 func _begin() -> void:
 	super()
 	Enemy.wade_below = WATER_Y + 0.1
+	var menu := ArenaMenu.new()  # Esc: pause, restart, controls, main menu
+	menu.arena = self
+	add_child(menu)
 	var mid := LINE_BLOCKS / 2
 	for b in [mid] + range(LINE_BLOCKS).filter(func(k): return k != mid):  # your band (behind you) first
 		var block := Regiment.new()
