@@ -152,6 +152,10 @@ func test_audit_fixes_4() -> void:
 	# Every sheet the data check reads has rows (a renamed one used to pass silently).
 	var empty := DataCheck.run().filter(func(s): return "no rows" in s)
 	check(empty.is_empty(), "every checked data sheet loads (%s)" % ", ".join(empty))
+	var kept: Array = GameData.tables["races"]
+	GameData.tables["races"] = []
+	check(DataCheck.run().any(func(s): return "races: no rows" in s), "an empty sheet is reported")
+	GameData.tables["races"] = kept
 	# Frost Dash: the shatter spends the chill, so the next dash doesn't shatter it again.
 	var god: String = p.god_id
 	p.setup(p.race_id, "snow_god")

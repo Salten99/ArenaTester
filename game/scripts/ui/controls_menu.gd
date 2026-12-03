@@ -89,8 +89,9 @@ func _input(event: InputEvent) -> void:
 		or (event is InputEventMouseButton and event.pressed)
 	if not pressed:
 		return
-	if event is InputEventMouseButton and get_viewport().gui_get_hovered_control() is Button:
-		_waiting = ""  # a click on Done, Reset or another row is that button, not a binding
+	if _clicks_button(event, get_viewport().gui_get_hovered_control()):
+		_waiting = ""
+		_note.text = "Click an action, then press a key or mouse button."
 		_refresh()
 		return
 	get_viewport().set_input_as_handled()
@@ -117,6 +118,12 @@ func _input(event: InputEvent) -> void:
 		_note.text = "%s was also on %s: that one is now unbound." % [Controls.event_text(ev), _label(stolen)]
 	_waiting = ""
 	_refresh()
+
+
+## A left click on Done, Reset or another row is that button, not a binding. The waiting row's own button
+## is still under the pointer after you click it, so a press there binds.
+func _clicks_button(event: InputEvent, over: Control) -> bool:
+	return event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and over is Button and over != _rows[_waiting]
 
 
 func _start_waiting(action: String) -> void:

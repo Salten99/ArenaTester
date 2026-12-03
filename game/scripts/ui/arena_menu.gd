@@ -54,14 +54,13 @@ func open_pause() -> void:
 	if arena is EndlessArena:  # only it answers the loadout's Fight! (the field battle has none)
 		_button(box, "Change element", func(): open_loadout(Flow.practice_god if Flow.practice_god != "" else Arena.START_GOD))
 	_button(box, "Controls", func(): ControlsMenu.open(_root))
-	_button(box, "Main menu", func(): Engine.time_scale = 1.0; get_tree().change_scene_to_file(StartMenu.SCENE))
+	_button(box, "Main menu", func(): HitStop.clear(); get_tree().change_scene_to_file(StartMenu.SCENE))
 	_button(box, "Quit game", func(): get_tree().quit())
 
 
 ## The tutorial scene (TutorialArena): every chain attack, the grab and hurl, weapons.
 func open_tutorial() -> void:
 	get_tree().paused = false
-	Engine.time_scale = 1.0  # a slow-motion left running doesn't follow you out
 	get_tree().change_scene_to_file(TutorialArena.SCENE)
 
 

@@ -504,6 +504,23 @@ func test_endless_waves() -> void:
 	var granted := fighters.filter(func(f): return d.request_token(f)).size()
 	check(granted == EndlessArena.ATTACKERS and d.request_token(sh) and d.full(),
 		"%d fighters at a time (user, 2026-11-24), the next waits, and a shooter beside them (%d got in)" % [EndlessArena.ATTACKERS, granted])
+	# The barrel: one in your hand outlasts the next pause, then goes.
+	a._leave_supplies()
+	var barrel: Throwable = a._supplies[-1]
+	barrel.held_by = a.player
+	a._leave_supplies()
+	check(not barrel.is_queued_for_deletion() and barrel in a._supplies, "a barrel in your hand stays through the next pause")
+	barrel.held_by = null
+	a._leave_supplies()
+	check(barrel.is_queued_for_deletion(), "put down, it goes the pause after")
+	# Death stops the waves: nobody joins, and no wave is cleared behind "You fell".
+	a.waves.running = true
+	a.waves.reserve = [WaveDirector.BASIC_UNIT]
+	a._on_player_died()
+	for e in get_tree().get_nodes_in_group("enemies"):
+		e.queue_free()
+	await _frames(30)
+	check(a.waves.reserve.size() == 1 and not a.waves.running, "once you fall no reinforcements come")
 
 func test_arena_textures() -> void:
 	# User, 2026-11-19: their grass picture on the arena floor, their stone picture on its walls.
@@ -642,6 +659,12 @@ func test_test_arena_and_start_menu() -> void:
 	check(menu.find_children("*", "Button", true, false).size() == 7, "the start menu has Tutorial, Play, Field Battle, Test, Jail, Controls and Quit")
 	var first := ControlsMenu.open(menu)
 	check(ControlsMenu.open(menu) == first and menu.get_children().filter(func(c): return c is ControlsMenu).size() == 1, "opening Controls twice shows one screen")
+	first._start_waiting("jump")
+	var press := InputEventMouseButton.new()
+	press.button_index = MOUSE_BUTTON_LEFT
+	check(first._clicks_button(press, first._rows["dodge"]) and not first._clicks_button(press, first._rows["jump"]), "a left click on another row is that row; on the waiting row it binds")
+	press.button_index = MOUSE_BUTTON_RIGHT
+	check(not first._clicks_button(press, first._rows["dodge"]), "any other mouse button binds, wherever the pointer is")
 	first.free()
 	menu.queue_free()
 	_arena.queue_free()

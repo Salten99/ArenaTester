@@ -48,5 +48,4 @@ func _ready() -> void:
 
 func open(scene: String) -> void:
 	EndlessArena.loadout_picked = false  # Play always asks for your element first
-	Engine.time_scale = 1.0
 	get_tree().change_scene_to_file(scene)

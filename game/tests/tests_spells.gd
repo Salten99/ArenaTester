@@ -368,7 +368,10 @@ func test_spells() -> void:
 	p.abilities.spells.begin_placing(def, p)
 	p.abilities.spells.place_pillar(places[0])
 	p.abilities.spells.place_pillar(places[2])
+	p.stamina = p.max_stamina  # full: it cannot refill while the time runs out
+	var before_cage := p.stamina
 	await _frames(int(0.5 * hz) + 5)
+	check(p.stamina < before_cage - t.ultimate_stamina * 0.5, "a cage that starts on its own is paid for (%.0f -> %.0f)" % [before_cage, p.stamina])
 	var filled: Array = p.abilities.spells._cages[0].pillars if p.abilities.spells.caging() else []
 	var mid: Vector3 = (places[0] + places[2]) * 0.5
 	var radius := GameData.num(def, "radius_m")
