@@ -877,6 +877,7 @@ func test_field_battle() -> void:
 	await _frames(2)
 	var f: FieldBattle = _arena
 	f.player.god_mode = true
+	check(ProjectSettings.get_setting("rendering/mesh_lod/lod_change/threshold_pixels") == 0.0, "far soldiers keep their full models (the automatic LOD flattened them)")
 	check(f.alive(1).size() == FieldBattle.ALLIES * FieldBattle.LINE_BLOCKS and f.alive(0).size() == FieldBattle.REGIMENTS * FieldBattle.REG_COLS * FieldBattle.REG_ROWS, "a battle line of 100 against 400 of theirs")
 	var ally: Enemy = f.armies[1][0]
 	var foe: Enemy = f.armies[0][0]
