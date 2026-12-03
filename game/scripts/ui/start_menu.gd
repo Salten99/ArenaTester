@@ -47,5 +47,5 @@ func _ready() -> void:
 
 
 func open(scene: String) -> void:
-	EndlessArena.loadout_picked = false  # Play always asks for your element first
+	Arena.loadout_picked = false  # Play and Field Battle always ask for your element first
 	get_tree().change_scene_to_file(scene)

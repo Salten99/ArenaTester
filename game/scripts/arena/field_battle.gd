@@ -90,7 +90,10 @@ class Regiment:
 		for i in men.size():
 			if is_instance_valid(men[i]):  # check before typing it: a freed man in an Enemy variable is an error every tick
 				(men[i] as Enemy).slot = center + turn * (offsets[i] as Vector3)
+
+
 var won := false
+var menu: ArenaMenu
 
 
 func _init() -> void:
@@ -109,10 +112,14 @@ func _begin() -> void:
 	Enemy.wade_below = WATER_Y + 0.1
 	director.full_fighters = FULL_FIGHTERS
 	Engine.max_physics_steps_per_frame = 2  # a slow frame slows the battle a little instead of piling up ticks (8) that slow the next
-	var menu := ArenaMenu.new()  # Esc: pause, restart, controls, main menu
+	menu = ArenaMenu.new()  # Esc: pause, restart, change element, controls, main menu
 	menu.arena = self
 	add_child(menu)
+	menu.loadout_chosen.connect(_on_loadout_chosen)
 	hud.idle_text = ""  # the waves line counts the wave director's units, which this battle doesn't use
+	if auto_start and not loadout_picked:
+		menu.open_loadout(player.god_id)
+		return  # the game is paused and Fight! starts the scene over: no need to raise the armies yet
 	var mid := LINE_BLOCKS / 2
 	for b in [mid] + range(LINE_BLOCKS).filter(func(k): return k != mid):  # your band (behind you) first
 		var block := Regiment.new()

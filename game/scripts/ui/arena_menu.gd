@@ -1,6 +1,6 @@
 class_name ArenaMenu
 extends CanvasLayer
-## The endless arena's menus: the loadout (your element) before a fight, and the pause menu on Esc
+## The endless arena's and the field battle's menus: the loadout (your element) before a fight, and the pause menu on Esc
 ## (resume, restart, change element, quit). Both pause the game. No weapon to pick: you start with
 ## your fists and the chain and find weapons in the arena (user, 2026-11-20).
 
@@ -43,7 +43,7 @@ func open_loadout(god: String) -> void:
 			GameData.text(row, "short_description"), func(): _god = g; _mark(element_row, g))
 	_mark(element_row, _god)
 	_button(box, "Fight!", func(): loadout_chosen.emit(_god))
-	_button(box, "Tutorial", func(): Flow.practice_god = _god; EndlessArena.loadout_picked = true; open_tutorial())
+	_button(box, "Tutorial", func(): Flow.practice_god = _god; Arena.loadout_picked = true; open_tutorial())
 
 
 func open_pause() -> void:
@@ -51,8 +51,7 @@ func open_pause() -> void:
 	_button(box, "Resume", close)
 	_button(box, "Restart", func(): arena.restart())
 	_button(box, "Tutorial", open_tutorial)
-	if arena is EndlessArena:  # only it answers the loadout's Fight! (the field battle has none)
-		_button(box, "Change element", func(): open_loadout(Flow.practice_god if Flow.practice_god != "" else Arena.START_GOD))
+	_button(box, "Change element", func(): open_loadout(Flow.practice_god if Flow.practice_god != "" else Arena.START_GOD))
 	_button(box, "Controls", func(): ControlsMenu.open(_root))
 	_button(box, "Main menu", func(): HitStop.clear(); get_tree().change_scene_to_file(StartMenu.SCENE))
 	_button(box, "Quit game", func(): get_tree().quit())

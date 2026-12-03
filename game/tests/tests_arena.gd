@@ -900,6 +900,12 @@ func test_field_battle() -> void:
 	await _frames(2)
 	var f: FieldBattle = _arena
 	f.player.god_mode = true
+	f.menu.open_pause()
+	var change := f.menu.find_children("*", "Button", true, false).filter(func(b): return b.text == "Change element")
+	check(change.size() == 1, "the field battle's pause menu can change your element")
+	change[0].pressed.emit()
+	check(f.menu._mode == "loadout" and f.menu.loadout_chosen.is_connected(f._on_loadout_chosen), "it opens the element choice, and Fight! is answered")
+	f.menu.close()
 	check(ProjectSettings.get_setting("rendering/mesh_lod/lod_change/threshold_pixels") == 0.0, "far soldiers keep their full models (the automatic LOD flattened them)")
 	check(f.alive(1).size() == FieldBattle.ALLIES * FieldBattle.LINE_BLOCKS and f.alive(0).size() == FieldBattle.REGIMENTS * FieldBattle.REG_COLS * FieldBattle.REG_ROWS, "a battle line of 100 against 400 of theirs")
 	var ally: Enemy = f.armies[1][0]
@@ -945,6 +951,30 @@ func test_field_battle() -> void:
 		Combat.deal(e, DamageInfo.make(99999.0, "Physical", DamageInfo.Kind.LIGHT, f.player))
 	await _frames(2)
 	check(f.won and f.alive(0).all(func(e): return e.fleeing), "they rout once most have fallen: the rest run")
+
+
+func test_field_battle_element() -> void:
+	# Field battle asks for your element first; the pick is the one you fight with.
+	_arena.queue_free()
+	await _frames(1)
+	var picked := Arena.loadout_picked
+	Arena.loadout_picked = false
+	_arena = load(FieldBattle.SCENE).instantiate()
+	add_child(_arena)
+	var f: FieldBattle = _arena
+	check(f.menu._mode == "loadout" and get_tree().paused and f.armies[0].is_empty(), "the field battle opens on the element choice, the armies not yet raised")
+	f.menu.close()
+	_arena.free()
+	Arena.loadout_picked = true
+	Flow.practice_god = "storm_god"
+	_arena = load(FieldBattle.SCENE).instantiate()
+	add_child(_arena)
+	f = _arena
+	check(f.player.god_id == "storm_god" and not f.menu.is_open() and not f.armies[0].is_empty(), "once picked, the battle starts with that element")
+	Flow.practice_god = ""
+	Arena.loadout_picked = picked
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	await _frames(2)
 
 
 func test_field_battle_400() -> void:

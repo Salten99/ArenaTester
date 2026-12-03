@@ -89,8 +89,6 @@ var kills := 0
 @export var setting := -1
 var _wave_time := 0.0
 var menu: ArenaMenu
-## True once a loadout was picked: a restart then goes straight into the fight.
-static var loadout_picked := false
 ## The run so far, carried through the exit gate into the next setting (level planner):
 ## {setting, wave, kills, hp, weapon}. Empty for a fresh run.
 static var carry := {}
@@ -183,13 +181,6 @@ func _begin() -> void:
 		menu.open_loadout(player.god_id)
 		return
 	_start_fight()
-
-
-## Restarts with the picked element (Arena._prepare_run reads it from Flow).
-func _on_loadout_chosen(god_id: String) -> void:
-	Flow.practice_god = god_id
-	loadout_picked = true
-	restart()
 
 
 func _start_fight() -> void:

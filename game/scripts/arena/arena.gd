@@ -21,6 +21,9 @@ const ARENA_GROUND := preload("res://materials/arena_ground.tres")
 ## The arena model is scaled by this (EndlessArena makes it larger).
 var world_scale := 1.0
 
+## True once a loadout was picked: a restart then goes straight into the fight.
+static var loadout_picked := false
+
 var player: Player
 var camera_rig: CameraRig
 var director: CrowdDirector
@@ -196,6 +199,13 @@ func _on_player_died() -> void:
 	Playtest.death()
 	hud.show_message("You fell.", 0.0)
 	hud.show_action("Try again", restart)
+
+
+## Restarts with the picked element (Arena._prepare_run reads it from Flow).
+func _on_loadout_chosen(god_id: String) -> void:
+	Flow.practice_god = god_id
+	loadout_picked = true
+	restart()
 
 
 ## Starts this scene over (the Try again button, and F9 in debug builds).
