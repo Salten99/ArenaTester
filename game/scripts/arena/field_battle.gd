@@ -86,9 +86,8 @@ class Regiment:
 	func place() -> void:
 		var turn := Basis(Vector3.UP, atan2(-facing.x, -facing.z))
 		for i in men.size():
-			var e: Enemy = men[i]
-			if is_instance_valid(e):
-				e.slot = center + turn * (offsets[i] as Vector3)
+			if is_instance_valid(men[i]):  # check before typing it: a freed man in an Enemy variable is an error every tick
+				(men[i] as Enemy).slot = center + turn * (offsets[i] as Vector3)
 var won := false
 
 

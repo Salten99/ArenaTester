@@ -913,6 +913,10 @@ func test_field_battle() -> void:
 	check(reg.goal != Vector3.INF and reg.living().all(func(e): return e.slot.distance_to(e.global_position) < 2.5 or e.target != null and e.global_position.distance_to(e.target.global_position) < GameData.tuning.formation_break + 1.0), "a regiment picks one target together and its men keep their slots")
 	var front: Vector3 = reg.living()[0].slot
 	check(reg.living().all(func(e): return e.slot.distance_to(front) < FieldBattle.SPACING * 6.0), "the block holds together while it advances")
+	var gone: Enemy = reg.men[0]
+	gone.free()  # a fallen man removed from the field (the run logged an error for it every tick)
+	reg.place()
+	check(reg.men.size() > 1 and reg.living().size() == reg.men.size() - 1, "a regiment places its men past one that has been removed")
 	for e: Enemy in f.alive(0).slice(0, roundi(f.armies[0].size() * 0.85)):
 		Combat.deal(e, DamageInfo.make(99999.0, "Physical", DamageInfo.Kind.LIGHT, f.player))
 	await _frames(2)
