@@ -320,7 +320,7 @@ func _build_trees() -> void:
 			_tree(i, spots[i])
 
 
-## One tree. Its trunk is solid; its branches and leaves only to the chain, so you swing through them.
+## One tree. Its trunk is solid; its branches and leaves only to the chain (_catch_chain), so you swing through them.
 func _tree(i: int, spot: Vector2) -> void:
 	var kind: String = ["Ancient_A", "Oak_A", "Ancient_B", "Oak_B", "Ancient_C"][i % 5]
 	var size := 2.8 + 0.3 * (i % 3)
@@ -331,27 +331,15 @@ func _tree(i: int, spot: Vector2) -> void:
 	m.scale = Vector3.ONE * size
 	m.add_to_group("trees")
 	CharacterModel.use_vertex_colors(m)
-	for part: MeshInstance3D in m.find_children("*", "MeshInstance3D", true, false):
-		if not _crowns.has(part.mesh):
-			_crowns[part.mesh] = part.mesh.create_trimesh_shape()
-		_solid(m.position, m.basis, _crowns[part.mesh], Chain.CATCH_LAYER)
 	var trunk := CylinderShape3D.new()
 	trunk.radius = 0.35 * size
 	trunk.height = 8.0
-	_solid(m.position + Vector3.UP * 3.0, Basis.IDENTITY, trunk, 0b001)
-
-
-var _crowns := {}  ## tree mesh -> its collision shape, shared by every tree of that kind
-func _solid(at: Vector3, turn: Basis, shape: Shape3D, layer: int) -> void:
 	var body := StaticBody3D.new()
-	body.collision_layer = layer
-	body.collision_mask = 0
 	var col := CollisionShape3D.new()
-	col.shape = shape
-	col.basis = turn
+	col.shape = trunk
 	body.add_child(col)
 	add_child(body)
-	body.position = at
+	body.position = m.position + Vector3.UP * 3.0
 
 
 ## A flat disc under a soldier's feet in its side's color, so you can tell the armies apart.

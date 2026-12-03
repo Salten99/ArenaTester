@@ -40,6 +40,7 @@ func _ready() -> void:
 	HitStop.clear()
 	_prepare_run()
 	_build_level()
+	_catch_chain()
 	Combat.effects_root = self
 
 	director = CrowdDirector.new()
@@ -79,6 +80,41 @@ func _ready() -> void:
 	debug.arena = self
 	add_child(debug)
 	_begin()
+
+
+## Every standing thing with no solid body of its own (trees, roofs, carts, banners) gets one only the
+## chain feels, so any surface you see can be hooked (user, 2026-12-03). Bodies and the camera pass through.
+func _catch_chain() -> void:
+	var shapes := {}  # mesh -> its shape, shared
+	for m: MeshInstance3D in find_children("*", "MeshInstance3D", true, false):
+		if m.mesh == null or m.skin != null or not m.is_visible_in_tree() or _has_own_body(m):
+			continue
+		if not shapes.has(m.mesh):
+			shapes[m.mesh] = m.mesh.create_trimesh_shape()
+		if shapes[m.mesh] == null:
+			continue
+		var body := StaticBody3D.new()
+		body.collision_layer = Chain.CATCH_LAYER
+		body.collision_mask = 0
+		body.top_level = true  # a scaled body is refused; its shape carries the scale instead
+		var col := CollisionShape3D.new()
+		col.shape = shapes[m.mesh]
+		body.add_child(col)
+		m.add_child(body)
+		body.global_transform = Transform3D(Basis.IDENTITY, m.global_position)
+		col.basis = m.global_basis
+
+
+## Solid already, or something the chain takes as a target (an item, a weapon, a ring).
+func _has_own_body(m: Node) -> bool:
+	if not m.find_children("*", "CollisionObject3D", true, false).is_empty():
+		return true
+	var n := m
+	while n != null and n != self:
+		if n is CollisionObject3D or n is LedgeAnchor or n.is_in_group("throwables") or n.is_in_group("chain_weapons"):
+			return true
+		n = n.get_parent()
+	return false
 
 
 ## Starts play once everything exists (EndlessArena starts its waves here).

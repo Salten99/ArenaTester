@@ -23,6 +23,7 @@ extends RefCounted
 ## it (PENDULUM, wheel back to ZIP to it); below you, ZIP straight there.
 enum Mode { OFF, FLYING, ROPE, YANK, PULL, KICK, ANCHOR, SLING, ORBIT, PENDULUM, ZIP, SWING }
 const CATCH_LAYER := 1 << 6  ## what only the chain catches on (a tree's branches): bodies and the camera pass through
+const RING_CONE_DEG := 5.0  ## a ring is taken only this near your aim, so the wall round it can be hooked too
 const YANK_TIME := 0.6  ## s a yank has to bring it into kicking reach
 
 var player: Player
@@ -75,7 +76,8 @@ static func pulls_you(e: Node) -> bool:
 func find_target(intent: PlayerIntent) -> Node3D:
 	var t: CombatTuning = GameData.tuning
 	var eye := player.global_position + Vector3.UP * 1.4
-	var aim: Vector3 = (intent.crosshair - eye).normalized() if intent.crosshair != Vector3.INF and intent.crosshair.distance_to(eye) > 0.5 else player.facing
+	var at := intent.chain_point if intent.chain_point != Vector3.INF else intent.crosshair
+	var aim: Vector3 = (at - eye).normalized() if at != Vector3.INF and at.distance_to(eye) > 0.5 else player.facing
 	var best: Node3D = null
 	var best_angle := INF
 	var pool: Array = Combat.enemies_in_radius(player.global_position, t.chain_range)
@@ -100,7 +102,7 @@ func find_target(intent: PlayerIntent) -> Node3D:
 			continue
 		var width: float = 0.4 * e.size_scale if e is Enemy else (0.8 if e is LedgeAnchor else 0.3)
 		var angle := aim.angle_to(to) - atan2(width, maxf(to.length(), 0.5))  # below 0: the aim passes through it; lower is more dead-on
-		if angle > deg_to_rad(t.chain_cone_deg):
+		if angle > deg_to_rad(minf(t.chain_cone_deg, RING_CONE_DEG) if e is LedgeAnchor else t.chain_cone_deg):
 			continue
 		angle += 0.0 if e is Enemy else 10.0  # enemies first (user, 2026-11-27)
 		if angle <= best_angle:

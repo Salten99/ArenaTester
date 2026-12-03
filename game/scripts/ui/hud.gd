@@ -18,7 +18,6 @@ var _boss_bar: ProgressBar
 var boss: Enemy
 var _boss_look := 0.0
 const BOSS_RANGE := 50.0
-var _dot: ColorRect
 var _hp_bar: ProgressBar
 var _stamina_bar: ProgressBar
 var _hp_label: Label
@@ -73,12 +72,13 @@ func _ready() -> void:
 	_place(_wave, Vector2(0.5, 0.0), Rect2(-200, 38, 400, 30))  # top middle
 	_wave.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
-	var dot := ColorRect.new()  # the crosshair: only while something is aimed (Player.crosshair_shown)
-	dot.color = Color(1.0, 1.0, 1.0, 0.75)
-	dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	root.add_child(dot)
-	_place(dot, Vector2(0.5, 0.5), Rect2(-2, -2, 4, 4))
-	_dot = dot
+	# A small cross, always there: where the chain shoots (user, 2026-12-03).
+	for bar in [Rect2(-6, -2, 12, 4), Rect2(-2, -6, 4, 12), Rect2(-5, -1, 10, 2), Rect2(-1, -5, 2, 10)]:
+		var line := ColorRect.new()
+		line.color = Color(0.05, 0.03, 0.01, 0.6) if bar.size.x * bar.size.y > 20.0 else Color.WHITE  # a dark rim under it
+		line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		root.add_child(line)
+		_place(line, Vector2(0.5, 0.5), bar)
 	# With a bow or spell weapon, a gold reticle around it: four arms with a gap (user, 2026-11-05).
 	_reticle = Control.new()
 	_reticle.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -169,7 +169,6 @@ func _process(delta: float) -> void:
 		_boss_bar.max_value = boss.health.max_hp
 		_boss_bar.value = boss.health.hp
 	_reticle.visible = player.crosshair_shown()
-	_dot.visible = _reticle.visible
 	var charge: float = player.charge_shown()
 	_charge.visible = charge >= 0.0
 	if _charge.visible:

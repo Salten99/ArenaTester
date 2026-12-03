@@ -47,7 +47,8 @@ func read() -> PlayerIntent:
 		i.move = i.move.normalized()
 	i.aim_yaw = camera_rig.yaw if camera_rig != null else 0.0
 	i.aim_pitch = camera_rig.pitch if camera_rig != null else 0.0
-	i.crosshair = _crosshair_point()
+	i.crosshair = _crosshair_point(0b101)
+	i.chain_point = _crosshair_point(0b101 | Chain.CATCH_LAYER, camera_rig.camera.global_position.distance_to(camera_rig.global_position) if camera_rig != null and camera_rig.camera != null else 0.0)
 	var captured := Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
 	i.light = captured and Input.is_action_just_pressed("attack_light")
 	i.light_held = captured and Input.is_action_pressed("attack_light")
@@ -79,13 +80,15 @@ func read() -> PlayerIntent:
 
 
 ## What's at the middle of the screen: the world or an enemy, or far away in the sky. INF with no camera.
-func _crosshair_point() -> Vector3:
+## `skip` m from the camera are passed over.
+func _crosshair_point(mask: int, skip := 0.0) -> Vector3:
 	var cam: Camera3D = camera_rig.camera if camera_rig != null else null
 	if cam == null or not cam.is_inside_tree():
 		return Vector3.INF
 	var from := cam.global_position
 	var to := from - cam.global_basis.z * 300.0
-	var hit := cam.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(from, to, 0b101))
+	from -= cam.global_basis.z * skip
+	var hit := cam.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(from, to, mask))
 	return hit.position if hit else to
 
 

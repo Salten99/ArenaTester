@@ -1003,6 +1003,14 @@ func test_field_battle_swings() -> void:
 	check(f.get_world_3d().direct_space_state.intersect_ray(crown).is_empty(), "but you and the camera pass through it")
 	if top.is_empty():
 		return
+	var ring: LedgeAnchor = get_tree().get_nodes_in_group("ledge_anchors")[0]
+	p.global_position = ring.global_position + Vector3(10, -8, 0)
+	await _frames(2)
+	var by := PlayerIntent.new()
+	by.chain_point = ring.global_position + Vector3(0, -5, 0)
+	check(p.chain.find_target(by) is Chain.Spot, "the wall near a ring can be hooked")
+	by.chain_point = ring.global_position
+	check(p.chain.find_target(by) == ring, "and the ring itself when aimed at")
 	for spot: Array in [["bridge arch", Vector3(0, 0.1, 17), Vector3(0, 11.5, 9)], ["fort arch", Vector3(0, 0.1, 68), Vector3(0, 10.5, 60)], ["tree", tree.position + Vector3(1.5, 0.1, 8), top.position - Vector3.UP * 0.3]]:
 		p.velocity = Vector3.ZERO
 		p.global_position = spot[1]
