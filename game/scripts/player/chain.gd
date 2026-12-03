@@ -22,6 +22,7 @@ extends RefCounted
 ## a column (LedgeAnchor.swing) it swings you around the column. On a bare surface above you, you swing from
 ## it (PENDULUM, wheel back to ZIP to it); below you, ZIP straight there.
 enum Mode { OFF, FLYING, ROPE, YANK, PULL, KICK, ANCHOR, SLING, ORBIT, PENDULUM, ZIP, SWING }
+const CATCH_LAYER := 1 << 6  ## what only the chain catches on (a tree's branches): bodies and the camera pass through
 const YANK_TIME := 0.6  ## s a yank has to bring it into kicking reach
 
 var player: Player
@@ -108,7 +109,7 @@ func find_target(intent: PlayerIntent) -> Node3D:
 	if best != null:
 		return best
 	# Nothing in the cone: any surface under the crosshair (user, 2026-11-27).
-	var q := PhysicsRayQueryParameters3D.create(eye + aim * 1.0, eye + aim * t.chain_range, 0b001)  # from 1 m out: clear of your own body
+	var q := PhysicsRayQueryParameters3D.create(eye + aim * 1.0, eye + aim * t.chain_range, 0b001 | CATCH_LAYER)  # from 1 m out: clear of your own body
 	q.exclude = [player.get_rid()]
 	var hit := player.get_world_3d().direct_space_state.intersect_ray(q)
 	return _spot(hit.position) if not hit.is_empty() else null
@@ -581,7 +582,7 @@ func _pierce() -> bool:
 	var left := GameData.tuning.chain_range - hand().distance_to(from)
 	if left <= 0.5:
 		return false
-	var q := PhysicsRayQueryParameters3D.create(from + dir * 0.3, from + dir * left, 0b001)
+	var q := PhysicsRayQueryParameters3D.create(from + dir * 0.3, from + dir * left, 0b001 | CATCH_LAYER)
 	q.exclude = [player.get_rid()]
 	var wall := player.get_world_3d().direct_space_state.intersect_ray(q)
 	var stop: float = from.distance_to(wall.position) if not wall.is_empty() else left

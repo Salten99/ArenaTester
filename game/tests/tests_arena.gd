@@ -977,6 +977,52 @@ func test_field_battle_element() -> void:
 	await _frames(2)
 
 
+func test_field_battle_swings() -> void:
+	# Trees, bridge arches and fort ruins to swing on (user, 2026-12-03): the chain bites each one overhead.
+	_arena.queue_free()
+	await _frames(1)
+	_arena = load(FieldBattle.SCENE).instantiate()
+	_arena.auto_start = false
+	add_child(_arena)
+	await _frames(2)
+	var f: FieldBattle = _arena
+	var p := f.player
+	p.god_mode = true
+	for e: Enemy in f.armies[0] + f.armies[1]:
+		e.queue_free()  # an empty field: enemies are hooked before surfaces
+	await _frames(2)
+	var trees := get_tree().get_nodes_in_group("trees")
+	check(trees.size() > 50, "woods along the valley (%d trees)" % trees.size())
+	check(get_tree().get_nodes_in_group("ledge_anchors").size() == 6, "a ring on each ruined tower")
+	var s := _scripted()
+	var tree: Node3D = trees[3]  # on your bank
+	var crown := PhysicsRayQueryParameters3D.create(tree.position + Vector3(1.5, 30, 0), tree.position + Vector3(1.5, 4, 0), Chain.CATCH_LAYER)
+	var top := f.get_world_3d().direct_space_state.intersect_ray(crown)
+	check(not top.is_empty(), "a tree's crown catches the chain")
+	crown.collision_mask = 0b001
+	check(f.get_world_3d().direct_space_state.intersect_ray(crown).is_empty(), "but you and the camera pass through it")
+	if top.is_empty():
+		return
+	for spot: Array in [["bridge arch", Vector3(0, 0.1, 17), Vector3(0, 11.5, 9)], ["fort arch", Vector3(0, 0.1, 68), Vector3(0, 10.5, 60)], ["tree", tree.position + Vector3(1.5, 0.1, 8), top.position - Vector3.UP * 0.3]]:
+		p.velocity = Vector3.ZERO
+		p.global_position = spot[1]
+		p.facing = Vector3.FORWARD
+		await _frames(10)
+		var aim := PlayerIntent.new()
+		aim.crosshair = spot[2]
+		var hit: Node3D = p.chain.find_target(aim)
+		check(hit is Chain.Spot, "the chain bites the %s (%s)" % [spot[0], hit])
+		if not hit is Chain.Spot:
+			continue
+		p._set_state(Player.State.CHAIN)
+		p.chain.fire(hit)
+		s.hold({"light_held": true}, 30)
+		await _frames(30)
+		check(p.chain.mode == Chain.Mode.PENDULUM, "and you swing from it")
+		s.hold({}, 2)
+		await _frames(4)
+
+
 func test_field_battle_400() -> void:
 	# Big battles (user, 2026-11-28: 400 enemies and your 20): the full battle must stay under a frame budget headless.
 	_arena.queue_free()

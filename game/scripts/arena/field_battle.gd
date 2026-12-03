@@ -182,6 +182,8 @@ func _build_level() -> void:
 	_build_sky()
 	_build_ground()
 	_build_bridge()
+	_build_fort()
+	_build_trees()
 	_add_motes()
 	scatter_weapons()
 
@@ -265,6 +267,91 @@ func _build_bridge() -> void:
 		_box(Vector3(side * (BRIDGE_HALF - 0.3), 0.6, 0.0), Vector3(0.6, 1.2, length), stone.darkened(0.1))
 		for z in [-4.0, 4.0]:
 			_box(Vector3(side * (BRIDGE_HALF - 2.0), (RIVER_DEPTH - 0.6) * 0.5, z), Vector3(2.0, -RIVER_DEPTH, 2.0), stone.darkened(0.2))
+
+	for z in [-9.0, 9.0]:  # an arch over each end, to swing from
+		_arch(Vector3(0.0, 0.0, z), 7.0, 11.0, stone.darkened(0.1))
+
+
+## Two pillars `half` metres each side of `at` with a beam across them `high` metres up.
+func _arch(at: Vector3, half: float, high: float, color: Color) -> void:
+	for side in [-1.0, 1.0]:
+		_box(at + Vector3(side * half, (high - 4.0) * 0.5, 0.0), Vector3(1.8, high + 4.0, 1.8), color)  # 4 m into the ground or river bed
+	_box(at + Vector3.UP * (high + 0.7), Vector3(half * 2.0 + 3.0, 1.4, 1.8), color)
+
+
+## A ruined fort behind your line, and two lone watchtowers on their side, clear of the regiments' paths.
+## The towers have a ring to be slung up by; the arches and broken walls are for swinging from.
+func _build_fort() -> void:
+	var stone := Color(0.5, 0.48, 0.44)
+	for t: Array in [[-20.0, 60.0, 14.0], [20.0, 60.0, 10.0], [-20.0, 94.0, 8.0], [20.0, 94.0, 15.0], [-38.0, -38.0, 12.0], [38.0, -38.0, 14.0]]:
+		_tower(Vector3(t[0], 0.0, t[1]), t[2], stone)
+	for z in [60.0, 77.0, 94.0]:  # the gate, the hall and the back gate
+		_arch(Vector3(0.0, 0.0, z), 5.0, 10.0, stone.darkened(0.08))
+	# What's left of the walls: x, z, width, height, depth.
+	for w: Array in [[-14.0, 60.0, 6.0, 7.0, 1.6], [13.0, 60.0, 4.0, 4.0, 1.6], [-20.0, 68.0, 1.6, 6.0, 8.0], [-20.0, 85.0, 1.6, 3.0, 7.0],
+			[20.0, 72.0, 1.6, 7.5, 6.0], [20.0, 87.0, 1.6, 5.0, 6.0], [-12.0, 94.0, 5.0, 4.5, 1.6], [12.0, 94.0, 7.0, 7.0, 1.6]]:
+		_box(Vector3(w[0], w[3] * 0.5 - 0.2, w[1]), Vector3(w[2], w[3], w[4]), stone)
+		for i in 3:  # fallen stones at its foot
+			var s := 1.3 - 0.3 * i
+			var b := _box(Vector3(w[0] + 1.8 + i * 0.7, s * 0.3, w[1] + 1.8 - i * 1.6), Vector3(s, s, s), stone.darkened(0.1))
+			b.rotation = Vector3(0.4 * i, w[0] + i, 0.3)
+
+
+## A ruined tower, its broken top stepped, with a ring on the lip of its field side.
+func _tower(at: Vector3, high: float, color: Color) -> void:
+	_box(at + Vector3.UP * (high * 0.5 - 0.5), Vector3(5.0, high + 1.0, 5.0), color.darkened(0.06))
+	var out := signf(at.x)
+	for m: Array in [[2.1, -2.1, 1.8], [2.1, 0.0, 1.0], [2.1, 2.1, 2.6], [-2.1, -2.1, 0.8]]:
+		_box(at + Vector3(out * m[0], high + m[2] * 0.5, m[1]), Vector3(0.8, m[2], 0.8), color)
+	LedgeAnchor.make(self, at + Vector3(-out * 2.6, high - 0.4, 0.0), -out * PI * 0.5)
+
+
+## Woods down both sides of the valley, and lone trees on the river's banks, all off the regiments' paths.
+func _build_trees() -> void:
+	var spots: Array[Vector2] = []
+	for x in [-36.0, -13.0, 13.0, 36.0]:
+		for z in [-17.0, 17.0]:
+			spots.append(Vector2(x, z))
+	for side in [-1.0, 1.0]:
+		for i in 30:
+			spots.append(Vector2(side * (43.0 + fmod(i * 7.7, 20.0)), -145.0 + i * 10.0 + fmod(i * 3.1, 4.0)))
+	for i in spots.size():
+		if absf(spots[i].y) > RIVER_HALF + 3.0:  # none stand in the river
+			_tree(i, spots[i])
+
+
+## One tree. Its trunk is solid; its branches and leaves only to the chain, so you swing through them.
+func _tree(i: int, spot: Vector2) -> void:
+	var kind: String = ["Ancient_A", "Oak_A", "Ancient_B", "Oak_B", "Ancient_C"][i % 5]
+	var size := 2.8 + 0.3 * (i % 3)
+	var m := (load(Breakable.PROPS + "Tree_%s.glb" % kind) as PackedScene).instantiate() as Node3D
+	add_child(m)
+	m.position = Vector3(spot.x, height(spot.x, spot.y), spot.y)
+	m.rotation.y = i * 2.4
+	m.scale = Vector3.ONE * size
+	m.add_to_group("trees")
+	CharacterModel.use_vertex_colors(m)
+	for part: MeshInstance3D in m.find_children("*", "MeshInstance3D", true, false):
+		if not _crowns.has(part.mesh):
+			_crowns[part.mesh] = part.mesh.create_trimesh_shape()
+		_solid(m.position, m.basis, _crowns[part.mesh], Chain.CATCH_LAYER)
+	var trunk := CylinderShape3D.new()
+	trunk.radius = 0.35 * size
+	trunk.height = 8.0
+	_solid(m.position + Vector3.UP * 3.0, Basis.IDENTITY, trunk, 0b001)
+
+
+var _crowns := {}  ## tree mesh -> its collision shape, shared by every tree of that kind
+func _solid(at: Vector3, turn: Basis, shape: Shape3D, layer: int) -> void:
+	var body := StaticBody3D.new()
+	body.collision_layer = layer
+	body.collision_mask = 0
+	var col := CollisionShape3D.new()
+	col.shape = shape
+	col.basis = turn
+	body.add_child(col)
+	add_child(body)
+	body.position = at
 
 
 ## A flat disc under a soldier's feet in its side's color, so you can tell the armies apart.
