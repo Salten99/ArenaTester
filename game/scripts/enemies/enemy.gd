@@ -229,8 +229,10 @@ func is_dead() -> bool:
 ## every tick. Measured at 500 units: the units' own code cost 16 ms a tick before.
 static var crowd_stride := 1
 const FULL_RATE_RANGE := 20.0
-var _skip_left := 0
+var _skip_left := randi() % 12  ## staggered, or a whole army spawned together thinks in the same tick (a 57 ms spike)
 var _skipped := 0.0
+var _glide := Vector3.ZERO  ## world-space way the visual still has to go to catch up with the body
+var _glide_step := Vector3.ZERO  ## its part per tick
 
 
 ## In the crowd: not one of the nearest crowd_full_fighters (CrowdDirector._rank_crowd), so it takes
@@ -259,12 +261,35 @@ func _physics_process(delta: float) -> void:
 		_skipped += delta
 		_skip_left -= 1
 		if _skip_left > 0:
+			if _glide != Vector3.ZERO:
+				_set_glide(_glide + _glide_step)
 			return
 		var far: float = GameData.tuning.crowd_far_range
 		_skip_left = crowd_stride * (GameData.tuning.crowd_far_stride_mult if d2 > far * far else 1)
 		delta = _skipped
+		_skipped = 0.0
+		var from := global_position
+		_think(delta)
+		# Between thinks the body stands; its visual walks the distance, so it doesn't hop.
+		var moved := from - global_position
+		_glide_step = -moved / _skip_left
+		if state != State.DEAD and not thrown and moved.length() < GLIDE_MAX:
+			_set_glide(moved + _glide_step)
+		elif _glide != Vector3.ZERO:
+			_set_glide(Vector3.ZERO)
+		return
 	_skipped = 0.0
+	if _glide != Vector3.ZERO:
+		_set_glide(Vector3.ZERO)
 	_think(delta)
+
+
+const GLIDE_MAX := 3.0  ## m: a longer jump is a teleport
+
+
+func _set_glide(offset: Vector3) -> void:
+	_glide = offset if offset.length_squared() > 0.0001 else Vector3.ZERO
+	_visual.position = global_basis.inverse() * _glide
 
 
 ## A blow rocks it back the way it was hit (user, 2026-11-20; weighty, 2026-11-22). The lean is a
@@ -357,6 +382,8 @@ func _think(delta: float) -> void:
 	if _retarget <= 0.0:
 		_retarget = RunRng.randf_range(0.3, 0.5)  # uneven, so an army spawned together drifts apart instead of all re-picking in one tick
 		target = _pick_target()
+		if target != null and team >= 0 and global_position.distance_squared_to(target.global_position) > FAR_FOE * FAR_FOE:
+			_retarget += RunRng.randf_range(0.8, 1.2)  # nobody near: no hurry to search the whole field again
 	_update_color()
 	var t: CombatTuning = GameData.tuning
 	var to_target := Vector3.ZERO
@@ -1119,6 +1146,8 @@ func _pick_target() -> Node3D:
 	if fleeing:
 		return null
 	if team >= 0:
+		if in_crowd and target is Enemy and is_instance_valid(target) and not target.is_dead() and global_position.distance_squared_to(target.global_position) < KEEP_FOE * KEEP_FOE:
+			return target  # already at close quarters: no new search
 		return _nearest_foe()
 	return player if director != null and is_instance_valid(player) and not player.is_dead() else null
 
@@ -1142,6 +1171,8 @@ func _nearest_foe() -> Node3D:
 			break  # found within this ring: nothing outside it is closer
 	return best
 const NEAR_FOE := 15.0
+const FAR_FOE := 40.0
+const KEEP_FOE := 4.0
 
 
 func _strike(reach: float, to_target: Vector3, dist: float) -> void:

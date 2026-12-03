@@ -33,6 +33,8 @@ const REGIMENTS := 20
 const REG_COLS := 5
 const REG_ROWS := 4
 const SPACING := 1.8  ## metres between soldiers in a block
+## Soldiers nearest you that think every tick; the rest take turns.
+const FULL_FIGHTERS := 24
 ## Their army breaks and runs once this share of it has fallen.
 const ROUT_AT := 0.8
 ## Seconds the routed run before they are gone.
@@ -99,11 +101,14 @@ func _init() -> void:
 func _exit_tree() -> void:
 	super()
 	Enemy.wade_below = -INF  # only this valley has a river
+	Engine.max_physics_steps_per_frame = ProjectSettings.get_setting("physics/common/max_physics_steps_per_frame")
 
 
 func _begin() -> void:
 	super()
 	Enemy.wade_below = WATER_Y + 0.1
+	director.full_fighters = FULL_FIGHTERS
+	Engine.max_physics_steps_per_frame = 2  # a slow frame slows the battle a little instead of piling up ticks (8) that slow the next
 	var menu := ArenaMenu.new()  # Esc: pause, restart, controls, main menu
 	menu.arena = self
 	add_child(menu)
