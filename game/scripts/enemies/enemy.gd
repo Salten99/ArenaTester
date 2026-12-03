@@ -1027,6 +1027,8 @@ func _update_throw(delta: float) -> void:
 		# You hit, aim at and target this unit where its body is.
 		global_position = hips.global_position - Vector3.UP * _limp_height
 		var v: Vector3 = hips.linear_velocity
+		if _hurl_soft and not dead:
+			_chain_slam(v)
 		_impact(v.length())
 		if not dead:
 			_thrown_fall(v.y)
@@ -1048,6 +1050,8 @@ func _update_throw(delta: float) -> void:
 		_throw_vel.x = h.x
 		_throw_vel.z = h.y
 	if not dead:
+		if _hurl_soft:
+			_chain_slam(_throw_vel)
 		_impact(_throw_vel.length())
 		if _throw_time > 1.0 and is_on_floor() and Vector2(_throw_vel.x, _throw_vel.z).length() < 0.5:
 			_get_up(global_position)
@@ -1082,6 +1086,42 @@ func _landed(speed: float) -> void:
 	if speed <= t.fall_safe_speed or flying or state == State.DEAD:
 		return
 	Combat.deal(self, DamageInfo.make((speed - t.fall_safe_speed) * t.fall_damage, "Physical", DamageInfo.Kind.STATUS, null))
+
+
+var _slam_vel := Vector3.ZERO  ## how it moved last frame, for which way it struck
+var _slam_wait := 0  ## msec: no second slam before this, so the bounces don't each break the ground
+
+
+## Off the chain and stopped hard by the ground or a wall: that breaks up (user, 2026-12-03). Looks only.
+func _chain_slam(v: Vector3) -> void:
+	var t: CombatTuning = GameData.tuning
+	var lost := _throw_speed - v.length()
+	var dir := _slam_vel.normalized()
+	_slam_vel = v
+	if lost < t.chain_slam_min or Combat.now_msec() < _slam_wait:
+		return
+	var limp: bool = _throw_ragdoll and model != null and model.ragdoll_hips() != null
+	var at: Vector3 = model.ragdoll_hips().global_position if limp else global_position + Vector3.UP
+	var hit := {}
+	for way: Vector3 in [dir, Vector3.DOWN]:
+		var q := PhysicsRayQueryParameters3D.create(at, at + way * 1.6, 0b001)
+		hit = get_world_3d().direct_space_state.intersect_ray(q)
+		if not hit.is_empty():
+			break
+	if hit.is_empty():
+		return  # stopped by the rope or another body
+	_slam_wait = Combat.now_msec() + 400
+	var k := clampf(lost / t.chain_swing_max, 0.3, 1.0)
+	var n: Vector3 = hit.normal
+	var spot: Vector3 = hit.position + n * 0.2
+	Vfx.burst(spot, 1.2 + 2.2 * k, Color(0.55, 0.5, 0.42, 0.6), 0.4)
+	if n.y > 0.5:
+		Vfx.ring(spot, 2.0 + 4.0 * k, Color(0.6, 0.55, 0.45, 0.7), 0.35)
+	for i in roundi(8.0 + 16.0 * k):
+		var side := Vector3(randf_range(-1, 1), randf_range(-1, 1), randf_range(-1, 1)).slide(n) * 6.0
+		Vfx.chunk(spot, (side + n * randf_range(3.0, 8.0)) * (0.6 + 0.6 * k), Color(0.4, 0.38, 0.35), randf_range(0.12, 0.3) * (0.7 + 0.8 * k))
+	Combat.shake(t.shake_heavy * 1.5 * k)
+	HitStop.trigger(t.hitstop_heavy * k)
 
 
 func _impact(speed: float) -> void:
