@@ -15,6 +15,7 @@ var held_by: Node3D  ## who holds it (you, or a Large enemy), or null
 var _flying := false
 var _vel := Vector3.ZERO
 var _thrower: Node
+var _damage := 1.0  ## x what it deals: less off the chain
 var _hit: Array = []
 var _air := 0.0
 var _broken := false
@@ -85,7 +86,8 @@ func release_grab() -> void:
 
 
 ## Thrown by `by` at `vel`.
-func hurl(vel: Vector3, by: Node) -> void:
+func hurl(vel: Vector3, by: Node, damage := 1.0) -> void:
+	_damage = damage
 	held_by = null
 	_flying = true
 	_vel = vel
@@ -137,7 +139,7 @@ func _strike(targets: Array) -> void:
 	var t: CombatTuning = GameData.tuning
 	if is_instance_valid(_thrower) and _thrower is Player:
 		var p: Player = _thrower
-		p.hit_targets(targets, p.moveset._base(p) * p.heavy_mult(), DamageInfo.Kind.HEAVY, t.knockback_heavy, false,
+		p.hit_targets(targets, p.moveset._base(p) * p.heavy_mult() * _damage, DamageInfo.Kind.HEAVY, t.knockback_heavy, false,
 			t.hitstop_heavy, t.shake_heavy, global_position, "Physical", false, false)
 		Enemy.bowled_over(targets)
 		return

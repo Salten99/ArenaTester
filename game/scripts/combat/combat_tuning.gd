@@ -636,6 +636,8 @@ extends Resource
 ## winds round it; it lies tied up chain_bind_time s longer where it lands.
 @export_range(0.5, 6.0, 0.5) var chain_bind_turns := 2.0
 @export_range(0.0, 10.0, 0.5) var chain_bind_time := 3.0
+## All chain damage (hook, scrape, spin, wall slam, kick, and bodies or items off the chain) x this.
+@export_range(0.0, 2.0, 0.05) var chain_damage := 0.5  # 1 until 2026-12-03
 ## Scraping along the ground on the rope it takes this much damage a second (x your base hit).
 @export_range(0.0, 5.0, 0.05) var chain_drag_damage := 0.6
 ## Chain on a bare surface above you: you swing from it; your move keys pump the swing this hard (m/s each second).

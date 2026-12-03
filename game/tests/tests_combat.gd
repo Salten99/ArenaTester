@@ -938,6 +938,7 @@ func test_chain_grab() -> void:
 	p.chain._sweep = 1.0
 	p.chain._start_swing()
 	p.chain._wall_slam(smacked.global_position + Vector3.UP, -p.facing, p.facing)
+	check(smacked._hurl_damage == t.chain_damage, "off the chain it hurts and is hurt by chain_damage (x%.2f)" % smacked._hurl_damage)
 	check(smacked.thrown and smacked.health.hp < 10000.0 and not p.chain.active(), "spun into a wall: hurt, limp, and the chain lets go")
 	await drop.call(smacked)
 	await _frames(30)

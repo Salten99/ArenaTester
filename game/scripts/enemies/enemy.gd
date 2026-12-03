@@ -727,13 +727,17 @@ func _follow_hand() -> void:
 var bound := 0.0
 
 
+var _hurl_damage := 1.0  ## x what its flight deals, and takes: less off the chain
+
+
 ## Hurled by `by` at `vel`: it flies limp, hits everyone it passes (a heavy blow, they're launched)
 ## and bursts against a wall, hurting everyone within hurl_burst_radius.
-func hurl(vel: Vector3, by: Node) -> void:
+func hurl(vel: Vector3, by: Node, damage := 1.0) -> void:
 	_hurled = true
 	_hurl_soft = false
 	_hurl_hit = [self]
 	throw(vel, by)
+	_hurl_damage = damage
 
 
 ## On the chain's rope, or just let go of it (chain rework, user 2026-11-27): a hurl where impact speed
@@ -746,6 +750,7 @@ func chain_flung(by: Node) -> void:
 		_hurl_hit = [self]
 	_hurled = true
 	_hurl_soft = true
+	_hurl_damage = GameData.tuning.chain_damage
 	_thrower = by
 
 
@@ -791,7 +796,7 @@ func _hurl_blow(p: Player, targets: Array, at: Vector3, speed := -1.0) -> void:
 	var k := clampf(speed / t.hurl_speed, 0.0, 2.0) if _hurl_soft and speed >= 0.0 else 1.0
 	if k < 0.15:
 		return
-	p.hit_targets(targets, p.moveset._base(p) * t.heavy_multiplier * k, DamageInfo.Kind.HEAVY, t.knockback_heavy * k, false,
+	p.hit_targets(targets, p.moveset._base(p) * t.heavy_multiplier * k * _hurl_damage, DamageInfo.Kind.HEAVY, t.knockback_heavy * k, false,
 		t.hitstop_heavy, t.shake_heavy * minf(k, 1.0), at, "Physical", false, false, true, _hurl_soft)
 	Enemy.bowled_over(targets)
 
@@ -822,6 +827,7 @@ func _fall_mult(vy: float) -> float:
 
 
 func throw(vel: Vector3, by: Node) -> void:
+	_hurl_damage = 1.0
 	if _pinned_left > 0.0:
 		return  # stuck to the wall
 	if held_by != null and state != State.DEAD:
@@ -1133,7 +1139,7 @@ func _impact(speed: float) -> void:
 			var at: Vector3 = model.ragdoll_hips().global_position if _throw_ragdoll and model.ragdoll_hips() != null else global_position + Vector3.UP
 			Vfx.blood(at, Vector3.UP, t.blood_slam_drops)
 			Vfx.blood_splat(Vector3(at.x, global_position.y + 0.03, at.z), 0.5 + lost * 0.08)
-		var hit := DamageInfo.make(lost * t.throw_impact_damage, "Physical", DamageInfo.Kind.STATUS,
+		var hit := DamageInfo.make(lost * t.throw_impact_damage * _hurl_damage, "Physical", DamageInfo.Kind.STATUS,
 			_thrower if is_instance_valid(_thrower) else null)
 		Combat.deal(self, hit)
 		if _hurl_soft and is_instance_valid(_thrower) and _thrower is Player:

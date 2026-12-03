@@ -156,7 +156,7 @@ func update(delta: float, intent: PlayerIntent) -> bool:
 			if _time * t.chain_speed >= reach:
 				if target is Enemy:  # the hook's own blow; a kill and it goes straight through
 					var struck: Enemy = target
-					player.hit_targets([struck], player.moveset._base(player), DamageInfo.Kind.LIGHT, 0.0, false, 0.0, 0.0,
+					player.hit_targets([struck], player.moveset._base(player) * t.chain_damage, DamageInfo.Kind.LIGHT, 0.0, false, 0.0, 0.0,
 						_target_point(), "Physical", false, false, true, true)
 					if struck.is_dead():
 						if _pierce():
@@ -306,7 +306,7 @@ func _hook(intent: PlayerIntent) -> void:
 		e.throw(Vector3.UP * 0.5, player)
 		e.chain_flung(player)
 	else:
-		target.hurl(Vector3.ZERO, player)
+		target.hurl(Vector3.ZERO, player, GameData.tuning.chain_damage)
 		target.roped = true
 	_length = _anchor(intent).distance_to(_body_pos())
 
@@ -366,7 +366,7 @@ func _pull_rope(delta: float, intent: PlayerIntent) -> void:
 		_drag_tick -= delta
 		if speed > 1.5 and at.y < player.global_position.y + 0.6 and _drag_tick <= 0.0:  # scraping along the ground
 			_drag_tick = 0.25
-			var scrape := DamageInfo.make(player.moveset._base(player) * t.chain_drag_damage * 0.25, "Physical", DamageInfo.Kind.STATUS, player)
+			var scrape := DamageInfo.make(player.moveset._base(player) * t.chain_drag_damage * t.chain_damage * 0.25, "Physical", DamageInfo.Kind.STATUS, player)
 			Combat.deal(e, scrape)
 			player._element_hit(e, scrape)
 			if e.bleeds():
@@ -421,7 +421,7 @@ func _swing(delta: float) -> bool:
 	var fresh: Array = Combat.enemies_in_radius(_hold_at, 1.3, _swing_hit)
 	if not fresh.is_empty():
 		_swing_hit.append_array(fresh)
-		player.hit_targets(fresh, player.moveset._base(player) * t.heavy_multiplier * swing_power(), DamageInfo.Kind.HEAVY,
+		player.hit_targets(fresh, player.moveset._base(player) * t.heavy_multiplier * t.chain_damage * swing_power(), DamageInfo.Kind.HEAVY,
 			t.knockback_heavy * swing_power(), false, t.hitstop_heavy, t.shake_heavy * 0.5, _hold_at, "Physical", false, false, true, true)
 	return true
 
@@ -441,7 +441,7 @@ func _fling(intent: PlayerIntent) -> void:
 	e.release_grab()
 	if _turned >= TAU * t.chain_bind_turns:
 		e.bound = t.chain_bind_time
-	e.hurl((look * t.hurl_speed + Vector3.UP * t.hurl_lift) * Grabber.THROW_BOOST * t.chain_swing_throw_scale * swing_power(), player)
+	e.hurl((look * t.hurl_speed + Vector3.UP * t.hurl_lift) * Grabber.THROW_BOOST * t.chain_swing_throw_scale * swing_power(), player, t.chain_damage)
 	_stop()
 
 
@@ -461,7 +461,7 @@ func _wall_slam(at: Vector3, normal: Vector3, moving: Vector3) -> void:
 	e.release_grab()
 	_stop()
 	e.global_position = at + normal * 0.5 - Vector3.UP
-	var info := player.make_hit(player.moveset._base(player) * t.heavy_multiplier * WALL_SLAM_DAMAGE, "Physical", "Melee", e, DamageInfo.Kind.HEAVY)
+	var info := player.make_hit(player.moveset._base(player) * t.heavy_multiplier * t.chain_damage * WALL_SLAM_DAMAGE, "Physical", "Melee", e, DamageInfo.Kind.HEAVY)
 	info.no_launch = true
 	info.hitstop = t.hitstop_heavy
 	info.shake = t.shake_heavy
@@ -471,6 +471,7 @@ func _wall_slam(at: Vector3, normal: Vector3, moving: Vector3) -> void:
 		Vfx.blood(at, normal, t.blood_kill_drops)
 		Vfx.blood_stains(e.global_position, moving, t.blood_stains_per_hit * 2, 1.4)
 	e.throw(normal * maxf(4.0, _hold_vel.length() * 0.5) + Vector3.UP * 2.0, player)
+	e._hurl_damage = t.chain_damage
 	Enemy.bowled_over(Combat.enemies_in_radius(at, 1.5, [e]))
 	Vfx.burst(at, 1.0, Color(0.9, 0.85, 0.75, 0.9), 0.12)
 
@@ -533,9 +534,11 @@ func _let_go(flying := true) -> void:
 func kick(e: Node3D) -> void:
 	var t: CombatTuning = GameData.tuning
 	var big := pulls_you(e)
-	player.hit_targets([e], player.moveset._base(player) * player.heavy_mult(), DamageInfo.Kind.HEAVY,
+	player.hit_targets([e], player.moveset._base(player) * player.heavy_mult() * t.chain_damage, DamageInfo.Kind.HEAVY,
 		t.knockback_heavy * 1.5, true, t.hitstop_heavy, t.shake_heavy, e.global_position + Vector3.UP,
 		"Physical", false, true, not big, true)
+	if is_instance_valid(e) and e is Enemy:
+		e._hurl_damage = t.chain_damage  # launched: the landing too
 	Vfx.burst(e.global_position + Vector3.UP, 1.1, Color(1.0, 0.85, 0.4, 0.9), 0.1)
 	if not big or not is_instance_valid(e):
 		return
