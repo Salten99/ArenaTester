@@ -794,7 +794,9 @@ func test_chain_grab() -> void:
 	check(held_off < p.chain._length + 1.0 and foe.thrown, "the rope holds it: no farther than the rope that's out (%.1f of %.1f m), and it doesn't get up" % [held_off, p.chain._length])
 	var links: int = p.chain._line.multimesh.visible_instance_count if p.chain._line != null else 0
 	check(p.chain._line != null and p.chain._line.visible and links >= 30, "you see the chain: %d links from hand to hook" % links)
-	# Whip your view and the rope hauls it round.
+	# Whip your view and the rope hauls it round (the spin held off).
+	var start_was := t.chain_swing_start_deg
+	t.chain_swing_start_deg = 100000.0
 	var from: Vector3 = p.chain._body_pos()
 	var yaw := s.aim_yaw
 	for i in 30:
@@ -817,6 +819,7 @@ func test_chain_grab() -> void:
 	var v: Vector3 = p.chain._body_vel()
 	s.hold({}, 2)
 	await _frames(3)
+	t.chain_swing_start_deg = start_was
 	check(p.state == Player.State.FREE and foe.thrown and v.length() > 3.0, "let go and it flies off with its speed (%.1f m/s)" % v.length())
 	for i in 300:
 		await _frames(1)
@@ -854,16 +857,18 @@ func test_chain_grab() -> void:
 	# Slammed off the chain, the ground breaks up; a soft landing doesn't (user, 2026-12-03).
 	for c in get_tree().get_nodes_in_group("chunks"):
 		c.remove_from_group("chunks")
-	smashed._slam_wait = 0
-	smashed._slam_vel = Vector3.DOWN * 40.0
-	smashed._throw_speed = 5.0
-	smashed._chain_slam(Vector3.ZERO)
+	var slammed: Enemy = _dummy(p.facing * -4.0)  # standing on the floor
+	slammed._slam_wait = 0
+	slammed._slam_vel = Vector3.DOWN * 40.0
+	slammed._throw_speed = 5.0
+	slammed._chain_slam(Vector3.ZERO)
 	check(get_tree().get_nodes_in_group("chunks").is_empty(), "a soft landing breaks nothing")
-	smashed._slam_vel = Vector3.DOWN * 40.0
-	smashed._throw_speed = 40.0
-	smashed._chain_slam(Vector3.ZERO)
+	slammed._slam_vel = Vector3.DOWN * 40.0
+	slammed._throw_speed = 40.0
+	slammed._chain_slam(Vector3.ZERO)
 	var pieces := get_tree().get_nodes_in_group("chunks").size()
 	check(pieces >= 10, "a hard slam breaks up the ground (%d pieces)" % pieces)
+	slammed.queue_free()
 	wall.queue_free()
 	await drop.call(smashed)
 	await drop.call(struck)
@@ -898,6 +903,43 @@ func test_chain_grab() -> void:
 	await _frames(41)
 	check(kicked.health.hp < kick_hp and kicked.thrown and p.chain.mode == Chain.Mode.OFF, "right click yanks it in to a kick: hurt and launched (%.0f of %.0f hp, thrown %s, mode %d)" % [kicked.health.hp, kick_hp, kicked.thrown, p.chain.mode])
 	await drop.call(kicked)
+	await _frames(30)
+	# The spin (user, 2026-12-03): keep sweeping and it goes round on its own, faster every turn.
+	var swung: Enemy = _cluster(1, 8.0)[0]
+	await hook.call(swung)
+	var swept: Enemy = _dummy(p.facing * -t.chain_swing_radius)
+	swept.health.hp = 10000.0
+	yaw = s.aim_yaw
+	for i in 30:
+		yaw += 0.15
+		s.hold({"light_held": true, "aim_yaw": yaw}, 1)
+	await _frames(30)
+	check(p.chain.mode == Chain.Mode.SWING and swung.held_by == p, "a sideways sweep spins it round you (mode %d)" % p.chain.mode)
+	s.hold({"light_held": true, "aim_yaw": yaw}, 30)
+	await _frames(30)
+	check(swept.health.hp < 10000.0, "it hits what it sweeps")
+	var slow_spin: float = p.chain._spin
+	s.hold({"light_held": true, "aim_yaw": yaw}, 60)
+	await _frames(60)
+	check(p.chain._spin > slow_spin and p.chain.swing_power() > 1.0, "every turn is faster, with no more sweeping (%.1f -> %.1f rad/s)" % [slow_spin, p.chain._spin])
+	s.hold({"aim_yaw": yaw, "aim_pitch": 1.0}, 2)
+	await _frames(3)
+	check(swung._hurled and swung.held_by == null and p.state == Player.State.FREE, "let go and it's flung")
+	var flung_hips: PhysicsBody3D = swung.model.ragdoll_hips() if swung.model != null else null
+	var flung: Vector3 = flung_hips.linear_velocity if flung_hips != null else swung._throw_vel
+	check(flung.y > 5.0, "where you look, up too (%.1f m/s up)" % flung.y)
+	swept.queue_free()
+	await drop.call(swung)
+	await _frames(30)
+	# Spun into a wall: hurt, limp, and the chain lets go.
+	var smacked: Enemy = _cluster(1, 4.0)[0]
+	smacked.health.hp = 10000.0
+	p.chain.target = smacked
+	p.chain._sweep = 1.0
+	p.chain._start_swing()
+	p.chain._wall_slam(smacked.global_position + Vector3.UP, -p.facing, p.facing)
+	check(smacked.thrown and smacked.health.hp < 10000.0 and not p.chain.active(), "spun into a wall: hurt, limp, and the chain lets go")
+	await drop.call(smacked)
 	await _frames(30)
 	# The chain sags under its weight.
 	var loose: Enemy = _cluster(1, 8.0)[0]

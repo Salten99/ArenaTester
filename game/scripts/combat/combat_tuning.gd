@@ -605,7 +605,7 @@ extends Resource
 @export_range(10.0, 400.0, 5.0) var chain_whip_accel := 240.0  # 160 until 2026-11-28
 ## m/s top speed of a body on the rope.
 @export_range(10.0, 80.0, 1.0) var chain_swing_max := 60.0  # 45 until 2026-11-28
-## Weight (user, 2026-12-03): the whip starts sluggish and takes this long (s) of turning to reach full force...
+## Weight (user, 2026-12-03): the whip only keeps pace with your aim at first, and takes this long (s) of turning to reach full speed...
 @export_range(0.0, 1.5, 0.05) var chain_windup := 0.2
 ## ...and once your aim slows or stops, only this share of the force holds the body back: it carries on past (1 = stops at once).
 @export_range(0.0, 1.0, 0.05) var chain_carry := 0.2
@@ -616,6 +616,22 @@ extends Resource
 @export_range(5.0, 60.0, 1.0) var chain_slam_min := 14.0
 ## How much longer the links hang than the gap they span (1 = taut, more = sag).
 @export_range(1.0, 1.3, 0.01) var chain_slack := 1.04
+## The spin (user, 2026-11-19, back 2026-12-03): sweep the mouse sideways at least this fast (radians/s) through
+## this much turn (degrees) and a hooked small enemy spins round you on its own, at this radius (m)...
+@export_range(0.5, 20.0, 0.1) var chain_swing_rate := 4.0
+@export_range(10.0, 720.0, 5.0) var chain_swing_start_deg := 90.0
+@export_range(1.0, 8.0, 0.1) var chain_swing_radius := 3.5
+## ...starting at this spin (radians/s), each full turn adding this much, up to the cap. It winds up to speed
+## this fast (radians/s each second) and the body follows the chain this hard (lower trails farther behind).
+@export_range(1.0, 30.0, 0.5) var chain_swing_spin := 12.0
+@export_range(0.0, 10.0, 0.25) var chain_swing_spin_per_turn := 3.25
+@export_range(1.0, 60.0, 0.5) var chain_swing_spin_max := 32.0
+@export_range(5.0, 200.0, 1.0) var chain_swing_windup := 53.0
+@export_range(2.0, 60.0, 0.5) var chain_swing_pull := 14.0
+## Let go and it flies where you look at hurl_speed times this; at the spin cap the throw and the hits it
+## lands are this much stronger (1 = double).
+@export_range(0.5, 4.0, 0.05) var chain_swing_throw_scale := 1.5
+@export_range(0.0, 3.0, 0.05) var chain_swing_speed_bonus := 1.0
 ## Tie-up: swing a hooked enemy round chain_bind_turns full turns before letting go and the chain
 ## winds round it; it lies tied up chain_bind_time s longer where it lands.
 @export_range(0.5, 6.0, 0.5) var chain_bind_turns := 2.0

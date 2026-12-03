@@ -14,12 +14,14 @@ extends RefCounted
 ##   - scroll the wheel: reel the rope in; all the way in, it's in your hand (or punched apart);
 ##   - right click: a hard yank toward you, and a kick if it arrives in reach;
 ##   - let go: it flies off with the speed it has, hurting what it hits by impact speed;
+##   - sweep your view sideways a quarter turn (chain_swing_start_deg): a small enemy spins round you on its own,
+##     faster every turn, hitting all it sweeps; let go to fling it where you look (SWING);
 ##   - swing it round you chain_bind_turns times first and it lies tied up where it lands.
 ## On a Large unit or boss the chain holds fast; right click (or the wheel) pulls you to it for a drop kick.
 ## On a gold ring on a tall wall's lip (a LedgeAnchor) it slings you up and over onto the top; on a ring on
 ## a column (LedgeAnchor.swing) it swings you around the column. On a bare surface above you, you swing from
 ## it (PENDULUM, wheel back to ZIP to it); below you, ZIP straight there.
-enum Mode { OFF, FLYING, ROPE, YANK, PULL, KICK, ANCHOR, SLING, ORBIT, PENDULUM, ZIP }
+enum Mode { OFF, FLYING, ROPE, YANK, PULL, KICK, ANCHOR, SLING, ORBIT, PENDULUM, ZIP, SWING }
 const YANK_TIME := 0.6  ## s a yank has to bring it into kicking reach
 
 var player: Player
@@ -39,6 +41,14 @@ var _orbit_r := 0.0  ## m from the column you swing around
 var _orbit_dir := 1.0  ## which way round
 var _pv := Vector3.ZERO  ## your velocity swinging from a surface
 var _anchor_len := 0.0  ## m of chain to that surface
+var _last_yaw := INF
+var _sweep := 0.0  ## radians swept fast one way so far
+var _spin := 0.0  ## the swing's spin now (radians/s)
+var _swing_angle := 0.0
+var _swing_dir := 1.0
+var _hold_at := Vector3.ZERO  ## where the spun body is
+var _hold_vel := Vector3.ZERO
+const WALL_SLAM_DAMAGE := 1.4  ## spun into a wall: x a heavy hit
 const GRAVITY := 20.0  ## the same fall as thrown things
 const KICK_LEAD := 0.15  ## s before you reach a big one that the drop kick starts, so its strike frame lands on arrival
 
@@ -195,6 +205,9 @@ func update(delta: float, intent: PlayerIntent) -> bool:
 				if player.visual != null:
 					player.visual.play_strike("Melee_Unarmed_Attack_Kick", 0.1, 0.45)
 			_pull_rope(delta, intent)
+			if mode == Mode.ROPE and target is Enemy and _swept(delta, intent):
+				_start_swing()
+				return true
 			var gap := _flat_gap(_body_pos())
 			if mode == Mode.YANK:
 				_length = minf(_length, _anchor(intent).distance_to(_body_pos()))  # what it gains, it keeps
@@ -213,6 +226,12 @@ func update(delta: float, intent: PlayerIntent) -> bool:
 				_stop()
 				player._take_into_hand(e)
 				return true
+		Mode.SWING:
+			if not intent.light_held:
+				_fling(intent)
+				return false
+			if not _swing(delta):
+				return false
 		Mode.ANCHOR:
 			if not intent.light_held:
 				return _end()
@@ -275,6 +294,8 @@ func _hook(intent: PlayerIntent) -> void:
 	_time = 0.0
 	_turned = 0.0
 	_wind = 0.0
+	_sweep = 0.0
+	_last_yaw = INF
 	_last_angle = INF
 	_last_anchor = Vector3.INF
 	if target is Enemy:
@@ -305,7 +326,9 @@ func _pull_rope(delta: float, intent: PlayerIntent) -> void:
 	var v := _body_vel()
 	var gap := at - a
 	var d := gap.length()
-	var winding := false
+	var r := a - player.global_position
+	var spin := r.cross(a_vel) / maxf(r.length_squared(), 0.01)  # how fast your aim turns
+	var winding := spin.length() > 1.0  # taut or not: a moment of slack doesn't lose the windup
 	if d > _length and d > 0.01:
 		var n := gap / d
 		var w := _weight()
@@ -315,19 +338,17 @@ func _pull_rope(delta: float, intent: PlayerIntent) -> void:
 		v -= n * (d - _length) * t.chain_rope_pull / w
 		# Exaggerated strength (user, 2026-11-28): a taut rope spins the body round you chain_whip_gain times
 		# faster than your aim turns, hard and fast (chain_whip_accel), lighter ones quicker; what it hits is real.
-		var r := a - player.global_position
 		if r.length_squared() > 0.01:
-			var spin := r.cross(a_vel) / r.length_squared()
-			var want: Vector3 = spin.cross(at - player.global_position) * t.chain_whip_gain
-			var tang := v - n * v.dot(n)
-			# It lags, then catches up, and carries on past when your aim slows; hauled back the other way, half force.
-			winding = want.length() > 2.0 and want.dot(tang) >= 0.0
-			var force := lerpf(0.15, 1.6, _wind * _wind)  # past 1: the catch-up is harder than a plain haul
-			if want.length() > 2.0 and want.dot(tang) < 0.0:
-				force = 0.5
-			elif want.length() < tang.length():
-				force = t.chain_carry
-			v += (want - tang).limit_length(t.chain_whip_accel * force / w * delta)
+			# It only keeps pace with your aim at first, then builds past it. (A weaker force instead would let it
+			# fall behind and cut across the circle, slack.) Once your aim stops it carries on, barely held back.
+			var want: Vector3 = spin.cross(at - player.global_position) * lerpf(1.0, t.chain_whip_gain, _wind * _wind)
+			var diff := want - (v - n * v.dot(n))
+			if winding:
+				v += diff.limit_length(t.chain_whip_accel / w * delta)
+			else:  # only along the swing: drift up or down is held at full force, or the body sails away
+				var along := Vector3.UP.cross(n).normalized()
+				along *= diff.dot(along)
+				v += along.limit_length(t.chain_whip_accel * t.chain_carry / w * delta) + (diff - along).limit_length(t.chain_whip_accel / w * delta)
 		v = v.limit_length(t.chain_swing_max)
 		_set_body_vel(v)
 	_wind = move_toward(_wind, 1.0 if winding else 0.0, delta / maxf(t.chain_windup, 0.001) * (1.0 if winding else 0.5))
@@ -351,6 +372,104 @@ func _pull_rope(delta: float, intent: PlayerIntent) -> void:
 	if _last_angle != INF:
 		_turned += angle_difference(_last_angle, angle)
 	_last_angle = angle
+
+
+## Whether your view has swept sideways fast enough, far enough, to start the spin.
+func _swept(delta: float, intent: PlayerIntent) -> bool:
+	var t: CombatTuning = GameData.tuning
+	var turn := 0.0 if _last_yaw == INF else angle_difference(_last_yaw, intent.aim_yaw)
+	_last_yaw = intent.aim_yaw
+	if absf(turn) >= t.chain_swing_rate * delta:
+		_sweep = turn if turn * _sweep < 0.0 else _sweep + turn
+	else:
+		_sweep = move_toward(_sweep, 0.0, 6.0 * delta)
+	return absf(_sweep) >= deg_to_rad(t.chain_swing_start_deg)
+
+
+func _start_swing() -> void:
+	_swing_dir = signf(_sweep)
+	_hold_at = _body_pos() - Vector3.UP
+	mode = Mode.SWING
+	_spin = 0.0
+	_turned = 0.0
+	_hold_vel = Vector3.ZERO
+	_swing_hit = [target]
+	_swing_angle = atan2(_hold_at.x - player.global_position.x, _hold_at.z - player.global_position.z)
+	target.grab_by(player)
+
+
+## One frame of the spin, faster every full turn. False if it smashed into a wall.
+func _swing(delta: float) -> bool:
+	var t: CombatTuning = GameData.tuning
+	var top := minf(t.chain_swing_spin + t.chain_swing_spin_per_turn * floorf(_turned / TAU), t.chain_swing_spin_max)
+	_spin = move_toward(_spin, top, t.chain_swing_windup * delta)
+	_swing_angle += _swing_dir * _spin * delta
+	_turned += _spin * delta
+	var circle := player.global_position + Vector3(sin(_swing_angle), 0.0, cos(_swing_angle)) * t.chain_swing_radius + Vector3.UP
+	var swung := _hold_at.lerp(circle, 1.0 - exp(-t.chain_swing_pull * delta))  # it trails behind the pull, as a weight does
+	var wall := _wall_between(_hold_at, swung)
+	if wall.is_empty():
+		wall = _wall_between(player.global_position + Vector3.UP, swung)
+	if not wall.is_empty():
+		_wall_slam(wall.position, wall.normal, (swung - _hold_at).normalized())
+		return false
+	_hold_vel = (swung - _hold_at) / maxf(delta, 0.001)
+	_hold_at = swung
+	var fresh: Array = Combat.enemies_in_radius(_hold_at, 1.3, _swing_hit)
+	if not fresh.is_empty():
+		_swing_hit.append_array(fresh)
+		player.hit_targets(fresh, player.moveset._base(player) * t.heavy_multiplier * swing_power(), DamageInfo.Kind.HEAVY,
+			t.knockback_heavy * swing_power(), false, t.hitstop_heavy, t.shake_heavy * 0.5, _hold_at, "Physical", false, false, true, true)
+	return true
+
+
+## How hard the spin hits and throws: 1 at the starting spin, 1 + chain_swing_speed_bonus at the cap.
+func swing_power() -> float:
+	var t: CombatTuning = GameData.tuning
+	var u := clampf((_spin - t.chain_swing_spin) / maxf(t.chain_swing_spin_max - t.chain_swing_spin, 0.01), 0.0, 1.0)
+	return 1.0 + t.chain_swing_speed_bonus * u
+
+
+## Let go mid-spin: off where you look, up and down too.
+func _fling(intent: PlayerIntent) -> void:
+	var t: CombatTuning = GameData.tuning
+	var e: Enemy = target
+	var look := Vector3(-sin(intent.aim_yaw) * cos(intent.aim_pitch), sin(intent.aim_pitch), -cos(intent.aim_yaw) * cos(intent.aim_pitch))
+	e.release_grab()
+	if _turned >= TAU * t.chain_bind_turns:
+		e.bound = t.chain_bind_time
+	e.hurl((look * t.hurl_speed + Vector3.UP * t.hurl_lift) * Grabber.THROW_BOOST * t.chain_swing_throw_scale * swing_power(), player)
+	_stop()
+
+
+func _wall_between(a: Vector3, b: Vector3) -> Dictionary:
+	if a.distance_to(b) < 0.01:
+		return {}
+	var q := PhysicsRayQueryParameters3D.create(a, b, 0b001)
+	q.exclude = [player.get_rid()]
+	var hit := player.get_world_3d().direct_space_state.intersect_ray(q)
+	return hit if not hit.is_empty() and hit.normal.y < 0.5 else {}
+
+
+## Spun into a wall: a heavy blow, and it bounces off limp.
+func _wall_slam(at: Vector3, normal: Vector3, moving: Vector3) -> void:
+	var t: CombatTuning = GameData.tuning
+	var e: Enemy = target
+	e.release_grab()
+	_stop()
+	e.global_position = at + normal * 0.5 - Vector3.UP
+	var info := player.make_hit(player.moveset._base(player) * t.heavy_multiplier * WALL_SLAM_DAMAGE, "Physical", "Melee", e, DamageInfo.Kind.HEAVY)
+	info.no_launch = true
+	info.hitstop = t.hitstop_heavy
+	info.shake = t.shake_heavy
+	Combat.deal(e, info)
+	player._element_hit(e, info)
+	if e.bleeds():
+		Vfx.blood(at, normal, t.blood_kill_drops)
+		Vfx.blood_stains(e.global_position, moving, t.blood_stains_per_hit * 2, 1.4)
+	e.throw(normal * maxf(4.0, _hold_vel.length() * 0.5) + Vector3.UP * 2.0, player)
+	Enemy.bowled_over(Combat.enemies_in_radius(at, 1.5, [e]))
+	Vfx.burst(at, 1.0, Color(0.9, 0.85, 0.75, 0.9), 0.12)
 
 
 ## How heavy the body is to the rope: 1 for a man-sized unit, by size_scale squared; items 1.
@@ -505,6 +624,8 @@ static func _flat(v: Vector3) -> Vector3:
 
 func _end() -> bool:
 	_let_go()
+	if mode == Mode.SWING and is_instance_valid(target):
+		target.release_grab()
 	_stop()
 	return false
 
@@ -521,6 +642,8 @@ func _stop() -> void:
 
 
 func _target_point() -> Vector3:
+	if mode == Mode.SWING:
+		return _hold_at + Vector3.UP
 	if mode in [Mode.ROPE, Mode.YANK]:
 		return _body_pos()
 	return target.global_position + Vector3.UP * (target.aim_height() if target.has_method("aim_height") else 1.0)

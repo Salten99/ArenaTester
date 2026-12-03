@@ -22,7 +22,7 @@ var steps: Array = [
 		func(_seen: Dictionary) -> bool: return player.grabber.throwing()],
 	["Yank: hook one and press {heavy}. The chain rips it at you, and you kick it if it reaches you.",
 		func(seen: Dictionary) -> bool: return seen.has(Chain.Mode.YANK)],
-	["Whip: hook one and whip the mouse. It goes where the chain hauls it: swing it round, slam it down, drag it. Let go of {light} to throw it; the harder it hits, the more it hurts.",
+	["Whip: hook one and whip the mouse. It goes where the chain hauls it: swing it round, slam it down, drag it. Keep sweeping sideways and it spins round you, faster every turn. Let go of {light} to throw it; the harder it hits, the more it hurts.",
 		func(seen: Dictionary) -> bool: return seen.has(Chain.Mode.ROPE) and not player.chain.active()],
 	["Drop kick: a cyclops is too big to pull. Hook it and press {heavy}: the chain hauls you in for a kick.",
 		func(seen: Dictionary) -> bool: return seen.has(Chain.Mode.PULL) or seen.has(Chain.Mode.KICK), "cyclops"],
