@@ -141,7 +141,7 @@ func _feedback(target: Node, info: DamageInfo, dealt: float) -> void:
 			var away := -toward.normalized() if toward.length() > 0.01 else Vector3.FORWARD
 			Vfx.armor_piece(target.global_position + Vector3.UP * 1.6, away * 5.0 + Vector3.UP * 5.0)
 	if dealt > 0.0 and _is_player(info.source) and info.kind == DamageInfo.Kind.HEAVY and target is Node3D:
-		Vfx.burst(target.global_position + Vector3.UP * 0.4, 0.9, Color(1, 1, 1, 0.8), 0.08)  # the white flash of a heavy blow (reels)
+		Vfx.burst(target.global_position + Vector3.UP * 0.4, t.heavy_flash_radius, Color(1, 1, 1, 0.8), 0.08)  # the white flash of a heavy blow (reels)
 	if dealt > 0.0 and _is_player(info.source) and info.kind in [DamageInfo.Kind.LIGHT, DamageInfo.Kind.HEAVY] and target is Node3D \
 			and camera_rig != null and is_instance_valid(camera_rig) and camera_rig.has_method("kick"):
 		camera_rig.kick(target.global_position - from, t.camera_kick * (2.0 if info.kind == DamageInfo.Kind.HEAVY else 1.0))

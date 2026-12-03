@@ -80,6 +80,8 @@ static func hit(element: String, pos: Vector3, strength := 1.0, toward := Vector
 	var p := _particles(element, int(14 * strength), 0.5 + 0.15 * strength)
 	p.one_shot = true
 	p.explosiveness = 0.9
+	p.scale_amount_min *= GameData.tuning.hit_fx_size
+	p.scale_amount_max *= GameData.tuning.hit_fx_size
 	_motion(p, element, strength)
 	if element == "Drain" and toward != Vector3.INF:
 		p.direction = (toward - pos).normalized()
@@ -88,8 +90,6 @@ static func hit(element: String, pos: Vector3, strength := 1.0, toward := Vector
 		p.initial_velocity_max = 9.0
 		p.gravity = Vector3.ZERO
 	_place(p, pos)
-	if strength >= 1.5:
-		Vfx.burst(pos - Vector3.UP * 0.6, 0.6 * strength, Color(color(element), 0.5), 0.15)
 
 
 ## A finishing burst when an elemental hit kills.
@@ -101,6 +101,8 @@ static func kill(element: String, pos: Vector3) -> void:
 	var p := _particles(element, 22, 0.8)
 	p.one_shot = true
 	p.explosiveness = 0.95
+	p.scale_amount_min *= GameData.tuning.hit_fx_size
+	p.scale_amount_max *= GameData.tuning.hit_fx_size
 	_motion(p, element, 2.0)
 	_place(p, pos)
 	Vfx.ring(pos - Vector3.UP * 0.9, 2.2, Color(color(element), 0.8), 0.35)
@@ -365,6 +367,7 @@ static func _own_piece(element: String) -> Mesh:
 				mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 				mat.vertex_color_use_as_albedo = true
 				mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+				Vfx.fade_near_camera(mat)
 				for i in m.get_surface_count():
 					m.surface_set_material(i, mat)
 				_own[file] = m
@@ -497,6 +500,7 @@ static func _mesh(shape: String) -> Mesh:
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	mat.vertex_color_use_as_albedo = true
 	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	Vfx.fade_near_camera(mat)
 	m.material = mat
 	_meshes[shape] = m
 	return m

@@ -314,8 +314,16 @@ static func material(color: Color) -> StandardMaterial3D:
 		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		m.albedo_color = color
 		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		fade_near_camera(m)
 		_materials[key] = m
 	return _materials[key]
+
+
+## An effect right in front of the lens fades out, so it can't cover the screen (user, 2026-12-03).
+static func fade_near_camera(m: BaseMaterial3D) -> void:
+	m.distance_fade_mode = BaseMaterial3D.DISTANCE_FADE_PIXEL_ALPHA
+	m.distance_fade_min_distance = 0.8
+	m.distance_fade_max_distance = 2.5
 
 
 ## An after-image (the dash, user 2026-11-20): the body's pose right now, frozen, see-through in `color`,

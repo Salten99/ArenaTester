@@ -216,6 +216,7 @@ func _add_motes() -> void:
 	mat.emission_enabled = true
 	mat.emission = t.arena_mote_color
 	mat.emission_energy_multiplier = 4.0  # bright enough to bloom
+	Vfx.fade_near_camera(mat)
 	quad.material = mat
 	motes.draw_pass_1 = quad
 	add_child(motes)

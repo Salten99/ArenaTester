@@ -499,6 +499,10 @@ func test_own_effects() -> void:
 	before = Combat.effects_root.get_child_count()
 	ElementFx.hit("Ice", p.global_position + Vector3(0, 1, -3))
 	check(Combat.effects_root.get_child_count() == before + 1 and mine.call("Mine_*") == 2, "one you haven't made keeps the code effect")
+	before = Combat.effects_root.get_child_count()
+	ElementFx.hit("Ice", p.global_position + Vector3(0, 1, -3), 1.6, Vector3.INF, true)
+	var spray: CPUParticles3D = Combat.effects_root.get_child(-1) as CPUParticles3D
+	check(Combat.effects_root.get_child_count() == before + 1 and spray != null and spray.scale_amount_max < 1.0 		and (spray.mesh.surface_get_material(0) as BaseMaterial3D).distance_fade_mode != BaseMaterial3D.DISTANCE_FADE_DISABLED, "a heavy hit's particles are small, fade by the lens, and no ball covers the fight (user, 2026-12-03)")
 	var aura := ElementFx.aura("Fire", 1.0)
 	check(aura is CPUParticles3D and aura.find_child("Mine_fire_aura", false, false) != null, "your aura rides along like the code's (start and stop work the same)")
 	aura.free()

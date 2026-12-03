@@ -566,6 +566,10 @@ extends Resource
 @export_range(0.0, 1.0, 0.01) var camera_kick := 0.2  # 0.1 until 2026-11-25, 0.14 until 2026-11-28 (the kick stopped building up each frame)
 ## Sparks from a hit on armour, and how many armour pieces may be flying at once.
 @export_range(0, 60) var metal_sparks := 14
+## Size of an element hit's particles (1 = the old size, which hid you and the fight), and the
+## white flash where a heavy blow lands (m; was 0.9).
+@export_range(0.1, 2.0, 0.05) var hit_fx_size := 0.4
+@export_range(0.0, 2.0, 0.05) var heavy_flash_radius := 0.4
 @export_range(0, 60) var armor_pieces_max := 20
 ## Melee light attacks are this much faster than the sheet's attacks per second (user: 25%).
 @export_range(0.5, 2.0, 0.05) var light_speed_mult := 1.25
