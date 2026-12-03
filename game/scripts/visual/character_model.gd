@@ -1132,11 +1132,12 @@ func _beat_wings(delta: float, skel: Skeleton3D = null) -> void:
 		sk.set_bone_pose_rotation(w[0], (w[1] as Quaternion) * Quaternion(w[2], angle))
 
 
-## Big battles: a model far from the camera updates its animation only every
-## Enemy.crowd_stride-th frame (with the time in between), like its unit's thinking.
-const FULL_ANIM_RANGE := 35.0
+## Big battles: a model far from the camera updates its animation every 2nd or 3rd frame (with the
+## time in between), one out of view rarely. Not tied to how often its unit thinks: that looked choppy.
+const FULL_ANIM_RANGE := 20.0
+const UNSEEN_STRIDE := 8
 var in_crowd := false  ## its unit is in the crowd (Enemy.in_crowd): animate it as if it were far
-var _anim_skip := 0
+var _anim_skip := randi() % 8  ## staggered, like Enemy._skip_left
 var _anim_time := 0.0
 
 
@@ -1145,7 +1146,8 @@ func _thin_animation(delta: float) -> void:
 		return
 	var cam := get_viewport().get_camera_3d() if Enemy.crowd_stride > 1 else null
 	var d2 := global_position.distance_squared_to(cam.global_position) if cam != null else 0.0
-	var far := cam != null and (in_crowd or d2 > FULL_ANIM_RANGE * FULL_ANIM_RANGE)
+	var seen := cam == null or cam.is_position_in_frustum(global_position) or d2 < 25.0
+	var far := cam != null and (in_crowd or not seen or d2 > FULL_ANIM_RANGE * FULL_ANIM_RANGE)
 	if not far:
 		if anim.callback_mode_process == AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL:
 			anim.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_IDLE
@@ -1157,7 +1159,7 @@ func _thin_animation(delta: float) -> void:
 	_anim_skip -= 1
 	if _anim_skip <= 0:
 		var very_far: float = GameData.tuning.crowd_far_range
-		_anim_skip = Enemy.crowd_stride * (GameData.tuning.crowd_far_stride_mult if d2 > very_far * very_far else 1)
+		_anim_skip = UNSEEN_STRIDE if not seen else (3 if d2 > very_far * very_far else 2)
 		anim.advance(_anim_time)
 		_anim_time = 0.0
 

@@ -938,5 +938,17 @@ func test_field_battle_400() -> void:
 	var start := Time.get_ticks_usec()
 	await _frames(60)
 	var ms := (Time.get_ticks_usec() - start) / 60.0 / 1000.0
+	var waits := {}
+	for e: Enemy in f.alive(0):
+		waits[e._skip_left] = true
+	check(waits.size() >= 4, "the soldiers take turns thinking, not all in one tick (%d turns)" % waits.size())
+	var marcher: Enemy = f.alive(0)[-1]
+	var longest := 0.0
+	var was := marcher._visual.global_position
+	for i in 30:
+		await _frames(1)
+		longest = maxf(longest, marcher._visual.global_position.distance_to(was))
+		was = marcher._visual.global_position
+	check(longest < 0.25, "a far soldier's model glides between its thinks instead of hopping (longest step %.2f m)" % longest)
 	print("      field battle, %d soldiers: %.2f ms per frame (headless)" % [f.alive(0).size() + f.alive(1).size(), ms])
 	check(ms < 25.0, "500 soldiers (400 and your line of 100) run under 25 ms a frame headless (%.1f)" % ms)

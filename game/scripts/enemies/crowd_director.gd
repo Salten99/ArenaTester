@@ -86,6 +86,8 @@ const CELL := 4.0
 const MAX_TOUCHING := 6
 ## Up to this many units, everyone thinks every tick; above it far units take turns (Enemy.crowd_stride).
 const FULL_RATE_UNITS := 100
+## The fewest thinks: one in this many ticks (10 a second; between them Enemy._set_glide walks the visual).
+const MAX_STRIDE := 6
 var _grid := {}  ## Vector2i -> [[unit, position, size_scale]]
 var _grid_frame := -1
 ## Coarse cells for hit searches (near).
@@ -118,13 +120,20 @@ func separation(e: Node3D) -> Vector3:
 	return push
 
 
+## Units that fight at full rate; 0 = the tuning's crowd_full_fighters (the field battle sets it).
+var full_fighters := 0
+const RANK_EVERY := 8  ## ticks between rankings (sorting 500 every tick cost 1 ms)
+var _ranked_frame := -RANK_EVERY
+var _ranked_count := 0
+
+
 ## The crowd split (combat feel plan, user 2026-11-18; Council X Phase 2, the cheap half): in a
 ## crowd bigger than crowd_full_fighters, only that many nearest you are full fighters. The rest
 ## are the crowd (Enemy.in_crowd): they take turns thinking and walk without collisions like far
 ## units, and their animation steps as often. shortcut: the same models, ranked by distance;
 ## upgrade to a MultiMesh crowd with GPU-baked animation if 500 must run at 60.
 func _rank_crowd() -> void:
-	var n: int = GameData.tuning.crowd_full_fighters
+	var n: int = full_fighters if full_fighters > 0 else GameData.tuning.crowd_full_fighters
 	if enemies.size() <= n or enemies.is_empty():
 		for u in enemies:
 			u.in_crowd = false
@@ -148,8 +157,11 @@ func _build_grid() -> void:
 	# Units freed without dying (warriors heading home, a camp's sentries) never unregister: drop them,
 	# or they pile up all session and the stride below counts them as a crowd.
 	enemies = enemies.filter(func(u): return is_instance_valid(u))
-	Enemy.crowd_stride = clampi(ceili(enemies.size() / float(FULL_RATE_UNITS)), 1, 4)
-	_rank_crowd()
+	Enemy.crowd_stride = clampi(ceili(enemies.size() / float(FULL_RATE_UNITS)), 1, MAX_STRIDE)
+	if enemies.size() != _ranked_count or _grid_frame - _ranked_frame >= RANK_EVERY:
+		_ranked_frame = _grid_frame
+		_ranked_count = enemies.size()
+		_rank_crowd()
 	for u in enemies:
 		var p: Vector3 = u.global_position
 		var key := Vector2i(floori(p.x / CELL), floori(p.z / CELL))
