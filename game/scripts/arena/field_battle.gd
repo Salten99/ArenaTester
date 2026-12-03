@@ -144,6 +144,9 @@ func _begin() -> void:
 			reg.men.append(e)
 			reg.offsets.append(Vector3(-slot.x, 0.0, -slot.z))  # the spawn slot seen from a block that faces +z
 		regiments.append(reg)
+	var far := FarCrowd.new()
+	add_child(far)
+	far.build(armies[0] + armies[1])
 	hud.show_message("Hold the valley! Their army is crossing the river. Rout them.", 5.0)
 
 
@@ -155,7 +158,8 @@ func spawn_soldier(team: int, unit_id: String, at: Vector3) -> Enemy:
 	at.y = height(at.x, at.z) + 0.1
 	e.global_position = at
 	e.rotation.y = 0.0 if team == 1 else PI  # facing the other army
-	e.add_child(_side_disc(team))
+	e.side_disc = _side_disc(team)
+	e.add_child(e.side_disc)
 	return e
 
 

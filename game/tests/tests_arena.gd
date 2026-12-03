@@ -942,13 +942,22 @@ func test_field_battle_400() -> void:
 	for e: Enemy in f.alive(0):
 		waits[e._skip_left] = true
 	check(waits.size() >= 4, "the soldiers take turns thinking, not all in one tick (%d turns)" % waits.size())
-	var marcher: Enemy = f.alive(0)[-1]
-	var longest := 0.0
-	var was := marcher._visual.global_position
-	for i in 30:
-		await _frames(1)
-		longest = maxf(longest, marcher._visual.global_position.distance_to(was))
-		was = marcher._visual.global_position
-	check(longest < 0.25, "a far soldier's model glides between its thinks instead of hopping (longest step %.2f m)" % longest)
+	# Far soldiers are drawn by the GPU (FarCrowd, 2026-12-03); near ones wear their real model.
+	var far: Array = f.alive(0).filter(func(e): return e._far)
+	check(far.size() > 300 and far.all(func(e): return not e._visual.visible and e.far_kind.data[e.far_row + 10] == 1.0), "far soldiers are drawn by the GPU crowd (%d)" % far.size())
+	var marcher: Enemy = far[-1]
+	check(marcher.far_kind.bake.clips.size() >= 5, "their clips are baked")
+	var d: PackedFloat32Array = marcher.far_kind.data
+	check(d[marcher.far_row + 9] >= 3.0 / 60.0 and Vector3(d[marcher.far_row], 0, d[marcher.far_row + 2]).distance_to(Vector3(d[marcher.far_row + 4], 0, d[marcher.far_row + 6])) > 0.1, "and glide from think to think")
+	marcher.throw(Vector3(0, 6, 4), f.player)
+	check(not marcher._far and marcher._visual.visible and marcher.far_kind.data[marcher.far_row + 10] == 0.0, "thrown, it wears its real model again")
+	var slain: Enemy = far[0]
+	Combat.deal(slain, DamageInfo.make(99999.0, "Physical", DamageInfo.Kind.LIGHT, f.player))
+	check(slain.is_dead() and not slain._far and slain._visual.visible, "so does one that falls")
+	var freed: Enemy = far[1]
+	var k: FarCrowd.Kind = freed.far_kind
+	var row: int = freed.far_row
+	freed.free()
+	check(k.data[row + 10] == 0.0, "one removed leaves the draw")
 	print("      field battle, %d soldiers: %.2f ms per frame (headless)" % [f.alive(0).size() + f.alive(1).size(), ms])
 	check(ms < 25.0, "500 soldiers (400 and your line of 100) run under 25 ms a frame headless (%.1f)" % ms)

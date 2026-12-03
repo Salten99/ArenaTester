@@ -261,7 +261,7 @@ func _physics_process(delta: float) -> void:
 		_skipped += delta
 		_skip_left -= 1
 		if _skip_left > 0:
-			if _glide != Vector3.ZERO:
+			if _glide != Vector3.ZERO and not _far:
 				_set_glide(_glide + _glide_step)
 			return
 		var far: float = GameData.tuning.crowd_far_range
@@ -271,6 +271,12 @@ func _physics_process(delta: float) -> void:
 		var from := global_position
 		_think(delta)
 		# Between thinks the body stands; its visual walks the distance, so it doesn't hop.
+		if _far_fits(d2):
+			var fresh := not _far
+			_set_far(true)
+			far_crowd.put(self, _skip_left * get_physics_process_delta_time(), fresh)
+			return
+		_set_far(false)
 		var moved := from - global_position
 		_glide_step = -moved / _skip_left
 		if state != State.DEAD and not thrown and moved.length() < GLIDE_MAX:
@@ -279,12 +285,51 @@ func _physics_process(delta: float) -> void:
 			_set_glide(Vector3.ZERO)
 		return
 	_skipped = 0.0
+	_set_far(false)
 	if _glide != Vector3.ZERO:
 		_set_glide(Vector3.ZERO)
 	_think(delta)
 
 
 const GLIDE_MAX := 3.0  ## m: a longer jump is a teleport
+
+
+## Far off in a field battle the GPU draws it (FarCrowd) and its own model rests.
+const FAR_MODEL_RANGE := 22.0
+var far_crowd: FarCrowd
+var far_kind: FarCrowd.Kind
+var far_row := 0  ## where its numbers start in far_kind.data
+var far_play := -1  ## the model's `plays` when last drawn
+var _far := false
+
+
+func _far_fits(d2: float) -> bool:
+	var edge := FAR_MODEL_RANGE - (2.0 if _far else 0.0)  # a margin, so it doesn't flip back and forth
+	return far_crowd != null and in_crowd and d2 > edge * edge and not thrown and held_by == null and state != State.DEAD and far_crowd.can_show(self)
+
+
+func _set_far(on: bool) -> void:
+	if on == _far:
+		return
+	_far = on
+	if on:
+		_set_glide(Vector3.ZERO)
+	else:
+		far_crowd.hide_soldier(self)
+	_visual.visible = not on
+	if _marker != null:
+		_marker.visible = not on and state != State.DEAD
+	if side_disc != null:
+		side_disc.visible = not on
+	model.set_far(on, FarCrowd.position_of(far_kind.data, far_row, far_crowd.now()) if not on and far_play == model.plays else 0.0)
+
+
+var side_disc: Node3D  ## the disc in its side's color (FieldBattle)
+
+
+func _exit_tree() -> void:
+	if _far and is_instance_valid(far_crowd):
+		far_crowd.hide_soldier(self)
 
 
 func _set_glide(offset: Vector3) -> void:
@@ -642,6 +687,7 @@ var _hurl_hit: Array = []  ## who it already hit this flight
 
 
 func grab_by(by: Node3D) -> void:
+	_set_far(false)
 	_cancel_attack()
 	if thrown and model != null and model.is_ragdoll():
 		model.unragdoll()
@@ -780,6 +826,7 @@ func throw(vel: Vector3, by: Node) -> void:
 		return  # stuck to the wall
 	if held_by != null and state != State.DEAD:
 		return  # on your chain or in your hand: it stays there, whatever hits it (user, 2026-11-20)
+	_set_far(false)
 	vel *= GameData.tuning.launch_velocity_mult
 	if state == State.DEAD:
 		if model != null and model.is_ragdoll():
@@ -1432,6 +1479,7 @@ func _update_color() -> void:
 
 
 func _on_died() -> void:
+	_set_far(false)
 	state = State.DEAD
 	var arena := get_parent()
 	while arena != null and not arena is Arena:

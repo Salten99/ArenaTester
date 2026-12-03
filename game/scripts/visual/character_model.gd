@@ -632,6 +632,9 @@ func unragdoll() -> void:
 
 func _hand_ik_back() -> void:
 	if _left_ik != null:
+		for i in _skeleton.get_bone_count():  # a bone the ragdoll left at zero size can't be bent
+			if is_zero_approx(_skeleton.get_bone_pose_scale(i).x) or is_zero_approx(_skeleton.get_bone_pose(i).basis.determinant()):
+				_skeleton.reset_bone_pose(i)
 		_left_ik.active = _ragdoll == null
 
 
@@ -672,8 +675,9 @@ func play(anim_name: String, duration := 0.0, restart := false) -> void:
 	var length := anim.get_animation(clip).length
 	var speed := length / duration if duration > 0.0 else 1.0
 	anim.play(clip, -1, speed)
+	plays += 1
 	if restart:
-		anim.seek(0.0, true)
+		anim.seek(0.0, not far)
 	_current = anim_name
 
 
@@ -884,7 +888,27 @@ func set_blood(amount: float) -> void:
 var _tinted := false
 
 
+var tint := Color(0, 0, 0, 0)
+var far := false  ## the GPU crowd draws it (FarCrowd): it doesn't animate itself
+var plays := 0  ## counts clips started, so FarCrowd sees a new one
+
+
+## Rests the model while FarCrowd draws it; back `at` seconds into its clip.
+func set_far(on: bool, at: float) -> void:
+	far = on
+	set_process(not on)
+	_anim_time = 0.0
+	if on:
+		anim.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+		return
+	anim.seek(at, true)
+	_show_tint(tint)
+
+
 func _show_tint(color: Color) -> void:
+	tint = color
+	if far:
+		return
 	if _overlay == null:
 		return
 	_overlay.set_shader_parameter("tint", color)
