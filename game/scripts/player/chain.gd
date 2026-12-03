@@ -33,6 +33,7 @@ var _length := 0.0  ## m of rope out, from its near end to the body
 var _last_anchor := Vector3.INF  ## the rope's near end last frame
 var _turned := 0.0  ## radians the body has gone round you on the rope (signed)
 var _last_angle := INF
+var _wind := 0.0  ## 0-1: how far the swing has wound up (chain_windup)
 var _drag_tick := 0.0  ## s until the next scrape of drag damage
 var _orbit_r := 0.0  ## m from the column you swing around
 var _orbit_dir := 1.0  ## which way round
@@ -222,7 +223,7 @@ func update(delta: float, intent: PlayerIntent) -> bool:
 		Mode.PULL:
 			var to: Vector3 = target.global_position - player.global_position
 			var gap := Vector2(to.x, to.z).length()  # along the ground: a tall one's middle is no farther
-			if not _kick_started and gap <= t.chain_kick_reach + t.chain_pull_speed * KICK_LEAD:
+			if not _kick_started and gap <= t.chain_kick_reach + t.chain_pull_speed * _surge() * KICK_LEAD:
 				_kick_started = true
 				if player.visual != null:
 					player.visual.play_strike("Melee_Unarmed_Attack_Kick", KICK_LEAD, KICK_LEAD + 0.35)
@@ -273,6 +274,7 @@ func _hook(intent: PlayerIntent) -> void:
 	mode = Mode.ROPE
 	_time = 0.0
 	_turned = 0.0
+	_wind = 0.0
 	_last_angle = INF
 	_last_anchor = Vector3.INF
 	if target is Enemy:
@@ -303,6 +305,7 @@ func _pull_rope(delta: float, intent: PlayerIntent) -> void:
 	var v := _body_vel()
 	var gap := at - a
 	var d := gap.length()
+	var winding := false
 	if d > _length and d > 0.01:
 		var n := gap / d
 		var w := _weight()
@@ -317,9 +320,17 @@ func _pull_rope(delta: float, intent: PlayerIntent) -> void:
 			var spin := r.cross(a_vel) / r.length_squared()
 			var want: Vector3 = spin.cross(at - player.global_position) * t.chain_whip_gain
 			var tang := v - n * v.dot(n)
-			v += (want - tang).limit_length(t.chain_whip_accel / w * delta)
+			# It lags, then catches up, and carries on past when your aim slows; hauled back the other way, half force.
+			winding = want.length() > 2.0 and want.dot(tang) >= 0.0
+			var force := lerpf(0.15, 1.6, _wind * _wind)  # past 1: the catch-up is harder than a plain haul
+			if want.length() > 2.0 and want.dot(tang) < 0.0:
+				force = 0.5
+			elif want.length() < tang.length():
+				force = t.chain_carry
+			v += (want - tang).limit_length(t.chain_whip_accel * force / w * delta)
 		v = v.limit_length(t.chain_swing_max)
 		_set_body_vel(v)
+	_wind = move_toward(_wind, 1.0 if winding else 0.0, delta / maxf(t.chain_windup, 0.001) * (1.0 if winding else 0.5))
 	if target is Enemy:
 		var e: Enemy = target
 		if not e.thrown:
@@ -414,27 +425,33 @@ func kick(e: Node3D) -> void:
 		e._knock = away * t.chain_kick_push
 
 
+## How much of its full speed the chain hauls you at: it takes your weight, then builds (chain_pull_windup).
+func _surge() -> float:
+	var k := clampf(_time / maxf(GameData.tuning.chain_pull_windup, 0.001), 0.0, 1.0)
+	return lerpf(0.25, 1.0, k * k)
+
+
 ## While the chain moves you (to a big one, up a wall, round a column, from a surface): your velocity
 ## (the Player's _move uses it). ZERO otherwise.
 func pull_velocity() -> Vector3:
 	if mode == Mode.PENDULUM:
 		return _pv
 	if mode == Mode.ZIP and is_instance_valid(target):
-		return (target.global_position - player.global_position).normalized() * GameData.tuning.chain_pull_speed
+		return (target.global_position - player.global_position).normalized() * GameData.tuning.chain_pull_speed * _surge()
 	if mode == Mode.ORBIT and is_instance_valid(target):
 		var out := _flat(player.global_position - target.global_position)
 		var dir := out.normalized() if out.length() > 0.05 else -player.facing
 		# Along the circle, pulled back onto it if you drift; height held while you swing.
-		return Vector3.UP.cross(dir) * _orbit_dir * GameData.tuning.column_swing_speed + dir * (_orbit_r - out.length()) * 6.0
+		return Vector3.UP.cross(dir) * _orbit_dir * GameData.tuning.column_swing_speed * _surge() + dir * (_orbit_r - out.length()) * 6.0
 	if mode == Mode.SLING and is_instance_valid(target):
 		# Up to just over the lip first (sliding up the wall face if you're against it), then in onto the top.
 		var lip: Vector3 = target.global_position + Vector3.UP * 1.0
 		var goal: Vector3 = lip if player.global_position.y < lip.y - 0.3 else (target as LedgeAnchor).landing()
-		return (goal - player.global_position).normalized() * GameData.tuning.sling_speed
+		return (goal - player.global_position).normalized() * GameData.tuning.sling_speed * _surge()
 	if mode != Mode.PULL or not is_instance_valid(target):
 		return Vector3.ZERO
 	var to: Vector3 = target.global_position + Vector3.UP * 0.5 - player.global_position
-	return to.normalized() * GameData.tuning.chain_pull_speed
+	return to.normalized() * GameData.tuning.chain_pull_speed * _surge()
 
 
 ## The hook killed what it hit: on along the same line to the next enemy or surface, within chain_range

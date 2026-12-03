@@ -804,10 +804,15 @@ func test_chain_grab() -> void:
 	var moved: float = p.chain._body_pos().distance_to(from)
 	check(moved > 2.5, "whip your view and the chain hauls it after (%.1f m)" % moved)
 	# Exaggerated swings (user, 2026-11-28): it goes round faster than a rigid stick turned by your aim would.
+	check(p.chain._wind > 0.5, "turning winds the swing up (%.2f)" % p.chain._wind)
 	var around: Vector3 = p.chain._body_pos() - p.global_position
 	var rigid := 0.12 * 60.0 * Vector2(around.x, around.z).length()
 	var whipped: float = p.chain._body_vel().length()
 	check(whipped > rigid, "whipped, it outruns your aim (%.1f m/s vs %.1f)" % [whipped, rigid])
+	# Weight (user, 2026-12-03): stop your aim and it carries on past.
+	s.hold({"light_held": true, "aim_yaw": yaw}, 6)
+	await _frames(6)
+	check(p.chain._body_vel().length() > whipped * 0.4, "stop turning and it carries on (%.1f of %.1f m/s)" % [p.chain._body_vel().length(), whipped])
 	# Let go: it flies on at the speed it has, and lies until it comes to rest.
 	var v: Vector3 = p.chain._body_vel()
 	s.hold({}, 2)
@@ -846,6 +851,19 @@ func test_chain_grab() -> void:
 	await _frames(40)
 	check(smashed.health.hp < smash_hp, "flung into the wall, it's hurt by the impact (%.0f -> %.0f, at %s, wall at %s)" % [smash_hp, smashed.health.hp, smashed.global_position, wall.global_position])
 	check(struck.health.hp < struck_hp or struck.thrown, "and the one in its way is hit too (%.0f hp, body at %s, it at %s)" % [struck.health.hp, smashed.global_position, struck.global_position])
+	# Slammed off the chain, the ground breaks up; a soft landing doesn't (user, 2026-12-03).
+	for c in get_tree().get_nodes_in_group("chunks"):
+		c.remove_from_group("chunks")
+	smashed._slam_wait = 0
+	smashed._slam_vel = Vector3.DOWN * 40.0
+	smashed._throw_speed = 5.0
+	smashed._chain_slam(Vector3.ZERO)
+	check(get_tree().get_nodes_in_group("chunks").is_empty(), "a soft landing breaks nothing")
+	smashed._slam_vel = Vector3.DOWN * 40.0
+	smashed._throw_speed = 40.0
+	smashed._chain_slam(Vector3.ZERO)
+	var pieces := get_tree().get_nodes_in_group("chunks").size()
+	check(pieces >= 10, "a hard slam breaks up the ground (%d pieces)" % pieces)
 	wall.queue_free()
 	await drop.call(smashed)
 	await drop.call(struck)
@@ -970,6 +988,12 @@ func test_chain_surfaces() -> void:
 	start = p.global_position
 	p._set_state(Player.State.CHAIN)
 	p.chain.fire(low)
+	p.chain.mode = Chain.Mode.ZIP
+	var early := p.chain.pull_velocity().length()
+	p.chain._time = t.chain_pull_windup
+	check(early < p.chain.pull_velocity().length() * 0.5, "the chain's pull on you starts slow and builds")
+	p.chain.mode = Chain.Mode.FLYING
+	p.chain._time = 0.0
 	s.hold({"light_held": true}, 40)
 	await _frames(40)
 	check(p.global_position.distance_to(start) > 3.0, "a spot below you pulls you there (%.1f m, spot %s, you %s, mode %d, vel %s)" % [p.global_position.distance_to(start), low.global_position if low != null else Vector3.INF, p.global_position, p.chain.mode, p.velocity])

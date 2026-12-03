@@ -605,6 +605,16 @@ extends Resource
 @export_range(10.0, 400.0, 5.0) var chain_whip_accel := 240.0  # 160 until 2026-11-28
 ## m/s top speed of a body on the rope.
 @export_range(10.0, 80.0, 1.0) var chain_swing_max := 60.0  # 45 until 2026-11-28
+## Weight (user, 2026-12-03): the whip starts sluggish and takes this long (s) of turning to reach full force...
+@export_range(0.0, 1.5, 0.05) var chain_windup := 0.2
+## ...and once your aim slows or stops, only this share of the force holds the body back: it carries on past (1 = stops at once).
+@export_range(0.0, 1.0, 0.05) var chain_carry := 0.2
+## The chain hauling you starts slow too, and takes this long (s) to build to full speed.
+@export_range(0.0, 1.0, 0.05) var chain_pull_windup := 0.25
+## A body off the chain that loses this much speed (m/s) against ground or wall breaks it up: rock, dust, a freeze
+## and a shake that grow with the speed, full at chain_swing_max.
+@export_range(5.0, 60.0, 1.0) var chain_slam_min := 14.0
+## How much longer the links hang than the gap they span (1 = taut, more = sag).
 @export_range(1.0, 1.3, 0.01) var chain_slack := 1.04
 ## Tie-up: swing a hooked enemy round chain_bind_turns full turns before letting go and the chain
 ## winds round it; it lies tied up chain_bind_time s longer where it lands.
