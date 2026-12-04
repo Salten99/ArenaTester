@@ -92,10 +92,12 @@ func test_god_moves() -> void:
 	gm.on_finisher()
 	check(not m.has_meta(GodMoves.MARK) and m.health.hp < before, "the finisher strikes every marked one")
 	m.queue_free()
-	# Lord of Beasts: Rock Armor after a dodge; Fissure Stomp launches a line ahead.
+	# Lord of Beasts: a dodge raises a Stone Pillar that throws you and those near up; Fissure Stomp launches a line ahead.
 	p.setup(p.race_id, "animal_god", p.weapon_id)
+	var near: Enemy = _dummy(Vector3(1, 0, 0))
 	p._start_dodge(Vector3.FORWARD)
-	check(gm.armored(), "Rock Armor after a dodge")
+	check(p.velocity.y > 0.0 and hurt.call(near), "the Stone Pillar launches you and those near")
+	near.queue_free()
 	await _frames(30)
 	var line: Enemy = _dummy(p.facing * 5.0)
 	var side: Enemy = _dummy(p.facing.cross(Vector3.UP) * 5.0)
