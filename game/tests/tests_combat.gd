@@ -97,6 +97,7 @@ func test_god_moves() -> void:
 	var near: Enemy = _dummy(Vector3(1, 0, 0))
 	p._start_dodge(Vector3.FORWARD)
 	check(p.velocity.y > 0.0 and hurt.call(near), "the Stone Pillar launches you and those near")
+	check(gm.armored(), "Rock Armor after a dodge")
 	near.queue_free()
 	await _frames(30)
 	var line: Enemy = _dummy(p.facing * 5.0)

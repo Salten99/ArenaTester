@@ -8,7 +8,7 @@ extends Node
 ##                      heavy: Glacier Wall (an ice wall bursts up ahead and throws them back)
 ##   Storm Caller       dodge: Bolt Step (farther, faster, shocks what you pass)  light hits mark; finisher: Marked
 ##                      Strike (lightning on every marked one)  sprinting builds Static Charge; a hooked enemy shocks those near it
-##   Lord of Beasts     dodge: Stone Pillar (bursts up under you, launching you and them)  finisher: Fissure Stomp (a crack launches a line)
+##   Lord of Beasts     dodge: Stone Pillar (launches you and them) + Rock Armor (no knockback, hits stagger)  finisher: Fissure Stomp (a crack launches a line)
 ##                      heavy: Pillar Vault (a pillar launches them)  E: Earth Surf (ride a slab, knocking them aside)
 ## Every number is in the tuning (god_move_*).
 
@@ -16,6 +16,7 @@ var player: Player
 var _dash_hit: Array = []  ## enemies this dodge already touched
 var _overheat := 0  ## Forge: weapon hits since the last Overheat blast
 var _static := 0.0  ## Storm: 0..1, built by sprinting, spent by the next hit
+var _armor_left := 0.0  ## Beasts: seconds of Rock Armor left
 var _rocket := false  ## Forge: in the air from a Rocket Jump
 var _rocket_time := 0.0
 var _shock_tick := 0.0
@@ -55,7 +56,8 @@ func _near(at: Vector3, radius: float) -> Array:
 func on_dodge(_dir: Vector3) -> void:
 	_dash_hit = []
 	player.dodge_speed_mult = _t().god_move_bolt_step_speed if element() == "Lightning" else 1.0
-	if element() == "Stone":  # Stone Pillar: bursts up under you and throws you and those near up and out
+	if element() == "Stone":  # Stone Pillar: bursts up under you and throws you and those near up and out; Rock Armor
+		_armor_left = _t().god_move_armor_time
 		var at := player.global_position
 		Vfx.chunk(at, Vector3.UP * 7.0, ElementFx.color("Stone"), 0.6)
 		Combat.shake(0.2)
@@ -88,6 +90,11 @@ func _update_dash() -> void:
 		ElementFx.area("Fire", player.global_position, 0.8)
 
 
+## Rock Armor: no knockback, and your hits stagger harder.
+func armored() -> bool:
+	return _armor_left > 0.0
+
+
 # ---------------------------------------------------------------- weapon hits, finishers, heavies
 
 ## Every weapon hit: Storm marks it and spends Static Charge; Forge counts toward Overheat.
@@ -103,6 +110,9 @@ func on_weapon_hit(e: Node, hit: DamageInfo) -> void:
 					_hit(n, _t().god_move_burst_damage, "Lightning")
 		"Fire":
 			_overheat += 1
+		"Stone":
+			if armored() and is_instance_valid(e) and e is Enemy and not e.is_dead():
+				e.knock_down()  # Rock Armor: your blows stagger
 
 
 ## The last hit of a light combo.
@@ -199,6 +209,7 @@ func _physics_process(delta: float) -> void:
 	if player == null:
 		return
 	var t := _t()
+	_armor_left = maxf(0.0, _armor_left - delta)
 	if player.state == Player.State.DODGE:
 		_update_dash()
 	if element() == "Lightning":

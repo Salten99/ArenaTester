@@ -199,6 +199,8 @@ extends Resource
 @export_range(1.0, 10.0, 0.5) var god_move_shatter_mult := 4.0
 ## Bolt Step: the Storm Caller's dodge is this many times faster (so farther).
 @export_range(1.0, 3.0, 0.05) var god_move_bolt_step_speed := 1.6
+## Rock Armor: seconds after a Lord of Beasts dodge with no knockback and staggering hits.
+@export_range(0.0, 10.0, 0.25) var god_move_armor_time := 3.0
 ## Stone Pillar (Lord of Beasts dodge): how fast it throws you up (m/s) and how far it catches enemies (m).
 @export_range(0.0, 30.0, 0.5) var god_move_pillar_up := 11.0
 @export_range(0.5, 8.0, 0.25) var god_move_pillar_radius := 2.5

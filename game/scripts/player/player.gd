@@ -1314,8 +1314,8 @@ func take_hit(info: DamageInfo) -> float:
 	var dealt := health.take(amount)
 	if dealt > 0.0:
 		_last_hurt_msec = Combat.now_msec()
-		_knock = info.knockback_dir * info.knockback * 0.5
-		if info.knockdown:  # only a charge knocks you down: it throws you the way it ran
+		_knock = info.knockback_dir * info.knockback * (0.0 if god_moves.armored() else 0.5)  # Rock Armor stands firm
+		if info.knockdown and not god_moves.armored():  # only a charge knocks you down: it throws you the way it ran
 			var away := Vector3(info.knockback_dir.x, 0.0, info.knockback_dir.z).normalized()
 			if away == Vector3.ZERO:
 				away = -facing  # a knockdown with no direction throws you backward
