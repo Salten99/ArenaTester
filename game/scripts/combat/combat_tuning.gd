@@ -594,7 +594,7 @@ extends Resource
 ## degrees of your crosshair, and flies this fast (m/s). No cooldown.
 @export_range(3.0, 40.0, 0.5) var chain_range := 25.0  # 15 until 2026-11-27
 @export_range(1.0, 30.0, 0.5) var chain_cone_deg := 20.0  # 8 until 2026-11-27
-@export_range(10.0, 200.0, 1.0) var chain_speed := 93.0  # 70 until 2026-11-20 (+33%)
+@export_range(10.0, 200.0, 1.0) var chain_speed := 130.0  # 93 until 2026-12-04
 ## Scrolling the wheel back reels the rope in this fast (m/s); all the way in, it's in your hand.
 @export_range(2.0, 80.0, 1.0) var chain_reel_speed := 29.0  # 22 until 2026-11-20 (+33%)
 ## The rope (chain rework, user 2026-11-27). Its near end sits this far (m) out from your hand along your
@@ -602,16 +602,16 @@ extends Resource
 ## stiffer, snappier chain; a heavy unit answers it slower); right click yanks the body at you this fast
 ## (m/s, less for a heavy one). The links hang this much longer than the gap they span (1 = taut, more = sag).
 @export_range(0.5, 6.0, 0.1) var chain_lever := 1.2  # 2.5 until 2026-11-28: the kick lands closer
-@export_range(1.0, 60.0, 0.5) var chain_rope_pull := 20.0  # 14 until 2026-11-28
-@export_range(2.0, 60.0, 0.5) var chain_yank_speed := 30.0  # 22 until 2026-11-28
+@export_range(1.0, 60.0, 0.5) var chain_rope_pull := 32.0  # 20 until 2026-12-04
+@export_range(2.0, 60.0, 0.5) var chain_yank_speed := 40.0  # 30 until 2026-12-04
 ## How many times faster than your aim turns a taut rope spins the body round you (exaggerated swings).
 @export_range(1.0, 6.0, 0.1) var chain_whip_gain := 3.5  # 2.5 until 2026-11-28
 ## m/s² the rope can speed a man-sized body up by while you whip it (heavier ones less).
-@export_range(10.0, 400.0, 5.0) var chain_whip_accel := 240.0  # 160 until 2026-11-28
+@export_range(10.0, 400.0, 5.0) var chain_whip_accel := 380.0  # 240 until 2026-12-04
 ## m/s top speed of a body on the rope.
 @export_range(10.0, 80.0, 1.0) var chain_swing_max := 60.0  # 45 until 2026-11-28
 ## Weight (user, 2026-12-03): the whip only keeps pace with your aim at first, and takes this long (s) of turning to reach full speed...
-@export_range(0.0, 1.5, 0.05) var chain_windup := 0.2
+@export_range(0.0, 1.5, 0.05) var chain_windup := 0.1  # 0.2 until 2026-12-04
 ## ...and once your aim slows or stops, only this share of the force holds the body back: it carries on past (1 = stops at once).
 @export_range(0.0, 1.0, 0.05) var chain_carry := 0.2
 ## The chain hauling you starts slow too, and takes this long (s) to build to full speed.
@@ -641,10 +641,8 @@ extends Resource
 ## winds round it; it lies tied up chain_bind_time s longer where it lands.
 @export_range(0.5, 6.0, 0.5) var chain_bind_turns := 2.0
 @export_range(0.0, 10.0, 0.5) var chain_bind_time := 3.0
-## All chain damage (hook, scrape, spin, wall slam, kick, and bodies or items off the chain) x this.
+## The chain itself deals none (user, 2026-12-04); what a body on it slams into, by speed, and your kick x this.
 @export_range(0.0, 2.0, 0.05) var chain_damage := 0.5  # 1 until 2026-12-03
-## Scraping along the ground on the rope it takes this much damage a second (x your base hit).
-@export_range(0.0, 5.0, 0.05) var chain_drag_damage := 0.6
 ## Chain on a bare surface above you: you swing from it; your move keys pump the swing this hard (m/s each second).
 @export_range(0.0, 40.0, 0.5) var chain_pendulum_pump := 18.0  # 12 until 2026-11-28
 ## On a Large unit or boss the chain pulls you this fast (m/s) to within this reach (m) for the drop kick.

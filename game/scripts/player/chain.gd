@@ -38,7 +38,6 @@ var _last_anchor := Vector3.INF  ## the rope's near end last frame
 var _turned := 0.0  ## radians the body has gone round you on the rope (signed)
 var _last_angle := INF
 var _wind := 0.0  ## 0-1: how far the swing has wound up (chain_windup)
-var _drag_tick := 0.0  ## s until the next scrape of drag damage
 var _orbit_r := 0.0  ## m from the column you swing around
 var _orbit_dir := 1.0  ## which way round
 var _pv := Vector3.ZERO  ## your velocity swinging from a surface
@@ -154,15 +153,6 @@ func update(delta: float, intent: PlayerIntent) -> bool:
 		Mode.FLYING:
 			var reach := hand().distance_to(_target_point())
 			if _time * t.chain_speed >= reach:
-				if target is Enemy:  # the hook's own blow; a kill and it goes straight through
-					var struck: Enemy = target
-					player.hit_targets([struck], player.moveset._base(player) * t.chain_damage, DamageInfo.Kind.LIGHT, 0.0, false, 0.0, 0.0,
-						_target_point(), "Physical", false, false, true, true)
-					if struck.is_dead():
-						if _pierce():
-							_update_line(delta)
-							return true
-						return _end()
 				if target is Spot:
 					Vfx.sparks(_target_point(), hand() - _target_point(), 6)
 					_pv = player.velocity
@@ -363,14 +353,8 @@ func _pull_rope(delta: float, intent: PlayerIntent) -> void:
 		e._throw_time = minf(e._throw_time, 1.0)  # and it doesn't get up while it's on the rope
 		e._throw_speed = v.length()  # only what it hits slows it, not the rope's pull
 		var speed := Vector2(v.x, v.z).length()
-		_drag_tick -= delta
-		if speed > 1.5 and at.y < player.global_position.y + 0.6 and _drag_tick <= 0.0:  # scraping along the ground
-			_drag_tick = 0.25
-			var scrape := DamageInfo.make(player.moveset._base(player) * t.chain_drag_damage * t.chain_damage * 0.25, "Physical", DamageInfo.Kind.STATUS, player)
-			Combat.deal(e, scrape)
-			player._element_hit(e, scrape)
-			if e.bleeds():
-				Vfx.blood_stains(Vector3(at.x, player.global_position.y, at.z), Vector3(v.x, 0.0, v.z), 1, 0.6)
+		if speed > 1.5 and at.y < player.global_position.y + 0.6 and e.bleeds() and randf() < delta * 4.0:  # scraping along the ground: marks only, no damage
+			Vfx.blood_stains(Vector3(at.x, player.global_position.y, at.z), Vector3(v.x, 0.0, v.z), 1, 0.6)
 	var angle := atan2(at.x - player.global_position.x, at.z - player.global_position.z)
 	if _last_angle != INF:
 		_turned += angle_difference(_last_angle, angle)
@@ -458,10 +442,11 @@ func _wall_between(a: Vector3, b: Vector3) -> Dictionary:
 func _wall_slam(at: Vector3, normal: Vector3, moving: Vector3) -> void:
 	var t: CombatTuning = GameData.tuning
 	var e: Enemy = target
+	var power := swing_power()  # how fast it hit the wall
 	e.release_grab()
 	_stop()
 	e.global_position = at + normal * 0.5 - Vector3.UP
-	var info := player.make_hit(player.moveset._base(player) * t.heavy_multiplier * t.chain_damage * WALL_SLAM_DAMAGE, "Physical", "Melee", e, DamageInfo.Kind.HEAVY)
+	var info := player.make_hit(player.moveset._base(player) * t.heavy_multiplier * t.chain_damage * WALL_SLAM_DAMAGE * power, "Physical", "Melee", e, DamageInfo.Kind.HEAVY)
 	info.no_launch = true
 	info.hitstop = t.hitstop_heavy
 	info.shake = t.shake_heavy
@@ -579,37 +564,6 @@ func pull_velocity() -> Vector3:
 	return to.normalized() * GameData.tuning.chain_pull_speed * _surge()
 
 
-## The hook killed what it hit: on along the same line to the next enemy or surface, within chain_range
-## of your hand. Returns false if there's nothing there (the chain drops).
-func _pierce() -> bool:
-	var from := _target_point()
-	var dir := (from - hand()).normalized()
-	var left := GameData.tuning.chain_range - hand().distance_to(from)
-	if left <= 0.5:
-		return false
-	var q := PhysicsRayQueryParameters3D.create(from + dir * 0.3, from + dir * left, 0b001 | CATCH_LAYER)
-	q.exclude = [player.get_rid()]
-	var wall := player.get_world_3d().direct_space_state.intersect_ray(q)
-	var stop: float = from.distance_to(wall.position) if not wall.is_empty() else left
-	var next: Node3D = null
-	for e in Combat.enemies_in_radius(player.global_position, GameData.tuning.chain_range + 2.0, _swing_hit):
-		if e.is_dead() or e.held_by != null:
-			continue
-		var mid: Vector3 = e.global_position + Vector3.UP * e.aim_height()
-		var along := (mid - from).dot(dir)
-		if along > 0.0 and along < stop and (from + dir * along).distance_to(mid) < 0.4 * e.size_scale + 0.5:
-			stop = along
-			next = e
-	if next == null and wall.is_empty():
-		return false
-	if target is Spot:
-		target.queue_free()
-	target = next if next != null else _spot(wall.position)
-	_swing_hit.append(target)
-	return true
-
-
-## Ends it from outside (a dodge, death): whatever's on the rope flies on.
 func cancel() -> void:
 	if mode != Mode.OFF:
 		_end()

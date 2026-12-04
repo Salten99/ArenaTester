@@ -772,7 +772,7 @@ func test_chain_grab() -> void:
 	var fly_frames := ceili(10.0 / t.chain_speed * 60.0) + 3
 	var hook := func(e: Enemy) -> void:
 		if e.health.hp > 1.0:
-			e.health.hp = maxf(e.health.hp, 10000.0)  # the hook's own light hit kills a fresh raider (and pierces)
+			e.health.hp = maxf(e.health.hp, 10000.0)
 		e.global_position = p.global_position + p.facing * 8.0
 		await _frames(2)
 		s.hold({"light": true, "light_held": true}, 1)
@@ -874,16 +874,11 @@ func test_chain_grab() -> void:
 	wall.queue_free()
 	await drop.call(smashed)
 	await drop.call(struck)
-	# The hook lands a light hit: one it kills, the chain goes through to the next in line (user, 2026-11-27).
-	var weak: Enemy = _cluster(1, 8.0)[0]
-	var behind: Enemy = _cluster(1, 8.0)[0]
-	weak.health.hp = 1.0
-	behind.health.hp = 10000.0
-	behind.global_position = p.global_position + p.facing * 11.0
-	await hook.call(weak)
-	check(weak.is_dead() and p.chain.target == behind and p.chain.mode == Chain.Mode.ROPE and behind.health.hp < 10000.0,
-		"the hook kills a weak one and pierces on to hook the one behind (mode %d)" % p.chain.mode)
-	await drop.call(behind)
+	# The chain itself deals no damage (user, 2026-12-04): only what the body slams into hurts.
+	var unhurt: Enemy = _cluster(1, 8.0)[0]
+	await hook.call(unhurt)
+	check(unhurt.health.hp == 10000.0 and p.chain.target == unhurt, "the hook and rope deal no damage (%.0f hp)" % unhurt.health.hp)
+	await drop.call(unhurt)
 	# Reel in: the wheel shortens the rope until it's in your hand.
 	var reeled: Enemy = _cluster(1, 8.0)[0]
 	await hook.call(reeled)
