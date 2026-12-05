@@ -511,6 +511,6 @@ func rout(left: Array) -> void:
 		e.march.clear()
 		e.slot = Vector3.INF
 		e.target = null
-		get_tree().create_timer(FLEE_TIME, false).timeout.connect(func(): if is_instance_valid(e): e.queue_free())
+		get_tree().create_timer(FLEE_TIME, false).timeout.connect(e.queue_free)  # bound to e: dropped if e is gone (a lambda errors)
 	hud.show_message("Victory! Their army breaks and runs.", 0.0)
 	hud.show_action("Fight again", restart)
