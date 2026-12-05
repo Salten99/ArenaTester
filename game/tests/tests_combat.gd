@@ -129,6 +129,8 @@ func test_god_moves() -> void:
 	check(gm.fists(), "Sand Fists are on after the Desert god's Q")
 	gm.on_weapon_hit(fisted, hit)
 	check(fisted.health.hp < plain_hp and fisted.statuses.has("sand"), "a blow with Sand Fists hits harder and sands")
+	check(Vfx._root().find_child("SandFist", false, false) != null, "a fist of sand punches into it (sand overhaul step 5)")
+	check(p.find_child("Aura_Sand", false, false) != null, "dust swirls round you while the fists last")
 	fisted.queue_free()
 	sunk.queue_free()
 	await _frames(30)

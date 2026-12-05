@@ -205,6 +205,8 @@ extends Resource
 ## Sand Fists (Sand Q): how long they last (s) and how much harder your blows hit with them.
 @export_range(1.0, 20.0, 0.5) var sand_fists_time := 6.0
 @export_range(1.0, 3.0, 0.05) var sand_fists_mult := 1.5
+## How big the fist of sand that lands with each blow is (1 = about 1 m).
+@export_range(0.3, 4.0, 0.05) var sand_fist_size := 1.5
 ## Sand Demon (Sand R): how long you ride the tornado (s), how often it flings those in it (s) and how often
 ## the sand crocodile head snaps at the nearest enemy (s), and that bite's damage.
 @export_range(1.0, 20.0, 0.5) var sand_demon_time := 6.0

@@ -25,6 +25,7 @@ var _shock_tick := 0.0
 var _trail_at := Vector3.ZERO  ## where the dash last left a patch or spike
 var _quicksand: Array = []  ## Sand dash: {at, left, r, a}
 var _fists_left := 0.0  ## Sand Q: seconds of Sand Fists left
+var _fists_haze: CPUParticles3D  ## the dust round your arms while they last
 const MARK := "storm_mark"  ## meta on an enemy your light hits marked
 
 
@@ -198,11 +199,49 @@ func _update_quicksand(delta: float) -> void:
 ## shortcut: no extra reach yet; add a longer hitbox if the fists feel short.
 func start_fists() -> void:
 	_fists_left = _t().sand_fists_time
-	ElementFx.area("Sand", player.global_position, 1.5)
+	var chest: Vector3 = player.global_position + Vector3.UP * 1.2
+	var gather := ElementFx._particles("Sand", 20, 0.6)  # sand rushes in to your hands
+	gather.one_shot = true
+	gather.explosiveness = 0.9
+	gather.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
+	gather.emission_sphere_radius = 1.6
+	gather.radial_accel_min = -14.0
+	gather.radial_accel_max = -10.0
+	ElementFx._place(gather, chest)
+	if not is_instance_valid(_fists_haze):
+		_fists_haze = ElementFx.aura("Sand", 0.5)
+		player.add_child(_fists_haze)
+		_fists_haze.position = Vector3.UP * 1.2
 
 
 func fists() -> bool:
 	return _fists_left > 0.0
+
+
+## A giant fist of sand punches into `e` from your side and bursts into dust blown on through it.
+## Your models/own/fx/sand_fist.tscn (punching along -Z) replaces the code's.
+func _sand_fist(e: Node) -> void:
+	var root := Vfx._root()
+	if root == null or not is_instance_valid(e):
+		return
+	var at: Vector3 = e.global_position + Vector3.UP
+	var dir := Vector3(at.x - player.global_position.x, 0.0, at.z - player.global_position.z)
+	dir = dir.normalized() if dir.length() > 0.05 else player.facing
+	var own := ElementFx.own_scene("sand_fist")
+	var fist: Node3D = own.instantiate() if own != null else MeshInstance3D.new()
+	if own == null:
+		var box := BoxMesh.new()
+		box.size = Vector3(0.9, 0.8, 1.0) * _t().sand_fist_size
+		fist.mesh = box
+		fist.material_override = Vfx.material(Color(ElementFx.color("Sand"), 0.85))
+	fist.name = "SandFist"
+	root.add_child(fist)
+	fist.global_position = at - dir * 1.5
+	fist.look_at(at, Vector3.UP)
+	var tw := fist.create_tween()
+	tw.tween_property(fist, "global_position", at, 0.08)
+	tw.tween_callback(ElementFx.dust.bind(at, 0.9, dir))
+	tw.tween_callback(fist.queue_free)
 
 
 ## Rock Armor: no knockback, and your hits stagger harder.
@@ -230,7 +269,7 @@ func on_weapon_hit(e: Node, hit: DamageInfo) -> void:
 				e.knock_down()  # Rock Armor: your blows stagger
 		"Sand":  # Sand Fists: a giant fist of sand lands with the blow, harder, throwing them and sanding them
 			if _fists_left > 0.0:
-				Vfx.chunk(e.global_position + Vector3.UP, Vector3.UP * 3.0, ElementFx.color("Sand"), 0.5)
+				_sand_fist(e)
 				_hit(e, hit.amount * (_t().sand_fists_mult - 1.0), "Sand", 0.6)
 
 
@@ -308,6 +347,9 @@ func _physics_process(delta: float) -> void:
 	var t := _t()
 	_armor_left = maxf(0.0, _armor_left - delta)
 	_fists_left = maxf(0.0, _fists_left - delta)
+	if _fists_left <= 0.0 and is_instance_valid(_fists_haze):
+		ElementFx.stop_aura(_fists_haze)
+		_fists_haze = null
 	if player.state == Player.State.DODGE:
 		_update_dash()
 	_update_quicksand(delta)
