@@ -87,8 +87,6 @@ func cast(a: Dictionary, player: Node, dir: Vector3, at: Vector3) -> bool:
 				_later(t.spell_release_delay + i * 0.25, _wave.bind(a, player, dir))
 		"Rocket":  # Rocket Jump (GodMoves, 2026-11-25)
 			player.god_moves.rocket_jump(dir)
-		"Surf":  # Earth Surf (GodMoves, 2026-11-25)
-			player.god_moves.earth_surf(a, dir)
 		_:
 			return false
 	return true

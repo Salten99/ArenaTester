@@ -9,7 +9,7 @@ extends Node
 ##   Storm Caller       dodge: Bolt Step (farther, faster, shocks what you pass)  light hits mark; finisher: Marked
 ##                      Strike (lightning on every marked one)  sprinting builds Static Charge; a hooked enemy shocks those near it
 ##   Lord of Beasts     dodge: Stone Pillar (launches you and them) + Rock Armor (no knockback, hits stagger)  finisher: Fissure Stomp (a crack launches a line)
-##                      heavy: Pillar Vault (a pillar launches them)  E: Earth Surf (ride a slab, knocking them aside)
+##                      heavy: Pillar Vault (a pillar launches them)
 ## Double jump (user, 2026-12-05; the god's "Double Jump" row): Forge Rocket Jump, Ice icicles from your
 ## feet, Storm a bolt from your feet, Earth a stone pillar under you, Sand a sand blast.
 ## Every number is in the tuning (god_move_*).
@@ -298,28 +298,6 @@ func rocket_jump(dir: Vector3) -> void:
 	_rocket = true
 	_rocket_time = 0.0
 	ElementFx.area("Fire", player.global_position, 1.5)
-
-
-## Beasts' E: Earth Surf. A slab carries you `range` m, knocking aside whatever it meets.
-func earth_surf(a: Dictionary, dir: Vector3) -> void:
-	var t := _t()
-	var flat := Vector3(dir.x, 0.0, dir.z).normalized()
-	var length := GameData.num(a, "range_m", 6.0) * t.god_move_surf_range_mult
-	_dash_hit = []
-	var tw := player.create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
-	var last := [0.0]
-	tw.tween_method(func(f: float) -> void:
-		var mask := player.collision_mask
-		player.collision_mask = 0b001  # over the enemies, not into them
-		player.move_and_collide(flat * length * (f - last[0]))
-		player.collision_mask = mask
-		last[0] = f
-		Vfx.chunk(player.global_position, Vector3.UP * 2.0 - flat, ElementFx.color("Stone"), 0.2)
-		for e in _near(player.global_position, 1.8):
-			if not e in _dash_hit:
-				_dash_hit.append(e)
-				_hit(e, GameData.num(a, "base_damage", 30.0), "Stone", 0.7, false)
-	, 0.0, 1.0, t.god_move_surf_time)
 
 
 # ---------------------------------------------------------------- every frame

@@ -918,24 +918,6 @@
   "vfx_sfx_notes": null
  },
  {
-  "ability_id": "animal_hunters_sprint",
-  "god_id": "animal_god",
-  "slot": "Unslotted",
-  "display_name": "Earth Surf",
-  "description": "Ride a slab of stone across the ground, knocking enemies aside.",
-  "damage_type": "Physical",
-  "base_damage": 30,
-  "cooldown_s": 5,
-  "radius_m": 1.5,
-  "range_m": 6,
-  "hits_or_projectiles": 1,
-  "status_effect": null,
-  "status_chance_pct": null,
-  "animation_name": "Ranged_Magic_Raise",
-  "shape": "Surf",
-  "vfx_sfx_notes": null
- },
- {
   "ability_id": "animal_call_the_pack",
   "god_id": "animal_god",
   "slot": "Ultimate",

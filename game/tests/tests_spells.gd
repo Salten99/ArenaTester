@@ -382,19 +382,7 @@ func test_spells() -> void:
 	await _frames(int(t.cage_time * hz) + 6)
 	await _frames(int(2.0 * hz))  # back down before the next spell
 
-	# Earth Surf (2026-11-25, replaced Stone Slab): a slab carries you forward, knocking aside what it meets.
 	p.abilities.load_for("animal_god")
-	var surfed := _dummy(Vector3(0, 0, -3))
-	var safe := _dummy(Vector3(0, 0, 3))
-	var surf_from := p.global_position
-	p.abilities.cast("Unslotted", p, Vector3.FORWARD)  # Earth Surf has no key for now (2026-12-05)
-	await _frames(int((t.spell_release_delay + t.god_move_surf_time) * hz) + 6)
-	check(p.global_position.distance_to(surf_from) > 4.0 and surfed.health.hp < surfed.health.max_hp and safe.health.hp == safe.health.max_hp,
-		"Earth Surf rides you %.1f m and knocks aside what's in the way" % p.global_position.distance_to(surf_from))
-	_free_all([surfed, safe])
-	p.global_position = surf_from
-	await _until_on_floor()
-
 	# Earth's E (2026-12-05): a stone pillar bursts up where you aim, launching what's on it.
 	var on_pillar := _dummy(Vector3(0, 0, -8))
 	p.abilities.remaining["Special"] = 0.0

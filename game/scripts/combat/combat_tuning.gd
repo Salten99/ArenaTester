@@ -236,9 +236,6 @@ extends Resource
 ## Rocket Jump: launch speeds (m/s).
 @export_range(0.0, 40.0, 0.5) var god_move_rocket_up := 16.0
 @export_range(0.0, 40.0, 0.5) var god_move_rocket_forward := 9.0
-## Earth Surf: how long the ride takes (s) and how far, as a multiple of the ability's range.
-@export_range(0.1, 2.0, 0.05) var god_move_surf_time := 0.5
-@export_range(0.5, 4.0, 0.1) var god_move_surf_range_mult := 1.5
 ## Seconds after a light attack in which the next combo hit can start.
 @export_range(0.05, 1.5, 0.01) var combo_window := 0.45
 @export_range(0.0, 100.0, 0.5) var base_crit_chance := 5.0

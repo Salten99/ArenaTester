@@ -10,7 +10,7 @@ extends Node
 ##   hits_or_projectiles > 1  -> repeated hits on the nearest enemy (radius 0)
 ##   shape Beam               -> the Lightning beam: lunge forward (lance_lunge_m), then a beam range_m
 ##                               long, radius_m wide each side, following your aim for lightning_beam_time
-##   shape Rings, Strike, Fan, Cage, Slide, Snake, Crush, Magma, Rocket, Surf -> spells.gd / god_moves.gd
+##   shape Rings, Strike, Fan, Cage, Slide, Snake, Crush, Magma, Rocket -> spells.gd / god_moves.gd
 ## Abilities count as Magic damage.
 
 signal cooldowns_changed

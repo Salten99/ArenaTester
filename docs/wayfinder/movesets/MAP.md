@@ -38,15 +38,13 @@ A build-ready spec for all 25 moves on the moves sheet (`god_abilities.xlsx`): F
 
 ## Built (2026-12-05)
 
-All five slots are built for all five gods (commits 326872c to the ride ultimates), tests pass. Starting numbers are guesses to tune in the sheet. Differences from the tickets: Forge's ultimate already sent a dragon from each circle (renamed only); the Flame Lance took the `forge_fire_lance` id so your fx scene plays, and Rocket Jump became `forge_rocket_jump`; Rock Armor stays on Earth's dash and Earth Surf is kept in the data with slot `Unslotted` until you decide.
+All five slots are built for all five gods (commits 326872c to the ride ultimates), tests pass. Starting numbers are guesses to tune in the sheet. Differences from the tickets: Forge's ultimate already sent a dragon from each circle (renamed only); the Flame Lance took the `forge_fire_lance` id so your fx scene plays, and Rocket Jump became `forge_rocket_jump`; Rock Armor stays on Earth's dash and Earth Surf was dropped (user, 2026-12-05).
 
 ## Not yet specified
 
 *All tickets are closed. The last items below need the user's own call: they are names or the removal of a mechanic.*
 
 - **Animations:** the sheet's names exist on the rig. Ice's double jump and others name none yet.
-- **Rock Armor and Earth Surf:** they have no slot in the new layout. Drop them, or move them to the finisher or heavy?
-- **Earth's double jump:** the sheet calls it "Earth Surf" but describes a pillar under you, and the Earth Special is an aimed pillar. The two may need telling apart.
 - **The duplicate name:** Ice's Signature and Special are both called "Icicle Spears".
 
 ## Out of scope
