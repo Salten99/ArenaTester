@@ -173,7 +173,7 @@ func test_audit_fixes_5() -> void:
 	var t: CombatTuning = GameData.tuning
 	# A minion in your hand faces you (it used to turn its back).
 	var held := _dummy(p.facing * 2.0, false)
-	held.grab_by(p)
+	p.grabber.grab(held)
 	await _frames(2)
 	var to := held_flat(p.global_position - held.global_position)
 	var fwd := Vector3(-sin(held.rotation.y), 0.0, -cos(held.rotation.y))
