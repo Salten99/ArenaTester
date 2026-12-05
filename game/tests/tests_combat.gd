@@ -783,6 +783,23 @@ func test_grab_crush_hurl() -> void:
 	check(bystander.health.hp < by_hp or bystander.is_dead() or bystander.thrown, "and hurts whoever stands by the wall")
 	wall.queue_free()
 
+
+## Large units (user, 2026-12-05): grabbable any time, but carried slower and thrown shorter.
+func test_large_grab() -> void:
+	var p: Player = _arena.player
+	await _until_on_floor()
+	var minion: Enemy = _cluster(1, 1.6)[0]
+	var bear: Enemy = _cluster(1, 1.6, "beast_cave_bear")[0]
+	check(Grabber.grabbable(bear) and Grabber.grabbable(minion), "a Large unit can be grabbed")
+	p.grabber.grab(minion)
+	p.grabber.hurl()
+	var minion_speed := minion._throw_vel.length()
+	p.grabber.grab(bear)
+	check(p.grabber.carrying_large() and bear.held_by == p, "carrying a Large unit is flagged")
+	p.grabber.hurl()
+	check(bear._throw_vel.length() < minion_speed * 0.8, "a Large throw flies shorter (%.1f vs %.1f m/s)" % [bear._throw_vel.length(), minion_speed])
+	await _frames(30)
+
 ## The chain (combat feel plan part 5; the rope, chain rework, user 2026-11-27). A held light attack
 ## with no minion in reach hooks one in the cone up to chain_range away. It's a limp body on a rope from
 ## then on: whipping your view hauls it, letting go throws it at the speed it has, and what it hits hurts

@@ -4,7 +4,7 @@ extends RefCounted
 ## light attack grab_hold_time with a minion in reach: your free hand takes it by the neck. Keep
 ## holding and you crush it in crush_time; let go and it drops; right click hurls it ahead, a
 ## big projectile (Enemy.hurl). While you hold it, blows from the front land on it instead.
-## Minions only: not Large units, champions, mini bosses or bosses. Grabbing is free.
+## Minions and Large units; not champions, mini bosses or bosses. Grabbing is free.
 
 var player: Player
 var held: Node3D  ## the minion in your hand, or null
@@ -50,7 +50,12 @@ static func grabbable(e: Node) -> bool:
 	var role := GameData.text(e.unit, "role")
 	if e.is_broken() and role != "Boss":
 		return true  # broken (arena tactics): any size can be finished
-	return not (e.is_large or role in ["Boss", "Champion", "Large", "Miniboss"])
+	return not (role in ["Boss", "Champion", "Miniboss"])
+
+
+## Whether you're holding a Large unit: slower to carry, shorter to throw.
+func carrying_large() -> bool:
+	return held is Enemy and held.is_large
 
 
 ## Whether `n` is an item you can pick up (a loose Throwable or a village barrel or crate).
@@ -225,7 +230,8 @@ func hurl() -> void:
 	e.release_grab()
 	# Straight up it goes UP_TOSS of the speed: about 12 m up, which is plenty of fall.
 	var up := clampf(dir.y, 0.0, 1.0)
-	e.hurl((dir * t.hurl_speed * lerpf(1.0, UP_TOSS, up) + Vector3.UP * t.hurl_lift * (1.0 - up)) * THROW_BOOST, player)
+	var far := t.large_throw_factor if carrying_large() else 1.0
+	e.hurl((dir * t.hurl_speed * lerpf(1.0, UP_TOSS, up) + Vector3.UP * t.hurl_lift * (1.0 - up)) * THROW_BOOST * far, player)
 	pass  # the throw clip is already playing (update) and reaches its release frame now
 
 

@@ -414,7 +414,7 @@ func _move(delta: float, intent: PlayerIntent, move_dir: Vector3) -> void:
 	var free := state == State.FREE
 	var nimble := free or state in [State.GRAB, State.CHAIN]  # you can jump and slide with something on your hand or chain
 	var chained := state == State.CHAIN  # the chain never slows you (user, 2026-11-19)
-	var factor := 1.0 if free or chained else (t.attack_move_factor if state in [State.LIGHT, State.CAST] else (t.heavy_move_factor if state == State.HEAVY else (t.grab_move_factor if state == State.GRAB else 0.0)))
+	var factor := 1.0 if free or chained else (t.attack_move_factor if state in [State.LIGHT, State.CAST] else (t.heavy_move_factor if state == State.HEAVY else (t.grab_move_factor * (t.large_carry_factor if grabber.carrying_large() else 1.0) if state == State.GRAB else 0.0)))
 	var sprinting := intent.sprint and (free or chained) and _can_sprint()
 	_sprinting = sprinting and move_dir.length() > 0.1
 	if sprinting and move_dir.length() > 0.1:
