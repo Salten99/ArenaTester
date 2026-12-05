@@ -39,6 +39,7 @@ var _cages := []  # Kaminari cages while they're on
 const SNAKE_HEAD := "res://models/fx/ice_snake_head.glb"  # the user's model
 var _snake := {}  # the Ice Snake while you ride it
 var _demon := {}  # the Sand Demon while you're in it
+var _waves := []  # Sand Special waves rolling out
 
 
 func _runner() -> AbilityRunner:
@@ -411,19 +412,31 @@ func _clap(a: Dictionary, player: Node, dir: Vector3) -> void:
 		_fan(a, player, dir)
 
 
-## Sand: one wave rolling out over a 90 degree arc ahead, range_m long, knocking back what it meets.
-## shortcut: the wave hits everything in its arc at once; make it travel if it feels too instant.
+## Sand: one wave rolling out over a 90 degree arc ahead at sand_wave_speed m/s, range_m long; each
+## enemy in the arc is hit once, when the front reaches it (sand overhaul, user 2026-12-05).
 func _wave(a: Dictionary, player: Node, dir: Vector3) -> void:
-	if not _alive(player):
-		return
-	var feet: Vector3 = player.global_position
-	var reach := GameData.num(a, "range_m", 10.0)
-	for k in 5:
-		ElementFx.area("Sand", feet + dir.rotated(Vector3.UP, deg_to_rad(-30.0 + 15.0 * k)) * reach * 0.6, 1.5)
-	for e in Combat.enemies_in_radius(feet, reach):
-		var to := _flat(e.global_position - feet)
-		if to.length() < 0.5 or absf(dir.signed_angle_to(to.normalized(), Vector3.UP)) <= deg_to_rad(45.0):
-			_runner()._strike(a, player, e, feet)
+	if _alive(player):
+		_waves.append({"a": a, "player": player, "feet": player.global_position, "dir": dir, "d": 0.0, "drawn": 0.0, "struck": []})
+
+
+func _update_wave(w: Dictionary, delta: float) -> void:
+	var reach := GameData.num(w.a, "range_m", 10.0)
+	w.d = minf(w.d + GameData.tuning.sand_wave_speed * delta, reach)
+	var feet: Vector3 = w.feet
+	var dir: Vector3 = w.dir
+	if w.d - w.drawn >= 1.5 or w.d >= reach:  # a low wall of dust along the front, blown outward
+		w.drawn = w.d
+		for k in 5:
+			var out := dir.rotated(Vector3.UP, deg_to_rad(-40.0 + 20.0 * k))
+			ElementFx.dust(feet + out * w.d, 0.8 + w.d * 0.08, out)
+	if _alive(w.player):
+		for e in Combat.enemies_in_radius(feet, w.d):
+			var to := _flat(e.global_position - feet)
+			if not e in w.struck and (to.length() < 0.5 or absf(dir.signed_angle_to(to.normalized(), Vector3.UP)) <= deg_to_rad(45.0)):
+				w.struck.append(e)
+				_runner()._strike(w.a, w.player, e, feet)
+	if w.d >= reach:
+		_waves.erase(w)
 
 
 # ---------------------------------------------------------------- Demon: Sand Demon
@@ -745,6 +758,8 @@ func _physics_process(delta: float) -> void:
 		_update_snake(delta)
 	if not _demon.is_empty():
 		_update_demon(delta)
+	for w: Dictionary in _waves.duplicate():
+		_update_wave(w, delta)
 
 
 func _update_cage(c: Dictionary, delta: float) -> void:

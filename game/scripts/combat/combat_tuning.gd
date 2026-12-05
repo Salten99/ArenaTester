@@ -210,6 +210,8 @@ extends Resource
 @export_range(1.0, 20.0, 0.5) var sand_demon_time := 6.0
 @export_range(0.1, 2.0, 0.05) var sand_demon_tick := 0.4
 @export_range(0.3, 5.0, 0.1) var sand_demon_snap := 1.5
+## Sand Special (Sand E): how fast each wave rolls out (m/s); an enemy is hit when it arrives.
+@export_range(2.0, 60.0, 0.5) var sand_wave_speed := 14.0
 @export_range(0.0, 200.0, 1.0) var sand_demon_bite := 25.0
 ## Rock Armor: seconds after a Lord of Beasts dodge with no knockback and staggering hits.
 @export_range(0.0, 10.0, 0.25) var god_move_armor_time := 3.0

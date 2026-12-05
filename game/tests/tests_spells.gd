@@ -768,3 +768,27 @@ func test_sand_dust() -> void:
 	var haze := ElementFx.aura("Sand", 1.0)
 	check(haze.position.y < 0.5 and haze.tangential_accel_min > 0.0 and haze.color_ramp.get_color(0).a < 0.5, "sanded enemies wear a thin dust haze swirling low round the legs")
 	haze.free()
+
+
+## Sand overhaul step 6 (user, 2026-12-05): the Sand Special wave rolls out; a close enemy is hit before a far one.
+func test_sand_wave_travels() -> void:
+	var p: Player = _arena.player
+	var kept: Dictionary = p.abilities.defs
+	_scripted()
+	await _until_on_floor()
+	p.setup(p.race_id, "desert_god", p.weapon_id)
+	p.facing = Vector3.FORWARD
+	var near := _dummy(Vector3.FORWARD * 2.0)
+	var far := _dummy(Vector3.FORWARD * 9.0)
+	p.abilities.remaining["Special"] = 0.0
+	p.abilities.cast("Special", p, Vector3.FORWARD)
+	for i in 120:
+		if _hurt([near]) == 1:
+			break
+		await _frames(1)
+	check(_hurt([near]) == 1 and _hurt([far]) == 0, "the wave reaches the close enemy first")
+	await _frames(int(2.0 * 60.0))
+	check(_hurt([far]) == 1, "then rolls on to the far one")
+	check(p.abilities.spells._waves.is_empty(), "and every wave ends at its range")
+	_free_all([near, far])
+	p.abilities.defs = kept
