@@ -213,6 +213,8 @@ extends Resource
 ## Sand Special (Sand E): how fast each wave rolls out (m/s); an enemy is hit when it arrives.
 @export_range(2.0, 60.0, 0.5) var sand_wave_speed := 14.0
 @export_range(0.0, 200.0, 1.0) var sand_demon_bite := 25.0
+## How long the crocodile head takes to lunge at its target and back (s); it bites halfway.
+@export_range(0.1, 2.0, 0.05) var sand_demon_bite_lunge := 0.4
 ## Rock Armor: seconds after a Lord of Beasts dodge with no knockback and staggering hits.
 @export_range(0.0, 10.0, 0.25) var god_move_armor_time := 3.0
 ## Stone Pillar (Lord of Beasts dodge): how fast it throws you up (m/s) and how far it catches enemies (m).

@@ -710,6 +710,9 @@ func test_sand_demon() -> void:
 	p.abilities.remaining["Ultimate"] = 0.0
 	p.abilities.cast("Ultimate", p, Vector3.FORWARD)
 	check(p.abilities.spells.in_demon(), "the Sand Demon rises under you")
+	var demon: Dictionary = p.abilities.spells._demon
+	check(demon.node.find_children("*", "CPUParticles3D", true, false).size() >= 2, "a funnel of dust (sand overhaul step 7)")
+	check((demon.head as Node3D).find_child("Jaw", true, false) != null, "the crocodile head has a jaw")
 	var from := p.global_position
 	s.hold({"move": Vector2.UP, "light": true}, 60)
 	await _frames(60)
@@ -717,11 +720,13 @@ func test_sand_demon() -> void:
 	check(p.global_position.distance_to(from) > 2.0 and p.state != Player.State.LIGHT, "you walk it around, and can't swing in it")
 	near.queue_free()
 	far.global_position = p.global_position + Vector3(0, 0, -7)
-	await _frames(int(GameData.tuning.sand_demon_snap * 60.0) + 5)
-	check(_hurt([far]) == 1, "the sand crocodile head bites the nearest one farther out")
+	await _frames(int((GameData.tuning.sand_demon_snap + GameData.tuning.sand_demon_bite_lunge) * 60.0) + 5)
+	check(_hurt([far]) == 1, "the sand crocodile head lunges and bites the nearest one farther out")
 	s.hold({}, 1)
 	await _frames(int(GameData.tuning.sand_demon_time * 60.0))
 	check(not p.abilities.spells.in_demon(), "and it ends")
+	await _frames(2)
+	check(not is_instance_valid(demon.head), "the head goes with it")
 	_free_all([near, far])
 	p.input_source = null
 	p.abilities.defs = kept

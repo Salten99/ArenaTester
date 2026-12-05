@@ -443,36 +443,92 @@ func _update_wave(w: Dictionary, delta: float) -> void:
 
 ## A sand tornado rises under you (user, 2026-12-05). For sand_demon_time s you walk it where you like
 ## (WASD, no swings): it pulls in and flings those within radius_m, and a spectral sand crocodile head
-## over you snaps at the nearest enemy every sand_demon_snap s.
-## shortcut: you move at your walking speed and the head is a box; your models/own/fx scene replaces it.
+## over you lunges at the nearest enemy every sand_demon_snap s and bites (sand overhaul step 7).
+## The tornado is a funnel of dust; your models/own/fx/sand_crocodile.tscn replaces the code's head
+## (its jaw opens if it has a node called Jaw).
+## shortcut: you move at your walking speed.
 func _demon_ride(a: Dictionary, player: Node) -> void:
 	var t: CombatTuning = GameData.tuning
-	var node := Node3D.new()
 	var root := Vfx._root()
 	if root == null:
 		return
+	var node := Node3D.new()
 	root.add_child(node)
 	var r := GameData.num(a, "radius_m", 4.0)
-	for layer in [[1.0, Color(0.88, 0.74, 0.46, 0.5)], [0.6, Color(0.7, 0.55, 0.32, 0.75)]]:
-		var c := CylinderMesh.new()
-		c.top_radius = r * layer[0]
-		c.bottom_radius = 0.6 * layer[0]
-		c.height = 6.0
-		c.radial_segments = 10
-		var m := MeshInstance3D.new()
-		m.mesh = c
-		m.material_override = Vfx.material(layer[1])
-		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		m.position = Vector3.UP * 3.0
-		node.add_child(m)
-	var head := MeshInstance3D.new()
-	var box := BoxMesh.new()
-	box.size = Vector3(1.2, 0.8, 2.6)
-	head.mesh = box
-	head.material_override = Vfx.material(Color(0.9, 0.78, 0.5, 0.6))
-	head.position = Vector3.UP * 7.0
-	node.add_child(head)
-	_demon = {"a": a, "player": player, "left": t.sand_demon_time, "tick": 0.0, "snap": t.sand_demon_snap, "node": node, "head": head}
+	var shell := CylinderMesh.new()  # faint, so the funnel still reads from far away
+	shell.top_radius = r
+	shell.bottom_radius = 0.6
+	shell.height = 6.0
+	shell.radial_segments = 12
+	var m := MeshInstance3D.new()
+	m.mesh = shell
+	m.material_override = Vfx.material(Color(0.88, 0.74, 0.46, 0.18))
+	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	m.position = Vector3.UP * 3.0
+	node.add_child(m)
+	var funnel := ElementFx._particles("Sand", ElementFx.PUFFS_MAX, 1.3)  # dust spiralling up, widening
+	funnel.local_coords = true
+	funnel.emission_shape = CPUParticles3D.EMISSION_SHAPE_RING
+	funnel.emission_ring_axis = Vector3.UP
+	funnel.emission_ring_radius = 0.6
+	funnel.emission_ring_inner_radius = 0.3
+	funnel.emission_ring_height = 0.2
+	funnel.direction = Vector3.UP
+	funnel.spread = 8.0
+	funnel.initial_velocity_min = 4.0
+	funnel.initial_velocity_max = 5.0
+	funnel.gravity = Vector3.ZERO
+	funnel.radial_accel_min = r * 0.8
+	funnel.radial_accel_max = r * 1.2
+	funnel.tangential_accel_min = 10.0
+	funnel.tangential_accel_max = 16.0
+	node.add_child(funnel)
+	var base := ElementFx._particles("Sand", 16, 0.7)  # a dense dark band at the foot, kicking up grains
+	base.local_coords = true
+	base.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
+	base.emission_sphere_radius = 1.2
+	base.direction = Vector3.UP
+	base.spread = 70.0
+	base.initial_velocity_max = 2.0
+	base.tangential_accel_min = 6.0
+	base.tangential_accel_max = 9.0
+	base.color_ramp = base.color_ramp.duplicate()
+	base.color_ramp.set_color(0, ElementFx.STYLES.Sand[1])
+	base.add_child(ElementFx._grains(base))
+	node.add_child(base)
+	var head := _croc_head()
+	root.add_child(head)
+	_demon = {"a": a, "player": player, "left": t.sand_demon_time, "tick": 0.0, "snap": t.sand_demon_snap, "node": node, "head": head, "lunging": false}
+
+
+## The spectral sand crocodile head: yours if you made one, else a snout and a jaw hinged at the back.
+func _croc_head() -> Node3D:
+	var own := ElementFx.own_scene("sand_crocodile")
+	if own != null:
+		return own.instantiate()
+	var head := Node3D.new()
+	var mat := Vfx.material(Color(0.9, 0.78, 0.5, 0.65))
+	var snout := MeshInstance3D.new()
+	var top := BoxMesh.new()
+	top.size = Vector3(1.0, 0.55, 2.4)
+	snout.mesh = top
+	snout.material_override = mat
+	head.add_child(snout)
+	var jaw := Node3D.new()  # the hinge, at the back of the head
+	jaw.name = "Jaw"
+	jaw.position = Vector3(0, -0.35, 1.1)
+	head.add_child(jaw)
+	var lower := MeshInstance3D.new()
+	var low := BoxMesh.new()
+	low.size = Vector3(0.9, 0.25, 2.2)
+	lower.mesh = low
+	lower.material_override = mat
+	lower.position = Vector3(0, 0, -1.1)
+	jaw.add_child(lower)
+	var haze := ElementFx.aura("Sand", 0.6)  # dust trailing off it
+	haze.position = Vector3.ZERO
+	head.add_child(haze)
+	return head
 
 
 func in_demon() -> bool:
@@ -483,28 +539,62 @@ func _update_demon(delta: float) -> void:
 	var t: CombatTuning = GameData.tuning
 	var d := _demon
 	var player: Node = d.player
+	var feet: Vector3 = player.global_position if _alive(player) else (d.node as Node3D).global_position
 	d.left -= delta
-	if d.left <= 0.0 or not _alive(player):
-		if is_instance_valid(d.node):
-			d.node.queue_free()
+	if d.left <= 0.0 or not _alive(player):  # it collapses into a ring of dust
+		var r := GameData.num(d.a, "radius_m", 4.0)
+		for k in 8:
+			var out := Vector3.FORWARD.rotated(Vector3.UP, TAU * k / 8.0)
+			ElementFx.dust(feet + out * r * 0.6, 1.2, out)
+		for n in [d.node, d.head]:
+			if is_instance_valid(n):
+				n.queue_free()
 		_demon = {}
 		return
-	var feet: Vector3 = player.global_position
 	d.node.global_position = feet
 	d.node.rotation.y += delta * 9.0
+	var head: Node3D = d.head
+	if not d.lunging:
+		head.global_position = feet + Vector3.UP * 7.0
 	d.tick -= delta
 	if d.tick <= 0.0:  # in it: pulled in, spun round and flung out upward
 		d.tick = t.sand_demon_tick
 		for e in Combat.enemies_in_radius(feet, GameData.num(d.a, "radius_m", 4.0)):
+			ElementFx.dust(e.global_position, 0.6)
 			_runner()._strike(d.a, player, e, feet + Vector3(randf_range(-1, 1), -2.0, randf_range(-1, 1)), true)
 	d.snap -= delta
-	if d.snap <= 0.0:  # the crocodile head bites the nearest
+	if d.snap <= 0.0 and not d.lunging:  # the crocodile head lunges at the nearest
 		d.snap = t.sand_demon_snap
 		var near: Array = Combat.enemies_in_radius(feet, 10.0)
 		near.sort_custom(func(x, y): return feet.distance_to(x.global_position) < feet.distance_to(y.global_position))
 		if not near.is_empty():
-			ElementFx.beam("Sand", (d.head as Node3D).global_position, near[0].global_position + Vector3.UP)
-			_runner()._strike(_scaled(d.a, t.sand_demon_bite / maxf(GameData.num(d.a, "base_damage", 8.0), 1.0)), player, near[0], feet)
+			_lunge(d, near[0])
+
+
+## The head flies at `e` with its jaw open, snaps shut on it (the bite) and flies back.
+func _lunge(d: Dictionary, e: Node3D) -> void:
+	var head: Node3D = d.head
+	var jaw := head.find_child("Jaw", true, false) as Node3D
+	var half := GameData.tuning.sand_demon_bite_lunge * 0.5
+	var at := e.global_position + Vector3.UP
+	d.lunging = true
+	if _flat(at - head.global_position).length() > 0.1:  # straight below: look_at can't turn to it
+		head.look_at(at, Vector3.UP)
+	var tw := head.create_tween()
+	tw.tween_property(head, "global_position", at, half)
+	if jaw != null:
+		tw.parallel().tween_property(jaw, "rotation:x", 0.7, half)
+		tw.tween_property(jaw, "rotation:x", 0.0, 0.06)
+	tw.tween_callback(_bite.bind(d.a, d.player, e))
+	tw.tween_property(head, "global_position", head.global_position, half)
+	tw.tween_callback(func(): d.lunging = false)
+
+
+func _bite(a: Dictionary, player: Node, e: Node3D) -> void:
+	if not is_instance_valid(e) or not _alive(player):
+		return
+	ElementFx.dust(e.global_position + Vector3.UP, 0.8)
+	_runner()._strike(_scaled(a, GameData.tuning.sand_demon_bite / maxf(GameData.num(a, "base_damage", 8.0), 1.0)), player, e, player.global_position)
 
 
 # ---------------------------------------------------------------- Cage: Kaminari
