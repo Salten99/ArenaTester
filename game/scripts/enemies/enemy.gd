@@ -113,6 +113,11 @@ const CHARGE_TIME := 1.1
 const CHARGE_COOLDOWN := 6.0
 
 
+## A colossus (rig "Colossus..."): a giant boss that takes the chain at its hook points (Chain).
+static func is_colossus(u: Dictionary) -> bool:
+	return GameData.text(u, "rig_type").begins_with("Colossus")
+
+
 ## Call before adding to the tree.
 func setup(p_unit_id: String, p_player: Node3D, p_director: CrowdDirector) -> void:
 	unit_id = p_unit_id
@@ -121,7 +126,7 @@ func setup(p_unit_id: String, p_player: Node3D, p_director: CrowdDirector) -> vo
 	director = p_director
 	var role := GameData.text(unit, "role", "Melee")
 	is_large = role in ["Large", "Miniboss", "Boss"]
-	size_scale = 1.7 if is_large else 1.0
+	size_scale = GameData.tuning.colossus_scale if is_colossus(unit) else (1.7 if is_large else 1.0)
 	flying = GameData.text(unit, "rig_type").begins_with("Flying")
 	if GameData.text(unit, "rig_type").begins_with("Water") or GameData.text(unit, "rig_type").contains("real size"):
 		size_scale = 1.0  # built at their real size

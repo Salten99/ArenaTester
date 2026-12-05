@@ -35,9 +35,11 @@ const LARGE_ALT := "horde_troll"
 ## Health comes from your light hit at the start, so every weapon needs about the same count.
 ## A boss joins every BOSS_EVERY waves (rework plan phase 5): the setting's roster names it.
 const BOSS_EVERY := 5
+## The colossus: a giant boss you swing from by its hook points (Chain). Stand-in model until its own.
+const COLOSSUS := "monster_colossus"
 const HEALTH_WEAPON := "warhammer"
 const HITS_TO_KILL := {WaveDirector.BASIC_UNIT: 3.5, BASIC_ALT: 3.0, SHOOTER: 3.0, CASTER: 3.0, DARTER: 4.0, WaveDirector.TOUGH_UNIT: 6.0, BRUTE: 5.0, TOUGH_ALT: 6.0, WaveDirector.LARGE_UNIT: 18.0, LARGE_ALT: 16.0,
-	"barb_warlord": 30.0, "human_hired_ogre": 30.0, "monster_frost_giant": 30.0, "monster_magma_golem": 30.0, "horde_minigun_demon": 30.0, "monster_wendigo": 30.0, "monster_stone_giant": 30.0}
+	"barb_warlord": 30.0, "human_hired_ogre": 30.0, "monster_frost_giant": 30.0, "monster_magma_golem": 30.0, "horde_minigun_demon": 30.0, "monster_wendigo": 30.0, "monster_stone_giant": 30.0, COLOSSUS: 40.0}
 ## Fighters that may close in on you at once (the tuning's max_attackers is 3); the rest circle and
 ## wait their turn (user, 2026-11-19: FightQuest's pacing, one foe at a time). Shooters take turns apart.
 const ATTACKERS := 4  # 1 until 2026-11-22, 2 until 2026-11-24 (user: more enemies at a time)
@@ -79,7 +81,7 @@ const SETTINGS := [
 		"chain": {"color": Color(0.3, 0.6, 0.2), "metallic": 0.0, "glow": Color(0.2, 0.7, 0.25)}, "hazards": [["fire", 0.0], ["fire", 180.0]]},
 	{"name": "The Medieval Castle", "light": Color(0.85, 0.88, 0.95), "energy": 0.8, "fog": Color(0.55, 0.6, 0.7), "fog_density": 0.02,
 		"obstacles": "castle", "ground": 80.0, "ring": 14.0, "ground_color": Color(0.36, 0.34, 0.3), "spawn": 18.0, "stone": Color(0.5, 0.5, 0.52),
-		"roster": {"boss": "monster_stone_giant"},
+		"roster": {"boss": COLOSSUS},
 		"chain": {"color": Color(0.5, 0.5, 0.55), "metallic": 0.9, "glow": Color(0.6, 0.4, 0.9)}, "hazards": [["spikes", 45.0], ["spikes", 135.0], ["spikes", 225.0], ["spikes", 315.0]]},
 ]
 const HINT := "Walk over a weapon to take it; hold G and let go to throw it through them.  Break them (gold !) and grab to finish.  Dodge just as a blow lands.  Dodge standing still to parry.\nSlide key: tap to dash, hold to slide.  While chained: right click to yank.  Throw enemies into the spikes and fire."

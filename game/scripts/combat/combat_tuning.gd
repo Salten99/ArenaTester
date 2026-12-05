@@ -666,6 +666,14 @@ extends Resource
 ## feet at this speed (m/s); it slows like any knockback. Small ones are launched instead.
 @export_range(0.0, 60.0, 1.0) var chain_kick_push := 38.0  # 28 until 2026-11-28
 
+@export_group("Colossus")
+## A colossus (a giant boss): its size (x a man), how far (m) its hook points take the chain, how hard your
+## move keys pump the swing (m/s each second), and how much faster you fly off when you let go.
+@export_range(1.0, 8.0, 0.1) var colossus_scale := 5.0
+@export_range(3.0, 40.0, 0.5) var colossus_hook_reach := 14.0
+@export_range(0.0, 40.0, 0.5) var colossus_swing_pump := 10.0
+@export_range(1.0, 3.0, 0.05) var colossus_release_boost := 1.5
+
 @export_group("Throwable items")
 ## An item hitting something slower than this (m/s) bumps along whole; faster, it breaks.
 @export_range(0.0, 40.0, 0.5) var item_break_speed := 8.0

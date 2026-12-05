@@ -1420,3 +1420,34 @@ func test_hit_reactions() -> void:
 	await _frames(15)
 	check(ogre.state != Enemy.State.WINDUP, "until a quarter second has passed")
 	ogre.queue_free()
+
+
+## The colossus (a giant boss): the chain takes a hook point on its body, you swing from it as it moves,
+## and letting go flies you off faster than the swing's speed.
+func test_chain_colossus() -> void:
+	var p: Player = _arena.player
+	var t: CombatTuning = GameData.tuning
+	p.god_mode = true
+	await _until_on_floor()
+	var s := _scripted()
+	var big: Enemy = _arena.waves.spawn(EndlessArena.COLOSSUS)
+	big.global_position = p.global_position + p.facing * 9.0
+	await _frames(2)
+	check(is_equal_approx(big.size_scale, t.colossus_scale), "the colossus is colossus_scale x a man (%.2f)" % big.size_scale)
+	var aim := PlayerIntent.new()
+	aim.crosshair = big.to_global(Chain.COLOSSUS_HOOKS[0] * big.size_scale)  # aimed at its shoulder
+	check(p.chain.find_target(aim) == big, "aimed at a shoulder, the chain picks the colossus")
+	p._set_state(Player.State.CHAIN)
+	p.chain.fire(big, aim)
+	s.hold({"light_held": true}, 60)
+	await _frames(60)
+	check(p.chain.mode == Chain.Mode.PENDULUM, "it hooks on: you swing from its body (mode %d)" % p.chain.mode)
+	var before := p.chain._anchor_point()
+	big.global_position += Vector3.RIGHT * 2.0
+	check(p.chain._anchor_point().distance_to(before + Vector3.RIGHT * 2.0) < 0.01, "the hook point moves with the body")
+	check(p.global_position.distance_to(p.chain._anchor_point()) <= p.chain._anchor_len + 0.5, "held on the chain's length")
+	s.hold({}, 2)
+	await _frames(3)
+	check(p.state == Player.State.FREE, "let go and you're off")
+	big.queue_free()
+	p.god_mode = false
