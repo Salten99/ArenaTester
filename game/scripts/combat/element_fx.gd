@@ -265,6 +265,14 @@ static func aura(element: String, size := 1.0) -> CPUParticles3D:
 	p.emission_sphere_radius = 0.5 * size
 	_motion(p, element, 0.6)
 	p.position = Vector3.UP * 1.0 * size
+	if element == "Sand":  # blinded and slowed: a thin dust haze swirling low round the legs
+		p.position = Vector3.UP * 0.3 * size
+		p.emission_sphere_radius = 0.7 * size
+		p.initial_velocity_max = 0.8
+		p.tangential_accel_min = 4.0
+		p.tangential_accel_max = 7.0
+		p.color_ramp = p.color_ramp.duplicate()
+		p.color_ramp.set_color(0, Color(color(element), 0.45))
 	return p
 
 

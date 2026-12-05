@@ -765,3 +765,6 @@ func test_sand_dust() -> void:
 	check(hit.mesh is QuadMesh, "a sand hit is dust too")
 	await get_tree().create_timer(cloud.lifetime + 0.4).timeout
 	check(not is_instance_valid(cloud), "the cloud frees itself")
+	var haze := ElementFx.aura("Sand", 1.0)
+	check(haze.position.y < 0.5 and haze.tangential_accel_min > 0.0 and haze.color_ramp.get_color(0).a < 0.5, "sanded enemies wear a thin dust haze swirling low round the legs")
+	haze.free()
