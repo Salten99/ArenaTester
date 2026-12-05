@@ -200,12 +200,12 @@ func _prop() -> String:
 
 
 func _build_model() -> Node3D:
+	if kind == "spear":
+		return _build_spear()
 	var own := OWN + kind + ".glb"
 	var path := own if ResourceLoader.exists(own) else ""
 	if path == "" and _prop() in ["barrel", "crate"]:
 		path = Breakable.PROPS + _prop() + ".glb"
-	if kind == "spear":
-		return _build_spear()
 	if path == "" and kind == "boulder":
 		path = Breakable.PROPS + "rock_b.glb"
 	var model: Node3D
@@ -250,8 +250,7 @@ func _build_spear() -> Node3D:
 
 
 func _build_branch() -> Node3D:
-	var model: Node3D
-	model = Node3D.new()
+	var model := Node3D.new()
 	add_child(model)
 	for part in [[Vector3(0.08, 2.2, 0.08), Vector3(0, 0.1, 0), Vector3(0, 0, PI * 0.5)], [Vector3(0.05, 0.8, 0.05), Vector3(0.3, 0.3, 0), Vector3(0, 0, 0.8)]]:
 		var m := MeshInstance3D.new()

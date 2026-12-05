@@ -97,7 +97,13 @@ func _later(seconds: float, f: Callable) -> void:
 	if seconds <= 0.0:
 		f.call()
 	else:
-		get_tree().create_timer(seconds, false).timeout.connect(f)
+		var timer := Timer.new()  # a child, so it goes with us: a tree timer would call into a freed Spells
+		timer.one_shot = true
+		timer.wait_time = seconds
+		timer.timeout.connect(f)
+		timer.timeout.connect(timer.queue_free)
+		add_child(timer)
+		timer.start()
 
 
 func _own(a: Dictionary) -> bool:
@@ -331,8 +337,7 @@ func _strike_down(a: Dictionary, player: Node, spot: Vector3) -> void:
 	if not _own(a):
 		var sky := spot + Vector3.UP * 18.0
 		for i in 3:  # three bolts on top of each other make one thick one
-			if not ElementFx.bolt_arc(sky + UltimateFx._in_disc(0.6), spot):
-				ElementFx.beam("Lightning", sky, spot)
+			ElementFx.lightning(sky + UltimateFx._in_disc(0.6), spot)
 		Vfx.burst(spot, 2.0, Color(1, 1, 1, 0.7), 0.12)  # the white flash
 		UltimateFx._cracks(spot, Vector3.UP, GameData.num(a, "radius_m", 3.0))
 	_runner()._blast(a, player, spot, GameData.num(a, "radius_m", 3.0))  # damage, the throw outward, shake, hit-stop
@@ -353,8 +358,7 @@ func _fan(a: Dictionary, player: Node, dir: Vector3) -> void:
 		for i in n:
 			var d := dir.rotated(Vector3.UP, lerpf(-half, half, float(i) / (n - 1)))
 			var end := feet + Vector3.UP * 0.8 + d * reach
-			if not ElementFx.bolt_arc(hand, end):
-				ElementFx.beam("Lightning", hand, end)
+			ElementFx.lightning(hand, end)
 	for e in Combat.enemies_in_radius(feet, reach):
 		var to := _flat(e.global_position - feet)
 		if to.length() < 0.5 or absf(dir.signed_angle_to(to.normalized(), Vector3.UP)) <= half:
@@ -402,7 +406,7 @@ func _clap(a: Dictionary, player: Node, dir: Vector3) -> void:
 	for e in struck.duplicate():  # each jumps on once, at 60 %
 		if not is_instance_valid(e):
 			continue
-		for n in Combat.enemies_in_radius(e.global_position, 6.0):
+		for n in Combat.enemies_in_radius(e.global_position, GameData.tuning.lightning_jump_radius):
 			if not n in struck:
 				struck.append(n)
 				ElementFx.beam("Lightning", e.global_position + Vector3.UP, n.global_position + Vector3.UP)
@@ -448,6 +452,11 @@ func _update_wave(w: Dictionary, delta: float) -> void:
 ## (its jaw opens if it has a node called Jaw).
 ## shortcut: you move at your walking speed.
 func _demon_ride(a: Dictionary, player: Node) -> void:
+	if not _demon.is_empty():  # cast again mid-ride: the old demon goes first
+		for n in [_demon.node, _demon.head]:
+			if is_instance_valid(n):
+				n.queue_free()
+		_demon = {}
 	var t: CombatTuning = GameData.tuning
 	var root := Vfx._root()
 	if root == null:
@@ -682,8 +691,7 @@ func _add_pillar(holder: Dictionary, p: Vector3) -> void:
 		var glow := Vfx._spawn(col, Color(ElementFx.color("Lightning"), 0.75), p + Vector3.UP * 7.0)
 		if glow != null:
 			holder.glows.append(glow)
-	if not ElementFx.bolt_arc(p + Vector3.UP * 18.0, p):
-		ElementFx.beam("Lightning", p + Vector3.UP * 18.0, p)
+	ElementFx.lightning(p + Vector3.UP * 18.0, p)
 	Combat.shake(t.shake_light)
 
 
@@ -725,7 +733,8 @@ func _fill_round(held: Dictionary) -> void:
 ## the bolts start (the ultimate's cooldown with them).
 func _update_placing(delta: float) -> void:
 	var player: Node = _placing.player
-	if not _alive(player):
+	var broke: bool = _alive(player) and _placing.left <= delta and not player.no_stamina and player.stamina < GameData.tuning.ultimate_stamina
+	if not _alive(player) or broke:  # gone, or too tired by the time it would fire: nothing is placed or paid
 		for g in _placing.glows:
 			if is_instance_valid(g):
 				g.queue_free()
@@ -888,8 +897,8 @@ func _update_cage(c: Dictionary, delta: float) -> void:
 			b.h = _bolt_height()
 			b.f = 0.0
 			b.speed *= t.cage_speedup
-			if not c.own and not ElementFx.bolt_arc(target, _bolt_target(c, b)):
-				ElementFx.beam("Lightning", target, _bolt_target(c, b))
+			if not c.own:
+				ElementFx.lightning(target, _bolt_target(c, b))
 			if c.bolts.size() < t.cage_max_bolts:
 				_add_bolt(c, target, _other_pillar(c, from), b.speed)
 		if is_instance_valid(b.hawk):  # faced after the bounce, so it turns at the pillar, not a frame late
@@ -931,8 +940,7 @@ func _hold_trapped(c: Dictionary, delta: float) -> void:
 			_shock(c, e)
 			if not c.own:
 				var pillar: Vector3 = c.pillars[randi() % c.pillars.size()] + Vector3.UP * 1.2
-				if not ElementFx.bolt_arc(pillar, e.global_position + Vector3.UP):
-					ElementFx.beam("Lightning", pillar, e.global_position + Vector3.UP)
+				ElementFx.lightning(pillar, e.global_position + Vector3.UP)
 
 
 ## A caught one is struck where it stands: cage_trap_damage of the spell, no throw.
@@ -996,7 +1004,7 @@ func _ice_patch(a: Dictionary, player: Node, p: Vector3) -> void:
 	if not _alive(player):
 		return
 	var t: CombatTuning = GameData.tuning
-	var chill := DamageInfo.make(GameData.num(a, "base_damage", 1.0), "Ice", DamageInfo.Kind.STATUS, player).with_status("ice")
+	var chill := DamageInfo.make(player._boosted(GameData.num(a, "base_damage", 1.0), "Ice", "Magic", null), "Ice", DamageInfo.Kind.STATUS, player).with_status("ice")
 	var col := Color(0.75, 0.93, 1.0) if not _own(a) else Color(0, 0, 0, 0)
 	Hazard.spawn(p, GameData.num(a, "radius_m", 1.5), t.ice_trail_time, 0.5, chill, col)
 	if not _own(a):
@@ -1009,6 +1017,8 @@ func _ice_patch(a: Dictionary, player: Node, p: Vector3) -> void:
 ## ice_snake_time s; it never stops and flies where you look (Player._move); a click breathes
 ## icicles (snake_breath). Its body freezes what it touches; what that touch kills shatters.
 func _snake_ride(a: Dictionary, player: Node) -> void:
+	if not _snake.is_empty():  # cast again mid-ride: the old snake breaks up first
+		_end_snake()
 	var t: CombatTuning = GameData.tuning
 	var feet: Vector3 = player.global_position
 	var gap := t.ice_snake_size * 0.45  # meters between pieces: they overlap into one smooth body

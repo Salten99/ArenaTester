@@ -306,6 +306,17 @@ static func blood_pool(pos: Vector3, radius: float, grow: float, fade_at: float,
 	tw.tween_callback(node.queue_free)
 
 
+## A plain colored box at `at` under `parent` (battle objects are built from these).
+static func box(parent: Node3D, at: Vector3, size: Vector3, color: Color) -> void:
+	var m := MeshInstance3D.new()
+	var b := BoxMesh.new()
+	b.size = size
+	m.mesh = b
+	m.material_override = material(color)
+	m.position = at
+	parent.add_child(m)
+
+
 ## A flat colored material, shared per color.
 static func material(color: Color) -> StandardMaterial3D:
 	var key := color.to_html()

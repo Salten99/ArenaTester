@@ -134,13 +134,11 @@ var _ranked_count := 0
 ## upgrade to a MultiMesh crowd with GPU-baked animation if 500 must run at 60.
 func _rank_crowd() -> void:
 	var n: int = full_fighters if full_fighters > 0 else GameData.tuning.crowd_full_fighters
-	if enemies.size() <= n or enemies.is_empty():
+	if enemies.size() <= n or not is_instance_valid(enemies[0].player):
 		for u in enemies:
 			u.in_crowd = false
 		return
 	var you: Node3D = enemies[0].player
-	if not is_instance_valid(you):
-		return
 	var at := you.global_position
 	var by_distance: Array = []
 	for u in enemies:

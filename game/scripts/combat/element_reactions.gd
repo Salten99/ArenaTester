@@ -13,7 +13,6 @@ extends RefCounted
 
 const SHATTER_RADIUS := 3.0
 const IGNITE_RADIUS := 3.5
-const ARC_RADIUS := 6.0
 const ERUPTION_RADIUS := 3.0
 
 
@@ -45,16 +44,16 @@ static func react(target: Enemy, info: DamageInfo) -> String:
 		"Lightning":
 			if s.has("water") or s.has("ice"):
 				s.remove("water" if s.has("water") else "ice")
-				for e in Combat.enemies_in_radius(at, ARC_RADIUS, [target]):
+				for e in Combat.enemies_in_radius(at, GameData.tuning.lightning_jump_radius, [target]):
 					var soaked: bool = e.statuses.has("water") or e.statuses.has("ice")
-					if soaked or e.global_position.distance_to(at) <= ARC_RADIUS * 0.5:
+					if soaked or e.global_position.distance_to(at) <= GameData.tuning.lightning_jump_radius * 0.5:
 						ElementFx.beam("Lightning", at + Vector3.UP, e.global_position + Vector3.UP)
 						_hit(e, info.amount * (0.9 if soaked else 0.5), "Lightning", src)
 				return _popup(at, "ARC", "Lightning")
 		"Ice":
 			if s.has("water"):
 				s.remove("water")
-				target.freeze(2.0)
+				target.freeze(GameData.tuning.wet_freeze)
 				return _popup(at, "FREEZE", "Ice")
 		"Stone":
 			if s.has("fire"):

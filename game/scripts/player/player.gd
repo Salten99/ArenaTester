@@ -286,6 +286,8 @@ func _physics_process(delta: float) -> void:
 				continue
 			var def: Dictionary = abilities.defs.get(slot, {})
 			if slot == "Ultimate" and GameData.text(def, "shape") == "Cage" and intent.aim_point != Vector3.INF:
+				if not no_stamina and stamina < GameData.tuning.ultimate_stamina:
+					continue  # too tired to start a cage it couldn't pay for
 				abilities.spells.begin_placing(def, self)  # press R once, then click to place each pillar
 			elif _slot_held(intent, slot) and intent.aim_point != Vector3.INF:
 				_aim_slot = slot
@@ -1345,6 +1347,8 @@ func take_hit(info: DamageInfo) -> float:
 
 func _on_died() -> void:
 	_set_state(State.DEAD)
+	_stop_aiming()
+	throw_charge = -1.0
 	if visual != null:
 		visual.play("Death_A")
 	died.emit()

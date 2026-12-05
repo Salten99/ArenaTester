@@ -61,6 +61,8 @@ func load_all() -> void:
 		var key: String = ID_KEYS.get(table, "")
 		var index := {}
 		for row in parsed:
+			if row.is_empty():
+				continue
 			var id = row.get(key) if key != "" else row.values()[0]
 			if id != null:
 				index[id] = row

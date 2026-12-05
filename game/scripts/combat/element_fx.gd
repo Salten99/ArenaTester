@@ -12,7 +12,7 @@ extends RefCounted
 
 ## element: [main color, second color, particle shape, motion]
 ##   shapes: spark (thin streak), cube, shard (spike), orb (round), drop (small round), puff (soft dust, grows; grains fall from it)
-##   motions: spray (out and falling), rise, fall, swirl, implode, flash (fast out), splash (up then down), billow (slow spreading cloud)
+##   motions: spray (out and falling), rise, swirl, implode, flash (fast out), splash (up then down), billow (slow spreading cloud)
 const STYLES := {
 	"Physical": [Color(1.0, 0.95, 0.8), Color(1.0, 0.8, 0.4), "spark", "spray"],
 	"Fire": [Color(1.0, 0.45, 0.08), Color(1.0, 0.85, 0.3), "cube", "rise"],
@@ -42,6 +42,14 @@ const STYLES := {
 ## Sprite-sheet effects from pixelfx (MIT, PIXELFX_LICENSE.txt) are made with tools/pixelfx_scene.py.
 static var OWN_FX := "res://models/own/fx/"  ## tests point it at their own folder
 static var _own := {}  ## file name -> PackedScene or Mesh, or null if you haven't made it
+static var _own_from := ""
+
+
+## Drops the cache when a test points OWN_FX elsewhere (what was cached is stale).
+static func _own_fresh() -> void:
+	if _own_from != OWN_FX:
+		_own_from = OWN_FX
+		_own.clear()
 ## While a god ability with its own scene plays, the code's element particles stay quiet.
 static var quiet := false
 ## Your damage impact effects (user, 2026-11-06): a heavy attack landing, and every explosion of that
@@ -155,7 +163,7 @@ static func dust(pos: Vector3, radius := 1.0, dir := Vector3.ZERO) -> void:
 ## A shot from `from` to `to`: lightning zig-zags, everything else is a straight streak.
 ## Your beam scene points along -Z and is 1 m long: it's stretched to reach.
 static func beam(element: String, from: Vector3, to: Vector3) -> void:
-	if quiet:
+	if quiet or not _spend():
 		return
 	var own := play_own(element.to_lower() + "_beam", from, 1.0, to - from)
 	if own != null:
@@ -200,9 +208,18 @@ static func bolt_frames() -> Array:
 	return _bolts
 
 
-static func bolt_arc(from: Vector3, to: Vector3) -> bool:
-	if quiet:
+## Lightning from `from` to `to`: your bolt pictures if you have them, else the code's zig-zag beam.
+## True when your bolts drew it.
+static func lightning(from: Vector3, to: Vector3) -> bool:
+	if bolt_arc(from, to):
 		return true
+	beam("Lightning", from, to)
+	return false
+
+
+static func bolt_arc(from: Vector3, to: Vector3) -> bool:
+	if quiet or (not bolt_frames().is_empty() and not _spend()):
+		return true  # over this frame's effect budget counts as drawn, so no beam falls back
 	bolt_frames()
 	var root := Vfx._root()
 	if _bolts.is_empty() or root == null:
@@ -306,6 +323,7 @@ static func trail(element: String) -> CPUParticles3D:
 # ---------------------------------------------------------------- your own effects
 
 static func own_scene(file: String) -> PackedScene:
+	_own_fresh()
 	if not _own.has(file):
 		var path := find_own(file + ".tscn", OWN_FX)
 		_own[file] = load(path) if path != "" else null
@@ -384,6 +402,7 @@ static func _carrier(file: String, size: float) -> CPUParticles3D:
 ## Your particle piece for an element (fx_<element>.glb, anywhere under models/own/fx), tinted like the code's shapes.
 static func _own_piece(element: String) -> Mesh:
 	var file := "fx_" + element.to_lower()
+	_own_fresh()
 	if not _own.has(file):
 		_own[file] = null
 		var path := find_own(file + ".glb", OWN_FX)
@@ -487,12 +506,6 @@ static func _motion(p: CPUParticles3D, element: String, strength: float) -> void
 			p.gravity = Vector3(0, 3.0, 0)
 			p.damping_min = 1.0
 			p.damping_max = 2.0
-		"fall":
-			p.direction = Vector3.DOWN
-			p.spread = 25.0
-			p.initial_velocity_min = 0.5
-			p.initial_velocity_max = 1.5
-			p.gravity = Vector3(0, -8.0, 0)
 		"swirl":
 			p.direction = Vector3.UP
 			p.spread = 60.0

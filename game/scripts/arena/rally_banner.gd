@@ -35,10 +35,8 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if planted_left > 0.0:
 		_fly(delta)
-	elif not spent and Input.is_action_just_pressed("interact"):
-		var p: Node = Combat.camera_rig.target if is_instance_valid(Combat.camera_rig) else null
-		if p is Player and not p.is_dead() and (p as Node3D).global_position.distance_to(global_position) <= REACH:
-			plant()
+	elif not spent and Combat.interacting(global_position, REACH) != null:
+		plant()
 
 
 ## Plants the banner if it's still to be planted. Returns whether it was.
@@ -75,6 +73,9 @@ func _fly(delta: float) -> void:
 
 
 func _unbuff(a) -> void:
+	for b in get_parent().get_children():  # another planted banner still covers this soldier
+		if b != self and b is RallyBanner and b.planted_left > 0.0 and a in b._buffed:
+			return
 	a.damage_mult = 1.0
 	a.speed_mult = 1.0
 

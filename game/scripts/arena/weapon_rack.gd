@@ -13,8 +13,8 @@ func _ready() -> void:
 	add_to_group("weapon_racks")
 	var wood := Color(0.42, 0.3, 0.18)
 	for x in [-0.9, 0.9]:
-		_part(Vector3(x, 0.9, 0.0), Vector3(0.12, 1.8, 0.12), wood)  # uprights
-	_part(Vector3(0.0, 1.5, 0.0), Vector3(2.0, 0.12, 0.12), wood)  # the bar the spears lean on
+		Vfx.box(self, Vector3(x, 0.9, 0.0), Vector3(0.12, 1.8, 0.12), wood)  # uprights
+	Vfx.box(self, Vector3(0.0, 1.5, 0.0), Vector3(2.0, 0.12, 0.12), wood)  # the bar the spears lean on
 	for i in GameData.tuning.rack_spears:
 		var spear := MeshInstance3D.new()
 		var rod := CylinderMesh.new()
@@ -29,21 +29,9 @@ func _ready() -> void:
 		_spears.append(spear)
 
 
-func _part(at: Vector3, size: Vector3, color: Color) -> void:
-	var m := MeshInstance3D.new()
-	var box := BoxMesh.new()
-	box.size = size
-	m.mesh = box
-	m.material_override = Vfx.material(color)
-	m.position = at
-	add_child(m)
-
-
 func _physics_process(_delta: float) -> void:
-	if not Input.is_action_just_pressed("interact"):
-		return
-	var p: Node = Combat.camera_rig.target if is_instance_valid(Combat.camera_rig) else null
-	if p is Player and not p.is_dead() and (p as Node3D).global_position.distance_to(global_position) <= REACH:
+	var p := Combat.interacting(global_position, REACH)
+	if p != null:
 		take(p)
 
 

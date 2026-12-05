@@ -108,10 +108,8 @@ func _chain_lightning(origin: Node, info: DamageInfo) -> void:
 	var from: Vector3 = origin.global_position + Vector3.UP
 	for t in targets:
 		var to: Vector3 = t.global_position + Vector3.UP
-		if ElementFx.bolt_arc(from, to):  # your bolts arc to it (user, 2026-11-08)
+		if ElementFx.lightning(from, to):  # your bolts arc to it (user, 2026-11-08)
 			ElementFx.hit("Lightning", to, 0.8)
-		else:
-			ElementFx.beam("Lightning", from, to)
 		var chained := DamageInfo.make(info.amount * CHAIN_DAMAGE_FRACTION, "Lightning", DamageInfo.Kind.CHAIN, player)
 		chained.can_chain = false
 		deal(t, chained)
@@ -124,7 +122,7 @@ func _feedback(target: Node, info: DamageInfo, dealt: float) -> void:
 	if info.shake > 0.0:
 		shake(info.shake)
 	if t.show_damage_numbers and dealt > 0.0 and target is Node3D:
-		Vfx.damage_number(target.global_position + Vector3.UP * 2.0, dealt, _element_color(info.damage_type), info.is_crit)
+		Vfx.damage_number(target.global_position + Vector3.UP * 2.0, dealt, ElementFx.color(info.damage_type), info.is_crit)
 	var from: Vector3 = info.source.global_position if info.source is Node3D and is_instance_valid(info.source) else (target.global_position if target is Node3D else Vector3.ZERO)
 	if dealt > 0.0 and target is Node3D and info.kind != DamageInfo.Kind.STATUS and target.has_method("bleeds") and target.bleeds():
 		var blow: Vector3 = target.global_position - from
@@ -180,6 +178,10 @@ func _copy(template: DamageInfo) -> DamageInfo:
 	return d
 
 
-## Each element's color (see ElementFx.STYLES).
-func _element_color(element: String) -> Color:
-	return ElementFx.color(element)
+
+## The living player who pressed interact this frame within `reach` m of `at`, else null.
+func interacting(at: Vector3, reach: float) -> Player:
+	if not Input.is_action_just_pressed("interact") or not is_instance_valid(camera_rig):
+		return null
+	var p: Node = camera_rig.target
+	return p if p is Player and not p.is_dead() and (p as Node3D).global_position.distance_to(at) <= reach else null

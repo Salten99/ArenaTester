@@ -119,4 +119,4 @@ func _on_applied(id: String, source: Node) -> void:
 			if stacks("ice") >= int(GameData.num(GameData.status("ice"), "max_stacks", 3)):
 				var owner_node := get_parent()
 				if owner_node.has_method("freeze"):
-					owner_node.freeze(1.5)
+					owner_node.freeze(GameData.tuning.ice_stack_freeze)

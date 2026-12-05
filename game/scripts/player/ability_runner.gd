@@ -230,7 +230,7 @@ func _dragon_lands(a: Dictionary, player: Node, spot: Vector3, radius: float, ma
 func _burn_ground(a: Dictionary, player: Node, land: Vector3, r: float) -> void:
 	var t: CombatTuning = GameData.tuning
 	var tick := 0.5
-	var burn := DamageInfo.make(GameData.num(a, "base_damage") * t.ult_fire_ground_damage * tick, "Fire", DamageInfo.Kind.STATUS, player).with_status("fire")
+	var burn := DamageInfo.make(player._boosted(GameData.num(a, "base_damage") * t.ult_fire_ground_damage * tick, "Fire", "Magic", null), "Fire", DamageInfo.Kind.STATUS, player).with_status("fire")
 	var h := Hazard.spawn(land, r, t.ult_fire_ground_time, tick, burn, Color(1.0, 0.35, 0.05))
 	if h != null:
 		var flames := ElementFx.aura("Fire", r)

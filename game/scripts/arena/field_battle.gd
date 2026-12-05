@@ -461,7 +461,7 @@ func _update_regiments(delta: float) -> void:
 					reg.facing = Vector3(to.x, 0.0, to.z).normalized() if Vector3(to.x, 0.0, to.z).length() > 0.1 else reg.facing
 			reg.center = player.global_position - reg.facing * 3.0
 		else:
-			if reg.men.any(func(e): return is_instance_valid(e) and not e.march.is_empty()):
+			if reg.men.any(func(e): return is_instance_valid(e) and not e.is_dead() and not e.march.is_empty()):
 				reg.center = reg.centroid()  # still crossing in step: the march leads
 				reg.goal = Vector3.INF
 			elif think:
@@ -475,7 +475,8 @@ func _update_regiments(delta: float) -> void:
 					reg.goal = reg.hold  # nothing near: back to its place in the line
 				elif foe != null:
 					var group := director.near(foe.global_position, 6.0).filter(func(e): return e is Enemy and e.team == 1 - reg.team and not e.is_dead())
-					group.append(foe)
+					if not group.has(foe):
+						group.append(foe)
 					var sum := Vector3.ZERO
 					for g: Node3D in group:
 						sum += g.global_position

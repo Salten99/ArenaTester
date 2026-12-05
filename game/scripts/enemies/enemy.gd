@@ -562,7 +562,7 @@ func _think(delta: float) -> void:
 
 ## Thrown back hard (a hurl, a bull rush): people go limp and fly, animals fly whole.
 ## Hitting a tree, house or rock hurts (_impact); alive, it gets back up after.
-## Your heavy or magic hit sends this enemy flying. Bosses and champions stand their ground.
+## Your heavy or magic hit sends this enemy flying. Bosses stand their ground (minibosses still fly, user 2026-12-05).
 ## A killing blow that knocks back launches the body this much harder (user, 2026-11-19: "launched").
 const DEATH_LAUNCH := 1.33
 
@@ -613,7 +613,7 @@ func bleeds() -> bool:
 func wears_metal() -> bool:
 	if model == null or model is BeastModel or not bleeds() or unit_id.begins_with("barb_"):
 		return false
-	return GameData.text(unit, "role") in ["Melee", "Cavalry", "Champion"]
+	return GameData.text(unit, "role") in ["Melee", "Cavalry"]
 
 
 # ---------------------------------------------------------------- Large units throw items
@@ -635,7 +635,8 @@ func _carry_item(delta: float, to_target: Vector3, dist: float) -> bool:
 			_drop_item()
 			return false
 		_item_time += delta
-		rotation.y = atan2(to_target.x, to_target.z) if to_target.length() > 0.1 else rotation.y
+		if to_target.length() > 0.1:
+			rotation.y = atan2(-to_target.x, -to_target.z)
 		if model != null and _item_time >= t.item_lift_time - ITEM_THROW_WINDUP and _item_time - delta < t.item_lift_time - ITEM_THROW_WINDUP:
 			model.play_strike("Throw", ITEM_THROW_WINDUP, ITEM_THROW_WINDUP + 0.4)  # lets go on the clip's release frame
 		if _item_time >= t.item_lift_time:
@@ -722,7 +723,7 @@ func _follow_hand() -> void:
 		return
 	global_position = at
 	var to: Vector3 = held_by.global_position - global_position
-	rotation.y = atan2(to.x, to.z)
+	rotation.y = atan2(-to.x, -to.z)
 
 
 ## s it lies tied up after it lands (the chain wound round it by a long swing, rework plan phase 3).
@@ -889,6 +890,7 @@ func _update_ram(delta: float) -> void:
 	var flat := Vector3(v.x, 0.0, v.z)
 	if _ram_left <= 0.0 or not is_instance_valid(_ram_by) or _pinned:
 		_ram_left = 0.0
+		_ram_hit = []
 		if state == State.DEAD and not _pinning:
 			set_physics_process(false)
 		return
@@ -1260,7 +1262,7 @@ func _shoot(info: DamageInfo, damage_type: String) -> void:
 	var at := _aim_at if _aim_at != Vector3.INF else target.global_position + Vector3.UP
 	var magic := GameData.text(unit, "role") == "Magic"
 	var speed := t.enemy_spell_speed if magic else t.enemy_shot_speed
-	var color := Combat._element_color(damage_type) if magic or damage_type != "Physical" else Color(0.85, 0.8, 0.7)
+	var color := ElementFx.color(damage_type) if magic or damage_type != "Physical" else Color(0.85, 0.8, 0.7)
 	var p := Projectile.fire(from, at - from, speed, info, color)
 	if p == null:
 		Combat.deal(target, info)  # no effects layer: hit as before
@@ -1509,17 +1511,8 @@ func _update_color() -> void:
 	if model != null:
 		_update_model_look()
 		return
-	var c := _base_color
-	if state == State.WINDUP:
-		c = c.lerp(Color(1.0, 0.45, 0.1), clampf(_state_time / maxf(_state_len, 0.01), 0.0, 1.0))
-	elif state == State.FROZEN:
-		c = Color(0.7, 0.9, 1.0)
-	if statuses.has("fire"):
-		c = c.lerp(Color(1.0, 0.4, 0.05), 0.55)
-	if statuses.has("lightning"):
-		c = c.lerp(Color(0.5, 0.75, 1.0), 0.5)
-	if _flash_time > 0.0:
-		c = Color(1, 1, 1)
+	var tint := _tint()
+	var c := _base_color.lerp(Color(tint.r, tint.g, tint.b), tint.a)
 	_mat.albedo_color = c
 	_mat.emission_enabled = statuses.has("fire") or _flash_time > 0.0
 	_mat.emission = c
@@ -1528,6 +1521,7 @@ func _update_color() -> void:
 
 func _on_died() -> void:
 	_set_far(false)
+	march.clear()  # a dead man no longer holds his regiment's crossing
 	state = State.DEAD
 	var arena := get_parent()
 	while arena != null and not arena is Arena:
@@ -1578,6 +1572,16 @@ func _on_died() -> void:
 
 ## Model version of the state colors: a tint overlay plus looping move animations.
 func _update_model_look() -> void:
+	model.set_tint(_tint())
+	if state == State.CHARGE:
+		model.play("Running_A")
+	elif state in [State.CHASE, State.WAIT]:
+		var moving := Vector2(velocity.x, velocity.z).length()
+		model.play("Running_A" if moving > 3.3 or flying else ("Walking_A" if moving > 0.3 else "Idle_A"))  # wings never rest
+
+
+## The state and status color laid over the enemy; alpha is how strongly.
+func _tint() -> Color:
 	var tint := Color(0, 0, 0, 0)
 	if state == State.WINDUP:
 		tint = Color(1.0, 0.45, 0.1, 0.45 * clampf(_state_time / maxf(_state_len, 0.01), 0.0, 1.0))
@@ -1593,12 +1597,7 @@ func _update_model_look() -> void:
 		tint = Color(0.5, 0.75, 1.0, 0.4)
 	if _flash_time > 0.0:
 		tint = Color(1, 1, 1, 0.6)
-	model.set_tint(tint)
-	if state == State.CHARGE:
-		model.play("Running_A")
-	elif state in [State.CHASE, State.WAIT]:
-		var moving := Vector2(velocity.x, velocity.z).length()
-		model.play("Running_A" if moving > 3.3 or flying else ("Walking_A" if moving > 0.3 else "Idle_A"))  # wings never rest
+	return tint
 
 # ---------------------------------------------------------------- status auras
 

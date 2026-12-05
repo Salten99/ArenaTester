@@ -176,10 +176,8 @@ static func _strike(element: String, sky: Vector3, spot: Vector3, radius: float)
 				var at := spot if i == 0 else spot + _in_disc(radius)
 				var when := fall + tail * 0.8 * i / strikes
 				root.get_tree().create_timer(when, false).timeout.connect(func():
-					if ElementFx.bolt_arc(sky + _in_disc(radius * 0.4), at):  # your bolt pictures
+					if ElementFx.lightning(sky + _in_disc(radius * 0.4), at):  # your bolt pictures
 						ElementFx.hit("Lightning", at, 1.0)
-					else:
-						ElementFx.beam("Lightning", sky + _in_disc(radius * 0.4), at)
 					Vfx.burst(at, 1.2, Color(ElementFx.color("Lightning"), 0.6), 0.2))
 		"Ice":  # one giant icicle at the spot, smaller ones around it
 			for i in 5:
