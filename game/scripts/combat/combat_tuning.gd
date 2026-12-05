@@ -218,6 +218,9 @@ extends Resource
 @export_range(1, 30) var god_move_overheat_hits := 6
 ## Static Charge: seconds of sprinting to fill it.
 @export_range(0.2, 10.0, 0.1) var god_move_static_time := 1.5
+## Double jump (Ice, Storm, Sand; user 2026-12-05): how fast it throws you up (m/s). Forge uses the Rocket
+## Jump speeds, Earth the pillar's.
+@export_range(0.0, 40.0, 0.5) var double_jump_up := 13.0
 ## Rocket Jump: launch speeds (m/s).
 @export_range(0.0, 40.0, 0.5) var god_move_rocket_up := 16.0
 @export_range(0.0, 40.0, 0.5) var god_move_rocket_forward := 9.0

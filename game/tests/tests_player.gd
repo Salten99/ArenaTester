@@ -130,6 +130,32 @@ func test_sprint_and_jump() -> void:
 	check(p.global_position.y > floor_y + 1.0, "a sprinting jump leaves the ground (rose %.2f m)" % (p.global_position.y - floor_y))
 	check(_horizontal_speed() > sprint - 1.0, "momentum carries through the jump")
 
+## The god's double jump (2026-12-05): Space in the air throws you up and hits what's below, once until you land.
+func test_double_jump() -> void:
+	var p: Player = _arena.player
+	var kept: Dictionary = p.abilities.defs
+	p.abilities.load_for("storm_god")
+	p.setup(p.race_id, "storm_god", p.weapon_id)
+	await _until_on_floor()
+	var s := _scripted()
+	s.hold({"jump": true}, 1)
+	s.hold({}, 14)
+	await _frames(15)
+	var below := _dummy(Vector3(0, 0, -1))
+	s.hold({"jump": true}, 1)
+	await _frames(2)
+	check(p.velocity.y > GameData.tuning.double_jump_up - 2.0, "Space in the air jumps again (%.1f m/s up)" % p.velocity.y)
+	check(below.health.hp < below.health.max_hp, "and the bolt from your feet hits what's below")
+	await _frames(6)
+	s.hold({"jump": true}, 1)
+	await _frames(2)
+	check(p.velocity.y < GameData.tuning.double_jump_up - 2.0, "only once until you land")
+	await _until_on_floor()
+	check(not p._double_jumped, "landing gives it back")
+	_free_all([below])
+	p.abilities.defs = kept
+
+
 func test_slide_boost_and_crouch() -> void:
 	var p: Player = _arena.player
 	var s := _scripted()
@@ -379,9 +405,8 @@ func test_lance_flight_and_shoulder_camera() -> void:
 	p.setup(p.race_id, "forge_god", p.weapon_id)
 	await _until_on_floor()
 	var below: Enemy = _dummy(p.facing * 5.0)
-	p.abilities.remaining["Special"] = 0.0
-	p.abilities.cast("Special", p, p.facing)
-	await _frames(int(GameData.tuning.spell_release_delay * 60.0) + 3)
+	p.god_moves.on_double_jump(p.facing)  # Forge's double jump (2026-12-05)
+	await _frames(3)
 	check(p.velocity.y > 5.0 and not p.is_on_floor(), "Rocket Jump throws you up (%.1f m/s)" % p.velocity.y)
 	var ground_y := below.global_position.y
 	while p.velocity.y > -2.0 and not p.is_on_floor():  # on the way down: stand it where you'll land

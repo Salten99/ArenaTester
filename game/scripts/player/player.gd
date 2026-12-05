@@ -452,6 +452,14 @@ func _move(delta: float, intent: PlayerIntent, move_dir: Vector3) -> void:
 		skip_update = true
 		jumped = true
 
+	elif nimble and intent.jump and not on_floor and not _double_jumped and god_moves.has_double_jump():
+		# The god's double jump (user, 2026-12-05): once in the air until you land, however you got there.
+		_double_jumped = true
+		jumped = true
+		god_moves.on_double_jump(move_dir if move_dir.length() > 0.1 else facing)
+	if on_floor:
+		_double_jumped = false
+
 	if _wall_move(delta, intent, move_dir, nimble and not jumped, on_floor, speed_mult):
 		return
 	if _wall_jump_timer > 0.0 and not on_floor:
@@ -957,6 +965,7 @@ var _jump_power := 1.0
 ## Holding jump jumps higher (user, 2026-11-05): a tap is 100%, held it rises to jump_charge_max
 ## at jump_charge_time; you jump when you let go (or at the top). True on the tick to jump.
 var _jump_tapped := false
+var _double_jumped := false  ## the god's double jump is spent until you land
 
 
 func _jump_now(intent: PlayerIntent, delta: float, on_floor: bool) -> bool:

@@ -10,6 +10,8 @@ extends Node
 ##                      Strike (lightning on every marked one)  sprinting builds Static Charge; a hooked enemy shocks those near it
 ##   Lord of Beasts     dodge: Stone Pillar (launches you and them) + Rock Armor (no knockback, hits stagger)  finisher: Fissure Stomp (a crack launches a line)
 ##                      heavy: Pillar Vault (a pillar launches them)  E: Earth Surf (ride a slab, knocking them aside)
+## Double jump (user, 2026-12-05; the god's "Double Jump" row): Forge Rocket Jump, Ice icicles from your
+## feet, Storm a bolt from your feet, Earth a stone pillar under you, Sand a sand blast.
 ## Every number is in the tuning (god_move_*).
 
 var player: Player
@@ -51,6 +53,53 @@ func _near(at: Vector3, radius: float) -> Array:
 	return Combat.enemies_in_radius(at, radius)
 
 
+# ---------------------------------------------------------------- the double jump
+
+func _row(slot: String) -> Dictionary:
+	return player.abilities.defs.get(slot, {})
+
+
+func has_double_jump() -> bool:
+	return not _row("Double Jump").is_empty()
+
+
+## Space in the air: your god's double jump throws you up and hits what's near (below) you.
+func on_double_jump(dir: Vector3) -> void:
+	var a := _row("Double Jump")
+	var at := player.global_position
+	var r := GameData.num(a, "radius_m", 3.0)
+	var dmg := GameData.num(a, "base_damage", 20.0)
+	match element():
+		"Fire":
+			rocket_jump(dir)
+			return
+		"Stone":  # a pillar bursts up under you
+			_pillar(at, r, dmg)
+			return
+		"Ice":
+			player.abilities.spells._icicles(at, 1.0, 6)
+		"Lightning":
+			var ground := Vector3(at.x, at.y - 6.0, at.z)
+			ElementFx.beam("Lightning", at, ground)
+			ElementFx.area("Lightning", at, r)
+		_:  # Sand
+			for i in 8:
+				Vfx.chunk(at, Vector3(randf_range(-3, 3), -4.0, randf_range(-3, 3)), ElementFx.color(element()), 0.3)
+	player.velocity.y = _t().double_jump_up
+	for e in _near(at, r):
+		_hit(e, dmg, element())
+
+
+## A stone pillar bursts up at `at`: it throws you (if you stand there) and those near it up and out.
+func _pillar(at: Vector3, r: float, dmg: float) -> void:
+	Vfx.chunk(at, Vector3.UP * 7.0, ElementFx.color("Stone"), 0.6)
+	Combat.shake(0.2)
+	if player.global_position.distance_to(at) < r:
+		player.velocity.y = _t().god_move_pillar_up
+	for e in _near(at, r):
+		_hit(e, dmg, "Stone", _t().god_move_launch * 1.3)
+
+
 # ---------------------------------------------------------------- the dodge
 
 func on_dodge(_dir: Vector3) -> void:
@@ -58,12 +107,7 @@ func on_dodge(_dir: Vector3) -> void:
 	player.dodge_speed_mult = _t().god_move_bolt_step_speed if element() == "Lightning" else 1.0
 	if element() == "Stone":  # Stone Pillar: bursts up under you and throws you and those near up and out; Rock Armor
 		_armor_left = _t().god_move_armor_time
-		var at := player.global_position
-		Vfx.chunk(at, Vector3.UP * 7.0, ElementFx.color("Stone"), 0.6)
-		Combat.shake(0.2)
-		player.velocity.y = _t().god_move_pillar_up
-		for e in _near(at, _t().god_move_pillar_radius):
-			_hit(e, _t().god_move_dash_damage, "Stone", _t().god_move_launch * 1.3)
+		_pillar(player.global_position, _t().god_move_pillar_radius, _t().god_move_dash_damage)
 
 
 func _update_dash() -> void:

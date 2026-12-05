@@ -20,7 +20,7 @@
  {
   "ability_id": "forge_fire_lance",
   "god_id": "forge_god",
-  "slot": "Special",
+  "slot": "Double Jump",
   "display_name": "Rocket Jump",
   "description": "Flame launches you up and ahead; you land in a fire shockwave.",
   "damage_type": "Fire",
@@ -378,6 +378,24 @@
   "vfx_sfx_notes": null
  },
  {
+  "ability_id": "desert_double_jump",
+  "god_id": "desert_god",
+  "slot": "Double Jump",
+  "display_name": "Sand Double Jump",
+  "description": "You blast up on a burst of sand that hits all below.",
+  "damage_type": "Sand",
+  "base_damage": 18,
+  "cooldown_s": 0,
+  "radius_m": 3,
+  "range_m": 0,
+  "hits_or_projectiles": 1,
+  "status_effect": "sand",
+  "status_chance_pct": 100,
+  "animation_name": "Ranged_Magic_Raise",
+  "shape": null,
+  "vfx_sfx_notes": null
+ },
+ {
   "ability_id": "sun_solar_flare",
   "god_id": "sun_god",
   "slot": "Signature",
@@ -537,6 +555,24 @@
   "status_chance_pct": 100,
   "animation_name": "Ranged_Magic_Summon",
   "shape": "Snake",
+  "vfx_sfx_notes": null
+ },
+ {
+  "ability_id": "snow_double_jump",
+  "god_id": "snow_god",
+  "slot": "Double Jump",
+  "display_name": "Ice Jump",
+  "description": "Upon double jump icicles shoot out of your feet, launching you higher and hitting enemies below.",
+  "damage_type": "Ice",
+  "base_damage": 20,
+  "cooldown_s": 0,
+  "radius_m": 2.5,
+  "range_m": 0,
+  "hits_or_projectiles": 1,
+  "status_effect": "ice",
+  "status_chance_pct": 100,
+  "animation_name": "Ranged_Magic_Raise",
+  "shape": null,
   "vfx_sfx_notes": null
  },
  {
@@ -702,6 +738,24 @@
   "vfx_sfx_notes": null
  },
  {
+  "ability_id": "storm_double_jump",
+  "god_id": "storm_god",
+  "slot": "Double Jump",
+  "display_name": "Storm Double Jump",
+  "description": "Lightning from your feet as you jump again, striking enemies below.",
+  "damage_type": "Lightning",
+  "base_damage": 20,
+  "cooldown_s": 0,
+  "radius_m": 3.6,
+  "range_m": 0,
+  "hits_or_projectiles": 1,
+  "status_effect": "lightning",
+  "status_chance_pct": 100,
+  "animation_name": "Ranged_Magic_Raise",
+  "shape": null,
+  "vfx_sfx_notes": null
+ },
+ {
   "ability_id": "wind_cyclone",
   "god_id": "wind_god",
   "slot": "Signature",
@@ -807,6 +861,24 @@
   "status_chance_pct": 20,
   "animation_name": "Ranged_Magic_Summon",
   "shape": "Crush",
+  "vfx_sfx_notes": null
+ },
+ {
+  "ability_id": "animal_double_jump",
+  "god_id": "animal_god",
+  "slot": "Double Jump",
+  "display_name": "Stone Pillar",
+  "description": "A stone pillar bursts up under you, launching you and any enemies caught on it.",
+  "damage_type": "Stone",
+  "base_damage": 30,
+  "cooldown_s": 0,
+  "radius_m": 2.5,
+  "range_m": 0,
+  "hits_or_projectiles": 1,
+  "status_effect": "stone",
+  "status_chance_pct": 100,
+  "animation_name": "Ranged_Magic_Raise",
+  "shape": null,
   "vfx_sfx_notes": null
  }
 ]
