@@ -29,9 +29,17 @@ A build-ready spec for all 25 moves on the moves sheet (`god_abilities.xlsx`): F
 - [Infrastructure inventory](tickets/01-infrastructure-inventory.md): the side button already dashes and runs the god dodge; there is no air jump; the sheet's ids don't match the game's (saving it would duplicate rows); Sand is shelved with empty rows. Of the 25 moves, 7 exist, 13 reuse existing parts, 5 are new.
 - [Slot data model](tickets/02-slot-data-model.md): the game's ids win (the sheet is mapped back onto them); five JSON rows per god (Signature, Special, Double Jump, Dash, Ultimate); Special uses the sheet's cooldown, Double Jump has none, Dash keeps the dodge's; E becomes `ability_special`; the Desert god is unshelved.
 
+- [Dash and double-jump input](tickets/03-input-plumbing.md) *(Claude's pick)*: the dash keys stay as they are; the double jump fires once per airtime from any airborne state, as an instant tap that cancels swings; it is always the god move.
+- [Dash specs per god](tickets/04-dash-specs.md) *(Claude's pick)*: Forge burning patches, Ice Slide, Storm 5 m teleport, Earth trailing spikes, Sand quicksand (stuck and sinking); all keep the dodge's i-frames.
+- [Double-jump specs per god](tickets/05-double-jump-specs.md) *(Claude's pick)*: once per airtime keeps spam down; Rocket Jump, Ice Jump, a lightning bolt, the Stone Pillar under you, a sand blast.
+- [E Special specs per god](tickets/06-special-specs.md) *(Claude's pick)*: one press each; Flame Lance beam, icicle barrage, Thunder Clap with 5 locking bolts, an aimed stone pillar, 3 sand waves.
+- [Signature and Ultimate adjustments](tickets/07-signature-ultimate-adjustments.md) *(Claude's pick)*: mostly renames; Forge gets 5 dragons, Ice Q becomes a 90° icicle fan, Sand Q is a 6 s sand-fist buff.
+- [Ride ultimates](tickets/08-ride-ultimates.md) *(Claude's pick)*: WASD steers relative to the camera; the Serpent at 14 m/s, the Demon tornado at 10 m/s with a snapping crocodile head; the steerable snake is built first as a prototype.
+
 ## Not yet specified
 
-- **Ultimate polish:** Forge's five-circle dragons on Bézier paths and Storm's hawks. These depend on what the infrastructure inventory finds is already there.
+*All tickets are closed. The last items below need the user's own call: they are names or the removal of a mechanic.*
+
 - **Animations:** the sheet's names exist on the rig. Ice's double jump and others name none yet.
 - **Rock Armor and Earth Surf:** they have no slot in the new layout. Drop them, or move them to the finisher or heavy?
 - **Earth's double jump:** the sheet calls it "Earth Surf" but describes a pillar under you, and the Earth Special is an aimed pillar. The two may need telling apart.
