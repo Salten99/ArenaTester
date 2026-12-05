@@ -6,6 +6,9 @@ extends Arena
 ## (Enemy.team); rout their army to win.
 
 const SCENE := "res://scenes/field_battle.tscn"
+## The maps to pick from (start menu): id -> its button's name. Each id is a branch in _build_level and height().
+const MAPS := {"river": "River Valley", "plain": "Open Plain", "pass": "Mountain Pass", "village": "Burning Village", "beach": "Beach"}
+static var map := "river"  ## the one picked; the start menu sets it before the scene loads
 const ALLIES := 20  ## soldiers per block of yours
 ## Your army: LINE_BLOCKS blocks in a battle line across the valley, LINE_GAP apart; the middle one
 ## follows you, the others hold their place until a foe comes within LINE_ENGAGE of it.
@@ -56,6 +59,11 @@ const FORD_HALF := 7.0
 const FORD_DEPTH := -0.9
 ## The bridge: BRIDGE_HALF wide each side of x = 0, deck level with the banks.
 const BRIDGE_HALF := 6.0
+## Mountain Pass: a floor GORGE_HALF wide each side of x = 0, walls rising 1 m per m (steep) to GORGE_HIGH.
+const GORGE_HALF := 20.0
+const GORGE_HIGH := 40.0
+## Beach: the sea (RIVER_DEPTH deep) lies north of SHORE_Z; the sand rises to dry land 10 m past it.
+const SHORE_Z := -95.0
 ## Where the regiments cross (x), in turn: most take the bridge.
 const CROSSINGS := [0.0, 0.0, -FORD_X, 0.0, FORD_X, 0.0, 0.0, -FORD_X, 0.0, FORD_X]
 
@@ -109,7 +117,7 @@ func _exit_tree() -> void:
 
 func _begin() -> void:
 	super()
-	Enemy.wade_below = WATER_Y + 0.1
+	Enemy.wade_below = WATER_Y + 0.1 if _has_water() else -INF
 	director.full_fighters = FULL_FIGHTERS
 	Engine.max_physics_steps_per_frame = 2  # a slow frame slows the battle a little instead of piling up ticks (8) that slow the next
 	menu = ArenaMenu.new()  # Esc: pause, restart, change element, controls, main menu
@@ -172,6 +180,13 @@ func spawn_soldier(team: int, unit_id: String, at: Vector3) -> Enemy:
 
 ## Ground height of the valley at (x, z): hills at the sides, the river trench, the fords.
 static func height(x: float, z: float) -> float:
+	match map:
+		"plain", "village":
+			return 0.0
+		"pass":
+			return clampf(absf(x) - GORGE_HALF, 0.0, GORGE_HIGH)
+		"beach":
+			return lerpf(RIVER_DEPTH, 0.0, smoothstep(SHORE_Z - 10.0, SHORE_Z + 10.0, z))
 	var ground := smoothstep(VALLEY_FLOOR, FIELD_W * 0.5, absf(x)) * HILL_HIGH
 	var ford := 1.0 - smoothstep(FORD_HALF - 3.0, FORD_HALF, absf(absf(x) - FORD_X))
 	var bed := lerpf(RIVER_DEPTH, FORD_DEPTH, ford)
@@ -181,11 +196,19 @@ static func height(x: float, z: float) -> float:
 func _build_level() -> void:
 	_build_sky()
 	_build_ground()
-	_build_bridge()
-	_build_fort()
-	_build_trees()
+	if map == "river":
+		_build_bridge()
+	if map == "river" or map == "plain":
+		_build_fort()
+		_build_trees()
+	if map == "village":
+		_build_village()
 	_add_motes()
 	scatter_weapons()
+
+
+func _has_water() -> bool:
+	return map == "river" or map == "beach"
 
 
 ## The valley floor: a mesh every CELL metres, and a 1 m heightmap for collision.
@@ -215,15 +238,15 @@ func _build_ground() -> void:
 
 	var map_w := int(FIELD_W) + 1
 	var d := int(FIELD_L) + 1
-	var map := PackedFloat32Array()
-	map.resize(map_w * d)
+	var hmap := PackedFloat32Array()
+	hmap.resize(map_w * d)
 	for iz in d:
 		for ix in map_w:
-			map[iz * map_w + ix] = height(ix - half, iz - half_l)
+			hmap[iz * map_w + ix] = height(ix - half, iz - half_l)
 	var shape := HeightMapShape3D.new()
 	shape.map_width = map_w
 	shape.map_depth = d
-	shape.map_data = map
+	shape.map_data = hmap
 	var body := StaticBody3D.new()
 	body.collision_layer = 0b001
 	var col := CollisionShape3D.new()
@@ -231,23 +254,25 @@ func _build_ground() -> void:
 	body.add_child(col)
 	add_child(body)
 
-	var water := MeshInstance3D.new()
-	var plane := PlaneMesh.new()
-	plane.size = Vector2(FIELD_W, RIVER_HALF * 2.0)
-	var wmat := StandardMaterial3D.new()
-	wmat.albedo_color = Color(0.15, 0.35, 0.55, 0.7)
-	wmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	wmat.roughness = 0.1
-	plane.material = wmat
-	water.mesh = plane
-	add_child(water)
-	water.position.y = WATER_Y
+	if _has_water():  # the river strip, or the beach's sea filling the valley north of the shore
+		var water := MeshInstance3D.new()
+		var plane := PlaneMesh.new()
+		plane.size = Vector2(FIELD_W, RIVER_HALF * 2.0) if map == "river" else Vector2(FIELD_W, SHORE_Z + half_l)
+		var wmat := StandardMaterial3D.new()
+		wmat.albedo_color = Color(0.15, 0.35, 0.55, 0.7)
+		wmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		wmat.roughness = 0.1
+		plane.material = wmat
+		water.mesh = plane
+		add_child(water)
+		water.position = Vector3(0.0, WATER_Y, 0.0 if map == "river" else (SHORE_Z - half_l) * 0.5)
 
 	# The deep river can't be walked into: an unseen wall along both banks, open at the bridge and the fords.
-	for g: Array in [[-half, -FORD_X - FORD_HALF], [-FORD_X + FORD_HALF, -BRIDGE_HALF], [BRIDGE_HALF, FORD_X - FORD_HALF], [FORD_X + FORD_HALF, half]]:
-		for side in [-1.0, 1.0]:
-			var w := _box(Vector3((g[0] + g[1]) * 0.5, 1.0, side * RIVER_HALF), Vector3(g[1] - g[0], 4.0, 0.5), Color.WHITE)
-			w.get_child(1).queue_free()  # its mesh: the wall is unseen
+	if map == "river":
+		for g: Array in [[-half, -FORD_X - FORD_HALF], [-FORD_X + FORD_HALF, -BRIDGE_HALF], [BRIDGE_HALF, FORD_X - FORD_HALF], [FORD_X + FORD_HALF, half]]:
+			for side in [-1.0, 1.0]:
+				var w := _box(Vector3((g[0] + g[1]) * 0.5, 1.0, side * RIVER_HALF), Vector3(g[1] - g[0], 4.0, 0.5), Color.WHITE)
+				w.get_child(1).queue_free()  # its mesh: the wall is unseen
 
 
 func _ground_color(h: float) -> Color:
@@ -340,6 +365,28 @@ func _tree(i: int, spot: Vector2) -> void:
 	body.add_child(col)
 	add_child(body)
 	body.position = m.position + Vector3.UP * 3.0
+
+
+## Burning Village: timber houses along the lanes, stalls, carts and barrels to smash, and fires in the lanes.
+const HOUSES := [[-34.0, -40.0], [34.0, -40.0], [-34.0, 10.0], [34.0, 10.0], [-14.0, 62.0], [14.0, 62.0]]
+const VILLAGE_PROPS := [["market_stand", -12.0, -4.0, 0.3], ["cart", 12.0, -4.0, -0.4], ["hay", -10.0, 30.0, 0.0], ["barrel", 10.0, 30.0, 1.0], ["crate", -6.0, 52.0, 0.2], ["barrel", 6.0, 52.0, 0.0]]
+const VILLAGE_FIRES := [Vector3(-12.0, 0.0, -14.0), Vector3(12.0, 0.0, -14.0), Vector3(0.0, 0.0, 40.0)]
+
+
+func _build_village() -> void:
+	for h: Array in HOUSES:
+		_box(Vector3(h[0], 2.0, h[1]), Vector3(7.0, 4.0, 6.0), Color(0.42, 0.3, 0.2))
+		_box(Vector3(h[0], 4.6, h[1]), Vector3(8.0, 1.2, 7.0), Color(0.3, 0.2, 0.15))  # the roof
+	for p: Array in VILLAGE_PROPS:
+		var model: String = p[0]
+		var m := (load(Breakable.PROPS + model + ".glb") as PackedScene).instantiate() as Node3D
+		add_child(m)
+		m.position = Vector3(p[1], 0.0, p[2])
+		m.rotation.y = p[3]
+		CharacterModel.use_vertex_colors(m)
+		Breakable.attach(m, model)
+	for at: Vector3 in VILLAGE_FIRES:
+		ArenaHazard.make("fire", self, at, 0.0)
 
 
 ## A flat disc under a soldier's feet in its side's color, so you can tell the armies apart.

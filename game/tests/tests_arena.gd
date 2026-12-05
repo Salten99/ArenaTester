@@ -656,7 +656,7 @@ func test_test_arena_and_start_menu() -> void:
 	# Test mode (user, 2026-11-20): no enemies, switch element at will, no cooldowns, props to smash.
 	var menu: StartMenu = load(StartMenu.SCENE).instantiate()
 	add_child(menu)
-	check(menu.find_children("*", "Button", true, false).size() == 7, "the start menu has Tutorial, Play, Field Battle, Test, Jail, Controls and Quit")
+	check(menu.find_children("*", "Button", true, false).size() == 7 + FieldBattle.MAPS.size() + 1, "the start menu has Tutorial, Play, Field Battle, Test, Jail, Controls and Quit, and the map list with Back")
 	var first := ControlsMenu.open(menu)
 	check(ControlsMenu.open(menu) == first and menu.get_children().filter(func(c): return c is ControlsMenu).size() == 1, "opening Controls twice shows one screen")
 	first._start_waiting("jump")
@@ -1068,3 +1068,28 @@ func test_field_battle_400() -> void:
 	check(k.data[row + 10] == 0.0, "one removed leaves the draw")
 	print("      field battle, %d soldiers: %.2f ms per frame (headless)" % [f.alive(0).size() + f.alive(1).size(), ms])
 	check(ms < 25.0, "500 soldiers (400 and your line of 100) run under 25 ms a frame headless (%.1f)" % ms)
+
+
+func test_field_battle_maps() -> void:
+	# Field battle maps (user, 2026-12-05): each one builds, and both armies spawn on it.
+	for id in FieldBattle.MAPS:
+		_arena.queue_free()
+		await _frames(1)
+		FieldBattle.map = id
+		_arena = load(FieldBattle.SCENE).instantiate()
+		_arena.auto_start = false
+		add_child(_arena)
+		await _frames(2)
+		var f: FieldBattle = _arena
+		check(f.alive(1).size() == FieldBattle.ALLIES * FieldBattle.LINE_BLOCKS and f.alive(0).size() == FieldBattle.REGIMENTS * FieldBattle.REG_COLS * FieldBattle.REG_ROWS, "%s: both armies spawn" % id)
+		check((Enemy.wade_below > -INF) == (id == "river" or id == "beach"), "%s: only the river and the beach have water to wade" % id)
+	# The beach's enemy starts in the sea and lands up the sand.
+	FieldBattle.map = "beach"
+	_arena.queue_free()
+	await _frames(1)
+	_arena = load(FieldBattle.SCENE).instantiate()
+	_arena.auto_start = false
+	add_child(_arena)
+	await _frames(2)
+	check(_arena.armies[0][0].global_position.y < FieldBattle.WATER_Y, "the beach's enemy comes out of the sea")
+	FieldBattle.map = "river"  # the other field battle tests use the river
