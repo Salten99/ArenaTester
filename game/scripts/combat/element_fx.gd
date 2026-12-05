@@ -11,8 +11,8 @@ extends RefCounted
 ## for hand-made effects later: change the STYLES table, not the callers.
 
 ## element: [main color, second color, particle shape, motion]
-##   shapes: spark (thin streak), cube, shard (spike), orb (round), drop (small round)
-##   motions: spray (out and falling), rise, fall, swirl, implode, flash (fast out), splash (up then down)
+##   shapes: spark (thin streak), cube, shard (spike), orb (round), drop (small round), puff (soft dust, grows; grains fall from it)
+##   motions: spray (out and falling), rise, fall, swirl, implode, flash (fast out), splash (up then down), billow (slow spreading cloud)
 const STYLES := {
 	"Physical": [Color(1.0, 0.95, 0.8), Color(1.0, 0.8, 0.4), "spark", "spray"],
 	"Fire": [Color(1.0, 0.45, 0.08), Color(1.0, 0.85, 0.3), "cube", "rise"],
@@ -21,7 +21,7 @@ const STYLES := {
 	"Poison": [Color(0.5, 0.95, 0.2), Color(0.2, 0.45, 0.08), "orb", "rise"],
 	"Death": [Color(0.4, 0.12, 0.5), Color(0.06, 0.04, 0.08), "orb", "swirl"],
 	"Turn": [Color(1.0, 0.5, 0.85), Color(1.0, 0.95, 0.6), "spark", "swirl"],
-	"Sand": [Color(0.88, 0.75, 0.48), Color(0.6, 0.48, 0.3), "cube", "spray"],
+	"Sand": [Color(0.88, 0.75, 0.48), Color(0.6, 0.48, 0.3), "puff", "billow"],  # dust clouds with grains (sand overhaul, 2026-12-05)
 	"Light": [Color(1.0, 0.97, 0.75), Color(1.0, 1.0, 1.0), "spark", "flash"],
 	"Dark": [Color(0.14, 0.06, 0.22), Color(0.4, 0.15, 0.55), "orb", "implode"],
 	"Ice": [Color(0.72, 0.93, 1.0), Color(0.35, 0.6, 0.95), "shard", "spray"],
@@ -129,6 +129,27 @@ static func area(element: String, center: Vector3, radius: float, moment := "bla
 	_motion(p, element, 1.5)
 	_place(p, center + Vector3.UP * 0.6)
 	return false
+
+
+## A cloud of sand dust at `pos` filling about `radius`, blown along `dir` if given (every sand move uses it).
+## Your models/own/fx/sand_dust.tscn (built at 1 m radius) replaces it.
+static func dust(pos: Vector3, radius := 1.0, dir := Vector3.ZERO) -> void:
+	if quiet or not _spend():
+		return
+	if play_own("sand_dust", pos, radius, dir) != null:
+		return
+	var p := _particles("Sand", int(radius * 10.0), 0.9 + 0.2 * radius)
+	p.one_shot = true
+	p.explosiveness = 0.8
+	p.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
+	p.emission_sphere_radius = radius * 0.5
+	_motion(p, "Sand", radius)
+	if dir.length() > 0.01:
+		p.direction = (dir.normalized() + Vector3.UP * 0.3).normalized()
+		p.spread = 30.0
+		p.initial_velocity_min = 3.0 + radius
+		p.initial_velocity_max = 5.0 + 2.0 * radius
+	_place(p, pos + Vector3.UP * 0.3)
 
 
 ## A shot from `from` to `to`: lightning zig-zags, everything else is a straight streak.
@@ -398,14 +419,47 @@ static func _particles(element: String, amount: int, lifetime: float) -> CPUPart
 	p.scale_amount_min = 0.7
 	p.scale_amount_max = 1.3
 	var fade := Curve.new()
-	fade.add_point(Vector2(0.0, 1.0))
-	fade.add_point(Vector2(1.0, 0.0))
+	if style[2] == "puff":  # dust grows as it fades (the color ramp fades it out); see-through, so fewer
+		p.amount = mini(p.amount, PUFFS_MAX)
+		p.scale_amount_min = 1.2
+		p.scale_amount_max = 2.2
+		fade.add_point(Vector2(0.0, 0.4))
+		fade.add_point(Vector2(1.0, 1.0))
+	else:
+		fade.add_point(Vector2(0.0, 1.0))
+		fade.add_point(Vector2(1.0, 0.0))
 	p.scale_amount_curve = fade
 	var ramp := Gradient.new()
 	ramp.set_color(0, style[0])
 	ramp.set_color(1, Color(style[1], 0.0))
 	p.color_ramp = ramp
 	return p
+
+
+## Most dust puffs in one effect: they overlap and are see-through, which costs more than solid pieces.
+const PUFFS_MAX := 24
+
+
+## Fine grains falling out of a dust cloud (added under it by _place, with its timing and spread).
+static func _grains(cloud: CPUParticles3D) -> CPUParticles3D:
+	var g := CPUParticles3D.new()
+	g.amount = maxi(2, cloud.amount / 2)
+	g.lifetime = cloud.lifetime * 0.7
+	g.one_shot = cloud.one_shot
+	g.explosiveness = cloud.explosiveness
+	g.emission_shape = cloud.emission_shape
+	g.emission_sphere_radius = cloud.emission_sphere_radius
+	g.mesh = _mesh("drop")
+	g.scale_amount_min = 0.2
+	g.scale_amount_max = 0.4
+	g.color_ramp = cloud.color_ramp
+	g.direction = Vector3.UP
+	g.spread = 60.0
+	g.initial_velocity_min = 2.0
+	g.initial_velocity_max = 5.0
+	g.gravity = Vector3(0, -14.0, 0)
+	g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return g
 
 
 static func _motion(p: CPUParticles3D, element: String, strength: float) -> void:
@@ -463,6 +517,14 @@ static func _motion(p: CPUParticles3D, element: String, strength: float) -> void
 			p.initial_velocity_min = speed * 0.8
 			p.initial_velocity_max = speed * 1.2
 			p.gravity = Vector3(0, -16.0, 0)
+		"billow":
+			p.direction = Vector3.UP
+			p.spread = 80.0
+			p.initial_velocity_min = 1.0
+			p.initial_velocity_max = speed * 0.5
+			p.gravity = Vector3(0, -1.0, 0)
+			p.damping_min = 2.0
+			p.damping_max = 4.0
 
 
 static func _mesh(shape: String) -> Mesh:
@@ -492,6 +554,10 @@ static func _mesh(shape: String) -> Mesh:
 			d.radial_segments = 5
 			d.rings = 2
 			m = d
+		"puff":
+			var q := QuadMesh.new()
+			q.size = Vector2(0.7, 0.7)
+			m = q
 		_:
 			var c := BoxMesh.new()
 			c.size = Vector3(0.18, 0.18, 0.18)
@@ -501,6 +567,18 @@ static func _mesh(shape: String) -> Mesh:
 	mat.vertex_color_use_as_albedo = true
 	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	Vfx.fade_near_camera(mat)
+	if shape == "puff":  # a soft round blot turned to the camera
+		mat.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+		mat.billboard_keep_scale = true
+		var soft := Gradient.new()
+		soft.set_color(0, Color(1, 1, 1, 1))
+		soft.set_color(1, Color(1, 1, 1, 0))
+		var tex := GradientTexture2D.new()
+		tex.gradient = soft
+		tex.fill = GradientTexture2D.FILL_RADIAL
+		tex.fill_from = Vector2(0.5, 0.5)
+		tex.fill_to = Vector2(1.0, 0.5)
+		mat.albedo_texture = tex
 	m.material = mat
 	_meshes[shape] = m
 	return m
@@ -512,6 +590,8 @@ static func _place(p: CPUParticles3D, pos: Vector3) -> void:
 		p.free()
 		return
 	p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	if p.mesh == _meshes.get("puff"):
+		p.add_child(_grains(p))
 	root.add_child(p)
 	p.global_position = pos
 	p.emitting = true

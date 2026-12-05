@@ -748,3 +748,20 @@ func test_aim_every_spell() -> void:
 		await _frames(2)
 	p.abilities.defs = kept
 	p.input_source = null
+
+
+## Sand overhaul step 1 (2026-12-05): sand is soft dust puffs with grains falling out, not cubes.
+func test_sand_dust() -> void:
+	var at: Vector3 = _arena.player.global_position + Vector3(0, 0, -4)
+	ElementFx._budget_left = 99
+	var before := Combat.effects_root.get_child_count()
+	ElementFx.dust(at, 2.0, Vector3.FORWARD)
+	check(Combat.effects_root.get_child_count() == before + 1, "dust() makes one cloud")
+	var cloud: CPUParticles3D = Combat.effects_root.get_child(Combat.effects_root.get_child_count() - 1)
+	check(cloud.mesh is QuadMesh and cloud.amount <= ElementFx.PUFFS_MAX, "the cloud is soft puffs, at most %d" % ElementFx.PUFFS_MAX)
+	check(cloud.get_child_count() == 1 and (cloud.get_child(0) as CPUParticles3D).gravity.y < 0.0, "grains fall out of it")
+	ElementFx.hit("Sand", at)
+	var hit: CPUParticles3D = Combat.effects_root.get_child(Combat.effects_root.get_child_count() - 1)
+	check(hit.mesh is QuadMesh, "a sand hit is dust too")
+	await get_tree().create_timer(cloud.lifetime + 0.4).timeout
+	check(not is_instance_valid(cloud), "the cloud frees itself")
