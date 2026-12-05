@@ -14,8 +14,25 @@ EXPECTED = [
 ]
 
 
+def moves_sheet_round_trip() -> None:
+    """The moves spreadsheet gives back the JSON it was made from."""
+    import tempfile
+    from pathlib import Path
+    import moves_sheet
+    before = moves_sheet.JSON.read_text(encoding="utf-8")
+    real_json, real_sheet = moves_sheet.JSON, moves_sheet.SHEET
+    with tempfile.TemporaryDirectory() as tmp:
+        moves_sheet.SHEET, moves_sheet.JSON = Path(tmp) / "s.xlsx", Path(tmp) / "a.json"
+        moves_sheet.JSON.write_text(before, encoding="utf-8")
+        moves_sheet.export()
+        moves_sheet.import_()
+        assert moves_sheet.JSON.read_text(encoding="utf-8") == before, "moves spreadsheet round trip changed the JSON"
+    moves_sheet.JSON, moves_sheet.SHEET = real_json, real_sheet
+
+
 def main() -> int:
     godot, game = sys.argv[1], sys.argv[2]
+    moves_sheet_round_trip()
     proc = subprocess.Popen([godot, "--headless", "--path", game, "--fixed-fps", "60", "res://tests/test_main.tscn"],
                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace")
     errors = []
