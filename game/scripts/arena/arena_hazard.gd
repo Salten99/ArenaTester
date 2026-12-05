@@ -141,6 +141,21 @@ func _check_fire(delta: float) -> void:
 		Combat.apply_status(p, "fire", 1, null)
 
 
+## An oil barrel's burst: a fire blast that burns everyone in `radius` m (you too) and throws them back.
+static func fire_blast(at: Vector3, radius: float, by: Node) -> void:
+	var t: CombatTuning = GameData.tuning
+	ElementFx.area("Fire", at + Vector3.UP * 0.3, radius)
+	Combat.shake(t.shake_explosion)
+	var info := DamageInfo.make(t.barrel_blast_damage, "Fire", DamageInfo.Kind.STATUS, by)
+	info.explosive = true
+	info.knockback = t.knockback_explosion
+	info.with_status("fire")
+	Combat.area(at, radius, info)
+	var p: Node = Combat.camera_rig.target if is_instance_valid(Combat.camera_rig) else null
+	if p is Player and not p.is_dead() and (p as Node3D).global_position.distance_to(at) <= radius:
+		Combat.deal(p, info)
+
+
 func _kill(e: Node, element: String) -> void:
 	var by: Node = e.get("_thrower")
 	var info := DamageInfo.make(e.health.hp + 1.0, element, DamageInfo.Kind.STATUS, by if is_instance_valid(by) else null)
