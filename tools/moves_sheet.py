@@ -1,4 +1,5 @@
 """The moves spreadsheet: god_abilities.json <-> god_abilities.xlsx (one row per ability).
+Only the four gods in the game are on the sheet; the shelved gods' rows stay in the JSON untouched.
 
   python moves_sheet.py export   JSON -> spreadsheet (overwrites the spreadsheet)
   python moves_sheet.py import   spreadsheet -> JSON (the game reads the JSON)
@@ -13,10 +14,12 @@ from openpyxl.styles import Font
 DATA = Path(__file__).resolve().parent.parent / "game" / "data"
 JSON = DATA / "god_abilities.json"
 SHEET = DATA / "god_abilities.xlsx"
+# shortcut: copy of the gods not in GameData.SHELVED_GODS (game_data.gd); update both when a god comes back.
+KEPT_GODS = ["forge_god", "snow_god", "storm_god", "animal_god"]
 
 
 def export() -> None:
-    rows = json.loads(JSON.read_text(encoding="utf-8"))
+    rows = [r for r in json.loads(JSON.read_text(encoding="utf-8")) if r["god_id"] in KEPT_GODS]
     keys = list(rows[0])
     for r in rows:
         keys += [k for k in r if k not in keys]
@@ -54,6 +57,11 @@ def import_() -> None:
     dupes = {a for a in ids if a and ids.count(a) > 1}
     if missing or dupes:  # don't write a JSON the game can't use
         sys.exit(f"Not saved: rows without ability_id {[i + 2 for i in missing]}, repeated ids {sorted(dupes)}")
+    edited = {r["ability_id"]: r for r in rows}
+    old = json.loads(JSON.read_text(encoding="utf-8"))
+    # each sheet row replaces its JSON row in place; shelved gods' rows are kept; new ids go at the end
+    rows = [edited.pop(r["ability_id"], r) if r["god_id"] in KEPT_GODS else r for r in old
+            if r["god_id"] not in KEPT_GODS or r["ability_id"] in edited] + list(edited.values())
     JSON.write_text(json.dumps(rows, indent=1, ensure_ascii=False), encoding="utf-8")
     print(f"{len(rows)} abilities -> {JSON}")
 
