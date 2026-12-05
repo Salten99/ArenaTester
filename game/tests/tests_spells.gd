@@ -205,7 +205,7 @@ func test_spells() -> void:
 	# Ice Slide: you slide range_m forward and leave ice that slows.
 	var before := get_tree().get_nodes_in_group("hazards").size()
 	var start: Vector3 = p.global_position
-	p.abilities.cast("Movement", p, Vector3.FORWARD)
+	p.abilities.cast("Special", p, Vector3.FORWARD)
 	await _frames(int(t.slide_time * hz) + 4)
 	check(start.z - p.global_position.z > 7.0, "Ice Slide carries you forward (%.1f m)" % (start.z - p.global_position.z))
 	check(get_tree().get_nodes_in_group("hazards").size() >= before + 4, "and leaves a trail of ice")
@@ -284,7 +284,7 @@ func test_spells() -> void:
 	p.facing = Vector3.FORWARD
 	var line := [_dummy(Vector3(0, 0, -6)), _dummy(Vector3(0, 0, -25))]
 	var off := [_dummy(Vector3(0, 0, 5)), _dummy(Vector3(6, 0, -4))]
-	p.abilities.cast("Movement", p, Vector3.FORWARD)
+	p.abilities.cast("Special", p, Vector3.FORWARD)
 	await _frames(int(AbilityRunner.LUNGE_TIME * hz) + 4)
 	check(p.abilities.beaming() and _hurt(line) == 2 and _hurt(off) == 0, "Lightning Beam strikes all along the line ahead, nothing behind or beside (%d of 2)" % _hurt(line))
 	check(cast_from.distance_to(p.global_position) > t.lance_lunge_m - 0.5, "it lunges you forward")
@@ -392,7 +392,7 @@ func test_spells() -> void:
 	var surfed := _dummy(Vector3(0, 0, -3))
 	var safe := _dummy(Vector3(0, 0, 3))
 	var surf_from := p.global_position
-	p.abilities.cast("Movement", p, Vector3.FORWARD)
+	p.abilities.cast("Special", p, Vector3.FORWARD)
 	await _frames(int((t.spell_release_delay + t.god_move_surf_time) * hz) + 6)
 	check(p.global_position.distance_to(surf_from) > 4.0 and surfed.health.hp < surfed.health.max_hp and safe.health.hp == safe.health.max_hp,
 		"Earth Surf rides you %.1f m and knocks aside what's in the way" % p.global_position.distance_to(surf_from))
@@ -691,7 +691,7 @@ func test_aim_every_spell() -> void:
 	var home: Vector3 = p.global_position
 	var s := _scripted()
 	var aimed: Vector3 = home + Vector3(0, 0, -8)
-	for c in [["storm_god", "movement", "Movement", true], ["storm_god", "signature", "Signature", false], ["snow_god", "signature", "Signature", false]]:
+	for c in [["storm_god", "special", "Special", true], ["storm_god", "signature", "Signature", false], ["snow_god", "signature", "Signature", false]]:
 		p.abilities.load_for(c[0])
 		s.hold({c[1]: true, c[1] + "_held": true, "aim_point": aimed}, 1)
 		s.hold({c[1] + "_held": true, "aim_point": aimed}, 8)

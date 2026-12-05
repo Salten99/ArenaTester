@@ -98,7 +98,7 @@ func test_shelved_races() -> void:
 	# Milestone 1's roster (Council VIII; gods cut to Fire, Ice, Lightning, Stone 2026-11-16).
 	var elements: Array = GameData.rows("gods").map(func(g): return GameData.text(g, "element"))
 	elements.sort()
-	check(elements == ["Fire", "Ice", "Lightning", "Stone"], "the Fire, Ice, Lightning and Stone gods (%s)" % [elements])
+	check(elements == ["Fire", "Ice", "Lightning", "Sand", "Stone"], "the Fire, Ice, Lightning, Sand and Stone gods (%s)" % [elements])
 	var shelved := func(r): return r.get("god_id") in GameData.SHELVED_GODS
 	check(not GameData.rows("god_abilities").any(shelved), "set-aside gods' abilities are never offered")
 	check(GameData.text(GameData.god("moon_god"), "god_id") == "moon_god", "but their rows still load")

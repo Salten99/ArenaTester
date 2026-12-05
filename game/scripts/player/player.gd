@@ -278,8 +278,8 @@ func _physics_process(delta: float) -> void:
 	if state == State.FREE and _aim_slot == "":
 		# Every spell (user, 2026-11-20): hold its key to aim (a circle on the ground where it lands),
 		# as long as you like; let go to cast it there. Without an aim point (scripted) it casts at once.
-		for slot in ["Signature", "Movement", "Ultimate"]:
-			var pressed: bool = {"Signature": intent.signature, "Movement": intent.movement, "Ultimate": intent.ultimate}[slot]
+		for slot in ["Signature", "Special", "Ultimate"]:
+			var pressed: bool = {"Signature": intent.signature, "Special": intent.special, "Ultimate": intent.ultimate}[slot]
 			if not pressed or abilities.ready_in(slot) > 0.0:
 				continue
 			var def: Dictionary = abilities.defs.get(slot, {})
@@ -1166,7 +1166,7 @@ var _aim_ring: MeshInstance3D
 
 
 func _slot_held(intent: PlayerIntent, slot: String) -> bool:
-	return {"Signature": intent.signature_held, "Movement": intent.movement_held, "Ultimate": intent.ultimate_held}[slot]
+	return {"Signature": intent.signature_held, "Special": intent.special_held, "Ultimate": intent.ultimate_held}[slot]
 
 
 ## While a spell's key is held: a ring on the ground shows where it will land (at your feet for one
@@ -1268,7 +1268,7 @@ func aim_target(camera_point: Vector3, slot := "Ultimate") -> Vector3:
 
 func _cast(slot: String, aim_yaw: float, at := Vector3.INF) -> void:
 	var t: CombatTuning = GameData.tuning
-	var cost: float = {"Signature": t.signature_stamina, "Movement": t.movement_stamina, "Ultimate": t.ultimate_stamina}[slot]
+	var cost: float = {"Signature": t.signature_stamina, "Special": t.movement_stamina, "Ultimate": t.ultimate_stamina}[slot]
 	if stamina < cost:
 		return  # too tired to cast (the stamina bar shows it)
 	_face_yaw(aim_yaw)

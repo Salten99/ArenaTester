@@ -15,7 +15,7 @@ DATA = Path(__file__).resolve().parent.parent / "game" / "data"
 JSON = DATA / "god_abilities.json"
 SHEET = DATA / "god_abilities.xlsx"
 # shortcut: copy of the gods not in GameData.SHELVED_GODS (game_data.gd); update both when a god comes back.
-KEPT_GODS = ["forge_god", "snow_god", "storm_god", "animal_god"]
+KEPT_GODS = ["forge_god", "snow_god", "storm_god", "animal_god", "desert_god"]
 
 
 def export() -> None:

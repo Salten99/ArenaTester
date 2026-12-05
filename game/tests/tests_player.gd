@@ -379,8 +379,8 @@ func test_lance_flight_and_shoulder_camera() -> void:
 	p.setup(p.race_id, "forge_god", p.weapon_id)
 	await _until_on_floor()
 	var below: Enemy = _dummy(p.facing * 5.0)
-	p.abilities.remaining["Movement"] = 0.0
-	p.abilities.cast("Movement", p, p.facing)
+	p.abilities.remaining["Special"] = 0.0
+	p.abilities.cast("Special", p, p.facing)
 	await _frames(int(GameData.tuning.spell_release_delay * 60.0) + 3)
 	check(p.velocity.y > 5.0 and not p.is_on_floor(), "Rocket Jump throws you up (%.1f m/s)" % p.velocity.y)
 	var ground_y := below.global_position.y

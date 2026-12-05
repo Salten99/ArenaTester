@@ -31,8 +31,8 @@ const SHELVED_RACES := ["owl", "elephant", "dragon", "fennec"]
 ## are never offered. Rows stay on the sheet
 ## and still load by id; empty this list to bring them back. Any race may take any kept god.
 ## Kept for now (user, 2026-11-16): Fire (forge_god), Ice (snow_god), Lightning (storm_god) and
-## Stone (animal_god), the others come back once these four are polished.
-const SHELVED_GODS := ["nature_god", "war_god", "disease_god", "death_god", "chaos_god", "desert_god",
+## Stone (animal_god) and Sand (desert_god, back 2026-12-05), the others come back once these four are polished.
+const SHELVED_GODS := ["nature_god", "war_god", "disease_god", "death_god", "chaos_god",
 	"sun_god", "moon_god", "harvest_god", "sea_god", "wind_god"]
 ## What you hold with no weapon (user, 2026-11-20: you start with only your fists and the chain).
 const FISTS := "fists"

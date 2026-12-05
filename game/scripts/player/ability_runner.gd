@@ -1,12 +1,12 @@
 class_name AbilityRunner
 extends Node
-## Runs the pledged god's 3 abilities (Signature, Movement, Ultimate) from the
+## Runs the pledged god's Q/E/R abilities (Signature, Special, Ultimate) from the
 ## God Abilities sheet. One generic executor reads the columns:
 ##   radius_m only            -> blast around the player
 ##   range_m and radius_m     -> blast at a point ahead
 ##   slot Ultimate            -> a magic circle over the aimed spot calls the element down (UltimateFx);
 ##                               the blast (or the hits, without a radius) lands at UltimateFx.impact_time()
-##   range_m, slot Movement   -> leap forward, blast on landing
+##   range_m, slot Special    -> leap forward, blast on landing
 ##   hits_or_projectiles > 1  -> repeated hits on the nearest enemy (radius 0)
 ##   shape Beam               -> the Lightning beam: lunge forward (lance_lunge_m), then a beam range_m
 ##                               long, radius_m wide each side, following your aim for lightning_beam_time
@@ -34,7 +34,7 @@ func _ready() -> void:
 
 func load_for(god_id: String) -> void:
 	defs = GameData.abilities_for(god_id)
-	remaining = {"Signature": 0.0, "Movement": 0.0, "Ultimate": 0.0}
+	remaining = {"Signature": 0.0, "Special": 0.0, "Ultimate": 0.0}
 
 
 func _physics_process(delta: float) -> void:
@@ -131,7 +131,7 @@ func _cast_now(slot: String, a: Dictionary, player: Node, dir: Vector3, at: Vect
 		_erupt(a, player, at, radius)
 	elif GameData.text(a, "shape") == "Beam":
 		_lance(a, player, dir, reach, radius)
-	elif slot == "Movement" and reach > 0.0:
+	elif slot == "Special" and reach > 0.0:
 		_leap(a, player, dir, reach, radius, at)
 	elif reach > 0.0 and radius > 0.0:
 		_blast(a, player, at if at != Vector3.INF else player.global_position + dir * reach, radius)
@@ -302,7 +302,7 @@ func _lance(a: Dictionary, player: Node, dir: Vector3, reach: float, half_width:
 		return  # one beam at a time: a second would orphan the first one's circle
 	dir = Vector3(dir.x, 0.0, dir.z).normalized()
 	var airborne: bool = player is CharacterBody3D and not player.is_on_floor()
-	var lunge: float = GameData.tuning.lance_lunge_m if a.get("slot") == "Movement" and not airborne else 0.0
+	var lunge: float = GameData.tuning.lance_lunge_m if a.get("slot") == "Special" and not airborne else 0.0
 	invulnerable = lunge > 0.0
 	var start: Vector3 = player.global_position
 	# A magic circle opens in front of your chest as you lunge (user, 2026-11-19/20). The beam fires out of it.

@@ -20,7 +20,7 @@
  {
   "ability_id": "forge_fire_lance",
   "god_id": "forge_god",
-  "slot": "Movement",
+  "slot": "Special",
   "display_name": "Rocket Jump",
   "description": "Flame launches you up and ahead; you land in a fire shockwave.",
   "damage_type": "Fire",
@@ -74,7 +74,7 @@
  {
   "ability_id": "nature_briar_step",
   "god_id": "nature_god",
-  "slot": "Movement",
+  "slot": "Special",
   "display_name": "Thorns Movement",
   "description": "Dash 6 m, leaving a thorn trail that hurts enemies for 3 s.",
   "damage_type": "Thorns",
@@ -128,7 +128,7 @@
  {
   "ability_id": "war_warpath_charge",
   "god_id": "war_god",
-  "slot": "Movement",
+  "slot": "Special",
   "display_name": "Blood Movement",
   "description": "Charge 10 m, knocking enemies aside.",
   "damage_type": "Physical",
@@ -182,7 +182,7 @@
  {
   "ability_id": "disease_rot_step",
   "god_id": "disease_god",
-  "slot": "Movement",
+  "slot": "Special",
   "display_name": "Poison Movement",
   "description": "Blink 6 m, leaving a poison puddle behind.",
   "damage_type": "Poison",
@@ -236,7 +236,7 @@
  {
   "ability_id": "death_shade_walk",
   "god_id": "death_god",
-  "slot": "Movement",
+  "slot": "Special",
   "display_name": "Death Movement",
   "description": "Become intangible and drift 8 m through enemies.",
   "damage_type": "Death",
@@ -290,7 +290,7 @@
  {
   "ability_id": "chaos_swap",
   "god_id": "chaos_god",
-  "slot": "Movement",
+  "slot": "Special",
   "display_name": "Turn Movement",
   "description": "Teleport, swapping places with an enemy within 12 m.",
   "damage_type": "Turn",
@@ -337,14 +337,14 @@
   "hits_or_projectiles": 6,
   "status_effect": "sand",
   "status_chance_pct": 50,
-  "animation_name": "desert_signature",
+  "animation_name": "Ranged_Magic_Raise",
   "shape": null,
   "vfx_sfx_notes": null
  },
  {
   "ability_id": "desert_dune_glide",
   "god_id": "desert_god",
-  "slot": "Movement",
+  "slot": "Special",
   "display_name": "Sand Movement",
   "description": "Sink into the sand and burst out 8 m away.",
   "damage_type": "Sand",
@@ -355,7 +355,7 @@
   "hits_or_projectiles": 1,
   "status_effect": "sand",
   "status_chance_pct": 100,
-  "animation_name": "desert_movement",
+  "animation_name": "Ranged_Magic_Summon",
   "shape": null,
   "vfx_sfx_notes": null
  },
@@ -373,7 +373,7 @@
   "hits_or_projectiles": null,
   "status_effect": "sand",
   "status_chance_pct": 100,
-  "animation_name": "desert_ultimate",
+  "animation_name": "Ranged_Magic_Raise",
   "shape": null,
   "vfx_sfx_notes": null
  },
@@ -398,7 +398,7 @@
  {
   "ability_id": "sun_dawn_vault",
   "god_id": "sun_god",
-  "slot": "Movement",
+  "slot": "Special",
   "display_name": "Light Movement",
   "description": "Pole-vault 8 m; the landing flash blinds enemies around you.",
   "damage_type": "Light",
@@ -452,7 +452,7 @@
  {
   "ability_id": "moon_moonstep",
   "god_id": "moon_god",
-  "slot": "Movement",
+  "slot": "Special",
   "display_name": "Dark Movement",
   "description": "Backflip 7 m and fade from sight for 2 s.",
   "damage_type": "Dark",
@@ -506,7 +506,7 @@
  {
   "ability_id": "snow_ice_slide",
   "god_id": "snow_god",
-  "slot": "Movement",
+  "slot": "Special",
   "display_name": "Ice Slide",
   "description": "Slide 9 m on a trail of ice that slows enemies standing on it for 3 s.",
   "damage_type": "Ice",
@@ -560,7 +560,7 @@
  {
   "ability_id": "harvest_scarecrow_swap",
   "god_id": "harvest_god",
-  "slot": "Movement",
+  "slot": "Special",
   "display_name": "Drain Movement",
   "description": "Leave a scarecrow decoy and dash 6 m away.",
   "damage_type": "Drain",
@@ -614,7 +614,7 @@
  {
   "ability_id": "sea_surge",
   "god_id": "sea_god",
-  "slot": "Movement",
+  "slot": "Special",
   "display_name": "Water Movement",
   "description": "Ride a wave 10 m, knocking enemies aside.",
   "damage_type": "Water",
@@ -668,7 +668,7 @@
  {
   "ability_id": "storm_bolt_dash",
   "god_id": "storm_god",
-  "slot": "Movement",
+  "slot": "Special",
   "display_name": "Lightning Beam",
   "description": "Lunge forward: a magic circle opens before your chest and a lightning beam shoots from it for half a second, 30 m long, following your aim and striking every enemy it touches.",
   "damage_type": "Lightning",
@@ -722,7 +722,7 @@
  {
   "ability_id": "wind_updraft",
   "god_id": "wind_god",
-  "slot": "Movement",
+  "slot": "Special",
   "display_name": "Air Movement",
   "description": "Launch into the air and glide.",
   "damage_type": "Air",
@@ -776,7 +776,7 @@
  {
   "ability_id": "animal_hunters_sprint",
   "god_id": "animal_god",
-  "slot": "Movement",
+  "slot": "Special",
   "display_name": "Earth Surf",
   "description": "Ride a slab of stone across the ground, knocking enemies aside.",
   "damage_type": "Physical",

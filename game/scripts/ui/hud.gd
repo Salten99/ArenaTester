@@ -29,7 +29,7 @@ var _help: Label
 
 const HELP := """WASD move  ·  Shift sprint  ·  Space jump  ·  Mouse side button slide  ·  Ctrl dodge
 LMB light combo  ·  RMB heavy slam
-Q special  ·  E movement  ·  R ultimate  ·  V race skill  ·  G throw your weapon (hold for force)  ·  T first person
+Q signature  ·  E special  ·  R ultimate  ·  V race skill  ·  G throw your weapon (hold for force)  ·  T first person
 P god mode  ·  Esc menu
 
 Debug:  F1 this help  ·  F2 spawn 10 skeletons  ·  F3 spawn a cyclops
@@ -181,7 +181,7 @@ func _process(delta: float) -> void:
 	_stamina_bar.max_value = player.max_stamina
 	_stamina_bar.value = player.stamina
 	var parts: Array = []
-	for slot in [["Q", "Signature"], ["E", "Movement"], ["R", "Ultimate"]]:
+	for slot in [["Q", "Signature"], ["E", "Special"], ["R", "Ultimate"]]:
 		var a: Dictionary = player.abilities.defs.get(slot[1], {})
 		var left: float = player.abilities.ready_in(slot[1])
 		parts.append("[%s] %s %s" % [slot[0], GameData.text(a, "display_name", slot[1]), "ready" if left <= 0.0 else "%.0fs" % ceilf(left)])
