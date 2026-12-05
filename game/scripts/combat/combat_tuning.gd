@@ -202,6 +202,9 @@ extends Resource
 @export_range(0.5, 10.0, 0.1) var fire_trail_time := 2.5
 @export_range(0.5, 10.0, 0.1) var quicksand_time := 3.0
 @export_range(0.0, 15.0, 0.5) var quicksand_pull := 4.0
+## Sand Fists (Sand Q): how long they last (s) and how much harder your blows hit with them.
+@export_range(1.0, 20.0, 0.5) var sand_fists_time := 6.0
+@export_range(1.0, 3.0, 0.05) var sand_fists_mult := 1.5
 ## Rock Armor: seconds after a Lord of Beasts dodge with no knockback and staggering hits.
 @export_range(0.0, 10.0, 0.25) var god_move_armor_time := 3.0
 ## Stone Pillar (Lord of Beasts dodge): how fast it throws you up (m/s) and how far it catches enemies (m).

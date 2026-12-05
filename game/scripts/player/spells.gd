@@ -2,7 +2,9 @@ class_name Spells
 extends Node
 ## The arena's spells that aren't a plain blast (Arena Magic Attacks sheet, user 2026-11-20). A child
 ## of the AbilityRunner; the God Abilities `shape` column picks one:
-##   Rings   rings roll out from you to radius_m; the nearer, the harder (Lava Ripple, Ring of Ice)
+##   Rings   rings roll out from you to radius_m; the nearer, the harder (Lava Ripple)
+##   IceFan  rows of icicles burst up over 90 degrees ahead, big near you, smaller out to radius_m (Icicle Spears)
+##   Fists   giant sand fists carry your blows for a while (Sand Q, GodMoves.start_fists)
 ##   Strike  one big bolt on the spot range_m ahead, throwing what's near (Thunder Crash)
 ##   Fan     hits_or_projectiles bolts fan across fan_arc_deg in front, range_m long (Bolt Fan)
 ##   Cage    press R, fly up, click to place pillars; bolts bounce between them on lightning hawks (Kaminari)
@@ -65,6 +67,10 @@ func cast(a: Dictionary, player: Node, dir: Vector3, at: Vector3) -> bool:
 			_snake_ride(a, player)
 		"Crush":
 			_crush(a, player, dir, at)
+		"IceFan":
+			_later(t.spell_release_delay, _ice_fan.bind(a, player, dir))
+		"Fists":
+			player.god_moves.start_fists()
 		"Barrage":
 			_barrage(a, player, dir)
 		"Clap":
@@ -264,24 +270,54 @@ func _icicles(center: Vector3, r: float, n: int) -> void:
 	var col := Color(ElementFx.color("Ice"), 0.9)
 	for i in n:
 		var out := UltimateFx._around(i, n, r) + UltimateFx._in_disc(0.3)
-		var ground := center + out
-		var h := t.icicle_height * randf_range(0.6, 1.1)
-		var c := CylinderMesh.new()
-		c.top_radius = 0.0
-		c.bottom_radius = h * 0.14
-		c.height = h
-		c.radial_segments = 5
-		c.rings = 1
-		var spike := Vfx._spawn(c, col, ground - Vector3.UP * h * 0.5)
-		if spike == null:
-			return
-		var up := (Vector3.UP + out.normalized() * 0.4).normalized()
-		spike.basis = Basis(Quaternion(Vector3.UP, up))
-		var tw := spike.create_tween()
-		tw.tween_property(spike, "global_position", ground + up * h * 0.5, 0.08).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-		tw.tween_interval(t.icicle_stay * randf_range(0.8, 1.2))
-		tw.tween_callback(func(): ElementFx.hit("Ice", spike.global_position, 0.6))  # it shatters
-		tw.tween_callback(spike.queue_free)
+		_icicle(center + out, t.icicle_height * randf_range(0.6, 1.1), out, col)
+
+
+## One icicle `h` tall bursting up at `ground`, leaning `out`; it stands, then shatters.
+func _icicle(ground: Vector3, h: float, out: Vector3, col: Color) -> void:
+	var t: CombatTuning = GameData.tuning
+	var c := CylinderMesh.new()
+	c.top_radius = 0.0
+	c.bottom_radius = h * 0.14
+	c.height = h
+	c.radial_segments = 5
+	c.rings = 1
+	var spike := Vfx._spawn(c, col, ground - Vector3.UP * h * 0.5)
+	if spike == null:
+		return
+	var up := (Vector3.UP + _flat(out).normalized() * 0.4).normalized()
+	spike.basis = Basis(Quaternion(Vector3.UP, up))
+	var tw := spike.create_tween()
+	tw.tween_property(spike, "global_position", ground + up * h * 0.5, 0.08).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_interval(t.icicle_stay * randf_range(0.8, 1.2))
+	tw.tween_callback(func(): ElementFx.hit("Ice", spike.global_position, 0.6))  # it shatters
+	tw.tween_callback(spike.queue_free)
+
+
+# ---------------------------------------------------------------- IceFan: Icicle Spears
+
+## Strike the ground (user, 2026-12-05): rows of icicles burst up over 90 degrees ahead, big near you and
+## smaller as they go, out to radius_m; what they hit is frozen once it's thrown.
+func _ice_fan(a: Dictionary, player: Node, dir: Vector3) -> void:
+	if not _alive(player):
+		return
+	var t: CombatTuning = GameData.tuning
+	var feet: Vector3 = player.global_position
+	var reach := GameData.num(a, "radius_m", 5.0)
+	var half := deg_to_rad(45.0)
+	if not _own(a):
+		var col := Color(ElementFx.color("Ice"), 0.9)
+		for k in 5:  # one row a metre
+			var r := reach * (k + 1) / 5.0
+			var h := t.icicle_height * lerpf(1.4, 0.5, k / 4.0)
+			for i in 3 + k:
+				var d := dir.rotated(Vector3.UP, lerpf(-half, half, float(i) / (2 + k)))
+				_later(r / t.ripple_speed, _icicle.bind(feet + d * r, h, d, col))
+	Combat.shake(t.shake_explosion)
+	for e in Combat.enemies_in_radius(feet, reach):
+		var to := _flat(e.global_position - feet)
+		if to.length() < 0.5 or absf(dir.signed_angle_to(to.normalized(), Vector3.UP)) <= half:
+			_later(to.length() / t.ripple_speed, _ring_hit.bind(a, player, e, feet, lerpf(1.0, t.ripple_edge_strength, clampf(to.length() / reach, 0.0, 1.0))))
 
 
 # ---------------------------------------------------------------- Strike: Thunder Crash

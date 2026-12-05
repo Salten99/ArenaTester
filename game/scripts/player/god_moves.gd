@@ -24,6 +24,7 @@ var _rocket_time := 0.0
 var _shock_tick := 0.0
 var _trail_at := Vector3.ZERO  ## where the dash last left a patch or spike
 var _quicksand: Array = []  ## Sand dash: {at, left, r, a}
+var _fists_left := 0.0  ## Sand Q: seconds of Sand Fists left
 const MARK := "storm_mark"  ## meta on an enemy your light hits marked
 
 
@@ -193,6 +194,17 @@ func _update_quicksand(delta: float) -> void:
 				e.global_position += to.normalized() * minf(_t().quicksand_pull * delta, to.length())
 
 
+## Sand Q (user, 2026-12-05): for sand_fists_time s giant sand fists carry your blows.
+## shortcut: no extra reach yet; add a longer hitbox if the fists feel short.
+func start_fists() -> void:
+	_fists_left = _t().sand_fists_time
+	ElementFx.area("Sand", player.global_position, 1.5)
+
+
+func fists() -> bool:
+	return _fists_left > 0.0
+
+
 ## Rock Armor: no knockback, and your hits stagger harder.
 func armored() -> bool:
 	return _armor_left > 0.0
@@ -216,6 +228,10 @@ func on_weapon_hit(e: Node, hit: DamageInfo) -> void:
 		"Stone":
 			if armored() and is_instance_valid(e) and e is Enemy and not e.is_dead():
 				e.knock_down()  # Rock Armor: your blows stagger
+		"Sand":  # Sand Fists: a giant fist of sand lands with the blow, harder, throwing them and sanding them
+			if _fists_left > 0.0:
+				Vfx.chunk(e.global_position + Vector3.UP, Vector3.UP * 3.0, ElementFx.color("Sand"), 0.5)
+				_hit(e, hit.amount * (_t().sand_fists_mult - 1.0), "Sand", 0.6)
 
 
 ## The last hit of a light combo.
@@ -313,6 +329,7 @@ func _physics_process(delta: float) -> void:
 		return
 	var t := _t()
 	_armor_left = maxf(0.0, _armor_left - delta)
+	_fists_left = maxf(0.0, _fists_left - delta)
 	if player.state == Player.State.DODGE:
 		_update_dash()
 	_update_quicksand(delta)

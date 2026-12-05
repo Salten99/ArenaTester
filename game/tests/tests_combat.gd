@@ -120,6 +120,16 @@ func test_god_moves() -> void:
 	await _frames(40)
 	var now := Vector2(sunk.global_position.x - sand_at.x, sunk.global_position.z - sand_at.z).length()
 	check(now < gap - 0.5 and hurt.call(sunk) and sunk.statuses.has("sand"), "quicksand drags it in (%.1f m to %.1f m) and sands it" % [gap, now])
+	# Sand Fists (Sand Q): your blows land harder for a while, and sand what they hit.
+	var fisted: Enemy = _dummy(Vector3(0, 0, -3))
+	var hit := DamageInfo.make(20.0, "Physical", DamageInfo.Kind.LIGHT, p)
+	gm.on_weapon_hit(fisted, hit)
+	var plain_hp := fisted.health.hp
+	p.abilities.cast("Signature", p, Vector3.FORWARD)
+	check(gm.fists(), "Sand Fists are on after the Desert god's Q")
+	gm.on_weapon_hit(fisted, hit)
+	check(fisted.health.hp < plain_hp and fisted.statuses.has("sand"), "a blow with Sand Fists hits harder and sands")
+	fisted.queue_free()
 	sunk.queue_free()
 	await _frames(30)
 	p.setup(p.race_id, "forge_god", p.weapon_id)
