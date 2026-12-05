@@ -302,7 +302,7 @@ func _lance(a: Dictionary, player: Node, dir: Vector3, reach: float, half_width:
 		return  # one beam at a time: a second would orphan the first one's circle
 	dir = Vector3(dir.x, 0.0, dir.z).normalized()
 	var airborne: bool = player is CharacterBody3D and not player.is_on_floor()
-	var lunge: float = GameData.tuning.lance_lunge_m if a.get("slot") == "Special" and not airborne else 0.0
+	var lunge: float = GameData.tuning.lance_lunge_m if GameData.text(a, "damage_type") == "Lightning" and not airborne else 0.0  # Flame Lance stands (2026-12-05)
 	invulnerable = lunge > 0.0
 	var start: Vector3 = player.global_position
 	# A magic circle opens in front of your chest as you lunge (user, 2026-11-19/20). The beam fires out of it.

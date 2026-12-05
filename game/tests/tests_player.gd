@@ -151,6 +151,7 @@ func test_double_jump() -> void:
 	await _frames(2)
 	check(p.velocity.y < GameData.tuning.double_jump_up - 2.0, "only once until you land")
 	await _until_on_floor()
+	await _frames(2)
 	check(not p._double_jumped, "landing gives it back")
 	_free_all([below])
 	p.abilities.defs = kept

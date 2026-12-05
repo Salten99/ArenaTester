@@ -10,6 +10,11 @@ extends Node
 ##   Snake   a giant ice snake you ride; it freezes what it touches, shatters what it kills (Ice Snake)
 ##   Crush   two stone rams charge and headbutt on the aimed spot (Crushing Pillars)
 ##   Magma   reach into the ground, pull out a magma ball and hurl it at the aimed spot (Magma Ball)
+## E Specials (user, 2026-12-05):
+##   Barrage a magic circle before you fires hits_or_projectiles icicles where you aim (Ice)
+##   Clap    hits_or_projectiles bolts lock onto the nearest enemies ahead within range_m, each jumping on once (Storm)
+##   Pillar  a stone pillar bursts up at the aimed spot, launching what's on it (Earth)
+##   Waves   3 waves of sand roll forward over a 90 degree arc, knocking back (Sand)
 ## The looks are built in code; your models/own/fx/<ability_id>.tscn plays instead once you make it.
 ## The numbers are in combat_tuning.tres, group Spells.
 
@@ -60,6 +65,16 @@ func cast(a: Dictionary, player: Node, dir: Vector3, at: Vector3) -> bool:
 			_snake_ride(a, player)
 		"Crush":
 			_crush(a, player, dir, at)
+		"Barrage":
+			_barrage(a, player, dir)
+		"Clap":
+			_later(t.spell_release_delay, _clap.bind(a, player, dir))
+		"Pillar":
+			var spot: Vector3 = _runner()._erupt_spot(player, dir, at, GameData.num(a, "range_m", 14.0))
+			player.god_moves._pillar(spot, GameData.num(a, "radius_m", 2.5), GameData.num(a, "base_damage", 30.0))
+		"Waves":
+			for i in 3:
+				_later(t.spell_release_delay + i * 0.25, _wave.bind(a, player, dir))
 		"Rocket":  # Rocket Jump (GodMoves, 2026-11-25)
 			player.god_moves.rocket_jump(dir)
 		"Surf":  # Earth Surf (GodMoves, 2026-11-25)
@@ -307,6 +322,70 @@ func _fan(a: Dictionary, player: Node, dir: Vector3) -> void:
 			_runner()._strike(a, player, e, feet, true)
 	Combat.shake(t.shake_explosion)
 	HitStop.trigger(t.hitstop_light)
+
+
+# ---------------------------------------------------------------- E Specials (2026-12-05)
+
+## Ice: a circle opens before you and icicles stream out of it where you aim, like a minigun.
+func _barrage(a: Dictionary, player: Node, dir: Vector3) -> void:
+	var n := maxi(1, int(GameData.num(a, "hits_or_projectiles", 20)))
+	var from: Vector3 = player.global_position + Vector3.UP * 1.3 + dir * 0.8
+	UltimateFx.circle("Ice", from, dir, 0.6, n * 0.075 + 0.3)
+	for i in n:
+		_later(i * 0.075, func():
+			if not _alive(player):
+				return
+			var aim: Vector3 = (player.facing as Vector3).rotated(Vector3.UP, randf_range(-0.05, 0.05))
+			var info: DamageInfo = player.make_hit(GameData.num(a, "base_damage", 6.0), "Ice", "Magic", null, DamageInfo.Kind.ABILITY)
+			_runner()._add_status(a, info)
+			var shot := Projectile.fire(player.global_position + Vector3.UP * 1.3 + aim * 0.8, aim, 40.0, info, ElementFx.color("Ice"))
+			if shot != null:
+				shot.lifetime = GameData.num(a, "range_m", 25.0) / 40.0)
+
+
+## Storm: bolts arc out to the nearest enemies in front (one each), then each jumps on to one more.
+func _clap(a: Dictionary, player: Node, dir: Vector3) -> void:
+	if not _alive(player):
+		return
+	var feet: Vector3 = player.global_position
+	var chest := feet + Vector3.UP * 1.3 + dir * 0.5
+	var reach := GameData.num(a, "range_m", 15.0)
+	UltimateFx.circle("Lightning", chest, dir, 0.6, 0.5)
+	var ahead: Array = Combat.enemies_in_radius(feet, reach).filter(func(e):
+		var to := _flat(e.global_position - feet)
+		return to.length() < 0.5 or absf(dir.signed_angle_to(to.normalized(), Vector3.UP)) <= deg_to_rad(30.0))
+	ahead.sort_custom(func(x, y): return feet.distance_to(x.global_position) < feet.distance_to(y.global_position))
+	var struck: Array = []
+	for e in ahead.slice(0, int(GameData.num(a, "hits_or_projectiles", 5))):
+		ElementFx.beam("Lightning", chest, e.global_position + Vector3.UP)
+		_runner()._strike(a, player, e, feet)
+		struck.append(e)
+	for e in struck.duplicate():  # each jumps on once, at 60 %
+		if not is_instance_valid(e):
+			continue
+		for n in Combat.enemies_in_radius(e.global_position, 6.0):
+			if not n in struck:
+				struck.append(n)
+				ElementFx.beam("Lightning", e.global_position + Vector3.UP, n.global_position + Vector3.UP)
+				_runner()._strike(_scaled(a, 0.6), player, n, e.global_position)
+				break
+	if ahead.is_empty():  # nothing to lock on: the bolts fan out ahead
+		_fan(a, player, dir)
+
+
+## Sand: one wave rolling out over a 90 degree arc ahead, range_m long, knocking back what it meets.
+## shortcut: the wave hits everything in its arc at once; make it travel if it feels too instant.
+func _wave(a: Dictionary, player: Node, dir: Vector3) -> void:
+	if not _alive(player):
+		return
+	var feet: Vector3 = player.global_position
+	var reach := GameData.num(a, "range_m", 10.0)
+	for k in 5:
+		ElementFx.area("Sand", feet + dir.rotated(Vector3.UP, deg_to_rad(-30.0 + 15.0 * k)) * reach * 0.6, 1.5)
+	for e in Combat.enemies_in_radius(feet, reach):
+		var to := _flat(e.global_position - feet)
+		if to.length() < 0.5 or absf(dir.signed_angle_to(to.normalized(), Vector3.UP)) <= deg_to_rad(45.0):
+			_runner()._strike(a, player, e, feet)
 
 
 # ---------------------------------------------------------------- Cage: Kaminari

@@ -280,20 +280,14 @@ func test_spells() -> void:
 	await _frames(int(t.spell_release_delay * hz) + 6)
 	check(ahead.health.hp < ahead.health.max_hp and behind.health.hp == behind.health.max_hp, "Thunder Crash strikes ahead of you")
 	_free_all([ahead, behind])
-	# Lightning Beam (E, user 2026-11-20): lunges and fires like the Fire Lance, from a circle before your chest, for lightning_beam_time.
-	var cast_from: Vector3 = p.global_position
-	p.facing = Vector3.FORWARD
-	var line := [_dummy(Vector3(0, 0, -6)), _dummy(Vector3(0, 0, -25))]
-	var off := [_dummy(Vector3(0, 0, 5)), _dummy(Vector3(6, 0, -4))]
+	# Thunder Clap (E, 2026-12-05): bolts lock onto the nearest enemies ahead, then each jumps on once.
+	var ahead_foes := [_dummy(Vector3(0, 0, -5)), _dummy(Vector3(2, 0, -9))]
+	var behind_foe := _dummy(Vector3(0, 0, 6))
 	p.abilities.cast("Special", p, Vector3.FORWARD)
-	await _frames(int(AbilityRunner.LUNGE_TIME * hz) + 4)
-	check(p.abilities.beaming() and _hurt(line) == 2 and _hurt(off) == 0, "Lightning Beam strikes all along the line ahead, nothing behind or beside (%d of 2)" % _hurt(line))
-	check(cast_from.distance_to(p.global_position) > t.lance_lunge_m - 0.5, "it lunges you forward")
-	var chest: Vector3 = p.abilities._beam_from({}, p, p.facing)
-	check(get_tree().get_nodes_in_group("magic_circle").any(func(c): return c.global_position.distance_to(chest) < 0.5), "it fires from a magic circle before your chest")
-	await _frames(int(t.lightning_beam_time * hz) + 4)
-	check(not p.abilities.beaming(), "and stops after %.1f s" % t.lightning_beam_time)
-	_free_all(line + off)
+	await _frames(int(t.spell_release_delay * hz) + 4)
+	check(_hurt(ahead_foes) == 2 and _hurt([behind_foe]) == 0, "Thunder Clap strikes the enemies ahead, not behind (%d of 2)" % _hurt(ahead_foes))
+	_free_all(ahead_foes + [behind_foe])
+	await _frames(int(1.0 * hz))
 
 	# Kaminari (user, 2026-11-20): press R once and you fly up; click to place its pillars (large
 	# lightning bolts) where you aim, within cage_place_time; then bolts bounce between them, each
@@ -393,13 +387,21 @@ func test_spells() -> void:
 	var surfed := _dummy(Vector3(0, 0, -3))
 	var safe := _dummy(Vector3(0, 0, 3))
 	var surf_from := p.global_position
-	p.abilities.cast("Special", p, Vector3.FORWARD)
+	p.abilities.cast("Unslotted", p, Vector3.FORWARD)  # Earth Surf has no key for now (2026-12-05)
 	await _frames(int((t.spell_release_delay + t.god_move_surf_time) * hz) + 6)
 	check(p.global_position.distance_to(surf_from) > 4.0 and surfed.health.hp < surfed.health.max_hp and safe.health.hp == safe.health.max_hp,
 		"Earth Surf rides you %.1f m and knocks aside what's in the way" % p.global_position.distance_to(surf_from))
 	_free_all([surfed, safe])
 	p.global_position = surf_from
 	await _until_on_floor()
+
+	# Earth's E (2026-12-05): a stone pillar bursts up where you aim, launching what's on it.
+	var on_pillar := _dummy(Vector3(0, 0, -8))
+	p.abilities.remaining["Special"] = 0.0
+	p.abilities.cast("Special", p, Vector3.FORWARD, p.global_position + Vector3(0, 0, -8))
+	await _frames(3)
+	check(on_pillar.health.hp < on_pillar.health.max_hp, "the aimed stone pillar launches what's on it")
+	_free_all([on_pillar])
 
 	# Crushing Pillars: two circles, then the pillars meet on the aimed spot.
 	var crushed := _dummy(Vector3(0, 0, -12))
@@ -686,13 +688,35 @@ func test_weapon_and_spell_feel() -> void:
 
 ## Every spell is aimed (user, 2026-11-20): hold its key, a circle on the ground shows where it lands
 ## (at your feet for one that goes off around you); the crosshair only for one that shoots forward.
+## The E Specials not covered elsewhere (2026-12-05): Flame Lance, the icicle barrage, the sand waves.
+func test_specials() -> void:
+	var p: Player = _arena.player
+	var kept: Dictionary = p.abilities.defs
+	var hz := 60.0
+	_scripted()  # no crosshair: the beam fires the way you face
+	await _until_on_floor()
+	for c in [["forge_god", 1.2], ["snow_god", 2.0], ["desert_god", 1.5]]:
+		p.setup(p.race_id, c[0], p.weapon_id)
+		var aim := Vector3.FORWARD
+		p.facing = aim
+		var front := _dummy(aim * 6.0)
+		var back := _dummy(aim * -6.0)
+		p.abilities.remaining["Special"] = 0.0
+		p.abilities.cast("Special", p, aim)
+		await _frames(int(c[1] * hz))
+		check(_hurt([front]) == 1 and _hurt([back]) == 0, "%s's Special hits ahead, not behind" % c[0])
+		_free_all([front, back])
+		await _frames(int(1.0 * hz))
+	p.abilities.defs = kept
+
+
 func test_aim_every_spell() -> void:
 	var p: Player = _arena.player
 	var kept: Dictionary = p.abilities.defs
 	var home: Vector3 = p.global_position
 	var s := _scripted()
 	var aimed: Vector3 = home + Vector3(0, 0, -8)
-	for c in [["storm_god", "special", "Special", true], ["storm_god", "signature", "Signature", false], ["snow_god", "signature", "Signature", false]]:
+	for c in [["forge_god", "special", "Special", true], ["storm_god", "signature", "Signature", false], ["snow_god", "signature", "Signature", false]]:
 		p.abilities.load_for(c[0])
 		s.hold({c[1]: true, c[1] + "_held": true, "aim_point": aimed}, 1)
 		s.hold({c[1] + "_held": true, "aim_point": aimed}, 8)
