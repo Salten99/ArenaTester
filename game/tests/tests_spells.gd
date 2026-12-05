@@ -710,6 +710,35 @@ func test_specials() -> void:
 	p.abilities.defs = kept
 
 
+## The Sand Demon (Sand R, 2026-12-05): a tornado you walk around in; it flings those near, the head bites.
+func test_sand_demon() -> void:
+	var p: Player = _arena.player
+	var kept: Dictionary = p.abilities.defs
+	p.setup(p.race_id, "desert_god", p.weapon_id)
+	await _until_on_floor()
+	var s := _scripted()
+	var near := _dummy(Vector3(0, 0, -2))
+	var far := _dummy(Vector3(0, 0, -8))
+	p.abilities.remaining["Ultimate"] = 0.0
+	p.abilities.cast("Ultimate", p, Vector3.FORWARD)
+	check(p.abilities.spells.in_demon(), "the Sand Demon rises under you")
+	var from := p.global_position
+	s.hold({"move": Vector2.UP, "light": true}, 60)
+	await _frames(60)
+	check(_hurt([near]) == 1, "it flings those in it")
+	check(p.global_position.distance_to(from) > 2.0 and p.state != Player.State.LIGHT, "you walk it around, and can't swing in it")
+	near.queue_free()
+	far.global_position = p.global_position + Vector3(0, 0, -7)
+	await _frames(int(GameData.tuning.sand_demon_snap * 60.0) + 5)
+	check(_hurt([far]) == 1, "the sand crocodile head bites the nearest one farther out")
+	s.hold({}, 1)
+	await _frames(int(GameData.tuning.sand_demon_time * 60.0))
+	check(not p.abilities.spells.in_demon(), "and it ends")
+	_free_all([near, far])
+	p.input_source = null
+	p.abilities.defs = kept
+
+
 func test_aim_every_spell() -> void:
 	var p: Player = _arena.player
 	var kept: Dictionary = p.abilities.defs

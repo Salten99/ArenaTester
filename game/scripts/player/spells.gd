@@ -10,6 +10,7 @@ extends Node
 ##   Cage    press R, fly up, click to place pillars; bolts bounce between them on lightning hawks (Kaminari)
 ##   Slide   slide range_m on a trail of ice that slows (Ice Slide)
 ##   Snake   a giant ice snake you ride; it freezes what it touches, shatters what it kills (Ice Snake)
+##   Demon   a sand tornado under you that you steer; it flings those near, a sand crocodile head bites (Sand Demon)
 ##   Crush   two stone rams charge and headbutt on the aimed spot (Crushing Pillars)
 ##   Magma   reach into the ground, pull out a magma ball and hurl it at the aimed spot (Magma Ball)
 ## E Specials (user, 2026-12-05):
@@ -37,6 +38,7 @@ static func _stone_skin() -> StandardMaterial3D:
 var _cages := []  # Kaminari cages while they're on
 const SNAKE_HEAD := "res://models/fx/ice_snake_head.glb"  # the user's model
 var _snake := {}  # the Ice Snake while you ride it
+var _demon := {}  # the Sand Demon while you're in it
 
 
 func _runner() -> AbilityRunner:
@@ -65,6 +67,8 @@ func cast(a: Dictionary, player: Node, dir: Vector3, at: Vector3) -> bool:
 			_magma(a, player, at if at != Vector3.INF else player.global_position + dir * GameData.num(a, "range_m", 15.0))
 		"Snake":
 			_snake_ride(a, player)
+		"Demon":
+			_demon_ride(a, player)
 		"Crush":
 			_crush(a, player, dir, at)
 		"IceFan":
@@ -424,6 +428,74 @@ func _wave(a: Dictionary, player: Node, dir: Vector3) -> void:
 			_runner()._strike(a, player, e, feet)
 
 
+# ---------------------------------------------------------------- Demon: Sand Demon
+
+## A sand tornado rises under you (user, 2026-12-05). For sand_demon_time s you walk it where you like
+## (WASD, no swings): it pulls in and flings those within radius_m, and a spectral sand crocodile head
+## over you snaps at the nearest enemy every sand_demon_snap s.
+## shortcut: you move at your walking speed and the head is a box; your models/own/fx scene replaces it.
+func _demon_ride(a: Dictionary, player: Node) -> void:
+	var t: CombatTuning = GameData.tuning
+	var node := Node3D.new()
+	var root := Vfx._root()
+	if root == null:
+		return
+	root.add_child(node)
+	var r := GameData.num(a, "radius_m", 4.0)
+	for layer in [[1.0, Color(0.88, 0.74, 0.46, 0.5)], [0.6, Color(0.7, 0.55, 0.32, 0.75)]]:
+		var c := CylinderMesh.new()
+		c.top_radius = r * layer[0]
+		c.bottom_radius = 0.6 * layer[0]
+		c.height = 6.0
+		c.radial_segments = 10
+		var m := MeshInstance3D.new()
+		m.mesh = c
+		m.material_override = Vfx.material(layer[1])
+		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		m.position = Vector3.UP * 3.0
+		node.add_child(m)
+	var head := MeshInstance3D.new()
+	var box := BoxMesh.new()
+	box.size = Vector3(1.2, 0.8, 2.6)
+	head.mesh = box
+	head.material_override = Vfx.material(Color(0.9, 0.78, 0.5, 0.6))
+	head.position = Vector3.UP * 7.0
+	node.add_child(head)
+	_demon = {"a": a, "player": player, "left": t.sand_demon_time, "tick": 0.0, "snap": t.sand_demon_snap, "node": node, "head": head}
+
+
+func in_demon() -> bool:
+	return not _demon.is_empty()
+
+
+func _update_demon(delta: float) -> void:
+	var t: CombatTuning = GameData.tuning
+	var d := _demon
+	var player: Node = d.player
+	d.left -= delta
+	if d.left <= 0.0 or not _alive(player):
+		if is_instance_valid(d.node):
+			d.node.queue_free()
+		_demon = {}
+		return
+	var feet: Vector3 = player.global_position
+	d.node.global_position = feet
+	d.node.rotation.y += delta * 9.0
+	d.tick -= delta
+	if d.tick <= 0.0:  # in it: pulled in, spun round and flung out upward
+		d.tick = t.sand_demon_tick
+		for e in Combat.enemies_in_radius(feet, GameData.num(d.a, "radius_m", 4.0)):
+			_runner()._strike(d.a, player, e, feet + Vector3(randf_range(-1, 1), -2.0, randf_range(-1, 1)), true)
+	d.snap -= delta
+	if d.snap <= 0.0:  # the crocodile head bites the nearest
+		d.snap = t.sand_demon_snap
+		var near: Array = Combat.enemies_in_radius(feet, 10.0)
+		near.sort_custom(func(x, y): return feet.distance_to(x.global_position) < feet.distance_to(y.global_position))
+		if not near.is_empty():
+			ElementFx.beam("Sand", (d.head as Node3D).global_position, near[0].global_position + Vector3.UP)
+			_runner()._strike(_scaled(d.a, t.sand_demon_bite / maxf(GameData.num(d.a, "base_damage", 8.0), 1.0)), player, near[0], feet)
+
+
 # ---------------------------------------------------------------- Cage: Kaminari
 
 const HAWK := "res://models/gen/beast_hawk.glb"
@@ -673,6 +745,8 @@ func _physics_process(delta: float) -> void:
 		_update_magma(m, delta)
 	if not _snake.is_empty():
 		_update_snake(delta)
+	if not _demon.is_empty():
+		_update_demon(delta)
 
 
 func _update_cage(c: Dictionary, delta: float) -> void:

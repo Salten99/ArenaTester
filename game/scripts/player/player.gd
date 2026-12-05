@@ -235,12 +235,14 @@ func _physics_process(delta: float) -> void:
 		intent.heavy_held = false
 	elif _aim_slot == "" and _aim_ring != null:  # placing ran out of time
 		_stop_aiming()
-	if abilities.spells.riding():  # on the Ice Snake a click breathes icicles instead of a swing
-		if intent.light:
-			abilities.spells.snake_breath()
+	if abilities.spells.riding() or abilities.spells.in_demon():  # riding (user, 2026-12-05): no swings, dash or jump
+		if intent.light and abilities.spells.riding():
+			abilities.spells.snake_breath()  # on the Ice Snake a click breathes icicles instead
 		intent.light = false
 		intent.light_held = false
 		intent.heavy = false
+		intent.dodge = false
+		intent.jump = false
 	var light_now := intent.light
 	# Hold light attack to grab (combat feel plan, 2026-11-18): a held click waits grab_hold_time,
 	# then grabs a minion in reach or swings; let go sooner and it swings right away.
@@ -373,9 +375,10 @@ func _move(delta: float, intent: PlayerIntent, move_dir: Vector3) -> void:
 		_finish_move(delta)
 		velocity.y = 0.0  # you drop from rest when it lets go
 		return
-	if abilities.spells.riding():  # the Ice Snake carries you: it never stops and flies where you look
+	if abilities.spells.riding():  # the Ice Snake carries you: it never stops; WASD steers, the look climbs or dives
 		var look := look_direction()
-		facing = _turn_toward(Vector3(look.x, 0.0, look.z), t.ice_snake_turn * delta)
+		# WASD steers it, camera-relative (user, 2026-12-05); with no key held it keeps straight on.
+		facing = _turn_toward(move_dir if move_dir.length() > 0.1 else facing, t.ice_snake_turn * delta)
 		velocity = facing * t.ice_snake_speed * sqrt(1.0 - look.y * look.y) + Vector3.UP * look.y * t.ice_snake_speed
 		var low := abilities.spells.ride_floor()
 		var high := abilities.spells.ride_ceiling()

@@ -205,6 +205,12 @@ extends Resource
 ## Sand Fists (Sand Q): how long they last (s) and how much harder your blows hit with them.
 @export_range(1.0, 20.0, 0.5) var sand_fists_time := 6.0
 @export_range(1.0, 3.0, 0.05) var sand_fists_mult := 1.5
+## Sand Demon (Sand R): how long you ride the tornado (s), how often it flings those in it (s) and how often
+## the sand crocodile head snaps at the nearest enemy (s), and that bite's damage.
+@export_range(1.0, 20.0, 0.5) var sand_demon_time := 6.0
+@export_range(0.1, 2.0, 0.05) var sand_demon_tick := 0.4
+@export_range(0.3, 5.0, 0.1) var sand_demon_snap := 1.5
+@export_range(0.0, 200.0, 1.0) var sand_demon_bite := 25.0
 ## Rock Armor: seconds after a Lord of Beasts dodge with no knockback and staggering hits.
 @export_range(0.0, 10.0, 0.25) var god_move_armor_time := 3.0
 ## Stone Pillar (Lord of Beasts dodge): how fast it throws you up (m/s) and how far it catches enemies (m).
