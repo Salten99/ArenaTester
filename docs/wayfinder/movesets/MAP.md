@@ -36,6 +36,10 @@ A build-ready spec for all 25 moves on the moves sheet (`god_abilities.xlsx`): F
 - [Signature and Ultimate adjustments](tickets/07-signature-ultimate-adjustments.md) *(Claude's pick)*: mostly renames; Forge gets 5 dragons, Ice Q becomes a 90° icicle fan, Sand Q is a 6 s sand-fist buff.
 - [Ride ultimates](tickets/08-ride-ultimates.md) *(Claude's pick)*: WASD steers relative to the camera; the Serpent at 14 m/s, the Demon tornado at 10 m/s with a snapping crocodile head; the steerable snake is built first as a prototype.
 
+## Built (2026-12-05)
+
+All five slots are built for all five gods (commits 326872c to the ride ultimates), tests pass. Starting numbers are guesses to tune in the sheet. Differences from the tickets: Forge's ultimate already sent a dragon from each circle (renamed only); the Flame Lance took the `forge_fire_lance` id so your fx scene plays, and Rocket Jump became `forge_rocket_jump`; Rock Armor stays on Earth's dash and Earth Surf is kept in the data with slot `Unslotted` until you decide.
+
 ## Not yet specified
 
 *All tickets are closed. The last items below need the user's own call: they are names or the removal of a mechanic.*
