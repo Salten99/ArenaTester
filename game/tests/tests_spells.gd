@@ -795,5 +795,8 @@ func test_sand_wave_travels() -> void:
 	await _frames(int(2.0 * 60.0))
 	check(_hurt([far]) == 1, "then rolls on to the far one")
 	check(p.abilities.spells._waves.is_empty(), "and every wave ends at its range")
+	p.god_moves.on_double_jump(Vector3.FORWARD)  # sand overhaul step 8
+	check(p.find_child("SandColumn", false, false) != null, "the sand double jump leaves a column of dust below you")
+	await _until_on_floor()
 	_free_all([near, far])
 	p.abilities.defs = kept

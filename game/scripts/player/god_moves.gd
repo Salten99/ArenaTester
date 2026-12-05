@@ -87,11 +87,39 @@ func on_double_jump(dir: Vector3) -> void:
 			ElementFx.beam("Lightning", at, ground)
 			ElementFx.area("Lightning", at, r)
 		_:  # Sand
-			for i in 8:
-				Vfx.chunk(at, Vector3(randf_range(-3, 3), -4.0, randf_range(-3, 3)), ElementFx.color(element()), 0.3)
+			_sand_burst(at)
 	player.velocity.y = _t().double_jump_up
 	for e in _near(at, r):
 		_hit(e, dmg, element())
+
+
+## Sand double jump (sand overhaul step 8): a ring of dust spreads on the ground under you (grains fall
+## out of it) and a column of dust trails below you for a moment as you blast up.
+func _sand_burst(at: Vector3) -> void:
+	var hit := player.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(at, at + Vector3.DOWN * 8.0, 0b001))
+	var ground: Vector3 = hit.position if not hit.is_empty() else at + Vector3.DOWN
+	var ring := ElementFx._particles("Sand", 22, 0.8)
+	ring.one_shot = true
+	ring.explosiveness = 0.95
+	ring.direction = Vector3.RIGHT
+	ring.spread = 180.0
+	ring.flatness = 1.0  # out along the ground in every direction
+	ring.initial_velocity_min = 6.0
+	ring.initial_velocity_max = 8.0
+	ring.damping_min = 6.0
+	ring.damping_max = 9.0
+	ring.gravity = Vector3.ZERO
+	ElementFx._place(ring, ground + Vector3.UP * 0.2)
+	var column := ElementFx._particles("Sand", 16, 0.8)
+	column.name = "SandColumn"
+	column.local_coords = false  # left hanging in the air behind you
+	column.initial_velocity_max = 0.5
+	column.gravity = Vector3(0, 1.0, 0)
+	player.add_child(column)
+	column.emitting = true
+	var tw := column.create_tween()  # on the column: gone with it if you are
+	tw.tween_interval(0.3)
+	tw.tween_callback(ElementFx.stop_aura.bind(column))
 
 
 ## A stone pillar bursts up at `at`: it throws you (if you stand there) and those near it up and out.
