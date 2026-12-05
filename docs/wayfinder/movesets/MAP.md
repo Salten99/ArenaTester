@@ -27,6 +27,7 @@ A build-ready spec for all 25 moves on the moves sheet (`god_abilities.xlsx`): F
   - **Numbers.** Claude guesses the blank numbers and the user tunes them.
 
 - [Infrastructure inventory](tickets/01-infrastructure-inventory.md): the side button already dashes and runs the god dodge; there is no air jump; the sheet's ids don't match the game's (saving it would duplicate rows); Sand is shelved with empty rows. Of the 25 moves, 7 exist, 13 reuse existing parts, 5 are new.
+- [Slot data model](tickets/02-slot-data-model.md): the game's ids win (the sheet is mapped back onto them); five JSON rows per god (Signature, Special, Double Jump, Dash, Ultimate); Special uses the sheet's cooldown, Double Jump has none, Dash keeps the dodge's; E becomes `ability_special`; the Desert god is unshelved.
 
 ## Not yet specified
 
