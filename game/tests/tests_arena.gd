@@ -12,7 +12,7 @@ func test_data_loads() -> void:
 	check(GameData.rows("gods").size() == 15 - GameData.SHELVED_GODS.size(), "every god not set aside is loaded")
 	check(GameData.rows("races").size() == 20 - GameData.SHELVED_RACES.size(), "every race not set aside is loaded")
 	check(not GameData.status("fire").is_empty(), "fire status exists")
-	check(GameData.abilities_for("forge_god").size() == 3, "forge has 3 abilities")
+	check(GameData.abilities_for("forge_god").size() == 4, "forge has 4 abilities")
 	check(GameData.text(GameData.weapon("warhammer"), "weapon_class") == "Heavy", "the warhammer is a Heavy weapon")
 	check(GameData.pickup_weapons().size() == GameData.rows("weapons").size() - 1 and not GameData.FISTS in GameData.pickup_weapons(), "every weapon but your fists can be picked up")
 

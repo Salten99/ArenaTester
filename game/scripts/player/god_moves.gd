@@ -22,6 +22,8 @@ var _armor_left := 0.0  ## Beasts: seconds of Rock Armor left
 var _rocket := false  ## Forge: in the air from a Rocket Jump
 var _rocket_time := 0.0
 var _shock_tick := 0.0
+var _trail_at := Vector3.ZERO  ## where the dash last left a patch or spike
+var _quicksand: Array = []  ## Sand dash: {at, left, r, a}
 const MARK := "storm_mark"  ## meta on an enemy your light hits marked
 
 
@@ -102,17 +104,63 @@ func _pillar(at: Vector3, r: float, dmg: float) -> void:
 
 # ---------------------------------------------------------------- the dodge
 
-func on_dodge(_dir: Vector3) -> void:
+## The dash (user, 2026-12-05; the god's "Dash" row): Forge leaves burning ground, Ice slides on ice,
+## Storm teleports, Earth raises spikes along the way (and keeps Rock Armor), Sand leaves quicksand.
+func on_dodge(dir: Vector3) -> void:
 	_dash_hit = []
-	player.dodge_speed_mult = _t().god_move_bolt_step_speed if element() == "Lightning" else 1.0
-	if element() == "Stone":  # Stone Pillar: bursts up under you and throws you and those near up and out; Rock Armor
-		_armor_left = _t().god_move_armor_time
-		_pillar(player.global_position, _t().god_move_pillar_radius, _t().god_move_dash_damage)
+	_trail_at = player.global_position
+	player.dodge_speed_mult = 1.0
+	var a := _row("Dash")
+	match element():
+		"Stone":
+			_armor_left = _t().god_move_armor_time
+		"Ice":  # Ice Slide carries you; the dodge itself stands still
+			player.dodge_speed_mult = 0.0
+			player.abilities.spells._slide(a, player, Vector3(dir.x, 0.0, dir.z).normalized())
+		"Lightning":
+			player.dodge_speed_mult = 0.0
+			_teleport(a, Vector3(dir.x, 0.0, dir.z).normalized())
+		"Sand":
+			_quicksand.append({"at": player.global_position, "left": _t().quicksand_time, "r": GameData.num(a, "radius_m", 3.0), "a": a})
+			var info := DamageInfo.make(player._boosted(GameData.num(a, "base_damage", 6.0), "Sand", "Magic", null), "Sand", DamageInfo.Kind.STATUS, player).with_status("sand")
+			Hazard.spawn(player.global_position, GameData.num(a, "radius_m", 3.0), _t().quicksand_time, 0.5, info, ElementFx.color("Sand"))
+
+
+## Storm: you vanish and reappear range_m ahead (short of a wall), shocking all on the line between.
+func _teleport(a: Dictionary, dir: Vector3) -> void:
+	var from := player.global_position
+	var to := from + dir * GameData.num(a, "range_m", 5.0)
+	var q := PhysicsRayQueryParameters3D.create(from + Vector3.UP, to + Vector3.UP, 1)
+	var wall := player.get_world_3d().direct_space_state.intersect_ray(q)
+	if not wall.is_empty():
+		to = Vector3(wall.position.x, from.y, wall.position.z) - dir * 0.5
+	ElementFx.beam("Lightning", from + Vector3.UP, to + Vector3.UP)
+	for e in Combat.enemies_in_radius((from + to) * 0.5, from.distance_to(to) * 0.5 + 1.0):
+		var p: Vector3 = e.global_position
+		var along := clampf((p - from).dot(dir), 0.0, from.distance_to(to))
+		if Vector2(p.x - (from + dir * along).x, p.z - (from + dir * along).z).length() <= GameData.num(a, "radius_m", 1.2):
+			_dash_hit.append(e)
+			_hit(e, GameData.num(a, "base_damage", 12.0), "Lightning")
+	player.global_position = to
 
 
 func _update_dash() -> void:
 	var el := element()
-	if el == "Stone":
+	var a := _row("Dash")
+	var step := player.global_position.distance_to(_trail_at)
+	if el == "Fire" and step >= 1.0:  # the burning trail: ground that sets on Fire whoever walks in
+		_trail_at = player.global_position
+		var burn := DamageInfo.make(player._boosted(GameData.num(a, "base_damage", 5.0), "Fire", "Magic", null), "Fire", DamageInfo.Kind.STATUS, player).with_status("fire")
+		Hazard.spawn(_trail_at, GameData.num(a, "radius_m", 1.0), _t().fire_trail_time, 0.5, burn, ElementFx.color("Fire"))
+		ElementFx.area("Fire", _trail_at, 0.8)
+	if el == "Stone" and step >= 1.5:  # spikes burst up along your way
+		_trail_at = player.global_position
+		Vfx.chunk(_trail_at, Vector3.UP * 6.0, ElementFx.color("Stone"), 0.4)
+		for e in _near(_trail_at, GameData.num(a, "radius_m", 1.2)):
+			if not e in _dash_hit:
+				_dash_hit.append(e)
+				_hit(e, GameData.num(a, "base_damage", 10.0), "Stone", _t().god_move_launch)
+	if el in ["Stone", "Lightning", "Sand"]:
 		return
 	for e in _near(player.global_position, _t().god_move_dash_radius):
 		if e in _dash_hit:
@@ -128,10 +176,21 @@ func _update_dash() -> void:
 					ElementFx.kill("Ice", e.global_position + Vector3.UP)
 				else:
 					_hit(e, _t().god_move_dash_damage, "Ice")
-			"Lightning":  # Bolt Step
-				_hit(e, _t().god_move_dash_damage, "Lightning")
-	if el == "Fire" and Engine.get_physics_frames() % 3 == 0:  # the burning trail
-		ElementFx.area("Fire", player.global_position, 0.8)
+
+
+## Sand: each quicksand pulls those in it toward its middle (the Hazard deals the damage and the status).
+## shortcut: a kill in it doesn't sink the body yet; add once the sinking look exists.
+func _update_quicksand(delta: float) -> void:
+	for q in _quicksand.duplicate():
+		q.left -= delta
+		if q.left <= 0.0:
+			_quicksand.erase(q)
+			continue
+		for e in _near(q.at, q.r):
+			var to: Vector3 = q.at - e.global_position
+			to.y = 0.0
+			if to.length() > 0.2:
+				e.global_position += to.normalized() * minf(_t().quicksand_pull * delta, to.length())
 
 
 ## Rock Armor: no knockback, and your hits stagger harder.
@@ -256,6 +315,7 @@ func _physics_process(delta: float) -> void:
 	_armor_left = maxf(0.0, _armor_left - delta)
 	if player.state == Player.State.DODGE:
 		_update_dash()
+	_update_quicksand(delta)
 	if element() == "Lightning":
 		if player.is_sprinting() and _static < 1.0:  # Static Charge
 			_static = minf(1.0, _static + delta / t.god_move_static_time)

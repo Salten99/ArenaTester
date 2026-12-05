@@ -205,13 +205,14 @@ func test_spells() -> void:
 	# Ice Slide: you slide range_m forward and leave ice that slows.
 	var before := get_tree().get_nodes_in_group("hazards").size()
 	var start: Vector3 = p.global_position
-	p.abilities.cast("Special", p, Vector3.FORWARD)
+	p.stamina = p.max_stamina
+	p._start_dodge(Vector3.FORWARD)  # Ice Slide is the Warden's dash (2026-12-05)
 	await _frames(int(t.slide_time * hz) + 4)
 	check(start.z - p.global_position.z > 7.0, "Ice Slide carries you forward (%.1f m)" % (start.z - p.global_position.z))
 	check(get_tree().get_nodes_in_group("hazards").size() >= before + 4, "and leaves a trail of ice")
 	var skater := _dummy(start - p.global_position + Vector3(0, 0, -4), false)
 	await _frames(40)
-	check(skater.statuses.has("ice"), "the trail slows whoever stands on it")
+	check(skater.health.hp < skater.health.max_hp, "the trail chills whoever stands on it (it may freeze and thaw by now)")
 	_free_all([skater])
 	p.global_position = home
 

@@ -66,6 +66,8 @@ func test_god_moves() -> void:
 	p._start_dodge(Vector3.FORWARD)
 	await _frames(4)
 	check(hurt.call(a), "Ember Dash burns what you dodge through")
+	await _frames(10)
+	check(get_tree().get_nodes_in_group("hazards").size() > 0, "and leaves burning ground behind")
 	a.queue_free()
 	await _frames(30)
 	# Warden of Winter: a Frost Dash through a chilled one shatters it, far harder than the chill.
@@ -80,10 +82,13 @@ func test_god_moves() -> void:
 	check(lost_chilled > lost_plain * 2.0 and lost_plain > 0.0, "Frost Dash chills, and shatters the chilled (%.0f vs %.0f)" % [lost_chilled, lost_plain])
 	_free_all([plain, chilled])
 	await _frames(30)
-	# Storm Caller: Bolt Step dodges faster; light hits mark, the finisher strikes every mark.
+	# Storm Caller: the dash teleports you ahead, shocking what's on the line; light hits mark, the finisher strikes every mark.
 	p.setup(p.race_id, "storm_god", p.weapon_id)
+	var on_line: Enemy = _dummy(Vector3(0, 0, -2.5))
+	var tp_from := p.global_position
 	p._start_dodge(Vector3.FORWARD)
-	check(p.dodge_speed_mult > 1.0, "Bolt Step dodges farther")
+	check(tp_from.distance_to(p.global_position) > 4.0 and hurt.call(on_line), "Bolt Step teleports you %.1f m and shocks what's between" % tp_from.distance_to(p.global_position))
+	on_line.queue_free()
 	await _frames(30)
 	var m: Enemy = _dummy(Vector3(0, 0, -6))
 	p.hit_targets([m], 1.0, DamageInfo.Kind.LIGHT, 0.0, false, 0.0, 0.0, m.global_position)
@@ -92,11 +97,12 @@ func test_god_moves() -> void:
 	gm.on_finisher()
 	check(not m.has_meta(GodMoves.MARK) and m.health.hp < before, "the finisher strikes every marked one")
 	m.queue_free()
-	# Lord of Beasts: a dodge raises a Stone Pillar that throws you and those near up; Fissure Stomp launches a line ahead.
+	# Lord of Beasts: spikes burst up along the dash, then Rock Armor; Fissure Stomp launches a line ahead.
 	p.setup(p.race_id, "animal_god", p.weapon_id)
-	var near: Enemy = _dummy(Vector3(1, 0, 0))
+	var near: Enemy = _dummy(Vector3(0, 0, -2.5))
 	p._start_dodge(Vector3.FORWARD)
-	check(p.velocity.y > 0.0 and hurt.call(near), "the Stone Pillar launches you and those near")
+	await _frames(12)
+	check(hurt.call(near), "spikes burst up along the dash")
 	check(gm.armored(), "Rock Armor after a dodge")
 	near.queue_free()
 	await _frames(30)
@@ -105,6 +111,17 @@ func test_god_moves() -> void:
 	gm.on_finisher()
 	check(hurt.call(line) and not hurt.call(side), "Fissure Stomp cracks a line ahead, not beside you")
 	_free_all([line, side])
+	# The Desert god: quicksand opens where you dashed from and pulls those in it to its middle.
+	p.setup(p.race_id, "desert_god", p.weapon_id)
+	var sand_at := p.global_position
+	var sunk: Enemy = _dummy(Vector3(2, 0, 0))
+	var gap := Vector2(sunk.global_position.x - sand_at.x, sunk.global_position.z - sand_at.z).length()
+	p._start_dodge(Vector3.FORWARD)
+	await _frames(40)
+	var now := Vector2(sunk.global_position.x - sand_at.x, sunk.global_position.z - sand_at.z).length()
+	check(now < gap - 0.5 and hurt.call(sunk) and sunk.statuses.has("sand"), "quicksand drags it in (%.1f m to %.1f m) and sands it" % [gap, now])
+	sunk.queue_free()
+	await _frames(30)
 	p.setup(p.race_id, "forge_god", p.weapon_id)
 	await _frames(1)
 

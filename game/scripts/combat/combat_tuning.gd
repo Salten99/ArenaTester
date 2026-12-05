@@ -197,8 +197,11 @@ extends Resource
 @export_range(0.5, 4.0, 0.1) var god_move_dash_radius := 1.6
 ## Frost Dash through a chilled enemy shatters it: this many times the dash damage.
 @export_range(1.0, 10.0, 0.5) var god_move_shatter_mult := 4.0
-## Bolt Step: the Storm Caller's dodge is this many times faster (so farther).
-@export_range(1.0, 3.0, 0.05) var god_move_bolt_step_speed := 1.6
+## Dash trails (user, 2026-12-05): how long Forge's burning ground and Sand's quicksand last (s), and how
+## fast quicksand pulls enemies to its middle (m/s).
+@export_range(0.5, 10.0, 0.1) var fire_trail_time := 2.5
+@export_range(0.5, 10.0, 0.1) var quicksand_time := 3.0
+@export_range(0.0, 15.0, 0.5) var quicksand_pull := 4.0
 ## Rock Armor: seconds after a Lord of Beasts dodge with no knockback and staggering hits.
 @export_range(0.0, 10.0, 0.25) var god_move_armor_time := 3.0
 ## Stone Pillar (Lord of Beasts dodge): how fast it throws you up (m/s) and how far it catches enemies (m).

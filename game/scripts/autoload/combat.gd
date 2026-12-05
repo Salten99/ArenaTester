@@ -158,7 +158,7 @@ func _launches(info: DamageInfo) -> bool:
 		or (info.kind == DamageInfo.Kind.LIGHT and info.category == "Magic"))
 
 
-func _is_player(node: Node) -> bool:
+func _is_player(node) -> bool:  # untyped: a lingering hazard's source may be freed by now
 	return node != null and is_instance_valid(node) and node.is_in_group("player")
 
 

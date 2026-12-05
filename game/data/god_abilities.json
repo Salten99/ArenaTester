@@ -54,6 +54,24 @@
   "vfx_sfx_notes": null
  },
  {
+  "ability_id": "forge_dash",
+  "god_id": "forge_god",
+  "slot": "Dash",
+  "display_name": "Ember Dash",
+  "description": "The ground you dash over erupts in a trail of flame, igniting all who pass through.",
+  "damage_type": "Fire",
+  "base_damage": 5,
+  "cooldown_s": null,
+  "radius_m": 1,
+  "range_m": 0,
+  "hits_or_projectiles": 1,
+  "status_effect": "fire",
+  "status_chance_pct": 100,
+  "animation_name": "Dodge_Forward",
+  "shape": null,
+  "vfx_sfx_notes": null
+ },
+ {
   "ability_id": "nature_thorn_volley",
   "god_id": "nature_god",
   "slot": "Signature",
@@ -396,6 +414,24 @@
   "vfx_sfx_notes": null
  },
  {
+  "ability_id": "desert_dash",
+  "god_id": "desert_god",
+  "slot": "Dash",
+  "display_name": "Quicksand",
+  "description": "Quicksand opens where you dashed from and drags enemies caught in it to its middle.",
+  "damage_type": "Sand",
+  "base_damage": 6,
+  "cooldown_s": null,
+  "radius_m": 3,
+  "range_m": 0,
+  "hits_or_projectiles": 1,
+  "status_effect": "sand",
+  "status_chance_pct": 100,
+  "animation_name": "Dodge_Forward",
+  "shape": null,
+  "vfx_sfx_notes": null
+ },
+ {
   "ability_id": "sun_solar_flare",
   "god_id": "sun_god",
   "slot": "Signature",
@@ -524,7 +560,7 @@
  {
   "ability_id": "snow_ice_slide",
   "god_id": "snow_god",
-  "slot": "Special",
+  "slot": "Dash",
   "display_name": "Ice Slide",
   "description": "Slide 9 m on a trail of ice that slows enemies standing on it for 3 s.",
   "damage_type": "Ice",
@@ -756,6 +792,24 @@
   "vfx_sfx_notes": null
  },
  {
+  "ability_id": "storm_dash",
+  "god_id": "storm_god",
+  "slot": "Dash",
+  "display_name": "Bolt Step",
+  "description": "You teleport 5 m forward; lightning strikes enemies caught on the way.",
+  "damage_type": "Lightning",
+  "base_damage": 12,
+  "cooldown_s": null,
+  "radius_m": 1.2,
+  "range_m": 5,
+  "hits_or_projectiles": 1,
+  "status_effect": "lightning",
+  "status_chance_pct": 100,
+  "animation_name": "Dodge_Forward",
+  "shape": null,
+  "vfx_sfx_notes": null
+ },
+ {
   "ability_id": "wind_cyclone",
   "god_id": "wind_god",
   "slot": "Signature",
@@ -878,6 +932,24 @@
   "status_effect": "stone",
   "status_chance_pct": 100,
   "animation_name": "Ranged_Magic_Raise",
+  "shape": null,
+  "vfx_sfx_notes": null
+ },
+ {
+  "ability_id": "animal_dash",
+  "god_id": "animal_god",
+  "slot": "Dash",
+  "display_name": "Spike Dash",
+  "description": "Stone spikes burst up along your path, launching what they hit. Rock Armor after.",
+  "damage_type": "Stone",
+  "base_damage": 10,
+  "cooldown_s": null,
+  "radius_m": 1.2,
+  "range_m": 0,
+  "hits_or_projectiles": 1,
+  "status_effect": "stone",
+  "status_chance_pct": 100,
+  "animation_name": "Dodge_Forward",
   "shape": null,
   "vfx_sfx_notes": null
  }
