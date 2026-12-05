@@ -45,7 +45,6 @@ All five slots are built for all five gods (commits 326872c to the ride ultimate
 *All tickets are closed. The last items below need the user's own call: they are names or the removal of a mechanic.*
 
 - **Animations:** the sheet's names exist on the rig. Ice's double jump and others name none yet.
-- **The duplicate name:** Ice's Signature and Special are both called "Icicle Spears".
 
 ## Out of scope
 

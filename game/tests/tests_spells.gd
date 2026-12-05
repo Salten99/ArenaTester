@@ -193,13 +193,13 @@ func test_spells() -> void:
 	p.input_source = null
 	p.global_position = home
 
-	# Icicle Spears (2026-12-05): a 90 degree fan of icicles ahead; what they hit is frozen.
+	# Avalanche (Ice Q, 2026-12-05): a 90 degree fan of icicles ahead; what they hit is frozen.
 	p.abilities.load_for("snow_god")
 	var ring := [_dummy(Vector3(0, 0, -2.5), false), _dummy(Vector3(0, 0, 2.5), false)]
 	p.abilities.cast("Signature", p, Vector3.FORWARD)
 	await _frames(int((t.spell_release_delay + 0.8) * hz) + 6)  # the icicles, then the freeze once they are thrown
-	check(_hurt([ring[0]]) == 1 and _hurt([ring[1]]) == 0, "Icicle Spears hit ahead, not behind")
-	check(ring[0].state == Enemy.State.FROZEN, "Icicle Spears freeze what they hit")
+	check(_hurt([ring[0]]) == 1 and _hurt([ring[1]]) == 0, "Avalanche hits ahead, not behind")
+	check(ring[0].state == Enemy.State.FROZEN, "Avalanche freezes what it hits")
 	_free_all(ring)
 
 	# Ice Slide: you slide range_m forward and leave ice that slows.

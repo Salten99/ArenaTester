@@ -3,7 +3,7 @@ extends Node
 ## The arena's spells that aren't a plain blast (Arena Magic Attacks sheet, user 2026-11-20). A child
 ## of the AbilityRunner; the God Abilities `shape` column picks one:
 ##   Rings   rings roll out from you to radius_m; the nearer, the harder (Lava Ripple)
-##   IceFan  rows of icicles burst up over 90 degrees ahead, big near you, smaller out to radius_m (Icicle Spears)
+##   IceFan  rows of icicles burst up over 90 degrees ahead, big near you, smaller out to radius_m (Avalanche)
 ##   Fists   giant sand fists carry your blows for a while (Sand Q, GodMoves.start_fists)
 ##   Strike  one big bolt on the spot range_m ahead, throwing what's near (Thunder Crash)
 ##   Fan     hits_or_projectiles bolts fan across fan_arc_deg in front, range_m long (Bolt Fan)
@@ -296,7 +296,7 @@ func _icicle(ground: Vector3, h: float, out: Vector3, col: Color) -> void:
 	tw.tween_callback(spike.queue_free)
 
 
-# ---------------------------------------------------------------- IceFan: Icicle Spears
+# ---------------------------------------------------------------- IceFan: Avalanche
 
 ## Strike the ground (user, 2026-12-05): rows of icicles burst up over 90 degrees ahead, big near you and
 ## smaller as they go, out to radius_m; what they hit is frozen once it's thrown.

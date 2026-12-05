@@ -561,7 +561,7 @@
   "ability_id": "snow_glacial_cleave",
   "god_id": "snow_god",
   "slot": "Signature",
-  "display_name": "Icicle Spears",
+  "display_name": "Avalanche",
   "description": "Strike the ground: a fan of icicles erupts over 90 degrees ahead, stabbing and freezing enemies; big near you, smaller out to 5 m.",
   "damage_type": "Ice",
   "base_damage": 50,
