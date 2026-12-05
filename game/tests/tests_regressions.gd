@@ -166,3 +166,64 @@ func test_audit_fixes_4() -> void:
 	p.god_moves._update_dash()
 	check(e in p.god_moves._dash_hit and not e.statuses.has("ice"), "Frost Dash's shatter spends the chill")
 	p.setup(p.race_id, god)
+
+
+func test_audit_fixes_5() -> void:
+	var p: Player = _arena.player
+	var t: CombatTuning = GameData.tuning
+	# A minion in your hand faces you (it used to turn its back).
+	var held := _dummy(p.facing * 2.0, false)
+	held.grab_by(p)
+	await _frames(2)
+	var to := held_flat(p.global_position - held.global_position)
+	var fwd := Vector3(-sin(held.rotation.y), 0.0, -cos(held.rotation.y))
+	check(to.length() < 0.1 or fwd.dot(to.normalized()) > 0.5, "a held minion faces whoever holds it (%.2f)" % fwd.dot(to.normalized()))
+	held.queue_free()
+	# A soldier who dies mid-crossing lets his regiment go (it waited on his march forever).
+	var e := _dummy(Vector3(6, 0, 0), false)
+	e.march = [Vector3(50, 0, 50)]
+	e.health.take(1e9)
+	await _frames(1)
+	check(e.march.is_empty(), "a dead soldier's march is cleared")
+	# Kaminari placing runs out of time with too little stamina: no cage, no cooldown.
+	var god: String = p.god_id
+	p.setup(p.race_id, "storm_god")
+	var def: Dictionary = p.abilities.defs.get("Ultimate", {})
+	var place_time := t.cage_place_time
+	t.cage_place_time = 0.2
+	p.abilities.remaining.erase("Ultimate")
+	p.abilities.spells.begin_placing(def, p)
+	p.stamina = 0.0
+	await _frames(int(0.2 * Engine.physics_ticks_per_second) + 4)
+	check(GameData.text(def, "shape") == "Cage" and not p.abilities.spells.caging() and p.abilities.ready_in("Ultimate") == 0.0,
+		"too tired when Kaminari's placing runs out: no cage and no cooldown")
+	t.cage_place_time = place_time
+	p.stamina = p.max_stamina
+	# Casting the Sand Demon again mid-ride removes the first one.
+	p.setup(p.race_id, "desert_god")
+	var demon: Dictionary = p.abilities.defs.get("Ultimate", {})
+	p.abilities.spells._demon_ride(demon, p)
+	var first: Node = p.abilities.spells._demon.get("node")
+	p.abilities.spells._demon_ride(demon, p)
+	check(first != null and first.is_queued_for_deletion() and p.abilities.spells._demon.node != first, "a recast Sand Demon replaces the old one")
+	p.setup(p.race_id, god)
+	# Two banners over one soldier: the first running out leaves the other's buff on.
+	var ally := _dummy(Vector3(-6, 0, 0), false)
+	var a := RallyBanner.new()
+	var b := RallyBanner.new()
+	_arena.add_child(a)
+	_arena.add_child(b)
+	b.planted_left = 5.0
+	b._buffed = [ally]
+	ally.damage_mult = t.banner_damage_mult
+	a._unbuff(ally)
+	check(ally.damage_mult == t.banner_damage_mult, "a banner running out keeps the buff another banner still gives")
+	b.planted_left = 0.0
+	a._unbuff(ally)
+	check(ally.damage_mult == 1.0, "with no banner left the buff ends")
+	for n in [a, b, ally]:
+		n.queue_free()
+
+
+func held_flat(v: Vector3) -> Vector3:
+	return Vector3(v.x, 0.0, v.z)
