@@ -26,10 +26,13 @@ A build-ready spec for all 25 moves on the moves sheet (`god_abilities.xlsx`): F
   - **Build order and looks.** Build one slot at a time. Effects are code placeholders until `models/own/fx/<ability_id>.tscn` exists.
   - **Numbers.** Claude guesses the blank numbers and the user tunes them.
 
+- [Infrastructure inventory](tickets/01-infrastructure-inventory.md): the side button already dashes and runs the god dodge; there is no air jump; the sheet's ids don't match the game's (saving it would duplicate rows); Sand is shelved with empty rows. Of the 25 moves, 7 exist, 13 reuse existing parts, 5 are new.
+
 ## Not yet specified
 
 - **Ultimate polish:** Forge's five-circle dragons on Bézier paths and Storm's hawks. These depend on what the infrastructure inventory finds is already there.
-- **Animations:** whether the sheet's animation names exist on our rig. Ice's double jump and others name none.
+- **Animations:** the sheet's names exist on the rig. Ice's double jump and others name none yet.
+- **Rock Armor and Earth Surf:** they have no slot in the new layout. Drop them, or move them to the finisher or heavy?
 - **Earth's double jump:** the sheet calls it "Earth Surf" but describes a pillar under you, and the Earth Special is an aimed pillar. The two may need telling apart.
 - **The duplicate name:** Ice's Signature and Special are both called "Icicle Spears".
 
