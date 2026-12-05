@@ -6,7 +6,9 @@ extends Node3D
 ## click. Every item hits the same way: your heavy damage and a launch on whoever it passes. It
 ## breaks when it lands. Large enemies pick them up and throw them at you too (Enemy._try_item).
 
-const KINDS := ["barrel", "crate", "boulder", "branch"]
+## The last two come after the first four: arena.gd lays out the first four only. An oil barrel is a
+## barrel that bursts into a fire blast when it breaks; a spear is a throwing spear (WeaponRack).
+const KINDS := ["barrel", "crate", "boulder", "branch", "oil_barrel", "spear"]
 ## Your own models win (Pantheon Valley's docs/ART_SWAP.md): models/own/world/<kind>.glb.
 const OWN := "res://models/own/world/"
 
@@ -38,7 +40,7 @@ static func make(p_kind: String, parent: Node, pos: Vector3, yaw := 0.0) -> Thro
 static func from_prop(b: Breakable) -> Throwable:
 	var model: Node3D = b._model
 	var t := Throwable.new()
-	t.kind = b.kind
+	t.kind = "oil_barrel" if b.explosive else b.kind
 	model.get_parent().add_child(t)
 	t.global_transform = Transform3D(Basis.from_euler(Vector3(0.0, model.global_rotation.y, 0.0)), model.global_position)
 	b.remove_from_group("breakables")
@@ -172,12 +174,14 @@ func _shatter() -> void:
 	for i in DEBRIS_CHUNKS:
 		Vfx.chunk(global_position + Vector3.UP * 0.3, Vector3(randf_range(-4, 4), randf_range(3, 6), randf_range(-4, 4)) * DEBRIS_SCALE,
 			color, (0.18 if kind == "boulder" else 0.1) * randf_range(0.7, 1.3))
-	if kind in ["barrel", "crate"] and is_instance_valid(_model) and ResourceLoader.exists(Breakable._broken_path(kind)):
+	if kind in ["barrel", "crate", "oil_barrel"] and is_instance_valid(_model) and ResourceLoader.exists(Breakable._broken_path(_prop())):
+		if kind == "oil_barrel":
+			ArenaHazard.fire_blast(global_position, GameData.tuning.barrel_blast_radius, _thrower)
 		var root := get_parent()
 		var keep := _model.global_transform
 		_model.reparent(root)
 		_model.global_transform = keep
-		Breakable.attach(_model, kind)
+		Breakable.attach(_model, _prop())
 		for b in _model.get_children():
 			if b is Breakable:
 				b.smash(from)
@@ -190,11 +194,18 @@ const DEBRIS_SCALE := 1.33  ## how far and wide a thrown item's debris flies
 const DEBRIS_CHUNKS := 9    ## pieces it breaks into (5 before, 2026-11-19), on top of a barrel's or crate's own broken model
 
 
+## The Breakable prop this item is made from: an oil barrel is a barrel.
+func _prop() -> String:
+	return "barrel" if kind == "oil_barrel" else kind
+
+
 func _build_model() -> Node3D:
 	var own := OWN + kind + ".glb"
 	var path := own if ResourceLoader.exists(own) else ""
-	if path == "" and kind in ["barrel", "crate"]:
-		path = Breakable.PROPS + kind + ".glb"
+	if path == "" and _prop() in ["barrel", "crate"]:
+		path = Breakable.PROPS + _prop() + ".glb"
+	if kind == "spear":
+		return _build_spear()
 	if path == "" and kind == "boulder":
 		path = Breakable.PROPS + "rock_b.glb"
 	var model: Node3D
@@ -209,6 +220,37 @@ func _build_model() -> Node3D:
 			model.scale = Vector3.ONE * want / biggest
 		return model
 	# shortcut: a branch built in code (a bough and a twig); upgrade to a generated model in Pantheon Valley's make_props.py.
+	return _build_branch()
+
+
+## A throwing spear, built in code: a long wooden shaft with an iron head.
+func _build_spear() -> Node3D:
+	var model := Node3D.new()
+	add_child(model)
+	var shaft := MeshInstance3D.new()
+	var rod := CylinderMesh.new()
+	rod.top_radius = 0.035
+	rod.bottom_radius = 0.035
+	rod.height = 2.2
+	shaft.mesh = rod
+	shaft.material_override = Vfx.material(Color(0.4, 0.28, 0.16))
+	shaft.rotation.x = PI * 0.5
+	model.add_child(shaft)
+	var head := MeshInstance3D.new()
+	var point := CylinderMesh.new()
+	point.top_radius = 0.0
+	point.bottom_radius = 0.08
+	point.height = 0.35
+	head.mesh = point
+	head.material_override = Vfx.material(Color(0.7, 0.72, 0.75))
+	head.rotation.x = PI * 0.5
+	head.position.z = -1.27
+	model.add_child(head)
+	return model
+
+
+func _build_branch() -> Node3D:
+	var model: Node3D
 	model = Node3D.new()
 	add_child(model)
 	for part in [[Vector3(0.08, 2.2, 0.08), Vector3(0, 0.1, 0), Vector3(0, 0, PI * 0.5)], [Vector3(0.05, 0.8, 0.05), Vector3(0.3, 0.3, 0), Vector3(0, 0, 0.8)]]:

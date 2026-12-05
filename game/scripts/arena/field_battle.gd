@@ -70,6 +70,7 @@ const CROSSINGS := [0.0, 0.0, -FORD_X, 0.0, FORD_X, 0.0, 0.0, -FORD_X, 0.0, FORD
 var armies := [[], []]  ## team -> its soldiers
 var regiments: Array[Regiment] = []
 var _regroup := 0.0
+var morale := 0.0  ## share of their army already broken by rally banners: they rout that much sooner
 
 
 ## A block of soldiers that thinks as one: a center, a facing, and each man's slot offset in it.
@@ -205,6 +206,25 @@ func _build_level() -> void:
 		_build_village()
 	_add_motes()
 	scatter_weapons()
+	_place_objects()
+
+
+## The battle's objects on your bank, all in this one place: two ballistae, two weapon racks, two
+## rally banners, and four oil barrels by the bridge.
+func _place_objects() -> void:
+	var objects := [[Ballista.new(), -8.0, RIVER_HALF + 8.0], [Ballista.new(), 8.0, RIVER_HALF + 8.0],
+		[WeaponRack.new(), -14.0, RIVER_HALF + 14.0], [WeaponRack.new(), 14.0, RIVER_HALF + 14.0],
+		[RallyBanner.new(), -22.0, RIVER_HALF + 10.0], [RallyBanner.new(), 22.0, RIVER_HALF + 10.0]]
+	for o: Array in objects:
+		var n := o[0] as Node3D
+		add_child(n)
+		n.global_position = Vector3(o[1], height(o[1], o[2]), o[2])
+	for at: Vector2 in [Vector2(-4.0, 24.0), Vector2(4.0, 26.0), Vector2(-18.0, 30.0), Vector2(18.0, 30.0)]:
+		var barrel := (load(Breakable.PROPS + "barrel.glb") as PackedScene).instantiate() as Node3D
+		add_child(barrel)
+		barrel.global_position = Vector3(at.x, height(at.x, at.y), at.y)
+		CharacterModel.use_vertex_colors(barrel)
+		Breakable.attach(barrel, "barrel", true)  # oil: it bursts into fire when broken
 
 
 func _has_water() -> bool:
@@ -416,7 +436,7 @@ func _physics_process(_delta: float) -> void:
 	if won or player.is_dead():
 		return
 	var left := alive(0)
-	if left.size() <= roundi(armies[0].size() * (1.0 - ROUT_AT)):
+	if left.size() <= roundi(armies[0].size() * (1.0 - ROUT_AT + morale)):
 		rout(left)
 		return
 	_update_regiments(_delta)

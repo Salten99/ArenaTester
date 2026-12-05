@@ -32,6 +32,8 @@ var director: CrowdDirector
 var team := -1
 ## Routed: it runs off toward its own side (-z) and fights no more.
 var fleeing := false
+var damage_mult := 1.0  ## a rally banner's blows (RallyBanner)
+var speed_mult := 1.0  ## and its march (RallyBanner)
 ## Field battle regiments: points it marches through in turn (a bridge, a ford), fighting only a foe within MARCH_ENGAGE.
 var march: Array = []
 const MARCH_ENGAGE := 8.0
@@ -440,7 +442,7 @@ func _think(delta: float) -> void:
 	else:
 		target = null
 	var reach := GameData.num(unit, "attack_range_m", 2.0) + 0.4 * size_scale
-	var speed := GameData.num(unit, "move_speed", 5.0) * t.enemy_speed_scale * (1.0 - statuses.slow_fraction()) * (WADE_SLOW if global_position.y < wade_below else 1.0)
+	var speed := GameData.num(unit, "move_speed", 5.0) * t.enemy_speed_scale * speed_mult * (1.0 - statuses.slow_fraction()) * (WADE_SLOW if global_position.y < wade_below else 1.0)
 	var desired := Vector3.ZERO
 	var at_player := target != null and target == player
 	if is_large and _carry_item(delta, to_target, dist):
@@ -1235,7 +1237,7 @@ func _strike(reach: float, to_target: Vector3, dist: float) -> void:
 	if to_target.normalized().dot(fwd) < 0.3:
 		return
 	var damage_type := GameData.text(unit, "damage_type", "Physical")
-	var info := DamageInfo.make(GameData.num(unit, "damage", 8.0), damage_type, DamageInfo.Kind.ENEMY, self)
+	var info := DamageInfo.make(GameData.num(unit, "damage", 8.0) * damage_mult, damage_type, DamageInfo.Kind.ENEMY, self)
 	info.knockback = 6.0 if is_large else 3.0
 	info.knockback_dir = to_target.normalized()
 	var status := GameData.text(unit, "status_effect")

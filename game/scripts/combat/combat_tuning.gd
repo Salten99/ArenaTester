@@ -701,3 +701,26 @@ extends Resource
 @export_range(0.5, 10.0, 0.1) var formation_break := 3.0
 @export_range(0.5, 8.0, 0.1) var formation_speed := 2.5
 @export_range(0.1, 3.0, 0.05) var formation_retarget := 0.5
+
+@export_group("Battle objects")
+## Ballista: seconds to wind the bolt back. A bolt pierces every foe within ballista_width m of its
+## line, out to ballista_range m, doing ballista_damage and launching them ballista_launch x a heavy knock.
+@export_range(0.5, 20.0, 0.5) var ballista_reload := 4.0
+@export_range(10.0, 200.0, 5.0) var ballista_range := 90.0
+@export_range(0.2, 4.0, 0.1) var ballista_width := 1.2
+@export_range(0.0, 300.0, 1.0) var ballista_damage := 60.0
+@export_range(0.0, 3.0, 0.05) var ballista_launch := 1.5
+## Oil barrel: its burst is a fire blast of barrel_blast_radius m doing barrel_blast_damage to all in it (you too).
+@export_range(1.0, 10.0, 0.1) var barrel_blast_radius := 4.0
+@export_range(0.0, 300.0, 1.0) var barrel_blast_damage := 40.0
+## Rally banner: planted, it flies banner_time s. Your soldiers within banner_radius m hit for
+## banner_damage_mult x and walk banner_speed_mult x. Foes in its reach lose banner_rout_per_sec of
+## their army toward routing (FieldBattle.morale), up to banner_rout_cap.
+@export_range(5.0, 120.0, 1.0) var banner_time := 40.0
+@export_range(2.0, 30.0, 0.5) var banner_radius := 10.0
+@export_range(1.0, 3.0, 0.05) var banner_damage_mult := 1.3
+@export_range(1.0, 3.0, 0.05) var banner_speed_mult := 1.15
+@export_range(0.0, 0.2, 0.001) var banner_rout_per_sec := 0.01
+@export_range(0.0, 0.5, 0.01) var banner_rout_cap := 0.1
+## Weapon rack: how many throwing spears it holds (one interact takes one).
+@export_range(1, 20) var rack_spears := 6

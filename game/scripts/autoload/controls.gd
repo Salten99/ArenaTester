@@ -6,7 +6,7 @@ extends Node
 const KEYS := {
 	"move_forward": [KEY_W], "move_back": [KEY_S], "move_left": [KEY_A], "move_right": [KEY_D],
 	"jump": [KEY_SPACE], "sprint": [KEY_SHIFT], "dodge": [KEY_CTRL],
-	"ability_signature": [KEY_Q], "ability_special": [KEY_E], "ability_ultimate": [KEY_R], "throw_weapon": [KEY_G], "god_mode": [KEY_P], "camera_view": [KEY_T],
+	"ability_signature": [KEY_Q], "ability_special": [KEY_E], "ability_ultimate": [KEY_R], "throw_weapon": [KEY_G], "interact": [KEY_F], "god_mode": [KEY_P], "camera_view": [KEY_T],
 	"release_mouse": [KEY_ESCAPE],
 	"debug_help": [KEY_F1], "debug_spawn": [KEY_F2], "debug_spawn_large": [KEY_F3],
 	"debug_god_mode": [KEY_F6],
@@ -23,7 +23,7 @@ const REBINDABLE := [
 	["move_right", "Move right"], ["jump", "Jump"], ["sprint", "Sprint"], ["dodge", "Dodge"], ["slide", "Slide"],
 	["attack_light", "Light attack"], ["attack_heavy", "Heavy attack"],
 	["ability_signature", "Signature ability"], ["ability_special", "Special ability"],
-	["ability_ultimate", "Ultimate ability"], ["throw_weapon", "Throw your weapon (hold for force)"], ["god_mode", "God mode"],
+	["ability_ultimate", "Ultimate ability"], ["throw_weapon", "Throw your weapon (hold for force)"], ["interact", "Interact (mount, plant, take)"], ["god_mode", "God mode"],
 ]
 const SAVE_PATH := "user://controls.cfg"
 

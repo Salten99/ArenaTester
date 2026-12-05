@@ -11,16 +11,18 @@ const PUSH := 5.0  ## m/s the chunks fly from the hit
 const UP := 3.0  ## and up
 
 var kind := ""
+var explosive := false  ## an oil barrel: it bursts into a fire blast when it breaks
 var _model: Node3D
 var _radius := -1.0  ## flat reach of a prop (m, measured on first use)
 
 
 ## Makes `model` (a placed prop) breakable if it's one of KINDS with chunks made.
-static func attach(model: Node3D, prop: String) -> void:
+static func attach(model: Node3D, prop: String, explosive := false) -> void:
 	if not prop in KINDS or not ResourceLoader.exists(_broken_path(prop)):
 		return
 	var b := Breakable.new()
 	b.kind = prop
+	b.explosive = explosive
 	b._model = model
 	model.add_child(b)
 
@@ -92,7 +94,9 @@ func smash(from: Vector3) -> void:
 	if not is_inside_tree() or is_queued_for_deletion():
 		return
 	remove_from_group("breakables")
-	var broken := (load(_broken_path(kind)) as PackedScene).instantiate() as Node3D
+	if explosive:
+		ArenaHazard.fire_blast(global_position, GameData.tuning.barrel_blast_radius, null)
+	var broken :=(load(_broken_path(kind)) as PackedScene).instantiate() as Node3D
 	CharacterModel.use_vertex_colors(broken)
 	var holder := _model.get_parent()
 	var xf := _model.global_transform
