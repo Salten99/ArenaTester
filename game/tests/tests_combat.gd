@@ -120,6 +120,12 @@ func test_god_moves() -> void:
 	await _frames(40)
 	var now := Vector2(sunk.global_position.x - sand_at.x, sunk.global_position.z - sand_at.z).length()
 	check(now < gap - 0.5 and hurt.call(sunk) and sunk.statuses.has("sand"), "quicksand drags it in (%.1f m to %.1f m) and sands it" % [gap, now])
+	check(sunk.model.position.y < -0.1, "and it sinks into it (sand overhaul step 9)")
+	var pits := get_tree().get_nodes_in_group("hazards").filter(func(h): return h.get_child(0).material_override is ShaderMaterial)
+	check(not pits.is_empty() and pits[0].find_children("*", "CPUParticles3D", true, false).size() == 2, "quicksand is a turning spiral with grains sliding in and dust rising")
+	gm._quicksand.clear()
+	await _frames(2)
+	check(is_zero_approx(sunk.model.position.y), "out of it, it comes back up")
 	# Sand Fists (Sand Q): your blows land harder for a while, and sand what they hit.
 	var fisted: Enemy = _dummy(Vector3(0, 0, -3))
 	var hit := DamageInfo.make(20.0, "Physical", DamageInfo.Kind.LIGHT, p)

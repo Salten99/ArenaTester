@@ -23,6 +23,8 @@ var _rocket := false  ## Forge: in the air from a Rocket Jump
 var _rocket_time := 0.0
 var _shock_tick := 0.0
 var _trail_at := Vector3.ZERO  ## where the dash last left a patch or spike
+const QUICKSAND := preload("res://shaders/quicksand.gdshader")
+var _sunk: Array = []  ## enemies sunk into quicksand (their model is lowered)
 var _quicksand: Array = []  ## Sand dash: {at, left, r, a}
 var _fists_left := 0.0  ## Sand Q: seconds of Sand Fists left
 var _fists_haze: CPUParticles3D  ## the dust round your arms while they last
@@ -153,7 +155,7 @@ func on_dodge(dir: Vector3) -> void:
 		"Sand":
 			_quicksand.append({"at": player.global_position, "left": _t().quicksand_time, "r": GameData.num(a, "radius_m", 3.0), "a": a})
 			var info := DamageInfo.make(player._boosted(GameData.num(a, "base_damage", 6.0), "Sand", "Magic", null), "Sand", DamageInfo.Kind.STATUS, player).with_status("sand")
-			Hazard.spawn(player.global_position, GameData.num(a, "radius_m", 3.0), _t().quicksand_time, 0.5, info, ElementFx.color("Sand"))
+			_quicksand_look(Hazard.spawn(player.global_position, GameData.num(a, "radius_m", 3.0), _t().quicksand_time, 0.5, info, ElementFx.color("Sand")), GameData.num(a, "radius_m", 3.0))
 
 
 ## Storm: you vanish and reappear range_m ahead (short of a wall), shocking all on the line between.
@@ -216,11 +218,81 @@ func _update_quicksand(delta: float) -> void:
 		if q.left <= 0.0:
 			_quicksand.erase(q)
 			continue
-		for e in _near(q.at, q.r):
+		var caught := _near(q.at, q.r)
+		for e in caught:
 			var to: Vector3 = q.at - e.global_position
 			to.y = 0.0
 			if to.length() > 0.2:
 				e.global_position += to.normalized() * minf(_t().quicksand_pull * delta, to.length())
+			_sink(e, _t().quicksand_sink)
+	for e in _sunk.duplicate():  # out of every quicksand: back up
+		if not is_instance_valid(e) or not _quicksand.any(func(o): return e in _near(o.at, o.r)):
+			_sink(e, 0.0)
+
+
+## Lowers `e`'s model `depth` m into the sand (0: back up). Only its look moves, not its body.
+func _sink(e: Node, depth: float) -> void:
+	if not is_instance_valid(e):
+		_sunk.erase(e)
+		return
+	var m: Node3D = e.get("model")
+	if m != null:
+		m.position.y = -depth
+	if depth > 0.0 and not e in _sunk:
+		_sunk.append(e)
+	elif depth <= 0.0:
+		_sunk.erase(e)
+
+
+## Quicksand's look (sand overhaul step 9): a sunken disc with a turning spiral, grains sliding in from
+## its edge and dust rising slowly from its middle. Your models/own/fx/sand_quicksand.tscn (built at
+## 1 m radius) replaces the disc.
+func _quicksand_look(h: Hazard, r: float) -> void:
+	if h == null:
+		return
+	var disc := h.get_child(0) as MeshInstance3D
+	var own := ElementFx.own_scene("sand_quicksand")
+	if own != null:
+		disc.visible = false
+		var n: Node3D = own.instantiate()
+		n.scale = Vector3.ONE * r
+		h.add_child(n)
+	else:
+		var plane := PlaneMesh.new()
+		plane.size = Vector2.ONE * r * 2.0
+		disc.mesh = plane
+		var mat := ShaderMaterial.new()
+		mat.shader = QUICKSAND
+		disc.material_override = mat
+	var from := ElementFx._particles("Sand", 24, 0.8)  # only to copy the grain settings from
+	var grains := ElementFx._grains(from)
+	from.free()
+	grains.local_coords = true
+	grains.lifetime = 0.9
+	grains.emission_shape = CPUParticles3D.EMISSION_SHAPE_RING
+	grains.emission_ring_axis = Vector3.UP
+	grains.emission_ring_radius = r
+	grains.emission_ring_inner_radius = r * 0.8
+	grains.emission_ring_height = 0.0
+	grains.spread = 0.0
+	grains.initial_velocity_min = 0.0
+	grains.initial_velocity_max = 0.0
+	grains.gravity = Vector3.ZERO
+	grains.radial_accel_min = -r * 3.0
+	grains.radial_accel_max = -r * 2.0
+	grains.tangential_accel_min = 2.0
+	grains.tangential_accel_max = 4.0
+	h.add_child(grains)
+	var rising := ElementFx._particles("Sand", 8, 1.6)
+	rising.local_coords = true
+	rising.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
+	rising.emission_sphere_radius = r * 0.3
+	rising.direction = Vector3.UP
+	rising.spread = 20.0
+	rising.initial_velocity_min = 0.3
+	rising.initial_velocity_max = 0.8
+	rising.gravity = Vector3.ZERO
+	h.add_child(rising)
 
 
 ## Sand Q (user, 2026-12-05): for sand_fists_time s giant sand fists carry your blows.

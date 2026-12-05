@@ -202,6 +202,8 @@ extends Resource
 @export_range(0.5, 10.0, 0.1) var fire_trail_time := 2.5
 @export_range(0.5, 10.0, 0.1) var quicksand_time := 3.0
 @export_range(0.0, 15.0, 0.5) var quicksand_pull := 4.0
+## How deep enemies caught in quicksand sink (m; only their look, not their body).
+@export_range(0.0, 1.5, 0.05) var quicksand_sink := 0.35
 ## Sand Fists (Sand Q): how long they last (s) and how much harder your blows hit with them.
 @export_range(1.0, 20.0, 0.5) var sand_fists_time := 6.0
 @export_range(1.0, 3.0, 0.05) var sand_fists_mult := 1.5
