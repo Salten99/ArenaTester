@@ -616,6 +616,10 @@ extends Resource
 @export_range(0.5, 8.0, 0.1) var hurl_burst_radius := 3.0
 ## How fast you walk while holding something (x your speed).
 @export_range(0.0, 1.0, 0.05) var grab_move_factor := 0.6
+## Large units (user, 2026-12-05): you can grab them any time, but carrying one is slower (x grab_move_factor)
+## and its throw flies this share of your throw distance.
+@export_range(0.1, 1.0, 0.05) var large_carry_factor := 0.5
+@export_range(0.1, 1.0, 0.05) var large_throw_factor := 0.6
 ## The chain grab (user, 2026-11-18): it reaches this far (m, user: 15) at what's within this many
 ## degrees of your crosshair, and flies this fast (m/s). No cooldown.
 @export_range(3.0, 40.0, 0.5) var chain_range := 25.0  # 15 until 2026-11-27
