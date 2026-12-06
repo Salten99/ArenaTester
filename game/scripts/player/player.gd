@@ -832,7 +832,7 @@ func _try_grab(intent: PlayerIntent = null) -> bool:
 		var aim: Vector3 = far.global_position - global_position
 		_face_yaw(atan2(-aim.x, -aim.z))
 		_set_state(State.CHAIN)
-		chain.fire(far)
+		chain.fire(far, intent)
 		if visual != null:  # the arm thrown out and held there while the chain flies and holds
 			visual.play_strike("Melee_Unarmed_Attack_Punch_A", 0.06, 0.3, true)
 		return true

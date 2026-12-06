@@ -20,7 +20,9 @@ extends RefCounted
 ## On a Large unit or boss the chain holds fast; right click (or the wheel) pulls you to it for a drop kick.
 ## On a gold ring on a tall wall's lip (a LedgeAnchor) it slings you up and over onto the top; on a ring on
 ## a column (LedgeAnchor.swing) it swings you around the column. On a bare surface above you, you swing from
-## it (PENDULUM, wheel back to ZIP to it); below you, ZIP straight there.
+## it (PENDULUM, wheel back to ZIP to it); below you, ZIP straight there. A colossus takes the chain at a hook
+## point on its shoulders or arms, nearest your aim; you swing from that point as it moves, and let go to fly
+## off faster (colossus_release_boost).
 enum Mode { OFF, FLYING, ROPE, YANK, PULL, KICK, ANCHOR, SLING, ORBIT, PENDULUM, ZIP, SWING }
 const CATCH_LAYER := 1 << 6  ## what only the chain catches on (a tree's branches): bodies and the camera pass through
 const RING_CONE_DEG := 5.0  ## a ring is taken only this near your aim, so the wall round it can be hooked too
@@ -49,9 +51,12 @@ var _swing_angle := 0.0
 var _swing_dir := 1.0
 var _hold_at := Vector3.ZERO  ## where the spun body is
 var _hold_vel := Vector3.ZERO
+var _hook_at := Vector3.ZERO  ## a colossus: the hook point on its body, local to it
 const WALL_SLAM_DAMAGE := 1.4  ## spun into a wall: x a heavy hit
 const GRAVITY := 20.0  ## the same fall as thrown things
 const KICK_LEAD := 0.15  ## s before you reach a big one that the drop kick starts, so its strike frame lands on arrival
+## A colossus's hook points, in units of its size on its body: shoulders, arms, back. Placeholder until its model has them.
+const COLOSSUS_HOOKS := [Vector3(-0.9, 1.4, 0.0), Vector3(0.9, 1.4, 0.0), Vector3(-1.2, 1.0, 0.0), Vector3(1.2, 1.0, 0.0), Vector3(0.0, 1.5, 0.5)]
 
 
 func kicking() -> bool:
@@ -75,8 +80,7 @@ static func pulls_you(e: Node) -> bool:
 func find_target(intent: PlayerIntent) -> Node3D:
 	var t: CombatTuning = GameData.tuning
 	var eye := player.global_position + Vector3.UP * 1.4
-	var at := intent.chain_point if intent.chain_point != Vector3.INF else intent.crosshair
-	var aim: Vector3 = (at - eye).normalized() if at != Vector3.INF and at.distance_to(eye) > 0.5 else player.facing
+	var aim := _aim(intent)
 	var best: Node3D = null
 	var best_angle := INF
 	var pool: Array = Combat.enemies_in_radius(player.global_position, t.chain_range)
@@ -96,6 +100,10 @@ func find_target(intent: PlayerIntent) -> Node3D:
 		# Anywhere on its body counts, feet to head, plus its width: a big one is a big target.
 		var feet: Vector3 = e.global_position
 		var near := Geometry3D.get_closest_point_to_segment(eye + aim * eye.distance_to(feet), feet, feet + Vector3.UP * e.aim_height() * 2.0)
+		if hooks_colossus(e):  # a colossus takes the chain at the hook point nearest your aim, within reach
+			near = colossus_hook(e, eye, aim)
+			if near.distance_to(eye) > t.colossus_hook_reach:
+				continue
 		var to: Vector3 = near - eye
 		if to.length() > (t.sling_range if e is LedgeAnchor else t.chain_range) + 1.0:
 			continue
@@ -116,6 +124,39 @@ func find_target(intent: PlayerIntent) -> Node3D:
 	return _spot(hit.position) if not hit.is_empty() else null
 
 
+func _eye() -> Vector3:
+	return player.global_position + Vector3.UP * 1.4
+
+
+## Where you aim from your eye: the chain point or crosshair, else where you face.
+func _aim(intent: PlayerIntent) -> Vector3:
+	var at := intent.chain_point if intent.chain_point != Vector3.INF else intent.crosshair
+	return (at - _eye()).normalized() if at != Vector3.INF and at.distance_to(_eye()) > 0.5 else player.facing
+
+
+## A colossus (a giant boss) takes the chain on its body, not at its feet.
+static func hooks_colossus(e) -> bool:
+	return e is Enemy and Enemy.is_colossus(e.unit)
+
+
+## The colossus's hook point nearest your aim (world space).
+static func colossus_hook(e, eye: Vector3, aim: Vector3) -> Vector3:
+	var best: Vector3 = e.global_position
+	var best_angle := INF
+	for p in COLOSSUS_HOOKS:
+		var at: Vector3 = e.to_global(p * e.size_scale)
+		var angle := aim.angle_to(at - eye)
+		if angle < best_angle:
+			best_angle = angle
+			best = at
+	return best
+
+
+## Where the chain is tied on its target: a colossus's hook point (it moves with the body), else its middle.
+func _anchor_point() -> Vector3:
+	return target.to_global(_hook_at) if hooks_colossus(target) else target.global_position
+
+
 ## A bare point on a wall, floor or pillar the chain bites into. Freed when the chain lets go.
 class Spot extends Node3D:
 	func is_dead() -> bool:
@@ -132,10 +173,12 @@ func _spot(at: Vector3) -> Spot:
 	return s
 
 
-func fire(e: Node3D) -> void:
+func fire(e: Node3D, intent: PlayerIntent = null) -> void:
 	if Throwable.is_prop(e):
 		e = Throwable.from_prop(e)
 	target = e
+	if hooks_colossus(e):  # the hook point nearest your aim, kept on its body
+		_hook_at = e.to_local(colossus_hook(e, _eye(), _aim(intent) if intent != null else player.facing))
 	mode = Mode.FLYING
 	_time = 0.0
 	_kick_started = false
@@ -153,11 +196,11 @@ func update(delta: float, intent: PlayerIntent) -> bool:
 		Mode.FLYING:
 			var reach := hand().distance_to(_target_point())
 			if _time * t.chain_speed >= reach:
-				if target is Spot:
+				if target is Spot or hooks_colossus(target):
 					Vfx.sparks(_target_point(), hand() - _target_point(), 6)
 					_pv = player.velocity
-					_anchor_len = player.global_position.distance_to(target.global_position)
-					mode = Mode.PENDULUM if target.global_position.y > player.global_position.y + 1.5 else Mode.ZIP
+					_anchor_len = player.global_position.distance_to(_anchor_point())
+					mode = Mode.PENDULUM if hooks_colossus(target) or target.global_position.y > player.global_position.y + 1.5 else Mode.ZIP
 					_time = 0.0
 					return true
 				if target is WeaponPickup:  # a weapon: yanked straight into your hand
@@ -255,17 +298,17 @@ func update(delta: float, intent: PlayerIntent) -> bool:
 			if not intent.light_held or _time > 4.0:  # let go: off along the swing, a little up
 				player.velocity = pull_velocity() + Vector3.UP * t.column_fling_lift
 				return _end()
-		Mode.PENDULUM:  # hanging from a surface: gravity swings you, move keys pump it, let go to fling
+		Mode.PENDULUM:  # hanging from a surface or a colossus: gravity swings you, move keys pump it, let go to fling
 			if not intent.light_held:
-				player.velocity = _pv
+				player.velocity = _pv * (t.colossus_release_boost if hooks_colossus(target) else 1.0)
 				return _end()
-			if intent.wheel_back:
+			if intent.wheel_back and not hooks_colossus(target):
 				mode = Mode.ZIP
 				_time = 0.0
 			else:
 				_pv.y -= GRAVITY * delta
-				_pv += player._world_dir(intent.move, intent.aim_yaw) * t.chain_pendulum_pump * delta
-				var out := player.global_position + _pv * delta - target.global_position
+				_pv += player._world_dir(intent.move, intent.aim_yaw) * (t.colossus_swing_pump if hooks_colossus(target) else t.chain_pendulum_pump) * delta
+				var out := player.global_position + _pv * delta - _anchor_point()
 				if out.length() > _anchor_len:  # the chain is taut: no moving farther out, and back onto its length
 					var n := out.normalized()
 					_pv -= n * maxf(_pv.dot(n), 0.0) + n * (out.length() - _anchor_len) * 0.5 / maxf(delta, 0.001)
@@ -604,6 +647,8 @@ func _stop() -> void:
 func _target_point() -> Vector3:
 	if mode == Mode.SWING:
 		return _hold_at + Vector3.UP
+	if hooks_colossus(target):
+		return _anchor_point()
 	if mode in [Mode.ROPE, Mode.YANK]:
 		return _body_pos()
 	return target.global_position + Vector3.UP * (target.aim_height() if target.has_method("aim_height") else 1.0)

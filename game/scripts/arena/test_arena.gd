@@ -58,7 +58,7 @@ func start_test() -> void:
 	var keys := ""
 	for i in names.size():
 		keys += "%d %s   " % [i + 1, names[i]]
-	hud.show_message("Test mode: %s (L: next layout). No cooldowns, nothing hurts you.\nSwitch element: " % SETTINGS[setting].name + keys, 6.0)
+	hud.show_message("Test mode: %s (L: next layout, B: a colossus). No cooldowns, nothing hurts you.\nSwitch element: " % SETTINGS[setting].name + keys, 6.0)
 
 
 ## Switches to the `index`th element (ArenaMenu.elements), keeping your weapon.
@@ -79,6 +79,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			switch_element(k)
 		elif event.keycode == KEY_L:
 			next_layout()
+		elif event.keycode == KEY_B:  # a colossus a few steps off, to swing from
+			waves.spawn(COLOSSUS, player.global_position)
 
 
 func _physics_process(_delta: float) -> void:

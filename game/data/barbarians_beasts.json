@@ -1000,6 +1000,26 @@
   "model_file": "monster_stone_giant.glb"
  },
  {
+  "unit_id": "monster_colossus",
+  "faction": "Beast",
+  "role": "Boss",
+  "display_name": "Colossus",
+  "description": "A giant of hewn stone, five times a man's height in its stride. Stand-in model until its own is made.",
+  "hp": 720,
+  "damage": 34,
+  "damage_type": "Physical",
+  "attacks_per_sec": 0.3,
+  "move_speed": 3.0,
+  "attack_range_m": 3.4,
+  "behavior": "Slow, crushing blows. Its chain points sit on its shoulders and arms.",
+  "group_size_min": 1,
+  "group_size_max": 1,
+  "xp_reward": 90,
+  "status_effect": null,
+  "rig_type": "Colossus humanoid (stone)",
+  "model_file": "monster_stone_giant.glb"
+ },
+ {
   "unit_id": "monster_wendigo",
   "faction": "Beast",
   "role": "Boss",
