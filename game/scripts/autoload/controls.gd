@@ -115,8 +115,7 @@ func binding_text(action: String) -> String:
 static func event_text(ev: InputEvent) -> String:
 	if ev is InputEventKey:
 		var k: InputEventKey = ev
-		var code := k.physical_keycode if k.physical_keycode != KEY_NONE else k.keycode
-		return OS.get_keycode_string(code)
+		return OS.get_keycode_string(_code(k))
 	if ev is InputEventMouseButton:
 		match (ev as InputEventMouseButton).button_index:
 			MOUSE_BUTTON_LEFT: return "Mouse Left"
@@ -138,9 +137,14 @@ func _save() -> void:
 		push_warning("Couldn't save your controls to " + SAVE_PATH)
 
 
+## A key's code: where it sits on the keyboard, or its label for a key that doesn't report a place.
+static func _code(k: InputEventKey) -> Key:
+	return k.physical_keycode if k.physical_keycode != KEY_NONE else k.keycode
+
+
 static func _same(a: InputEvent, b: InputEvent) -> bool:
 	if a is InputEventKey and b is InputEventKey:
-		return (a as InputEventKey).physical_keycode == (b as InputEventKey).physical_keycode
+		return _code(a) == _code(b)
 	if a is InputEventMouseButton and b is InputEventMouseButton:
 		return (a as InputEventMouseButton).button_index == (b as InputEventMouseButton).button_index
 	return false

@@ -46,6 +46,9 @@ var _phase := 0.0
 var _speed := 1.0
 var _dead := false
 
+const STEP_RATE := {"idle": 1.5, "walk": 7.0, "run": 12.0}  ## a static beast's bob cycles per second by gait
+const BOB := {"idle": 0.02, "walk": 0.08, "run": 0.16}  ## and how high it bobs (m)
+
 
 ## Builds the beast. Returns false if the file is missing (callers fall back to a capsule).
 ## `lift` raises models whose origin is at their middle instead of their feet.
@@ -279,8 +282,8 @@ func _process(delta: float) -> void:
 		_beat_wings(delta, _bird_skeleton)
 	if not _static or model == null:
 		return
-	_phase += delta * _speed * {"idle": 1.5, "walk": 7.0, "run": 12.0}.get(_move_role, 1.5)
-	var bob := {"idle": 0.02, "walk": 0.08, "run": 0.16}.get(_move_role, 0.0) as float
+	_phase += delta * _speed * STEP_RATE.get(_move_role, 1.5)
+	var bob: float = BOB.get(_move_role, 0.0)
 	var offset := Vector3(0.0, absf(sin(_phase)) * bob, 0.0)
 	var pitch := sin(_phase * 2.0) * bob * 0.4
 	var roll := 0.0

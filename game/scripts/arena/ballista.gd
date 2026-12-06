@@ -4,7 +4,6 @@ extends Node3D
 ## the attack key looses a bolt along the aim. A bolt pierces every foe in its line and launches them,
 ## and breaks the props in it. It reloads for ballista_reload seconds. Interact again to climb off.
 
-const REACH := 2.5  ## m from the ballista to mount it
 const SEAT := Vector3(0.0, 0.0, 1.2)  ## where the gunner stands: behind it, by the stock
 const MUZZLE := 1.2  ## m up the bolt starts from
 
@@ -28,6 +27,8 @@ func _physics_process(delta: float) -> void:
 	if _manned:
 		var cam := Combat.camera_rig as CameraRig
 		if not is_instance_valid(_player) or _player.is_dead() or cam == null:
+			if is_instance_valid(_player):
+				dismount()  # gives the player back (physics on, visible)
 			_manned = false
 			return
 		rotation.y = cam.yaw  # the gun turns with the camera; -z is forward, as the camera's is
@@ -37,7 +38,7 @@ func _physics_process(delta: float) -> void:
 		elif Input.is_action_just_pressed("attack_light"):
 			fire(_aim(cam))
 		return
-	var p := Combat.interacting(to_global(SEAT), REACH)
+	var p := Combat.interacting(to_global(SEAT), GameData.tuning.ballista_reach)
 	if p != null:
 		mount(p)
 

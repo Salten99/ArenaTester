@@ -400,7 +400,7 @@ func _clap(a: Dictionary, player: Node, dir: Vector3) -> void:
 	ahead.sort_custom(func(x, y): return feet.distance_to(x.global_position) < feet.distance_to(y.global_position))
 	var struck: Array = []
 	for e in ahead.slice(0, int(GameData.num(a, "hits_or_projectiles", 5))):
-		ElementFx.beam("Lightning", chest, e.global_position + Vector3.UP)
+		ElementFx.lightning(chest, e.global_position + Vector3.UP)
 		_runner()._strike(a, player, e, feet)
 		struck.append(e)
 	for e in struck.duplicate():  # each jumps on once, at 60 %
@@ -409,7 +409,7 @@ func _clap(a: Dictionary, player: Node, dir: Vector3) -> void:
 		for n in Combat.enemies_in_radius(e.global_position, GameData.tuning.lightning_jump_radius):
 			if not n in struck:
 				struck.append(n)
-				ElementFx.beam("Lightning", e.global_position + Vector3.UP, n.global_position + Vector3.UP)
+				ElementFx.lightning(e.global_position + Vector3.UP, n.global_position + Vector3.UP)
 				_runner()._strike(_scaled(a, 0.6), player, n, e.global_position)
 				break
 	if ahead.is_empty():  # nothing to lock on: the bolts fan out ahead
@@ -592,8 +592,8 @@ func _lunge(d: Dictionary, e: Node3D) -> void:
 	var tw := head.create_tween()
 	tw.tween_property(head, "global_position", at, half)
 	if jaw != null:
-		tw.parallel().tween_property(jaw, "rotation:x", 0.7, half)
-		tw.tween_property(jaw, "rotation:x", 0.0, 0.06)
+		tw.parallel().tween_property(jaw, "rotation:x", GameData.tuning.sand_jaw_open, half)
+		tw.tween_property(jaw, "rotation:x", 0.0, GameData.tuning.sand_jaw_snap)
 	tw.tween_callback(_bite.bind(d.a, d.player, e))
 	tw.tween_property(head, "global_position", head.global_position, half)
 	tw.tween_callback(func(): d.lunging = false)

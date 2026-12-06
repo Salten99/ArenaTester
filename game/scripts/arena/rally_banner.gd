@@ -4,7 +4,6 @@ extends Node3D
 ## flies for banner_time seconds: your soldiers within banner_radius hit harder and march faster, and
 ## foes in its reach push their army toward routing (FieldBattle.morale). Planted once.
 
-const REACH := 3.0
 
 var planted_left := 0.0  ## seconds the banner still flies (0 = not planted)
 var spent := false  ## it has flown its time: it stands there, done
@@ -35,7 +34,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if planted_left > 0.0:
 		_fly(delta)
-	elif not spent and Combat.interacting(global_position, REACH) != null:
+	elif not spent and Combat.interacting(global_position, GameData.tuning.banner_reach) != null:
 		plant()
 
 

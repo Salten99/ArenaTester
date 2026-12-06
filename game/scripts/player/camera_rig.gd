@@ -115,7 +115,3 @@ func snap_to_target() -> void:
 	_view_yaw = yaw
 	_view_pitch = pitch
 
-
-## Flat forward direction of the camera.
-func forward() -> Vector3:
-	return Vector3(-sin(yaw), 0.0, -cos(yaw))

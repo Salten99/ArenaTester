@@ -47,7 +47,7 @@ static func react(target: Enemy, info: DamageInfo) -> String:
 				for e in Combat.enemies_in_radius(at, GameData.tuning.lightning_jump_radius, [target]):
 					var soaked: bool = e.statuses.has("water") or e.statuses.has("ice")
 					if soaked or e.global_position.distance_to(at) <= GameData.tuning.lightning_jump_radius * 0.5:
-						ElementFx.beam("Lightning", at + Vector3.UP, e.global_position + Vector3.UP)
+						ElementFx.lightning(at + Vector3.UP, e.global_position + Vector3.UP)
 						_hit(e, info.amount * (0.9 if soaked else 0.5), "Lightning", src)
 				return _popup(at, "ARC", "Lightning")
 		"Ice":

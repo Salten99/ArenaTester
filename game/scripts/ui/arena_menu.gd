@@ -87,25 +87,8 @@ func _open(mode: String, title: String) -> VBoxContainer:
 	_mode = mode
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	var dim := ColorRect.new()
-	dim.color = Color(0.02, 0.02, 0.04, 0.75)
-	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_root.add_child(dim)
-	_panel = dim
-	var center := CenterContainer.new()
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
-	dim.add_child(center)
-	var panel := PanelContainer.new()
-	panel.add_theme_stylebox_override("panel", UiStyle.panel())
-	panel.custom_minimum_size = Vector2(640 if mode == "loadout" else 360, 0)
-	center.add_child(panel)
-	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 10)
-	panel.add_child(box)
-	var t := UiStyle.title(Label.new(), 28)
-	t.text = title
-	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	box.add_child(t)
+	var box := UiStyle.menu(_root, Color(0.02, 0.02, 0.04, 0.75), 640 if mode == "loadout" else 360, title, 28)
+	_panel = _root.get_child(-1)  # the dimmed screen: freeing it closes the menu
 	return box
 
 

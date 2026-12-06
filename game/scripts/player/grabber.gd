@@ -63,15 +63,22 @@ static func is_item(n: Node) -> bool:
 	return (n is Throwable and n.held_by == null and not n.is_dead() and not n._flying) or Throwable.is_prop(n)
 
 
+## Throwables and props you could pick up within `radius` m of `who`.
+static func items_near(who: Node3D, radius: float) -> Array:
+	var out: Array = []
+	for n in who.get_tree().get_nodes_in_group("throwables") + who.get_tree().get_nodes_in_group("breakables"):
+		if is_item(n) and (n as Node3D).global_position.distance_to(who.global_position) <= radius:
+			out.append(n)
+	return out
+
+
 ## The grabbable minion or item in front of you nearest your aim, within grab_reach. Null if none.
 func target() -> Node3D:
 	var t: CombatTuning = GameData.tuning
 	var best: Node3D = null
 	var best_angle := deg_to_rad(t.grab_arc_degrees)
 	var pool: Array = Combat.enemies_in_radius(player.global_position, t.grab_reach)
-	for n in player.get_tree().get_nodes_in_group("throwables") + player.get_tree().get_nodes_in_group("breakables"):
-		if is_item(n) and (n as Node3D).global_position.distance_to(player.global_position) <= t.grab_reach + 0.6:
-			pool.append(n)
+	pool.append_array(items_near(player, t.grab_reach + 0.6))
 	for e in pool:
 		if not grabbable(e) and not is_item(e):
 			continue
@@ -127,7 +134,7 @@ func update(delta: float, intent: PlayerIntent) -> bool:
 	if intent.heavy:
 		_throw = 0.0
 		if player.visual != null:
-			var ball := held is Throwable and player.visual.anim.has_animation("Human_ThrowBall")  # items go overhand
+			var ball := held is Throwable and player.visual.anim != null and player.visual.anim.has_animation("Human_ThrowBall")  # items go overhand
 			player.visual.play_strike("Human_ThrowBall" if ball else "Throw", THROW_WINDUP, THROW_WINDUP + 0.4)
 		return true
 	if not intent.light_held:

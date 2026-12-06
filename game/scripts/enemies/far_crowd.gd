@@ -106,7 +106,7 @@ func _process(_delta: float) -> void:
 
 
 func can_show(e: Enemy) -> bool:
-	return e.far_kind.bake.clips.has(String(e.model.anim.assigned_animation))
+	return e.model.anim != null and e.far_kind.bake.clips.has(String(e.model.anim.assigned_animation))  # a static beast has no clips
 
 
 ## Draws `e` as it stands now; it walks there from where it was drawn over the next `time` s.

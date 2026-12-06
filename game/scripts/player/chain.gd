@@ -84,9 +84,7 @@ func find_target(intent: PlayerIntent) -> Node3D:
 	var best: Node3D = null
 	var best_angle := INF
 	var pool: Array = Combat.enemies_in_radius(player.global_position, t.chain_range)
-	for n in player.get_tree().get_nodes_in_group("throwables") + player.get_tree().get_nodes_in_group("breakables"):
-		if Grabber.is_item(n) and (n as Node3D).global_position.distance_to(player.global_position) <= t.chain_range:
-			pool.append(n)  # items too: whatever is nearest the crosshair
+	pool.append_array(Grabber.items_near(player, t.chain_range))  # items too: whatever is nearest the crosshair
 	if player.weapon_id == GameData.FISTS:  # and weapons, lying or stuck in a wall, for empty hands
 		for w in player.get_tree().get_nodes_in_group("chain_weapons"):
 			if (w as Node3D).global_position.distance_to(player.global_position) <= t.chain_range:

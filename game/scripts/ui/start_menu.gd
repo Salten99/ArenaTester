@@ -9,24 +9,7 @@ func _ready() -> void:
 	get_tree().paused = false
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	set_anchors_preset(Control.PRESET_FULL_RECT)
-	var dim := ColorRect.new()
-	dim.color = Color(0.02, 0.02, 0.04)
-	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(dim)
-	var center := CenterContainer.new()
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(center)
-	var panel := PanelContainer.new()
-	panel.add_theme_stylebox_override("panel", UiStyle.panel())
-	panel.custom_minimum_size = Vector2(360, 0)
-	center.add_child(panel)
-	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 10)
-	panel.add_child(box)
-	var t := UiStyle.title(Label.new(), 32)
-	t.text = "Arena"
-	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	box.add_child(t)
+	var box := UiStyle.menu(self, Color(0.02, 0.02, 0.04), 360, "Arena", 32)
 	var main := VBoxContainer.new()  # the menu, and under Field Battle the map list in its place
 	main.add_theme_constant_override("separation", 10)
 	box.add_child(main)

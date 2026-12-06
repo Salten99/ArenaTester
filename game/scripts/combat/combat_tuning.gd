@@ -219,6 +219,13 @@ extends Resource
 @export_range(0.0, 200.0, 1.0) var sand_demon_bite := 25.0
 ## How long the crocodile head takes to lunge at its target and back (s); it bites halfway.
 @export_range(0.1, 2.0, 0.05) var sand_demon_bite_lunge := 0.4
+## The crocodile's jaw: how wide it opens (radians) and how fast it snaps shut (s).
+@export_range(0.0, 1.5, 0.05) var sand_jaw_open := 0.7
+@export_range(0.01, 0.5, 0.01) var sand_jaw_snap := 0.06
+## Sand Fists: how long a fist of sand takes to fly into the enemy (s).
+@export_range(0.01, 0.5, 0.01) var sand_fist_punch_time := 0.08
+## Sand double jump: how long the dust column keeps trailing below you (s).
+@export_range(0.0, 2.0, 0.05) var sand_column_time := 0.3
 ## Rock Armor: seconds after a Lord of Beasts dodge with no knockback and staggering hits.
 @export_range(0.0, 10.0, 0.25) var god_move_armor_time := 3.0
 ## Stone Pillar (Lord of Beasts dodge): how fast it throws you up (m/s); its reach is the ability row's radius_m.
@@ -748,3 +755,7 @@ extends Resource
 @export_range(0.0, 0.5, 0.01) var banner_rout_cap := 0.1
 ## Weapon rack: how many throwing spears it holds (one interact takes one).
 @export_range(1, 20) var rack_spears := 6
+## How near (m) you must stand to man a ballista, plant a banner or take a spear from a rack.
+@export_range(0.5, 8.0, 0.1) var ballista_reach := 2.5
+@export_range(0.5, 8.0, 0.1) var banner_reach := 3.0
+@export_range(0.5, 8.0, 0.1) var rack_reach := 2.2

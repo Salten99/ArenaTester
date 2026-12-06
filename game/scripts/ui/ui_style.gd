@@ -126,3 +126,26 @@ static func theme() -> Theme:
 	t.set_stylebox("slider", "HSlider", trough())
 	_theme = t
 	return t
+
+
+## A dimmed screen over `parent` with a titled panel `width` px wide in its middle: the box to fill.
+static func menu(parent: Node, dim: Color, width: float, title_text: String, title_size: int) -> VBoxContainer:
+	var shade := ColorRect.new()
+	shade.color = dim
+	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	parent.add_child(shade)
+	var center := CenterContainer.new()
+	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	shade.add_child(center)
+	var frame := PanelContainer.new()
+	frame.add_theme_stylebox_override("panel", panel())
+	frame.custom_minimum_size = Vector2(width, 0)
+	center.add_child(frame)
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 10)
+	frame.add_child(box)
+	var t := title(Label.new(), title_size)
+	t.text = title_text
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	box.add_child(t)
+	return box

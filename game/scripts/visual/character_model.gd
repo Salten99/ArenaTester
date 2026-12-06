@@ -39,8 +39,6 @@ const MAX_RAGDOLLS := 10
 ## Physics layer 6: ragdolls hit the ground and walls, not you or each other's capsules.
 const RAGDOLL_LAYER := 1 << 5
 static var ragdolls := 0
-## The player goes limp whatever the cap says: it only exists to limit enemies and corpses.
-var ignore_ragdoll_cap := false
 ## A limp body falls this many times harder than it rises (enemies set it from enemy_fall_gravity_mult).
 var fall_gravity_mult := 1.0
 var _ragdoll: PhysicalBoneSimulator3D
@@ -116,14 +114,7 @@ func set_body_layer(layers: int) -> void:
 	if model == null:
 		return
 	for n in model.find_children("*", "VisualInstance3D", true, false):
-		var held := false
-		var up: Node = n.get_parent()
-		while up != null and up != model:
-			if up is BoneAttachment3D:
-				held = true
-				break
-			up = up.get_parent()
-		if not held:
+		if not _on_attachment(n):
 			(n as VisualInstance3D).layers = layers
 
 
@@ -443,12 +434,7 @@ func weapon_tip() -> Node3D:
 		if tip == null:
 			var high := 0.0
 			for m in weapon.find_children("*", "MeshInstance3D", true, false):
-				var xf := Transform3D()
-				var n: Node = m
-				while n != weapon:
-					xf = (n as Node3D).transform * xf
-					n = n.get_parent()
-				high = maxf(high, (xf * (m as MeshInstance3D).get_aabb()).end.y)
+				high = maxf(high, _box_in(m, weapon).end.y)
 			tip = Node3D.new()
 			tip.name = "WeaponTip"
 			tip.position = Vector3(0.0, high, 0.0)
@@ -457,19 +443,23 @@ func weapon_tip() -> Node3D:
 	return null
 
 
+## Mesh `m`'s bounds in `root`'s space (walks the transforms, so it works before it's in the tree).
+static func _box_in(m: MeshInstance3D, root: Node) -> AABB:
+	var xf := Transform3D()
+	var n: Node = m
+	while n != root:
+		xf = (n as Node3D).transform * xf
+		n = n.get_parent()
+	return xf * m.get_aabb()
+
+
 func _hold_with_both_hands(skeleton: Skeleton3D, weapon: Node3D, handle_up: float) -> void:
 	if skeleton.find_bone("wrist.l") < 0 or skeleton.find_bone("lowerarm.l") < 0 or skeleton.find_bone("upperarm.l") < 0:
 		return
 	# The handle runs down the weapon's -Y from the right hand to the pommel.
 	var low := 0.0
 	for m in weapon.find_children("*", "MeshInstance3D", true, false):
-		var xf := Transform3D()  # the mesh's transform relative to the weapon (works before it's in the tree)
-		var n: Node = m
-		while n != weapon:
-			xf = (n as Node3D).transform * xf
-			n = n.get_parent()
-		var box: AABB = xf * (m as MeshInstance3D).get_aabb()
-		low = minf(low, box.position.y)
+		low = minf(low, _box_in(m, weapon).position.y)
 	_handle = Vector2(low + 0.05, handle_up)
 	var grip := Node3D.new()
 	grip.name = "LeftGrip"
@@ -496,7 +486,7 @@ func _hold_with_both_hands(skeleton: Skeleton3D, weapon: Node3D, handle_up: floa
 ## (m/s). False if this model can't (no humanoid skeleton, too many already).
 ## Animals go limp differently: see BeastModel.ragdoll.
 func ragdoll(impulse: Vector3) -> bool:
-	if _skeleton == null or _ragdoll != null or (ragdolls >= MAX_RAGDOLLS and not ignore_ragdoll_cap) or _skeleton.find_bone("hips") < 0:
+	if _skeleton == null or _ragdoll != null or ragdolls >= MAX_RAGDOLLS or _skeleton.find_bone("hips") < 0:
 		return false
 	if anim != null:
 		anim.stop()
@@ -898,6 +888,8 @@ func set_far(on: bool, at: float) -> void:
 	far = on
 	set_process(not on)
 	_anim_time = 0.0
+	if anim == null:
+		return
 	if on:
 		anim.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 		return

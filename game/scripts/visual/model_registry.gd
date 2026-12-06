@@ -81,6 +81,7 @@ static func _own_people(f: String) -> String:
 static func rescan() -> void:
 	_people_loaded = false
 	_people.clear()
+	_barb_races.clear()
 
 
 ## Each race has the same classes, each with its own look (user, 2026-11-17): your files go in
@@ -173,8 +174,9 @@ const ROLE_FALLBACK := {
 
 
 static func for_unit(unit_id: String) -> Dictionary:
-	if not own_unit(unit_id).is_empty():
-		return own_unit(unit_id)
+	var mine := own_unit(unit_id)  # once: it can roll a random barbarian
+	if not mine.is_empty():
+		return mine
 	var role := GameData.text(GameData.unit(unit_id), "role", "Melee")
 	if role in ["Miniboss", "Boss"]:
 		role = "Large"
@@ -195,6 +197,7 @@ static func for_beast(unit_id: String) -> Dictionary:
 
 ## The look of a living tribe's unit, champion or villager.
 static func for_tribe(unit_id: String) -> Dictionary:
-	if not own_unit(unit_id).is_empty():
-		return own_unit(unit_id)
+	var mine := own_unit(unit_id)  # once: it can roll a random barbarian
+	if not mine.is_empty():
+		return mine
 	return for_unit(unit_id)

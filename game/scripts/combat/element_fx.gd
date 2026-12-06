@@ -44,14 +44,16 @@ static var OWN_FX := "res://models/own/fx/"  ## tests point it at their own fold
 static var _own := {}  ## file name -> PackedScene or Mesh, or null if you haven't made it
 static var _own_from := ""
 
+## While a god ability with its own scene plays, the code's element particles stay quiet.
+static var quiet := false
+
 
 ## Drops the cache when a test points OWN_FX elsewhere (what was cached is stale).
 static func _own_fresh() -> void:
 	if _own_from != OWN_FX:
 		_own_from = OWN_FX
 		_own.clear()
-## While a god ability with its own scene plays, the code's element particles stay quiet.
-static var quiet := false
+
 ## Your damage impact effects (user, 2026-11-06): a heavy attack landing, and every explosion of that
 ## damage type: fire_explosion.tscn, lightning_explosion.tscn, ... (any folder under models/own/fx).
 static func impact(element: String) -> String:

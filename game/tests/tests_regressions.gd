@@ -227,3 +227,21 @@ func test_audit_fixes_5() -> void:
 
 func held_flat(v: Vector3) -> Vector3:
 	return Vector3(v.x, 0.0, v.z)
+
+
+func test_audit_fixes_6() -> void:
+	# Keys that report only a label (no place on the keyboard) are told apart, not all "key 0".
+	var a := InputEventKey.new()
+	a.keycode = KEY_A
+	var b := InputEventKey.new()
+	b.keycode = KEY_B
+	check(not Controls._same(a, b) and Controls._same(a, a.duplicate()), "label-only keys match by their label")
+	# A rack with many spears keeps them all on its 2 m bar.
+	var t: CombatTuning = GameData.tuning
+	var n := t.rack_spears
+	t.rack_spears = 12
+	var rack := WeaponRack.new()
+	_arena.add_child(rack)
+	check(rack._spears.all(func(s: Node3D) -> bool: return absf(s.position.x) <= 0.9), "12 spears all stand on the bar")
+	t.rack_spears = n
+	rack.queue_free()

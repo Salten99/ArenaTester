@@ -104,6 +104,7 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventKey:
 		var k := InputEventKey.new()
 		k.physical_keycode = (event as InputEventKey).physical_keycode
+		k.keycode = (event as InputEventKey).keycode if k.physical_keycode == KEY_NONE else KEY_NONE
 		ev = k
 	else:
 		var m := InputEventMouseButton.new()

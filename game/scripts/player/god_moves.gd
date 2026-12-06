@@ -86,7 +86,7 @@ func on_double_jump(dir: Vector3) -> void:
 			player.abilities.spells._icicles(at, 1.0, 6)
 		"Lightning":
 			var ground := Vector3(at.x, at.y - 6.0, at.z)
-			ElementFx.beam("Lightning", at, ground)
+			ElementFx.lightning(at, ground)
 			ElementFx.area("Lightning", at, r)
 		_:  # Sand
 			_sand_burst(at)
@@ -120,7 +120,7 @@ func _sand_burst(at: Vector3) -> void:
 	player.add_child(column)
 	column.emitting = true
 	var tw := column.create_tween()  # on the column: gone with it if you are
-	tw.tween_interval(0.3)
+	tw.tween_interval(GameData.tuning.sand_column_time)
 	tw.tween_callback(ElementFx.stop_aura.bind(column))
 
 
@@ -166,7 +166,7 @@ func _teleport(a: Dictionary, dir: Vector3) -> void:
 	var wall := player.get_world_3d().direct_space_state.intersect_ray(q)
 	if not wall.is_empty():
 		to = Vector3(wall.position.x, from.y, wall.position.z) - dir * 0.5
-	ElementFx.beam("Lightning", from + Vector3.UP, to + Vector3.UP)
+	ElementFx.lightning(from + Vector3.UP, to + Vector3.UP)
 	for e in Combat.enemies_in_radius((from + to) * 0.5, from.distance_to(to) * 0.5 + 1.0):
 		var p: Vector3 = e.global_position
 		var along := clampf((p - from).dot(dir), 0.0, from.distance_to(to))
@@ -339,7 +339,7 @@ func _sand_fist(e: Node) -> void:
 	fist.global_position = at - dir * 1.5
 	fist.look_at(at, Vector3.UP)
 	var tw := fist.create_tween()
-	tw.tween_property(fist, "global_position", at, 0.08)
+	tw.tween_property(fist, "global_position", at, GameData.tuning.sand_fist_punch_time)
 	tw.tween_callback(ElementFx.dust.bind(at, 0.9, dir))
 	tw.tween_callback(fist.queue_free)
 
@@ -393,7 +393,7 @@ func on_finisher() -> void:
 			for e in _near(player.global_position, 18.0):
 				if e.has_meta(MARK):
 					e.remove_meta(MARK)
-					ElementFx.beam("Lightning", e.global_position + Vector3.UP * 12.0, e.global_position)
+					ElementFx.lightning(e.global_position + Vector3.UP * 12.0, e.global_position)
 					_hit(e, t.god_move_finisher_damage, "Lightning")
 		"Stone":  # Fissure Stomp: a crack runs forward and launches a line of them
 			var steps := 6
@@ -464,7 +464,7 @@ func _physics_process(delta: float) -> void:
 			_shock_tick = 0.5
 			for e in _near(hooked.global_position, 3.0):
 				if e != hooked:
-					ElementFx.beam("Lightning", hooked.global_position + Vector3.UP, e.global_position + Vector3.UP)
+					ElementFx.lightning(hooked.global_position + Vector3.UP, e.global_position + Vector3.UP)
 					_hit(e, t.god_move_dash_damage, "Lightning")
 	if _rocket:
 		_rocket_time += delta

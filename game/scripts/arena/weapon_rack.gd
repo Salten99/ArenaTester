@@ -4,7 +4,6 @@ extends Node3D
 ## your hand, then hurl it like any item (right click). rack_spears spears a rack; each one taken
 ## leaves it.
 
-const REACH := 2.2
 
 var _spears: Array[Node3D] = []  ## the spears still on the rack
 
@@ -15,7 +14,9 @@ func _ready() -> void:
 	for x in [-0.9, 0.9]:
 		Vfx.box(self, Vector3(x, 0.9, 0.0), Vector3(0.12, 1.8, 0.12), wood)  # uprights
 	Vfx.box(self, Vector3(0.0, 1.5, 0.0), Vector3(2.0, 0.12, 0.12), wood)  # the bar the spears lean on
-	for i in GameData.tuning.rack_spears:
+	var n := GameData.tuning.rack_spears
+	var gap := minf(0.3, 1.6 / maxi(1, n - 1))  # many spears crowd closer so they all stay on the bar
+	for i in n:
 		var spear := MeshInstance3D.new()
 		var rod := CylinderMesh.new()
 		rod.top_radius = 0.03
@@ -23,14 +24,14 @@ func _ready() -> void:
 		rod.height = 2.2
 		spear.mesh = rod
 		spear.material_override = Vfx.material(Color(0.4, 0.28, 0.16))
-		spear.position = Vector3(-0.7 + i * 0.3, 1.1, 0.2)
+		spear.position = Vector3(-gap * (n - 1) * 0.5 + i * gap, 1.1, 0.2)
 		spear.rotation.x = -0.5
 		add_child(spear)
 		_spears.append(spear)
 
 
 func _physics_process(_delta: float) -> void:
-	var p := Combat.interacting(global_position, REACH)
+	var p := Combat.interacting(global_position, GameData.tuning.rack_reach)
 	if p != null:
 		take(p)
 
