@@ -32,6 +32,7 @@ var hud: Hud
 
 
 func _exit_tree() -> void:
+	Playtest.run_ended("left")  # a restart or back to the menu (a death already ended the run)
 	if Combat.effects_root == self:
 		Combat.effects_root = null  # a freed root in a typed var would error on the next effect
 
@@ -39,6 +40,8 @@ func _exit_tree() -> void:
 func _ready() -> void:
 	HitStop.clear()
 	_prepare_run()
+	var mode := scene_file_path.get_file().get_basename()
+	Playtest.run_started(mode if mode != "" else String(name), Run.state.god_id, Run.state.seed)
 	_build_level()
 	_catch_chain()
 	Combat.effects_root = self

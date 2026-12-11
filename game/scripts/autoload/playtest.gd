@@ -14,6 +14,11 @@ var kills := 0
 var _layer: CanvasLayer
 var _label: Label
 var _session_logged := false
+var _run_open := false
+var _run_start := 0
+var _run_kills := 0
+## The last line logged (kept even when persist is off, so tests can read it).
+var last_event := ""
 
 
 func _ready() -> void:
@@ -59,9 +64,37 @@ func summary() -> String:
 	return "\n".join(lines)
 
 
-func death() -> void:
+## A fight began (Arena._ready): logged with its mode, god and seed.
+func run_started(mode: String, god_id: String, seed_value: int) -> void:
+	run_ended("left")  # a run still open was left without an end (a scene change we didn't hear about)
+	_run_open = true
+	_run_start = Time.get_ticks_msec()
+	_run_kills = kills
+	_log("run started: %s, %s (seed %d)" % [mode, god_id, seed_value])
+
+
+## A fight ended: how ("died", "left" for a restart or the menu, "quit"), how long it lasted and its kills.
+## Only the first end of a run is logged.
+func run_ended(how: String, detail := "") -> void:
+	if not _run_open:
+		return
+	_run_open = false
+	var line := "run ended (%s) after %s, %d kills" % [how, _clock((Time.get_ticks_msec() - _run_start) / 1000.0), kills - _run_kills]
+	_log(line + (", " + detail if detail != "" else ""))
+
+
+## You fell; `detail` adds what the mode knows (the endless arena's wave).
+func death(detail := "") -> void:
 	deaths += 1
-	_log("died")
+	if _run_open:
+		run_ended("died", detail)
+	else:
+		_log("died")
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		run_ended("quit")  # closing the window: log the run before the scene is torn down
 
 
 func _on_killed(target: Node, _info: DamageInfo) -> void:
@@ -70,6 +103,7 @@ func _on_killed(target: Node, _info: DamageInfo) -> void:
 
 
 func _log(text: String) -> void:
+	last_event = text
 	if not persist:
 		return
 	if not _session_logged:

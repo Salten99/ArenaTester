@@ -769,6 +769,6 @@ func _on_killed(target: Node, _info: DamageInfo) -> void:
 
 func _on_player_died() -> void:
 	waves.running = false  # no more reinforcements, ramps or wave-cleared gifts behind "You fell"
-	Playtest.death()
+	Playtest.death("wave %d" % (waves.wave + 1))
 	hud.show_message("You fell on wave %d with %d kills." % [waves.wave + 1, kills], 0.0)
 	hud.show_action("Try again", restart)

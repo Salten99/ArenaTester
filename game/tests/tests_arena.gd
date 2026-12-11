@@ -456,6 +456,32 @@ func test_training_ground() -> void:
 	check(after.aim_point != Vector3.INF, "where you aim is known with no spell key held (each Kaminari pillar lands where you click)")
 	check(Enemy.DEATH_LAUNCH > 1.3 and Grabber.THROW_BOOST > 1.3 and Throwable.DEBRIS_SCALE > 1.3, "killing blows launch, throws and debris fly a third farther")
 
+func test_playtest_run_log() -> void:
+	# Every run is logged (Council XI): its start (mode, god, seed), and its end (died or left) with time and kills.
+	_arena.queue_free()
+	await _frames(1)
+	check(Playtest.last_event.begins_with("run ended (left)"), "leaving an arena ends its run in the log: %s" % Playtest.last_event)
+	_arena = ENDLESS.instantiate()
+	_arena.auto_start = false
+	_arena.run_seed = 7
+	add_child(_arena)
+	await _frames(2)
+	check(Playtest.last_event.begins_with("run started: endless_arena,") and Playtest.last_event.ends_with("(seed 7)"),
+		"a run's start names its mode, god and seed: %s" % Playtest.last_event)
+	var a: EndlessArena = _arena
+	a._continue_waves()
+	await _frames(40)
+	var foe: Enemy = get_tree().get_nodes_in_group("enemies")[0]
+	Combat.deal(foe, DamageInfo.make(9999.0, "Physical", DamageInfo.Kind.GODLY_GIFT, a.player))
+	await _frames(2)
+	a._on_player_died()
+	var ended := Playtest.last_event
+	check(ended.begins_with("run ended (died) after ") and ", 1 kills" in ended and ended.ends_with("wave 1"),
+		"a death ends the run with its time, kills and wave: %s" % ended)
+	Playtest.run_ended("left")
+	check(Playtest.last_event == ended, "a run that ended in a death isn't ended twice")
+
+
 func test_endless_waves() -> void:
 	# Endless survival: each cleared wave brings a bigger one, kills are counted, and it never ends.
 	check(EndlessArena.wave_units(1).size() > EndlessArena.wave_units(0).size(), "each wave is bigger than the last")
