@@ -750,7 +750,6 @@ func _update_placing(delta: float) -> void:
 	var r := _runner()
 	r.remaining["Ultimate"] = r.cooldown_of("Ultimate", player)
 	player.spend_stamina(GameData.tuning.ultimate_stamina)  # paid like a cast with the last click
-	r.cooldowns_changed.emit()
 	_start_cage(held.a, player, held.pillars, held.glows, held.lift)
 
 

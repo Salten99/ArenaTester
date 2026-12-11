@@ -245,3 +245,32 @@ func test_audit_fixes_6() -> void:
 	check(rack._spears.all(func(s: Node3D) -> bool: return absf(s.position.x) <= 0.9), "12 spears all stand on the bar")
 	t.rack_spears = n
 	rack.queue_free()
+
+
+func test_speed_fixes() -> void:
+	# A crate breaking mid-fight is cheap (audit 2026-12-11: 115-154 ms with simplified hulls).
+	var crate := Throwable.make("crate", _arena, Vector3(20, 1, 20))
+	await _frames(1)
+	var t0 := Time.get_ticks_usec()
+	crate._shatter()
+	var ms := (Time.get_ticks_usec() - t0) / 1000.0
+	check(ms < 50.0, "a crate breaks in %.1f ms" % ms)
+	# The Play arena builds every roster type while it loads, so a type's first spawn mid-fight is quick.
+	_arena.queue_free()
+	await _frames(1)
+	CharacterModel._libraries.clear()  # as if nothing had been built yet
+	_arena = ENDLESS.instantiate()
+	_arena.auto_start = false
+	add_child(_arena)
+	var a: EndlessArena = _arena
+	check(not CharacterModel._libraries.is_empty(), "the arena's warm-up builds the roster's animations")
+	var state := RunRng.rng.state
+	a._warm_up_models()
+	check(RunRng.rng.state == state, "the warm-up leaves the run's random sequence alone")
+	var slowest := 0.0
+	for token: String in a.roster().values():
+		t0 = Time.get_ticks_usec()
+		var e := a.waves.spawn(token, a.player.global_position)
+		slowest = maxf(slowest, (Time.get_ticks_usec() - t0) / 1000.0)
+		e.queue_free()
+	check(slowest < 30.0, "every roster type's first spawn is quick (slowest %.1f ms)" % slowest)

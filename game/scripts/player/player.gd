@@ -7,7 +7,6 @@ extends CharacterBody3D
 ## fists and the chain; weapons are picked up in the arena and thrown (user, 2026-11-20).
 
 signal died
-signal stamina_changed(current: float, maximum: float)
 
 enum State { FREE, LIGHT, HEAVY, DODGE, CAST, PARRY, DEAD, GRAB, CHAIN }
 
@@ -145,7 +144,6 @@ func _on_stats_changed() -> void:
 	if not is_equal_approx(new_max, health.max_hp) and health.max_hp > 0.0:
 		health.hp = health.hp / health.max_hp * new_max
 		health.max_hp = new_max
-		health.changed.emit(health.hp, health.max_hp)
 	max_stamina = t.base_stamina * stats.mult("stamina_pct")
 
 
@@ -212,7 +210,6 @@ func _physics_process(delta: float) -> void:
 	_combo_timer -= delta
 	if Combat.now_msec() - _stamina_used_msec > t.stamina_regen_delay * 1000.0:
 		stamina = minf(max_stamina, stamina + t.stamina_regen * stats.mult("stamina_regen_pct") * delta)
-	stamina_changed.emit(stamina, max_stamina)
 	# Wounds heal once you haven't been hit for a moment.
 	if health.hp < health.max_hp and Combat.now_msec() - _last_hurt_msec > t.rest_regen_delay * 1000.0:
 		health.heal(health.max_hp * t.rest_regen_pct / 100.0 * delta)

@@ -13,7 +13,6 @@ extends Node
 ##   shape Rings, Strike, Fan, Cage, Slide, Snake, Crush, Magma, Rocket -> spells.gd / god_moves.gd
 ## Abilities count as Magic damage.
 
-signal cooldowns_changed
 
 const LEAP_TIME := 0.45
 const LUNGE_TIME := 0.18
@@ -105,7 +104,6 @@ func cast(slot: String, player: Node, dir: Vector3, at := Vector3.INF) -> bool:
 
 func _cast_now(slot: String, a: Dictionary, player: Node, dir: Vector3, at: Vector3) -> bool:
 	remaining[slot] = cooldown_of(slot, player)
-	cooldowns_changed.emit()
 	var radius := GameData.num(a, "radius_m")
 	var reach := GameData.num(a, "range_m")
 	if slot == "Ultimate":

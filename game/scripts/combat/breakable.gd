@@ -108,7 +108,7 @@ func smash(from: Vector3) -> void:
 		body.collision_mask = 0b001  # the ground and buildings, nobody's feet
 		var shape := CollisionShape3D.new()
 		var points := PackedVector3Array()
-		for p in (m.mesh.create_convex_shape(true, true) as ConvexPolygonShape3D).points:
+		for p in (m.mesh.create_convex_shape(true, false) as ConvexPolygonShape3D).points:
 			points.append(basis * p)
 		var convex := ConvexPolygonShape3D.new()
 		convex.points = points

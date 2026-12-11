@@ -4,7 +4,6 @@ extends PanelContainer
 ## you want for it (Esc cancels). Saved at once (Controls autoload). Opened from
 ## the start screen and the Esc pause menu; works while the game is paused.
 
-signal closed
 
 var _rows := {}  ## action -> its binding Button
 var _waiting := ""  ## the action waiting for a key, or ""
@@ -145,7 +144,6 @@ func _on_reset() -> void:
 
 
 func _on_done() -> void:
-	closed.emit()
 	queue_free()
 
 

@@ -3,8 +3,6 @@ extends Node
 ## Active status effects on one character. Durations, stacks, ticks and slows come
 ## from the Status Effects sheet; a few statuses also have code hooks (see _on_applied).
 
-signal applied(status_id: String, stacks: int)
-signal expired(status_id: String)
 
 ## Lightning "shock" damage when the status is applied, if the sheet has no tick damage.
 const DEFAULT_SHOCK_DAMAGE := 10.0
@@ -31,7 +29,6 @@ func apply(status_id: String, stacks := 1, source: Node = null, duration_bonus :
 		get_parent().add_child(aura)
 		aura.emitting = true
 		auras[status_id] = aura
-	applied.emit(status_id, entry.stacks)  # before the hook: a full Void mark removes itself there, aura included
 	_on_applied(status_id, source)
 
 
@@ -57,7 +54,6 @@ func remove(status_id: String) -> void:
 		if auras.has(status_id):
 			ElementFx.stop_aura(auras[status_id])
 			auras.erase(status_id)
-		expired.emit(status_id)
 
 
 func clear() -> void:

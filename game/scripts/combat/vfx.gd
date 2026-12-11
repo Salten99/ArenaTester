@@ -241,7 +241,7 @@ const CHUNKS_MAX := 80  ## flying pieces at once; past it new ones are skipped s
 
 static func chunk(pos: Vector3, vel: Vector3, color: Color, size: float) -> void:
 	var root := _root()
-	if root == null or root.get_tree().get_nodes_in_group("chunks").size() >= CHUNKS_MAX:
+	if root == null or root.get_tree().get_node_count_in_group("chunks") >= CHUNKS_MAX:
 		return
 	var body := RigidBody3D.new()
 	body.add_to_group("chunks")

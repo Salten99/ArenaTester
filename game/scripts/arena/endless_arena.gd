@@ -133,7 +133,27 @@ func light_hit_damage() -> float:
 	return player._boosted(GameData.num(GameData.weapon(HEALTH_WEAPON), "weapon_base_damage", 15.0), "Physical", "Melee", null)
 
 
+## Builds one of each roster type out of sight and frees it, so a type's first spawn mid-fight
+## doesn't stall while its animations are fitted to its body (audit 2026-12-11: 55-85 ms each).
+## The run's random sequence is put back after, so a seed plays the same as before.
+func _warm_up_models() -> void:
+	var state := RunRng.rng.state
+	var seen := {}
+	for token: String in roster().values():
+		var id := token.trim_suffix(WaveDirector.SHIELD_TAG)
+		if seen.has(id):
+			continue
+		seen[id] = true
+		var e := Enemy.new()
+		e.setup(id, player, null)
+		e.visible = false
+		add_child(e)
+		e.free()
+	RunRng.rng.state = state
+
+
 func _begin() -> void:
+	_warm_up_models()
 	waves.wave_started.connect(_on_wave_started)
 	waves.wave_cleared.connect(_on_wave_cleared)
 	Combat.killed.connect(_on_killed)
@@ -166,7 +186,6 @@ func _begin() -> void:
 		kills = carry.kills
 		player.equip(carry.weapon)
 		player.health.hp = minf(carry.hp, player.health.max_hp)
-		player.health.changed.emit(player.health.hp, player.health.max_hp)
 		waves.plan_waves.clear()
 		for i in _entry_wave:
 			waves.plan_waves.append([])
