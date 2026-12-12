@@ -143,11 +143,27 @@ func _feedback(target: Node, info: DamageInfo, dealt: float) -> void:
 	if dealt > 0.0 and _is_player(info.source) and info.kind in [DamageInfo.Kind.LIGHT, DamageInfo.Kind.HEAVY] and target is Node3D \
 			and camera_rig != null and is_instance_valid(camera_rig) and camera_rig.has_method("kick"):
 		camera_rig.kick(target.global_position - from, t.camera_kick * (2.0 if info.kind == DamageInfo.Kind.HEAVY else 1.0))
+	if dealt > 0.0 and target is Node3D:
+		_hit_sound(target, info)
 	if dealt > 0.0 and target is Node3D and info.kind != DamageInfo.Kind.STATUS:
 		# The element's hit burst: bigger for heavy hits and crits, smaller for chains.
 		var strength := 1.6 if info.is_crit or info.kind == DamageInfo.Kind.HEAVY else (0.7 if info.kind == DamageInfo.Kind.CHAIN else 1.0)
 		var toward: Vector3 = info.source.global_position + Vector3.UP if info.source is Node3D and is_instance_valid(info.source) else Vector3.INF
 		ElementFx.hit(info.damage_type, target.global_position + Vector3.UP, strength, toward, info.kind == DamageInfo.Kind.HEAVY)
+
+
+## The sound of a blow (Sfx): the hit's own sound if it names one, else your weapon's (a thrown one's
+## class, not your empty hands'), and a crunch on top when it kills.
+func _hit_sound(target: Node3D, info: DamageInfo) -> void:
+	var at := target.global_position + Vector3.UP
+	var heavy := info.kind == DamageInfo.Kind.HEAVY
+	if info.sound != "":
+		Sfx.play(info.sound, at)
+	elif _is_player(info.source) and info.kind in [DamageInfo.Kind.LIGHT, DamageInfo.Kind.HEAVY]:
+		var cls: String = GameData.text(GameData.weapon(info.pin_weapon), "weapon_class", "Heavy") if info.pin_weapon != "" else info.source.weapon_class()
+		Sfx.play(Sfx.hit_name(cls, heavy), at, 3.0 if heavy else 0.0)
+	if _is_player(info.source) and target.has_method("is_dead") and target.is_dead():
+		Sfx.play("kill", at)
 
 
 ## Your heavy attacks and magic send enemies flying (user, 2026-11-01).

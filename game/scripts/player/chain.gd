@@ -194,6 +194,7 @@ func update(delta: float, intent: PlayerIntent) -> bool:
 		Mode.FLYING:
 			var reach := hand().distance_to(_target_point())
 			if _time * t.chain_speed >= reach:
+				Sfx.play("chain_hook", _target_point())
 				if target is Spot or hooks_colossus(target):
 					Vfx.sparks(_target_point(), hand() - _target_point(), 6)
 					_pv = player.velocity
@@ -491,6 +492,7 @@ func _wall_slam(at: Vector3, normal: Vector3, moving: Vector3) -> void:
 	info.no_launch = true
 	info.hitstop = t.hitstop_heavy
 	info.shake = t.shake_heavy
+	info.sound = "slam"
 	Combat.deal(e, info)
 	player._element_hit(e, info)
 	if e.bleeds():

@@ -759,3 +759,9 @@ extends Resource
 @export_range(0.5, 8.0, 0.1) var ballista_reach := 2.5
 @export_range(0.5, 8.0, 0.1) var banner_reach := 3.0
 @export_range(0.5, 8.0, 0.1) var rack_reach := 2.2
+
+@export_group("Sound")
+## Every sound effect's volume (dB; 0 = the file as recorded). Heavy blows add 3 dB on top.
+@export_range(-40.0, 12.0, 0.5) var sfx_volume_db := -4.0
+## Each sound plays this much higher or lower at random (0.08 = within 8%), so repeats don't sound copied.
+@export_range(0.0, 0.3, 0.01) var sfx_pitch_jitter := 0.08

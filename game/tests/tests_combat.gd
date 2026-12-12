@@ -1476,3 +1476,49 @@ func test_chain_colossus() -> void:
 	check(p.state == Player.State.FREE, "let go and you're off")
 	big.queue_free()
 	p.god_mode = false
+
+
+func test_impact_sounds() -> void:
+	# Sound (Council XI, user 2026-12-12): every sound has its files, and each blow, swing, kill, parry
+	# and chain hook or slam makes its own.
+	for n: String in Sfx.SOUNDS:
+		check(Sfx._files(n).size() == int(Sfx.SOUNDS[n][1]), "sound %s has all %d files" % [n, Sfx.SOUNDS[n][1]])
+	var p: Player = _arena.player
+	p.god_mode = true
+	await _until_on_floor()
+	var foe: Enemy = _cluster(1, 4.0)[0]
+	await _frames(1)
+	foe.health.setup(99999.0)
+	var blow := func(kind: DamageInfo.Kind, pin := "", sound := "") -> String:
+		var info := DamageInfo.make(1.0, "Physical", kind, p)
+		info.pin_weapon = pin
+		info.sound = sound
+		info.no_launch = true
+		Combat.deal(foe, info)
+		return Sfx.last
+	p.equip(GameData.FISTS)
+	check(blow.call(DamageInfo.Kind.LIGHT) == "fists_light", "a punch thuds (%s)" % Sfx.last)
+	check(blow.call(DamageInfo.Kind.HEAVY) == "fists_heavy", "a kick thuds harder")
+	check(blow.call(DamageInfo.Kind.HEAVY, "twin_khopesh") == "blade_heavy", "a thrown blade rings like a blade, not your empty hands (%s)" % Sfx.last)
+	p.equip("twin_khopesh")
+	check(blow.call(DamageInfo.Kind.LIGHT) == "blade_light", "a blade cut clangs (%s)" % Sfx.last)
+	check(blow.call(DamageInfo.Kind.LIGHT, "", "slam") == "slam", "a slam sounds like a slam whatever you hold")
+	var swings: int = Sfx.counts.get("swing", 0)
+	p._start_light(0.0)
+	check(int(Sfx.counts.get("swing", 0)) == swings + 1, "a swing whooshes")
+	p._parry(null)
+	check(Sfx.last == "parry", "a parry rings")
+	var hooks: int = Sfx.counts.get("chain_hook", 0)
+	p._set_state(Player.State.FREE)
+	p.chain.fire(foe)
+	for i in 60:
+		if p.chain.mode != Chain.Mode.FLYING:
+			break
+		p.chain.update(1.0 / 60.0, PlayerIntent.new())
+	check(int(Sfx.counts.get("chain_hook", 0)) == hooks + 1, "the chain clanks as it hooks")
+	p.chain.cancel()
+	foe.release_grab()
+	foe.health.setup(1.0)
+	var kills: int = Sfx.counts.get("kill", 0)
+	blow.call(DamageInfo.Kind.LIGHT)
+	check(int(Sfx.counts.get("kill", 0)) == kills + 1, "a killing blow crunches")

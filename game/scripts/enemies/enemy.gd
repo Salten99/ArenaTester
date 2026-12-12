@@ -1150,6 +1150,7 @@ func _impact(speed: float) -> void:
 			Vfx.blood_splat(Vector3(at.x, global_position.y + 0.03, at.z), 0.5 + lost * 0.08)
 		var hit := DamageInfo.make(lost * t.throw_impact_damage * _hurl_damage, "Physical", DamageInfo.Kind.STATUS,
 			_thrower if is_instance_valid(_thrower) else null)
+		hit.sound = "slam"  # a body smashing into the ground or a wall
 		Combat.deal(self, hit)
 		if _hurl_soft and is_instance_valid(_thrower) and _thrower is Player:
 			_thrower._element_hit(self, hit)  # the chain's element rides the smash

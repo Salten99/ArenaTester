@@ -847,6 +847,7 @@ func _start_light(aim_yaw: float) -> void:
 		_combo_index = 0
 	_face_yaw(aim_yaw)
 	_set_state(State.LIGHT)
+	Sfx.play("swing", global_position + Vector3.UP)
 	_lunge_to_target()
 	_swing_visual(_light_duration() * GameData.tuning.light_windup_fraction, _combo_index % 2 == 0)
 
@@ -885,6 +886,7 @@ func _do_light_hit() -> void:
 func _do_heavy_hit() -> void:
 	if visual != null:
 		visual.release_strike()
+	Sfx.play("swing_heavy", global_position + Vector3.UP)
 	moveset.heavy_hit(self)
 	god_moves.on_heavy(global_position + facing * 2.0)
 
@@ -1166,6 +1168,7 @@ func _parry(attacker: Node) -> void:
 	stats.add_timed("riposte_damage", "melee_pct", t.riposte_damage_pct, t.riposte_time)
 	_combo_index = 0  # the follow-up starts a fresh combo
 	_set_state(State.FREE)  # attack right away
+	Sfx.play("parry", global_position + Vector3.UP * 1.2, 2.0)
 	Combat.shake(t.shake_player_hit * 0.5)
 	_flash(Color(1.0, 0.9, 0.5))
 

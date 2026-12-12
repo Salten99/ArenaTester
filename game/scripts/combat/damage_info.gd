@@ -28,6 +28,8 @@ var shot := false
 var launch_scale := 1.0
 ## A thrown weapon's id: the weapon that pins its target to a wall (Enemy._show_pin_bolt).
 var pin_weapon := ""
+## A sound (Sfx.SOUNDS) in place of the weapon's hit sound: a chain slam, a body smashing down.
+var sound := ""
 ## Statuses to apply on hit: [{id, stacks, duration_bonus}]
 var statuses: Array = []
 
