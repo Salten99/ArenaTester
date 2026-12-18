@@ -1,0 +1,58 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Polyfork review</title>
+<script type="module" src="https://unpkg.com/@google/model-viewer@3/dist/model-viewer.min.js"></script>
+<style>
+body{font:14px system-ui;background:#1b1a18;color:#eee;margin:0;display:grid;grid-template-columns:280px 1fr;height:100vh}
+a{color:#e8b86a}nav{padding:8px 16px;background:#26241f;grid-column:1/3}
+#list{overflow-y:auto;border-right:1px solid #333}
+#list div{padding:5px 10px;cursor:pointer;display:flex;gap:6px;align-items:center}
+#list div:hover{background:#2c2a25}#list .on{background:#3a352b}#list img{width:36px;height:36px;object-fit:contain}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}.p1{background:#6bc46b}.p2{background:#e8b86a}.p3{background:#777}
+.noted::after{content:"✎";margin-left:auto;color:#e8b86a}
+main{padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+model-viewer{width:100%;height:52vh;background:#33302a;border-radius:8px}
+.rec{background:#26241f;border-left:4px solid #e8b86a;padding:8px 12px;border-radius:4px}
+textarea{width:100%;height:70px;background:#26241f;color:#eee;border:1px solid #444;border-radius:4px;padding:6px;font:inherit}
+button,select{background:#3a352b;color:#eee;border:1px solid #555;border-radius:4px;padding:5px 10px;cursor:pointer}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}small{color:#aaa}
+</style></head><body>
+<nav><a href="index.html">Comparison</a> · <b>Review one by one</b>
+ · <select id="pri"><option value="0">All priorities</option><option value="1">1: drops into an existing system</option><option value="2">2: new content</option><option value="3">3: later / dressing</option></select>
+ <select id="grp"><option value="">All groups</option></select>
+ <button id="export">Download my notes</button> <small id="count"></small></nav>
+<div id="list"></div>
+<main>
+ <div class="row"><button id="prev">← Prev</button><button id="next">Next →</button><small id="pos"></small></div>
+ <h2 id="title" style="margin:0"></h2><small id="meta"></small>
+ <model-viewer id="mv" camera-controls auto-rotate shadow-intensity="0.6"></model-viewer>
+ <div class="rec"><b>Suggested first use:</b> <span id="rec"></span></div>
+ <label>Where could it go? <small>(saved in this browser as you type)</small></label>
+ <textarea id="note" placeholder="e.g. wave 5 boss, swap for our shield, skip..."></textarea>
+</main>
+<script>
+const KEY='polyfork-notes';const notes=JSON.parse(localStorage.getItem(KEY)||'{}');
+let all=[],shown=[],i=0;
+const $=id=>document.getElementById(id);
+fetch('candidates.json').then(r=>r.json()).then(d=>{all=d;
+ [...new Set(d.map(x=>x.group))].forEach(g=>$('grp').add(new Option(g,g)));filter();});
+function filter(){const p=+$('pri').value,g=$('grp').value;
+ shown=all.filter(x=>(!p||x.pri==p)&&(!g||x.group==g));i=0;
+ $('count').textContent=shown.length+' models · '+Object.values(notes).filter(Boolean).length+' noted';
+ $('list').innerHTML=shown.map((x,k)=>`<div data-k="${k}" class="${notes[x.id]?'noted':''}"><span class="dot p${x.pri}"></span><img loading="lazy" src="${x.thumbnail}">${x.title}</div>`).join('');show();}
+function show(){const x=shown[i];if(!x)return;
+ $('title').innerHTML=`<a href="${x.page}" target="_blank">${x.title}</a>`;
+ $('meta').textContent=`${x.group} · ${x.class} · ${x.triangles} tris${x.has_rig?' · rigged':''} · priority ${x.pri}`;
+ $('mv').src=`https://polyfork.dev/cdn/${x.id}.glb`;$('rec').textContent=x.rec;$('note').value=notes[x.id]||'';
+ $('pos').textContent=`${i+1} / ${shown.length}`;
+ document.querySelectorAll('#list div').forEach(e=>e.classList.toggle('on',+e.dataset.k==i));
+ document.querySelector('#list .on')?.scrollIntoView({block:'nearest'});}
+const go=d=>{i=Math.max(0,Math.min(shown.length-1,i+d));show();};
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
+$('list').onclick=e=>{const d=e.target.closest('[data-k]');if(d){i=+d.dataset.k;show();}};
+$('pri').onchange=$('grp').onchange=filter;
+document.onkeydown=e=>{if(e.target.tagName=='TEXTAREA')return;if(e.key=='ArrowRight')go(1);if(e.key=='ArrowLeft')go(-1);};
+$('note').oninput=()=>{const x=shown[i];notes[x.id]=$('note').value.trim();localStorage.setItem(KEY,JSON.stringify(notes));
+ document.querySelector('#list .on')?.classList.toggle('noted',!!notes[x.id]);};
+$('export').onclick=()=>{const rows=all.filter(x=>notes[x.id]).map(x=>`- **${x.title}** (${x.id}): ${notes[x.id]}  \n  suggested: ${x.rec}`);
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['# Polyfork picks\n\n'+rows.join('\n')+'\n'],{type:'text/markdown'}));
+ a.download='polyfork_picks.md';a.click();};
+</script></body></html>
