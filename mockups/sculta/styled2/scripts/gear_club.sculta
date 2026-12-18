@@ -1,10 +1,10 @@
-# Baseball-bat club: thin grip with a knob (about 45% of the length), slow taper to a rounded head, iron straps and spikes
+# Baseball-bat club, traced from style_ref/club_ref.jpg (gear_club_trace.py): knob, thin grip, cord wraps, slow swell to a head about 1.9x the grip radius, straps and spikes
 def wood(m) = m | flat() | mat("wood", color=(0.69, 0.40, 0.19), roughness=0.8)
 def woodl(m) = m | flat() | mat("wood_light", color=(0.86, 0.72, 0.52), roughness=0.9)
 def iron(m) = m | flat() | mat("iron", color=(0.20, 0.20, 0.22), metallic=0.7, roughness=0.5)
-club_body = wood(revolve([(0.0,-0.12),(0.035,-0.12),(0.038,-0.10),(0.024,-0.08),(0.024,0.24),(0.034,0.38),(0.048,0.52),(0.056,0.62),(0.058,0.67),(0.05,0.69),(0.0,0.70)], segs=8))
-club_cord = woodl(union([cyl(0.03, 0.01, segs=6, z0=z) for z in [-0.03, 0.0, 0.03, 0.06, 0.09, 0.12, 0.15, 0.18, 0.21]]))
-club_bands = iron(union([cyl(0.031, 0.014, segs=6, z0=z) for z in [-0.075, 0.23]]))
-club_straps = iron(union([cyl(0.05, 0.015, segs=6, z0=0.465), cyl(0.058, 0.015, segs=6, z0=0.555), cyl(0.063, 0.015, segs=6, z0=0.635)]))
+club_body = wood(revolve([(0.0,-0.12),(0.018,-0.12),(0.022,-0.10),(0.019,-0.08),(0.026,-0.06),(0.029,-0.04),(0.030,0.0),(0.027,0.02),(0.027,0.34),(0.032,0.38),(0.036,0.42),(0.044,0.46),(0.05,0.50),(0.053,0.58),(0.052,0.62),(0.045,0.67),(0.028,0.69),(0.0,0.70)], segs=8))
+club_cord = woodl(union([cyl(0.031, 0.01, segs=6, z0=z) for z in [-0.03, 0.0, 0.03, 0.06, 0.09, 0.12, 0.15, 0.18, 0.21, 0.24, 0.27, 0.30, 0.33]]))
+club_bands = iron(union([cyl(0.031, 0.014, segs=6, z0=-0.075), cyl(0.033, 0.02, segs=6, z0=0.345)]))
+club_straps = iron(union([cyl(0.048, 0.015, segs=6, z0=0.445), cyl(0.056, 0.015, segs=6, z0=0.525), cyl(0.056, 0.015, segs=6, z0=0.605)]))
 def _ring(z, r, off) = union([cone(0.014, 0.0, 0.05, segs=4) | rot(0,90,0) | move(r,0,z) | rot(0,0,a+off) for a in [0,72,144,216,288]])
-club_spikes = iron(union([_ring(0.47, 0.06, 0), _ring(0.56, 0.066, 36), _ring(0.64, 0.072, 0), cone(0.014, 0.0, 0.05, segs=4) | move(0,0,0.70)]))
+club_spikes = iron(union([_ring(0.45, 0.058, 0), _ring(0.53, 0.066, 36), _ring(0.61, 0.066, 0), cone(0.014, 0.0, 0.05, segs=4) | move(0,0,0.70)]))

@@ -52,3 +52,24 @@ Images: `review/NN_<name>.png` (current left, restyled right). Feedback is fixed
 | 46 | gear_scroll | approve | |
 | 47 | gear_spindle | approve | |
 | 48 | gear_shield | keep current | |
+
+# Round 2 picks (user, 2026-12-18)
+Images: `review2/NN_<name>.png`.
+| # | weapon | pick | feedback |
+|---|---|---|---|
+| 1 | gear_sword | polyfork | Polyfork arming-sword-ab8738; move its grip to the origin. |
+| 3 | gear_knife | round 2 | |
+| 4 | gear_katana | change | Round 2, with a thinner handle. |
+| 8 | weapon_twin_khopesh | change | khopesh_ref.jpg is a side view: trace its silhouette as the exact template (outline points from the picture, extruded flat), not a loose interpretation. |
+| 13 | weapon_trident | change | Trace trident_ref.jpg as the exact template (front view outline: head, prongs, barbs, gem, wraps, butt spike at their picture proportions). |
+| 14 | weapon_guandao | change | Trace guandao_ref.jpg as the exact template (user: every reference picture is the exact template). |
+| 18 | gear_club | change | Trace club_ref.jpg as the exact template (user: every reference picture is the exact template). |
+| 20 | weapon_warhammer | change | Trace warhammer_ref.jpg as the exact template (user: every reference picture is the exact template). |
+| 22 | weapon_battle_axe | change | Trace battle_axe_ref.jpg as the exact template (user: every reference picture is the exact template). |
+| 29 | weapon_crossbow | change | Trace crossbow_ref1.jpg as the exact template (user: every reference picture is the exact template). |
+| 35 | gear_hooks | change | Trace hooks_ref.jpg as the exact template (user: every reference picture is the exact template). |
+| 19 | weapon_mace | round 1 | |
+| 26 | gear_skull_staff | round 2 | |
+| 32 | gear_chakram | polyfork | Polyfork chakram-fe3ecf as is; move its grip to the origin. |
+| 34 | weapon_claws | round 2 | |
+| 37 | gear_wand | polyfork | Polyfork magic-wand-83682a as is; move its grip to the origin. |
