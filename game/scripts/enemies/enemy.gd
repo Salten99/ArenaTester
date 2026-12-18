@@ -469,6 +469,9 @@ func _think(delta: float) -> void:
 				Vfx.ring(global_position + Vector3.UP * 0.05, 1.4, Color(1.0, 0.25, 0.1), CHARGE_WIND)
 			elif dist <= reach + 0.2 and _attack_lock <= 0.0 and _may_attack(at_player):
 				_enter(State.WINDUP, t.enemy_telegraph * (t.large_slowdown if is_large else 1.0))
+			elif is_ranged() and at_player and dist <= reach + 0.2:
+				state = State.WAIT  # a shooter without a turn holds its range and waits for one (user, 2026-12-18)
+				desired = Vector3.ZERO
 			elif at_player and dist <= t.wait_ring_distance + 0.5 and director != null and director.full():
 				state = State.WAIT
 				# No token free: circle the player at the waiting distance.

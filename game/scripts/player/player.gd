@@ -288,8 +288,8 @@ func _physics_process(delta: float) -> void:
 				abilities.spells.begin_placing(def, self)  # press R once, then click to place each pillar
 			elif _slot_held(intent, slot) and intent.aim_point != Vector3.INF:
 				_aim_slot = slot
-			else:
-				_cast(slot, intent.aim_yaw, intent.aim_point)
+			else:  # a tap shorter than a tick, or scripted: the same range as aiming (user, 2026-12-18)
+				_cast(slot, intent.aim_yaw, aim_target(intent.aim_point, slot) if intent.aim_point != Vector3.INF else Vector3.INF)
 			break
 	_update_aim(intent)
 
@@ -1041,9 +1041,15 @@ func _boosted(base: float, damage_type: String, category: String, target: Node) 
 
 
 func make_hit(base: float, damage_type: String, category: String, target: Node, kind: DamageInfo.Kind) -> DamageInfo:
-	var t: CombatTuning = GameData.tuning
 	var info := DamageInfo.make(_boosted(base, damage_type, category, target), damage_type, kind, self)
 	info.category = category
+	return roll_crit(info)
+
+
+## Your crit roll on a hit of yours: base_crit_chance % for base_crit_damage %. Every hit you deal rolls
+## it, god moves and the ground you set burning included (user, 2026-12-18).
+static func roll_crit(info: DamageInfo) -> DamageInfo:
+	var t: CombatTuning = GameData.tuning
 	if RunRng.chance(t.base_crit_chance):
 		info.is_crit = true
 		info.amount *= t.base_crit_damage / 100.0

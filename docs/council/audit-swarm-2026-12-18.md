@@ -84,3 +84,14 @@ CLAUDE.md, ARCHITECTURE.md, CODE_MAP.md spot-checked: ON_FIELD, autoload list, t
 - B10 Crits: hits built by GodMoves (moves, burning ground, Fire dash trail, Ice patches) never crit; hits made through Player.make_hit roll base_crit_chance.
 - B13 Shooter tokens: a shooter refused a token isn't sent to wait, because full() only counts melee holders. It keeps walking in until its kiting distance makes it back off.
 - B1 Wave mix (from the swarm): 1-2 beast-men and 2-4 shields per wave instead of the commented 1 in 4.
+
+## The user's decisions on the parked six (2026-12-18)
+| # | Decision | Done |
+|---|---|---|
+| B4 Ice refreeze | Reset after a freeze, like Void | The stacks go to 0 on a freeze; the status (slow, Shatter, Arc) stays. A 0-stack tick deals nothing. |
+| B5 Shield minion | Keep full damage | Comment in grabber.gd says it's on purpose. |
+| B9 Tapped spells | Limit taps to range | A tap goes through aim_target, the same clamp as holding to aim. |
+| B10 Crits | Let god moves crit | GodMoves._hit uses make_hit; Player.roll_crit is shared; a hazard you set rolls on each pulse. |
+| B13 Shooters | Hold at range | A shooter in range with no turn waits where it stands. |
+| B1 Wave mix | Keep today's mix | The comments now say 1-2 beast-men and 2-4 shields a wave. |
+Test: test_review_decisions (all 5 checks fail on the old code).

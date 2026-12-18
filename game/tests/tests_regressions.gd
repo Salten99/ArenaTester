@@ -307,3 +307,54 @@ func test_review_lane_b() -> void:
 	await _frames(20)
 	var moved := p.global_position - mid
 	check(absf(moved.x) < 0.3 and absf(moved.z - 4.0) < 0.3, "a second lunge replaces the first (moved %s after it)" % moved)
+
+
+## The review's combat decisions (user, 2026-12-18): Ice starts over after a freeze, a tapped spell
+## keeps to its range, god moves and your burning ground crit, and a shooter without a turn holds.
+func test_review_decisions() -> void:
+	var p: Player = _arena.player
+	var t: CombatTuning = GameData.tuning
+	var home := p.global_position
+	var ice := _dummy(Vector3(0, 0, -6), false)
+	for k in 3:
+		ice.statuses.apply("ice")
+	check(ice.state == Enemy.State.FROZEN and ice.statuses.has("ice") and ice.statuses.stacks("ice") == 0,
+		"three Ice stacks freeze, and the stacks start over (%d left)" % ice.statuses.stacks("ice"))
+	ice.statuses.apply("ice")
+	check(ice.statuses.stacks("ice") == 1, "the next Ice hit is the first of three again")
+	ice.queue_free()
+
+	var crit := _dummy(Vector3(3, 0, 0))
+	var hp := crit.health.hp
+	p.god_moves._hit(crit, 10.0, "Fire", 0.0, false)
+	var plain := hp - crit.health.hp
+	t.base_crit_chance = 100.0
+	hp = crit.health.hp
+	p.god_moves._hit(crit, 10.0, "Fire", 0.0, false)
+	var critted := hp - crit.health.hp
+	hp = crit.health.hp
+	Hazard.spawn(crit.global_position, 1.0, 0.1, 1.0, DamageInfo.make(10.0, "Fire", DamageInfo.Kind.STATUS, p), Color.RED)
+	await _frames(2)
+	var ground := hp - crit.health.hp
+	t.base_crit_chance = 0.0
+	check(critted > plain * 1.2 and ground > 10.0 * 1.2 - 0.01, "god moves and your burning ground crit too (%.1f vs %.1f; ground %.1f)" % [critted, plain, ground])
+	crit.queue_free()
+
+	p.abilities.load_for("storm_god")  # Thunder Crash: a blade comes down 4 m ahead
+	var near := _dummy(Vector3(0, 0, -4))
+	var s := _scripted()
+	s.hold({"signature": true, "aim_point": home + Vector3(0, 0, -60)}, 1)
+	await _frames(int((t.spell_release_delay + 0.5) * Engine.physics_ticks_per_second))
+	check(near.health.hp < near.health.max_hp, "a tapped spell aimed far lands at its range, not where the camera looks")
+	near.queue_free()
+	p.input_source = null
+
+	var saved := t.max_ranged_attackers
+	t.max_ranged_attackers = 0  # no shooter gets a turn
+	var archer: Enemy = _arena.waves.spawn(EndlessArena.SHOOTER)
+	archer.global_position = home + Vector3(0, 0, -18)
+	await _frames(180)
+	var gap := Vector2(archer.global_position.x - home.x, archer.global_position.z - home.z).length()
+	t.max_ranged_attackers = saved
+	check(gap > 14.0, "a shooter without a turn holds its range (%.1f m away)" % gap)
+	archer.queue_free()

@@ -86,7 +86,7 @@ func _physics_process(delta: float) -> void:
 
 func _tick(id: String, amount: float, source: Node, data: Dictionary) -> void:
 	var owner_node := get_parent()
-	if owner_node == null or not is_instance_valid(owner_node):
+	if amount <= 0.0 or owner_node == null or not is_instance_valid(owner_node):  # no stacks left (Ice after a freeze)
 		return
 	var info := DamageInfo.make(amount, GameData.text(data, "damage_type", "Physical"), DamageInfo.Kind.STATUS, source)
 	info.can_chain = false
@@ -116,3 +116,6 @@ func _on_applied(id: String, source: Node) -> void:
 				var owner_node := get_parent()
 				if owner_node.has_method("freeze"):
 					owner_node.freeze(GameData.tuning.ice_stack_freeze)
+				# The stacks start over (user, 2026-12-18), so it takes three more Ice hits to freeze again.
+				# The status stays: the slow, Shatter and Arc still work on a frozen one.
+				active["ice"].stacks = 0

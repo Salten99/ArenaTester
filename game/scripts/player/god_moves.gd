@@ -43,8 +43,7 @@ func _t() -> CombatTuning:
 func _hit(e: Node, base: float, el: String, lift := 0.0, status := true) -> void:
 	if not is_instance_valid(e) or e.is_dead():
 		return
-	var info := DamageInfo.make(player._boosted(base, el, "Magic", e), el, DamageInfo.Kind.ABILITY, player)
-	info.category = "Magic"
+	var info := player.make_hit(base, el, "Magic", e, DamageInfo.Kind.ABILITY)
 	info.no_launch = lift <= 0.0
 	info.launch_scale = maxf(lift, 0.01)
 	var away: Vector3 = (e.global_position - player.global_position) * Vector3(1, 0, 1)

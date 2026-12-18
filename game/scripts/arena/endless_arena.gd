@@ -25,7 +25,8 @@ const CASTER := "monster_gorgon"
 const CASTER_FROM := 2
 ## From this wave on, every fifth enemy is a tough one (a barbarian, who charges).
 const TOUGH_FROM := 3
-## From the second wave, every fourth enemy is an Arcadian beast-man: goat-headed, horned, quick, and it lunges at you.
+## From the second wave, Arcadian beast-men come too: goat-headed, horned, quick, and they lunge at you. They take the
+## fourth slots the archers, toughs and brutes leave over: 1-2 a wave (user, 2026-12-18: keep that mix).
 const DARTER := WaveDirector.DARTER_UNIT
 const DARTER_FROM := 1
 ## Every this many waves, a large one joins: a cyclops, then a troll, by turns.
@@ -45,7 +46,8 @@ const HITS_TO_KILL := {WaveDirector.BASIC_UNIT: 3.5, BASIC_ALT: 3.0, SHOOTER: 3.
 const ATTACKERS := 4  # 1 until 2026-11-22, 2 until 2026-11-24 (user: more enemies at a time)
 ## Enemies on the field at once: a wave walks in this many at a time, the rest as they fall.
 const ON_FIELD := 8  # 4 until 2026-11-22 (user: twice as many at once)
-## From the second wave, the second skeleton warrior of every four carries a shield.
+## From the second wave, some skeleton warriors carry a shield: the second slot of every four, when nothing
+## else took it (2-4 a wave).
 const SHIELD_FROM := 1
 ## The arena's pace (user, 2026-11-19: "a little faster combat"): quicker swings and feet, stamina back sooner.
 const PACE := {"attack_speed_pct": 20.0, "move_speed_pct": 10.0, "stamina_regen_pct": 25.0}
@@ -116,7 +118,7 @@ static func wave_units(index: int, roster: Dictionary = ROSTER) -> Array:
 			units.append(r.brute)
 		elif index >= DARTER_FROM and i % 4 == 3:
 			units.append(r.darter)
-		elif index >= SHIELD_FROM and i % 4 == 1:
+		elif index >= SHIELD_FROM and i % 4 == 1:  # what the slots before leave: 2-4 shields a wave
 			units.append(r.basic + WaveDirector.SHIELD_TAG)
 		else:
 			units.append(r.basic if i % 2 == 0 else r.basic_alt)

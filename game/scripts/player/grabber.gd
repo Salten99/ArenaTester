@@ -251,7 +251,7 @@ func drop() -> void:
 
 
 ## Whether the minion in your hand takes this blow: an enemy's blow from in front of you.
-## It's dealt to the minion instead.
+## It's dealt to the minion instead, in full: enemy_damage_scale makes you tougher, not it (user, 2026-12-18).
 func shields(info: DamageInfo) -> bool:
 	if not holding() or info.kind != DamageInfo.Kind.ENEMY or player.facing.dot(info.knockback_dir) >= 0.0:
 		return false
