@@ -1,0 +1,16 @@
+def sec(w, t, ox) = [(ox+w, 0), (ox, t), (ox-w*0.3, 0), (ox, -t)]
+def dia(w, t) = [(w, 0), (0, t), (-w, 0), (0, -t)]
+def cb(z0, ln, bend, w0, w1, t, n=8) = loft([(z0+ln*i/n, sec(w0+(w1-w0)*i/n, t*(1-0.4*i/n), bend*pow(i/n,2))) for i in range(n)] + [(z0+ln, sec(0.002, 0.002, bend))], segs=8)
+def steel(m) = m | flat() | mat("steel", color=(0.86,0.88,0.90), metallic=0.6, roughness=0.35)
+def iron(m) = m | flat() | mat("iron", color=(0.20,0.20,0.22), metallic=0.7, roughness=0.5)
+def wood(m) = m | flat() | mat("wood", color=(0.69,0.40,0.19), roughness=0.8)
+def band(m) = m | flat() | mat("wood_light", color=(0.86,0.72,0.52), roughness=0.9)
+def leather(m) = m | flat() | mat("leather", color=(0.35,0.20,0.12), roughness=0.9)
+def gold(m) = m | flat() | mat("gold", color=(0.85,0.66,0.25), metallic=0.8, roughness=0.3)
+def gcone(r0, r1, h, z) = cone(r0, r1, h, segs=6) | align_z0(z) | rot(0,0,30)
+def pom(r, h, z) = cone(r, 0.004, h, segs=6) | rot(180,0,0) | align_z0(z)
+blade = steel(loft([(0.02, dia(0.034,0.010)), (0.55, dia(0.031,0.009)), (0.74, dia(0.018,0.006)), (0.852, dia(0.001,0.001))], segs=8))
+guard = iron(loft([(-0.018, [(0.183,0),(0.16,0.034),(-0.16,0.034),(-0.183,0),(-0.16,-0.034),(0.16,-0.034)]), (0.022, [(0.15,0),(0.13,0.03),(-0.13,0.03),(-0.15,0),(-0.13,-0.03),(0.13,-0.03)])], segs=8))
+grip = wood(gcone(0.020, 0.024, 0.20, -0.19))
+wrap = band([cyl(0.026, 0.03, segs=6) | align_z0(z) for z in [-0.17, -0.10, -0.04]])
+pommel = iron(pom(0.034, 0.05, -0.219))

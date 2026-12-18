@@ -1,0 +1,5 @@
+board = cyl(0.285, 0.02, axis=y, segs=8, at=(0, -0.005, 0)) | flat() | mat("wood", color=(0.69, 0.40, 0.19), roughness=0.8)
+stripe = box(0.57, 0.024, 0.1, at=(0, -0.006, 0)) | flat() | mat("accent_blue", color=(0.18, 0.32, 0.62), roughness=0.6)
+planks = union([box(0.012, 0.024, 0.5, at=(x, -0.006, 0)) for x in [-0.15, 0.15]]) | flat() | mat("wood_light", color=(0.86, 0.72, 0.52), roughness=0.9)
+rim = cyl(0.314, 0.03, axis=y, segs=8) | cut(cyl(0.283, 0.06, axis=y, segs=8)) | flat() | mat("grey_metal", color=(0.55, 0.57, 0.60), metallic=0.7, roughness=0.45)
+boss = cone(0.07, 0.02, 0.07, segs=8) | rot(90, 0, 0) | move(0, -0.09, 0) | flat() | mat("iron", color=(0.20, 0.20, 0.22), metallic=0.7, roughness=0.5)

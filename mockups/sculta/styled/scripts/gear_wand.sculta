@@ -1,0 +1,7 @@
+shaft = cone(0.016, 0.011, 0.44, segs=6) | align_z0(-0.12) | flat() | mat("wood", color=(0.69, 0.40, 0.19), roughness=0.8)
+grip = cyl(0.026, 0.2, segs=6, z0=-0.11) | flat() | mat("leather", color=(0.35, 0.20, 0.12), roughness=0.9)
+wrap = union([cyl(0.029, 0.03, segs=6, z0=z) for z in [-0.09, -0.02]]) | flat() | mat("wood_light", color=(0.86, 0.72, 0.52), roughness=0.9)
+pommel = cone(0.03, 0.004, 0.06, segs=6) | rot(180, 0, 0) | align_z0(-0.194) | flat() | mat("iron", color=(0.20, 0.20, 0.22), metallic=0.7, roughness=0.5)
+collar = cone(0.016, 0.034, 0.08, segs=6) | align_z0(0.26) | flat() | mat("iron", color=(0.20, 0.20, 0.22), metallic=0.7, roughness=0.5)
+prongs = union([cone(0.01, 0.002, 0.07, segs=4) | align_z0(0.34) | move(0.04*cos(a*pi/180), 0.04*sin(a*pi/180), 0) for a in [0, 90, 180, 270]]) | flat() | mat("iron", color=(0.20, 0.20, 0.22), metallic=0.7, roughness=0.5)
+gem = icosphere(0.062, subdiv=0) | scale(1.2, 1.2, 1.6) | move(0, 0, 0.405) | flat() | mat("gem_blue", color=(0.25, 0.55, 0.95), emissive=(0.25, 0.55, 0.95), emissive_strength=1.5)

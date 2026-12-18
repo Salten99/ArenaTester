@@ -1,0 +1,5 @@
+pole = cone(0.017,0.013,0.46,segs=6, z0=-0.12) | flat() | mat("wood", color=(0.69,0.40,0.19), roughness=0.8)
+wrap = cyl(0.02, 0.04, segs=6, z0=0.1) | flat() | mat("wood_light", color=(0.86,0.72,0.52), roughness=0.9)
+cap = cone(0.02,0.004,0.04,segs=6, z0=-0.16) | flat() | mat("iron", color=(0.20,0.20,0.22), metallic=0.7, roughness=0.5)
+hoop = cyl(0.13, 0.026, segs=8, axis=y, at=(0,0,0.48)) | cut(cyl(0.106, 0.1, segs=8, axis=y, at=(0,0,0.48))) | flat() | mat("wood", color=(0.69,0.40,0.19), roughness=0.8)
+bundle = icosphere(0.1, subdiv=1) | scale(1,0.3,1) | move(0,0.028,0.48) | flat() | mat("cloth", color=(0.90,0.86,0.78), roughness=0.9)

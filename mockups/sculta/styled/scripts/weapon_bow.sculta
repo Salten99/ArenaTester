@@ -1,0 +1,6 @@
+def _lim(t) = (0.575*t, -0.04 + 0.24*(1 - t*t), 0)
+limbs = tube([_lim(i/4 - 1) for i in range(9)], r=0.016, segs=6) | flat() | mat("wood", color=(0.69,0.40,0.19), roughness=0.8)
+string = tube([(-0.575,-0.04,0),(0.575,-0.04,0)], r=0.003, segs=4) | flat() | mat("cloth", color=(0.90,0.86,0.78), roughness=0.9)
+grip = box(0.11,0.045,0.06, at=(0,0.2,0.005)) | flat() | mat("wood_light", color=(0.86,0.72,0.52), roughness=0.9)
+rest = box(0.02,0.03,0.05, at=(0,0.17,-0.05)) | flat() | mat("leather", color=(0.35,0.20,0.12), roughness=0.9)
+tips = union([cone(0.016,0.004,0.04,segs=6) | rot(0,90,0) | move(0.57,-0.04,0), cone(0.016,0.004,0.04,segs=6) | rot(0,-90,0) | move(-0.57,-0.04,0)]) | flat() | mat("iron", color=(0.20,0.20,0.22), metallic=0.7, roughness=0.5)
