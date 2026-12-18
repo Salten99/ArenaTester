@@ -583,7 +583,7 @@ func _paint(body: Node3D, color: Color) -> void:
 
 
 func _process(delta: float) -> void:
-	if waves == null or not waves.running or waves.alive() + waves.reserve.size() == 0:
+	if waves == null or not waves.running:  # the director stops running once a wave is cleared
 		return
 	_wave_time += delta
 	if _wave_time >= RAMP_EVERY:  # the longer a wave lasts, the more join it

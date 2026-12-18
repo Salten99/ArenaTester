@@ -3,6 +3,8 @@ class_name Jail
 ## museum. Saved to user://jail.cfg so it lasts between sessions.
 
 static var path := "user://jail.cfg"  ## tests point this elsewhere so they don't fill your jail
+## Types already in the saved jail, so a kill of a known type doesn't read the file again.
+static var _saved := {}
 
 
 static func unlocked() -> Array:
@@ -12,9 +14,15 @@ static func unlocked() -> Array:
 
 
 static func unlock(unit_id: String) -> void:
-	if FileAccess.file_exists(path) and ConfigFile.new().load(path) != OK:
+	if not FileAccess.file_exists(path):
+		_saved.clear()  # the file is gone (a test, a fresh start): nothing is known to be saved
+	elif _saved.has(unit_id):
+		return
+	elif ConfigFile.new().load(path) != OK:
 		return  # unreadable: keep it rather than overwrite every earlier kill
 	var have := unlocked()
+	for id in have:
+		_saved[id] = true
 	if unit_id in have:
 		return
 	have.append(unit_id)
@@ -22,3 +30,5 @@ static func unlock(unit_id: String) -> void:
 	cfg.set_value("jail", "defeated", have)
 	if cfg.save(path) != OK:
 		push_warning("Couldn't save the jail to " + path)
+	else:
+		_saved[unit_id] = true

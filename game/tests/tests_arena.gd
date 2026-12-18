@@ -894,6 +894,7 @@ func test_exit_gate() -> void:
 		seen[a.next_setting()] = true
 	check(not seen.has(0) and seen.size() == EndlessArena.SETTINGS.size() - 1, "the gate leads to a setting not yet fought in (%s)" % [seen.keys()])
 	# What the gate carries, as go_through_gate leaves it, starts the next setting mid-run.
+	var logged := Playtest.last_event
 	EndlessArena.carry = {"setting": 2, "wave": EndlessArena.BOSS_EVERY, "kills": 37, "hp": 120.0, "weapon": "naginata"}
 	_arena.queue_free()
 	await _frames(1)
@@ -905,6 +906,7 @@ func test_exit_gate() -> void:
 	check(a.setting == 2 and a.kills == 37 and a.player.weapon_id == "naginata" and absf(a.player.health.hp - 120.0) < 5.0,
 		"the run's kills, weapon and health come through the gate (%d, %d, %s, %.0f)" % [a.setting, a.kills, a.player.weapon_id, a.player.health.hp])
 	check(EndlessArena.visited.has(0) and EndlessArena.visited.has(2) and EndlessArena.carry.is_empty(), "both settings count as seen")
+	check(Playtest.last_event == logged, "the gate neither ends nor starts a run in the log (%s)" % Playtest.last_event)
 	a._continue_waves()
 	check(a.waves.wave == EndlessArena.BOSS_EVERY, "the waves go on from where they were (wave %d)" % (a.waves.wave + 1))
 	EndlessArena.carry = {}
