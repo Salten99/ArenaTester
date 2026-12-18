@@ -16,6 +16,7 @@ A free **itch.io demo**: one polished **Colosseum** arena, a start menu with onl
 - Cleanup: junk now. Split a big file (player.gd, enemy.gd, character_model.gd, spells.gd) only right before working in it.
 - Override: the Task tickets "Clear the junk" and "Write the code map" may carry out their work, because the user asked for both.
 - Every resolution follows the project's CLAUDE.md: run tests, tuning values go in combat_tuning.tres, commit each step.
+- **Small Magic overhaul (2026-12-18):** a branch of this map, tickets 15-35. It brings in destructible structures, Cleave, the spell feel and the warm look studied from Small Magic. Entry point: [PLAN.md](../../plans/small-magic-overhaul/PLAN.md). It took over Redesign the gods' magic and Effects look and feel. **Gate:** grilling, research and prototype tickets may go ahead now; no build work starts until the playtest log shows three recorded runs to death (Council XI). Two phases: Phase 2 runs only if [Phase 2: go or stop](tickets/36-phase-two-go.md) says so.
 
 ## Decisions so far
 
@@ -29,6 +30,7 @@ A free **itch.io demo**: one polished **Colosseum** arena, a start menu with onl
 - [Orc and Minotaur as enemies](tickets/09-race-enemies.md): the orc axe warrior is a brute from wave 2 (1 in 6); the minotaur labrys warrior is a charger from wave 4, sharing the tough slots with the berserker.
 - [What feels off in combat](tickets/05-combat-feel-gaps.md): combat goes stagnant. Build in order: (1) move freely: move while swinging, dodge-cancel, cheaper dodge; (2) hit harder: damage, knockback, hit feel, cleave; (3) lunge into hits; (4) elemental hits on every weapon.
 - [Free animation packs for our rig](tickets/12-animation-sources.md): our KayKit copy is complete but thin (1 punch, 1 kick, 2 hit reactions, no stagger or knockdown); next is Quaternius UAL 2 (CC0, existing retarget), then Mixamo.
+- [Godot and Jolt facts for mass destruction](tickets/16-jolt-destruction-facts.md): no published body-count or heightfield benchmarks, so the bench must measure; Jolt joints report no forces (supports the support graph); frozen pieces use FREEZE_MODE_STATIC; debris hits via contact_monitor + speed check; the height grid reassigns map_data once per dig; the screen pass is a CompositorEffect; particles as a MultiMesh pool.
 
 ## Not yet specified
 
@@ -36,12 +38,12 @@ A free **itch.io demo**: one polished **Colosseum** arena, a start menu with onl
 - **Hiding content in the demo build:** how to hide the Test arena, the frozen settings and the cut roster (export presets, a demo flag, or data). It depends on the roster pick and the export research.
 - **The other three skins and the per-god body slot:** ice, storm and stone looks, after the user reacts to the fire skin.
 - **Arena ambience:** the crowd, light and atmosphere. This follows the effects style.
-- **Audio:** none has been discussed. Sound for hits, music and the crowd may matter a lot for feel.
 - **Art handoff:** how the user's own models will replace the placeholders, once references arrive.
 - **Tutorial content:** what the tutorial must teach once the roster and controls are settled.
-- **Performance target:** the minimum PC the demo should run on and how many enemies it must handle.
 
 ## Out of scope
+
+- Time rewind, Small Magic's duels and boss, physics joints between pieces, code-made sound, and breaking the outer stands: ruled out by the [overhaul brief](../../plans/small-magic-overhaul/01-brief.md).
 
 - Race actives and playable races: removed from the game (code removed 2026-11-24), see [Pick the demo roster](tickets/02-pick-roster.md).
 - Guns (Revolver, Rifle) in the demo.

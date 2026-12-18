@@ -1,5 +1,5 @@
 # Redesign the gods' magic
-Type: wayfinder:grilling (HITL) · Status: open · Assignee: — · Blocked by: —
+Type: wayfinder:grilling (HITL) · Status: closed · Assignee: — · Blocked by: —
 
 ## Question
 
@@ -65,3 +65,7 @@ The rules: **ultimates unchanged**; signatures kept but made better; everything 
 - New cast animations (they wait for the animation pack).
 
 **Leftover:** the Fire Lance (Cone) code and the Stone Slab code no longer run. They could be deleted, or reused.
+
+## Resolution (2026-12-18)
+
+Taken over by the [Small Magic overhaul](../../../plans/small-magic-overhaul/PLAN.md). Its question continues god by god, on top of the new world verbs and feedback kit, in [Lord of the Forge's spells on the new systems](32-forge-spells.md) (the template), then [Warden of Winter's](33-winter-spells.md), [Storm Caller's](34-storm-spells.md) and [Lord of Beasts'](35-beasts-spells.md). The candidate ideas above are their starting lists.
