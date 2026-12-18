@@ -669,7 +669,7 @@ func test_tutorial() -> void:
 	p.chain.mode = Chain.Mode.PULL
 	await _frames(2)
 	p.chain.mode = Chain.Mode.OFF
-	check(a.step == 6 and get_tree().get_nodes_in_group("weapon_pickups").size() > 0, "the drop kick passes, and a weapon lies ready")
+	check(a.step == 6 and get_tree().get_nodes_in_group("weapon_pickups").size() > 0, "the drop kick passes, and a weapon lies ready (step %d, holding %s)" % [a.step, p.weapon_id])
 	p.equip("warhammer")
 	await _frames(2)
 	p.throw_weapon(0.0)

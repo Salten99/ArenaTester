@@ -274,3 +274,22 @@ func test_speed_fixes() -> void:
 		slowest = maxf(slowest, (Time.get_ticks_usec() - t0) / 1000.0)
 		e.queue_free()
 	check(slowest < 30.0, "every roster type's first spawn is quick (slowest %.1f ms)" % slowest)
+
+
+## Review lane A (council 2026-12-18): an effect scene with an empty sprite still starts, and an
+## enemy's think stagger comes from the run's seed, so a replay thinks on the same ticks.
+func test_review_lane_a() -> void:
+	var fx := Node3D.new()
+	fx.add_child(AnimatedSprite3D.new())  # no SpriteFrames yet, as while making one in the editor
+	check(ElementFx._start(fx) == 0.5, "an effect with an empty sprite starts and lasts the default")
+	fx.free()
+	var stagger := func() -> Array:
+		RunRng.start_run(11)
+		var out: Array = []
+		for i in 6:
+			var e := Enemy.new()
+			out.append(e._skip_left)
+			e.free()
+		return out
+	var first: Array = stagger.call()
+	check(first == stagger.call() and first.any(func(v): return v != first[0]), "the same seed staggers enemies the same way (%s)" % [first])

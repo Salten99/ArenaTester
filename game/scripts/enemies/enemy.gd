@@ -236,7 +236,7 @@ func is_dead() -> bool:
 ## every tick. Measured at 500 units: the units' own code cost 16 ms a tick before.
 static var crowd_stride := 1
 const FULL_RATE_RANGE := 20.0
-var _skip_left := randi() % 12  ## staggered, or a whole army spawned together thinks in the same tick (a 57 ms spike)
+var _skip_left := RunRng.randi_range(0, 11)  ## staggered (from the run's seed, so a replay thinks on the same ticks), or a whole army spawned together thinks in the same tick (a 57 ms spike)
 var _skipped := 0.0
 var _glide := Vector3.ZERO  ## world-space way the visual still has to go to catch up with the body
 var _glide_step := Vector3.ZERO  ## its part per tick

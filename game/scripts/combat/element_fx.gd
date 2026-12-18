@@ -370,7 +370,7 @@ static func _start(n: Node) -> float:
 		if c is GPUParticles3D or c is CPUParticles3D:
 			c.restart()
 			longest = maxf(longest, c.lifetime)
-		elif c is AnimatedSprite3D:  # a sprite sheet (the pixelfx ones): a looping one lasts one loop
+		elif c is AnimatedSprite3D and (c as AnimatedSprite3D).sprite_frames != null:  # a sprite sheet (the pixelfx ones): a looping one lasts one loop
 			var sprite := c as AnimatedSprite3D
 			var frames := sprite.sprite_frames
 			sprite.play(sprite.animation)
