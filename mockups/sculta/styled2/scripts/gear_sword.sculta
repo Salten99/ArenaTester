@@ -1,0 +1,10 @@
+def dia(w, t) = [(w, 0), (0, t), (-w, 0), (0, -t)]
+def steel(m) = m | flat() | mat("steel", color=(0.86,0.88,0.90), metallic=0.6, roughness=0.35)
+def iron(m) = m | flat() | mat("iron", color=(0.20,0.20,0.22), metallic=0.7, roughness=0.5)
+def wood(m) = m | flat() | mat("wood", color=(0.69,0.40,0.19), roughness=0.8)
+def band(m) = m | flat() | mat("wood_light", color=(0.86,0.72,0.52), roughness=0.9)
+blade = steel(loft([(0.02, dia(0.040,0.011)), (0.30, dia(0.038,0.010)), (0.50, dia(0.024,0.007)), (0.58, dia(0.001,0.001))], segs=8))
+guard = iron(loft([(-0.01, [(0.15,0),(0.13,0.03),(-0.13,0.03),(-0.15,0),(-0.13,-0.03),(0.13,-0.03)]), (0.03, [(0.13,0),(0.11,0.025),(-0.11,0.025),(-0.13,0),(-0.11,-0.025),(0.11,-0.025)])], segs=8))
+grip = wood(cone(0.016, 0.019, 0.13, segs=6) | align_z0(-0.14) | rot(0,0,30))
+wrap = band([cyl(0.021, 0.02, segs=6) | align_z0(z) for z in [-0.12, -0.08, -0.04]])
+pommel = iron(cyl(0.03, 0.025, segs=8) | align_z0(-0.165))

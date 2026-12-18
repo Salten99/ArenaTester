@@ -1,0 +1,13 @@
+def sec(w, t, ox) = [(ox+w, 0), (ox, t), (ox-w*0.3, 0), (ox, -t)]
+def cb(z0, ln, bend, w0, w1, t, n=8) = loft([(z0+ln*i/n, sec(w0+(w1-w0)*i/n, t*(1-0.4*i/n), bend*pow(i/n,2))) for i in range(n)] + [(z0+ln, sec(0.002, 0.002, bend))], segs=8)
+def black(m) = m | flat() | mat("blade_black", color=(0.12,0.12,0.14), metallic=0.5, roughness=0.45)
+def teal(m) = m | flat() | mat("teal_wrap", color=(0.10,0.50,0.45), roughness=0.8)
+def orange(m) = m | flat() | mat("orange", color=(0.95,0.45,0.10), roughness=0.5)
+def gold(m) = m | flat() | mat("gold", color=(0.85,0.66,0.25), metallic=0.8, roughness=0.3)
+def nub(x, y, z) = box(0.012, 0.012, 0.012) | rot(0,0,45) | move(x, y, z)
+blade = black(cb(0.0, 0.876, 0.068, 0.024, 0.008, 0.011, n=10))
+tsuba_gold = gold(box(0.07, 0.07, 0.02, at=(0,0,0)) | rot(0,0,45))
+tsuba_orange = orange(box(0.05, 0.05, 0.026, at=(0,0,0)) | rot(0,0,45))
+grip = teal(box(0.036, 0.036, 0.22, at=(0,0,-0.12)) | rot(0,0,45))
+diamonds = orange(union([nub(0.024*cos(pi/2*(i//7)), 0.024*sin(pi/2*(i//7)), -0.03-0.03*(i%7)) for i in range(28)]))
+kashira = orange(box(0.05, 0.05, 0.02, at=(0,0,-0.24)) | rot(0,0,45))

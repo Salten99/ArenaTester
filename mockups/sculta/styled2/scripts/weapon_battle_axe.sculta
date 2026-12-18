@@ -1,0 +1,20 @@
+def dia(w, t) = [(w, 0), (0, t), (-w, 0), (0, -t)]
+def steel(m) = m | flat() | mat("steel", color=(0.86, 0.88, 0.90), metallic=0.6, roughness=0.35)
+def grey(m) = m | flat() | mat("grey_metal", color=(0.55, 0.57, 0.60), metallic=0.7, roughness=0.45)
+def iron(m) = m | flat() | mat("iron", color=(0.20, 0.20, 0.22), metallic=0.7, roughness=0.5)
+def wood_dark(m) = m | flat() | mat("wood_dark", color=(0.28, 0.17, 0.10), roughness=0.8)
+def woodl(m) = m | flat() | mat("wood_light", color=(0.86, 0.72, 0.52), roughness=0.9)
+def leather(m) = m | flat() | mat("leather", color=(0.35, 0.20, 0.12), roughness=0.9)
+ba_shaft = wood_dark(cone(0.022, 0.028, 0.96, segs=6) | align_z0(-0.23))
+ba_grip = leather(cyl(0.032, 0.3, segs=6, z0=-0.08))
+ba_band = woodl(union([cyl(0.031, 0.03, segs=6, z0=z) for z in [0.3, 0.7]]))
+ba_cap = iron(cone(0.0, 0.034, 0.04, segs=6) | align_z0(-0.25))
+ba_hub = iron(box(0.086, 0.086, 0.2) | move(0, 0, 0.56))
+# true crescent: horns at top and bottom, deep inner notch toward the haft, wide convex cutting edge
+_cr = extrude2d([(0.10, 0.86), (0.22, 0.84), (0.32, 0.76), (0.38, 0.62), (0.38, 0.52), (0.32, 0.36), (0.22, 0.28), (0.10, 0.26), (0.03, 0.40), (0.00, 0.57), (0.03, 0.74)], -0.014, 0.014) | rot(90, 0, 0)
+# steel bevel strip along the cutting edge, slightly proud of the darker body
+_bev = extrude2d([(0.10, 0.86), (0.22, 0.84), (0.32, 0.76), (0.38, 0.62), (0.38, 0.52), (0.32, 0.36), (0.22, 0.28), (0.10, 0.26), (0.18, 0.31), (0.28, 0.39), (0.33, 0.52), (0.33, 0.62), (0.28, 0.72), (0.19, 0.80), (0.10, 0.84)], -0.017, 0.017) | rot(90, 0, 0)
+ba_blades = grey(union([_cr, _cr | mirror(x)]))
+ba_bevel = steel(union([_bev, _bev | mirror(x)]))
+ba_rivets = grey(union([cyl(0.03, 0.04, segs=8, axis=y, at=(0, -0.05, z)) for z in [0.46, 0.66]]))
+ba_rivets_back = grey(union([cyl(0.03, 0.04, segs=8, axis=y, at=(0, 0.05, z)) for z in [0.46, 0.66]]))
