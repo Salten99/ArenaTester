@@ -1,0 +1,64 @@
+# Audit swarm, 2026-12-18: merged findings
+
+Seven read-only auditors, one per area. Claude spot-checked the riskiest claims; status shown as
+CONFIRMED (checked), REFUTED (checked, false), or UNVERIFIED (auditor's word only).
+Already fixed earlier the same day (commit 6bd59df): stale moves spreadsheet, test-runner timeout,
+exit-gate run log, jail file cache, wave ramp alive() check.
+
+## Bugs and inconsistencies
+| # | Area | Finding | Status |
+|---|---|---|---|
+| B1 | Arena | wave_units: brute/shooter/tough branches run before darter and shield, so waves get 1-2 beast-men instead of ~1 in 4, and 2-4 shields (wave 10: 43 enemies, 2 darters, 13 shooters). Fix is a balance call. | CONFIRMED (recomputed) |
+| B2 | Combat | Statuses applied by abilities have no code: thorns (20% reflect), drain (heal 10%), and rows blood, death, turn, light, dark, air do nothing. | UNVERIFIED |
+| B3 | Combat | Ignite reaction splash includes the target (double hit); Shatter, Arc and Eruption exclude it (element_reactions.gd:39). | UNVERIFIED |
+| B4 | Combat | Ice at max stacks re-freezes on every Ice hit (never resets like void does), status_effects.gd:114. | UNVERIFIED |
+| B5 | Player | A held minion takes unscaled enemy damage; you take enemy_damage_scale x (grabber.gd:259 vs player.gd:1326). | UNVERIFIED |
+| B6 | Player | Overlapping lunges: second lunge() doesn't kill the first tween, both move the body (player.gd:1013). | UNVERIFIED |
+| B7 | Player | Slide-key dash tap shorter than a physics tick is lost (player_input.gd:25). | UNVERIFIED |
+| B8 | Player | Wheel scroll while dead carries over and reels the chain in on respawn input (player_input.gd:9). | UNVERIFIED |
+| B9 | Spells | Tapped Signature/Special passes the raw camera point (up to 120 m), the held path clamps to aim_reach (player.gd:292). abilities.cast may clamp anyway. | PLAUSIBLE |
+| B10 | Spells | Crit rolls only through make_hit; GodMoves hits, burn ground, fire trail, ice patch never crit. | UNVERIFIED |
+| B11 | Spells | Storm cage bolt overflow dropped (b.f = 0.0), speed compounds; bolt can stall at a pillar. | UNVERIFIED |
+| B12 | Spells | Fire ultimate fallback parents dragons under a plain Node (ability_runner.gd:158). | UNVERIFIED |
+| B13 | Enemies | full() counts only melee holders, request_token also refuses shooters: a refused shooter walks in instead of waiting (crowd_director.gd:75 vs 46). | UNVERIFIED |
+| B14 | Enemies | Global randi() sets each unit's think timing (enemy.gd:239), breaking the RunRng replay rule. | CONFIRMED (seen) |
+| B15 | Visuals | Bird wing tracks removed from a shared Animation resource: affects every instance of that .glb (beast_model.gd:270). | UNVERIFIED |
+| B16 | Data | DataCheck validates against by_id (keeps shelved rows) while rows() drops them. | UNVERIFIED |
+| R1 | Enemies | "A killed enemy can get back up" | REFUTED (_think skips the throw update for a dead ragdoll; the capsule path checks `not dead`) |
+| R2 | Spells | "_sand_fist assigns .mesh to a Node3D-typed var, may not compile" | REFUTED (suite compiles and passes) |
+
+## Risks (crash or freed node)
+- status_effects.gd:110/117 stone and ice hooks call has_method on a possibly null parent.
+- spells.gd _update_magma reads player.global_position after the player may be freed.
+- element_fx.gd:375 AnimatedSprite3D with null SpriteFrames breaks play_own.
+- far_crowd.gd:245 divide by zero for an empty skinned surface.
+
+## Scale and speed
+- Damage numbers: one Label3D + tween per hit, no cap (vfx.gd:54).
+- Blood: per-hit particles + stains + raycasts with no per-frame budget (vfx.gd:78-156).
+- ring/burst/bolt/blood_splat/blood_pool build a new mesh each call; others are cached.
+- HUD formats hidden stats every frame and calls waves.alive() twice per frame.
+- _snake_tube allocates ~2,300 small arrays per frame during the Ice Snake ride.
+- find_bone("upperarm.l") per frame per model with left-hand IK.
+- element_skin.gdshader 27-cell 3D Voronoi per pixel (Fire avatar only).
+- Reinforcement reserve grows 1 token / 12 s while a wave stalls (strings, tiny).
+
+## Tests
+- test_controls_rebind: final check has an `or file_exists` escape hatch, and it loads the player's real controls.cfg.
+- Wall-clock waits: tests_arena.gd:450 OS.delay_msec, tests_spells.gd:771 real-time timer.
+- No test: HUD message timers, status rules above, Ignite/Ice rules, ranged token refusal, wing mutation, uncapped effect paths.
+- test_runner.gd keeps a hand list of ~120 test names (all present today); a forgotten name never runs.
+
+## Lean (delete, merge)
+- races.json: 24 stat columns unread since races lost stats (2026-11-24), about -480 JSON lines. More unread columns in gods, units, weapons, abilities (some are design notes).
+- Dead "Rings" shape: _rings + 2 tuning exports, no row uses it (~-35).
+- Dead branches: _update_cage bounce refill; _slam redundant test; FireDragon tint path; _boosted's unused target param (~9 callers); ArenaMenu.is_open (tests only); player_intent.ultimate_released (no reader); _flat_gap (one caller).
+- Duplicates: look vector built 4x (player, chain x2, grabber); max hp/stamina formula 2x; crosshair raycast near-copy; hit-pose block 2x in enemy.gd; drop mesh/material in Vfx and ElementFx; stalagmite mesh in UltimateFx and Spells; TestArena/TutorialArena loadout-skip wrapper; Arena/EndlessArena _on_player_died.
+- Hand-run scenes in game/tests (clip_probe, *_shots, retarget_*, fx_preview, art_checklist, anim_library): load fine, not wired to the runner; user must say which are still used (~-600).
+- Lean total claimed: roughly -150 gd lines plus -540 JSON lines, plus up to -600 if hand-run scenes go.
+
+## Rule breaks (project rule: feel numbers belong in combat_tuning.tres)
+Hard-coded feel numbers in grabber.gd, chain.gd, player.gd, camera_rig.gd, enemy.gd (charge, poise, ram, death launch, large resist), endless_arena.gd (HEALTH_MULT, COUNT_MULT, RAMP_EVERY, PACE, WAVE_GAP), arena_hazard.gd, god_moves.gd, witch_circle.gd, spells.gd, element_fx.gd, vfx.gd. Roughly 80 numbers. Moving them is net zero lines but makes them tunable.
+
+## Docs
+CLAUDE.md, ARCHITECTURE.md, CODE_MAP.md spot-checked: ON_FIELD, autoload list, tuning counts match.
