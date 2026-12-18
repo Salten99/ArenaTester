@@ -1008,12 +1008,15 @@ func _after_weapon_hit(target: Node, _info: DamageInfo, _dealt: float) -> void:
 ## (playtest 2026-11-08: it looked like a teleport); walls stop it, enemies don't.
 const LUNGE_TIME := 0.15
 var _lunge_done := 0.0
+var _lunge: Tween
 
 
 func lunge(offset: Vector3) -> void:
+	if _lunge != null:
+		_lunge.kill()  # a new lunge takes over from where you are; the old one's leftover would throw you
 	_lunge_done = 0.0
-	var tw := create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
-	tw.tween_method(_lunge_step.bind(offset), 0.0, 1.0, LUNGE_TIME)
+	_lunge = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	_lunge.tween_method(_lunge_step.bind(offset), 0.0, 1.0, LUNGE_TIME)
 
 
 func _lunge_step(f: float, offset: Vector3) -> void:

@@ -62,3 +62,25 @@ Hard-coded feel numbers in grabber.gd, chain.gd, player.gd, camera_rig.gd, enemy
 
 ## Docs
 CLAUDE.md, ARCHITECTURE.md, CODE_MAP.md spot-checked: ON_FIELD, autoload list, tuning counts match.
+
+## Lane B results (2026-12-18, commit after 9849baa)
+| # | Result |
+|---|---|
+| B6 overlapping lunges | CONFIRMED and FIXED. A second lunge 3 frames into the first threw the player (10.7, 0, -6.7) instead of (0, 0, 4); the first tween is now killed. Test: test_review_lane_b (fails on the old code). |
+| B2 unhandled statuses | REFUTED for play today: thorns, drain, blood, death, turn, light, dark and air are only on shelved gods' abilities. They matter only if those gods come back. |
+| B3 Ignite hits the target | REFUTED as an inconsistency: every reaction also hits the target (Shatter and Eruption do it with a separate call, Ignite through its radius). |
+| B7 dash tap lost | REFUTED in practice: only a press and release inside one 17 ms physics tick is lost; human taps last far longer. |
+| B8 wheel while dead | REFUTED: a dead player never reads input again, and "Try again" reloads the scene with a new PlayerInput. |
+| B11 storm cage bolts | REFUTED at the shipped tuning: cage_speedup is 1.0, so speed never compounds; the dropped overflow is at most one tick of travel. |
+| B12 fire ultimate fallback | REFUTED: the fallback only runs with no effects root, which is never the case in an arena. |
+| B15 wing tracks | REFUTED as harmful: the clips are per model file, and every user of that file has the same wings. |
+| B16 DataCheck and shelved rows | Intended: shelved rows stay loadable by id (game_data.gd says so). |
+| Unseeded randomness in abilities | REFUTED as gameplay: the fire ultimate's main dragon lands on the spot at a fixed time; only the other dragons' paths and the spike looks are random (visual). |
+
+### Confirmed, parked for the user (they change how combat plays)
+- B4 Ice: at 3 stacks, every further Ice hit freezes again (status_effects.gd:114), so steady Ice hits keep an enemy frozen. Void, by contrast, resets at full stacks.
+- B5 Held minion: an enemy blow it takes for you is dealt in full; the same blow on you is scaled by enemy_damage_scale (grabber.gd:259 vs player.gd:1326).
+- B9 Tapped spells: a tapped Signature or Special that is a plain blast or leap lands at the camera point, up to 120 m away. Holding to aim clamps it to the ability's range_m (player.gd:292 passes the raw point; ability_runner.gd _cast_now uses it as is).
+- B10 Crits: hits built by GodMoves (moves, burning ground, Fire dash trail, Ice patches) never crit; hits made through Player.make_hit roll base_crit_chance.
+- B13 Shooter tokens: a shooter refused a token isn't sent to wait, because full() only counts melee holders. It keeps walking in until its kiting distance makes it back off.
+- B1 Wave mix (from the swarm): 1-2 beast-men and 2-4 shields per wave instead of the commented 1 in 4.

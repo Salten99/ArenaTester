@@ -293,3 +293,17 @@ func test_review_lane_a() -> void:
 		return out
 	var first: Array = stagger.call()
 	check(first == stagger.call() and first.any(func(v): return v != first[0]), "the same seed staggers enemies the same way (%s)" % [first])
+
+
+## Review lane B (council 2026-12-18): a lunge that starts during another one takes over from where
+## the body is, so the first one's leftover doesn't jerk you on.
+func test_review_lane_b() -> void:
+	var p: Player = _arena.player
+	await _until_on_floor()
+	p.lunge(Vector3(4, 0, 0))
+	await _frames(3)
+	var mid := p.global_position
+	p.lunge(Vector3(0, 0, 4))
+	await _frames(20)
+	var moved := p.global_position - mid
+	check(absf(moved.x) < 0.3 and absf(moved.z - 4.0) < 0.3, "a second lunge replaces the first (moved %s after it)" % moved)
