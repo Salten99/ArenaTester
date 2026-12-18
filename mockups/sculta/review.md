@@ -1,0 +1,54 @@
+# Restyled weapon review (user, 2026-12-18)
+
+Images: `review/NN_<name>.png` (current left, restyled right). Feedback is fixed in one pass after the review.
+
+| # | weapon | verdict | feedback |
+|---|---|---|---|
+| 1 | gear_sword | change | Much more like a traditional medieval short sword in proportion. |
+| 2 | gear_saber | approve | |
+| 3 | gear_knife | change | Make it a traditional seax. |
+| 4 | gear_katana | change | Match style_ref/katana_ref.jpg: dark (blackened) curved blade, teal-green grip wrap with an orange diamond pattern, orange end cap on the pommel, small orange-and-gold guard. The scabbard and stand are not part of the held weapon. |
+| 5 | gear_talwar | keep current | |
+| 6 | gear_flame_sword | approve | |
+| 7 | weapon_greatsword | keep current | |
+| 8 | weapon_twin_khopesh | change | Match style_ref/khopesh_ref.jpg: all bronze, one piece. A straight neck from the grip, then a long sickle curve with a fluted ridge; the grip has a ring collar and flares at the pommel. |
+| 9 | gear_macuahuitl | keep current | |
+| 10 | weapon_spear | approve | |
+| 11 | gear_javelin | approve | |
+| 12 | gear_lance | approve | |
+| 13 | weapon_trident | change | Match style_ref/trident_ref.jpg: all gold, three barbed prongs (taller centre one) on a head with a small diamond gem, two dark-brown leather wraps on the shaft, an arrow-shaped barbed butt spike. |
+| 14 | weapon_guandao | change | Match style_ref/guandao_ref.jpg: a long broad curved steel blade, wide at the tip, with notched teeth on its back edge and a pointed back spur. A gold dragon-head collar where blade meets shaft, a plain silver-steel shaft and a gold end cap. |
+| 15 | weapon_scythe | keep current | |
+| 16 | gear_pitchfork | approve | |
+| 17 | weapon_staff | approve | |
+| 18 | gear_club | change | Match style_ref/club_ref.jpg: a baseball-bat shape (thin grip with a knob at the end, swelling to a thick rounded head). Two iron bands on the grip, cord wrapping on the grip, iron straps round the head with rows of iron spikes driven through. |
+| 19 | weapon_mace | change | Keep the restyle, add more spikes. |
+| 20 | weapon_warhammer | change | Match style_ref/warhammer_ref.jpg: a grey-iron double-faced head (two square faces with bevelled edges and a narrower ringed middle), a long brown wood haft with a leather-wrapped lower grip, iron collars at the head, mid-haft and butt, and a round iron butt cap. |
+| 21 | gear_hammer | approve | |
+| 22 | weapon_battle_axe | change | Match style_ref/battle_axe_ref.jpg: a double-bitted labrys head of two big crescent blades (concave inner edges, wide curved cutting edges) with bright bevelled edges, two round rivets at the centre, a dark wood haft and a pointed knob at the butt. |
+| 23 | gear_wrench | remove | Remove the wrench. Held by champ_gnome and civ_gnome_tinkerer (models/gen/held.json): decide what they hold instead. |
+| 24 | gear_cane | approve | |
+| 25 | gear_candle_staff | approve | |
+| 26 | gear_skull_staff | change | Rebuild in the new style but keep the current design: vine-wrapped staff with the carved mask. |
+| 27 | weapon_bow | keep current | |
+| 28 | gear_yumi | approve | |
+| 29 | weapon_crossbow | change | Match style_ref/crossbow_ref1-3.jpg (mainly ref1): a long chunky wooden stock that thickens toward the back, a steel rail along the top, a dark iron bow (prod) with recurved hooked tips lashed to the front with rope, a twisted rope string, a rear sight frame and an iron trigger lever under the stock. |
+| 30 | gear_blowgun | approve | |
+| 31 | gear_sling | remove | Remove the sling. Held by every barb_slinger race version (models/gen/held.json): decide what slingers use instead. |
+| 32 | gear_chakram | change | Keep the restyle, make the outer edge sharper (a bladed rim). |
+| 33 | weapon_whip | remove | Remove the whip. Held by champ_cat (models/gen/held.json); gods.json has a whip only in the Keeper of the Dead's lore text, not a model. |
+| 34 | weapon_claws | change | Keep the restyle, make the blades sharper. |
+| 35 | gear_hooks | change | Match style_ref/hooks_ref.jpg (hook swords): a long straight steel blade ending in a hook at the top, a crescent hand-guard blade at the grip, a black wrapped grip and a pointed spike pommel. One sword (the game holds one). |
+| 36 | gear_net | approve | |
+| 37 | gear_wand | change | Make it a stick wand: a slim tapered wooden wand (no crystal head). |
+| 38 | gear_bell | approve | |
+| 39 | gear_bomb | approve | |
+| 40 | gear_bowl | remove | Remove the bowl. Held by: civ_elephant_healer civ_frog_swamp_oracle (models/gen/held.json). |
+| 41 | gear_drum | approve | |
+| 42 | gear_fan | approve | |
+| 43 | gear_flute | approve | |
+| 44 | gear_lamp | approve | |
+| 45 | gear_ofuda | approve | |
+| 46 | gear_scroll | approve | |
+| 47 | gear_spindle | approve | |
+| 48 | gear_shield | keep current | |
