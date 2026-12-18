@@ -1,6 +1,6 @@
 # Map: the Small Magic overhaul
 
-Stage 2 of deep-plan. The map is a branch of the demo's wayfinder map: [docs/wayfinder/MAP.md](../../docs/wayfinder/MAP.md). The tickets are files 15–35 in [docs/wayfinder/tickets/](../../docs/wayfinder/tickets/). The destination, scope and notes come from [01-brief.md](01-brief.md).
+Stage 2 of deep-plan. The map is a branch of the demo's wayfinder map: [docs/wayfinder/MAP.md](../../docs/wayfinder/MAP.md). The tickets are files 15–36 and 40–42 in [docs/wayfinder/tickets/](../../docs/wayfinder/tickets/). The destination, scope and notes come from [01-brief.md](01-brief.md).
 
 ## Frontier (open, nothing blocking, unclaimed), in order
 1. [One pace for the world: time control](../../docs/wayfinder/tickets/15-pace-time-control.md) (prototype)
@@ -11,6 +11,8 @@ Stage 2 of deep-plan. The map is a branch of the demo's wayfinder map: [docs/way
 6. [How a structure is described](../../docs/wayfinder/tickets/18-structure-format.md) (grilling)
 7. [The full-screen spell pass](../../docs/wayfinder/tickets/25-spell-post-pass.md) (prototype)
 8. [The sand floor as a height grid](../../docs/wayfinder/tickets/28-sand-floor.md) (prototype)
+9. [Smooth motion on fast monitors: physics interpolation](../../docs/wayfinder/tickets/41-physics-interpolation.md) (prototype, added 2026-12-18)
+10. [A feel lab: Claude plays the running game](../../docs/wayfinder/tickets/42-feel-lab.md) (grilling, added 2026-12-18)
 
 Resolved: [Godot and Jolt facts for mass destruction](../../docs/wayfinder/tickets/16-jolt-destruction-facts.md) (research, 2026-12-18).
 
@@ -20,6 +22,7 @@ Resolved: [Godot and Jolt facts for mass destruction](../../docs/wayfinder/ticke
 | [What knocks a piece loose, and what happens after](../../docs/wayfinder/tickets/19-breaking-rules.md) | How a structure is described |
 | [The breakable Colosseum and its new set pieces](../../docs/wayfinder/tickets/20-colosseum-breakables.md) | How a structure is described |
 | [Particle pools and a soft cap](../../docs/wayfinder/tickets/27-particle-pools.md) | The destruction bench |
+| [Warm up every effect while the arena loads](../../docs/wayfinder/tickets/40-effect-warmup.md) | Particle pools |
 | [The world verbs every spell calls](../../docs/wayfinder/tickets/21-world-verbs.md) | What knocks a piece loose |
 | [Fire in the arena](../../docs/wayfinder/tickets/29-arena-fire.md) | What knocks a piece loose |
 | [Movement feel bits](../../docs/wayfinder/tickets/31-movement-feel.md) | The feedback kit |

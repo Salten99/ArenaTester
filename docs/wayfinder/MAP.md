@@ -16,7 +16,7 @@ A free **itch.io demo**: one polished **Colosseum** arena, a start menu with onl
 - Cleanup: junk now. Split a big file (player.gd, enemy.gd, character_model.gd, spells.gd) only right before working in it.
 - Override: the Task tickets "Clear the junk" and "Write the code map" may carry out their work, because the user asked for both.
 - Every resolution follows the project's CLAUDE.md: run tests, tuning values go in combat_tuning.tres, commit each step.
-- **Small Magic overhaul (2026-12-18):** a branch of this map, tickets 15-35. It brings in destructible structures, Cleave, the spell feel and the warm look studied from Small Magic. Entry point: [PLAN.md](../../plans/small-magic-overhaul/PLAN.md). It took over Redesign the gods' magic and Effects look and feel. **Gate:** grilling, research and prototype tickets may go ahead now; no build work starts until the playtest log shows three recorded runs to death (Council XI). Two phases: Phase 2 runs only if [Phase 2: go or stop](tickets/36-phase-two-go.md) says so.
+- **Small Magic overhaul (2026-12-18):** a branch of this map, tickets 15-36, plus 40-42 (effect warm-up, physics interpolation, the feel lab), added 2026-12-18 from a frame-time probe. It brings in destructible structures, Cleave, the spell feel and the warm look studied from Small Magic. Entry point: [PLAN.md](../../plans/small-magic-overhaul/PLAN.md). It took over Redesign the gods' magic and Effects look and feel. **Gate:** grilling, research and prototype tickets may go ahead now; no build work starts until the playtest log shows three recorded runs to death (Council XI). Two phases: Phase 2 runs only if [Phase 2: go or stop](tickets/36-phase-two-go.md) says so.
 
 ## Decisions so far
 
