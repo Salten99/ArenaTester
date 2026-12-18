@@ -873,7 +873,7 @@ func _update_cage(c: Dictionary, delta: float) -> void:
 		c.flicker = 0.15
 		var p: Vector3 = c.pillars[randi() % c.pillars.size()]  # visual only: the global random
 		ElementFx.bolt_arc(p + Vector3.UP * 14.0, p)
-	for b: Dictionary in c.bolts.duplicate():
+	for b: Dictionary in c.bolts:
 		var target := _bolt_target(c, b)
 		var length := maxf(0.5, (b.from as Vector3).distance_to(target))
 		b.f += b.speed * delta / length
@@ -889,7 +889,7 @@ func _update_cage(c: Dictionary, delta: float) -> void:
 				else:
 					_catch(c, e)
 					_runner()._strike(c.a, player, e, at, true)
-		if b.f >= 1.0:  # it bounces off the pillar, faster, and splits
+		if b.f >= 1.0:  # it bounces off the pillar, faster (the cage starts with all cage_max_bolts)
 			var from: int = b.to
 			b.from = target
 			b.to = _other_pillar(c, from)
@@ -898,8 +898,6 @@ func _update_cage(c: Dictionary, delta: float) -> void:
 			b.speed *= t.cage_speedup
 			if not c.own:
 				ElementFx.lightning(target, _bolt_target(c, b))
-			if c.bolts.size() < t.cage_max_bolts:
-				_add_bolt(c, target, _other_pillar(c, from), b.speed)
 		if is_instance_valid(b.hawk):  # faced after the bounce, so it turns at the pillar, not a frame late
 			var way: Vector3 = _bolt_target(c, b) - b.hawk.global_position
 			if way.length() > 0.01 and absf(way.normalized().y) < 0.99:

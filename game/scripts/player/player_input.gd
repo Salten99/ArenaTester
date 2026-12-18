@@ -73,7 +73,6 @@ func read() -> PlayerIntent:
 	i.special_held = Input.is_action_pressed("ability_special")
 	i.ultimate = Input.is_action_just_pressed("ability_ultimate")
 	i.ultimate_held = Input.is_action_pressed("ability_ultimate")
-	i.ultimate_released = Input.is_action_just_released("ability_ultimate")
 	# Every spell lands where you aim, and so does each Kaminari pillar you click down after R is let go.
 	i.aim_point = _camera_ground_point()
 	return i

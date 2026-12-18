@@ -18,7 +18,7 @@ func test_aimed_ultimate() -> void:
 	s.hold({"ultimate_held": true, "aim_point": target}, 20)
 	await _frames(10)
 	check(p._aim_slot == "Ultimate" and p._aim_ring != null and p._aim_ring.global_position.distance_to(target) < 1.0, "holding the ultimate key shows where it will land")
-	s.hold({"ultimate_released": true, "aim_point": target}, 1)
+	s.hold({"aim_point": target}, 1)  # let go
 	var t: CombatTuning = GameData.tuning
 	var lands := maxf(UltimateFx.impact_time(), t.ult_dragon_delay + t.ult_dragon_time)  # the Fire one's dragon takes longer
 	await _frames(int(lands * Engine.physics_ticks_per_second) + 15)

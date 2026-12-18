@@ -104,3 +104,14 @@ Test: test_review_decisions (all 5 checks fail on the old code).
 - New group "Waves and arena hazards": wave_health_mult, wave_count_mult, wave_ramp_every, wave_gap, hazard_fire_radius, hazard_burn_every.
 Left as constants on purpose: collision layers, gravity, model and rope geometry, draw and update ranges, wave slot rules (CASTER_FROM and the like, which the B1 decision kept), ability_runner's own LUNGE_TIME (0.18, the leap's).
 Not moved yet: bare numbers inside functions (god_moves, spells, element_fx, vfx). They have no name to move, so each needs a name chosen first.
+
+## Lane D results (2026-12-18)
+Deleted (grep-proven dead, nothing plays differently):
+- PlayerIntent.ultimate_released: written by the input, never read (the test set it too; now it just lets go).
+- FireDragon.build's tint path: its only caller never passes a tint (the lightning dragons that used it are gone).
+- The storm cage's bounce refill: a cage starts with all cage_max_bolts bolts and never loses one, so "add one when below the cap" never ran; the loop's copy of the list went with it.
+Kept by the user: the Rings spell (Lava Ripple, Ring of Ice), every races.json column, and all 9 hand-run tool scenes.
+Not done, checked:
+- _boosted's unused target: dropping it leaves make_hit's target unused in turn (14 callers); not worth the churn.
+- Look vector "4x": only Player.look_direction exists now. Arena/EndlessArena _on_player_died: an override, not a copy. Max health and stamina: one line each in setup and _on_stats_changed, which do different things (fill up vs keep the fraction).
+- Crosshair raycast, hit-pose block, drop and stalagmite meshes, loadout-skip wrapper: near-copies that differ in their details; merging them adds a helper for each, so they stay.

@@ -31,15 +31,9 @@ func _ready() -> void:
 
 
 ## A dragon body of `n` hidden pieces under `parent` (the head first, thinning to the tail), `size`
-## big, with `element` streaming off every `every`th piece. A `tint` recolors the models (the
-## Kaminari's lightning dragons, user 2026-11-20).
-static func build(parent: Node3D, n: int, size: float, element: String, every: int, tint := Color.TRANSPARENT) -> Array[Node3D]:
+## big, with `element` streaming off every `every`th piece.
+static func build(parent: Node3D, n: int, size: float, element: String, every: int) -> Array[Node3D]:
 	var out: Array[Node3D] = []
-	var mat: StandardMaterial3D = null
-	if tint.a > 0.0:
-		mat = StandardMaterial3D.new()
-		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		mat.albedo_color = tint
 	for i in n:
 		var k := float(i) / maxi(n - 1, 1)  # 0 at the head, 1 at the tail
 		var scene: PackedScene = HEAD if i == 0 else SEGMENT
@@ -47,9 +41,6 @@ static func build(parent: Node3D, n: int, size: float, element: String, every: i
 		for mesh in piece.get_children():  # the models were exported off center: keep their size, drop the offset
 			if mesh is Node3D:
 				(mesh as Node3D).position = Vector3.ZERO
-		if mat != null:
-			for m: MeshInstance3D in piece.find_children("*", "MeshInstance3D", true, false):
-				m.material_override = mat
 		piece.scale = Vector3.ONE * size * lerpf(1.0, 0.25, k) * (GameData.tuning.ult_dragon_head_scale if i == 0 else 1.0)
 		piece.visible = false  # shown once it's out
 		if i % every == 0:

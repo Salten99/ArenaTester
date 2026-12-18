@@ -24,7 +24,6 @@ var signature_held := false    ## held: aiming the special (release casts it)
 var special_held := false     ## held: aiming the special spell
 var ultimate := false          ## just pressed
 var ultimate_held := false     ## held: aiming the ultimate
-var ultimate_released := false ## just released: cast it at aim_point
 ## What the crosshair is on: the first thing at the middle of the screen (INF = unknown: scripted input).
 var crosshair := Vector3.INF
 ## The same for the chain, which also catches on what bodies pass through (branches). INF = use crosshair.
