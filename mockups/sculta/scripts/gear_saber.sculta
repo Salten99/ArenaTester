@@ -1,0 +1,7 @@
+# Curved saber, grip at origin
+def _cb(z0, ln, bend, w0, w1, x0=0, n=10, t=0.012) = extrude2d([(x0+bend*pow(i/n,2)+(w0+(w1-w0)*i/n)/2, z0+ln*i/n) for i in range(n+1)] + [(x0+bend*pow(i/n,2)-(w0+(w1-w0)*i/n)/2, z0+ln*i/n) for i in range(n-1,-1,-1)], -t, t) | rot(90,0,0) | bevel(sharp, 0.003)
+blade = _cb(0.0, 1.021, 0.085, 0.05, 0.014, x0=0.0, t=0.01) | mat("steel", color=(0.66,0.69,0.74), metallic=0.8, roughness=0.3)
+guard = box(0.1, 0.066, 0.025, at=(0.02,0,0)) | bevel(sharp, 0.006) | mat("brass", color=(0.8,0.62,0.25), metallic=0.8, roughness=0.4)
+knuckle = tube([(-0.03,0,0.005),(-0.05,0,-0.1),(-0.04,0,-0.26)], r=0.008) | mat("brass", color=(0.8,0.62,0.25), metallic=0.8, roughness=0.4)
+grip = cyl(0.02, 0.27, segs=8, z0=-0.27) | mat("leather", color=(0.35,0.2,0.12), roughness=0.9)
+pommel = sphere(0.028, segs=8, rings=6, at=(0,0,-0.255)) | mat("brass2", color=(0.78,0.6,0.25), metallic=0.8, roughness=0.4)

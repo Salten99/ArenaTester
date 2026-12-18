@@ -1,0 +1,14 @@
+def _stone(m) = m | mat("stone", color=(0.62,0.6,0.56), roughness=0.95)
+def _stone2(m) = m | mat("stone_dark", color=(0.48,0.46,0.44), roughness=0.95)
+def _dark(m) = m | mat("wood_dark", color=(0.31,0.17,0.09), roughness=0.9)
+def _wood(m) = m | mat("wood", color=(0.5,0.3,0.15), roughness=0.85)
+def _tile(m) = m | mat("tile_red", color=(0.7,0.28,0.18), roughness=0.8)
+def _body() = _stone(cyl(0.32, 0.75, segs=8, z0=-0.25) | bevel(top_rim, 0.012) | cut(cyl(0.23, 0.4, segs=8, z0=0.2)))
+def _water() = cyl(0.23, 0.02, segs=8, z0=0.12) | mat("water", color=(0.1,0.2,0.3), roughness=0.2)
+def _frame() = union([_dark(box(0.06, 0.06, 0.6, at=(-0.27, 0, 0.8))), _dark(box(0.06, 0.06, 0.6, at=(0.27, 0, 0.8))),
+  _wood(box(0.6, 0.06, 0.06, at=(0, 0, 0.82)))])
+def _bucket() = _wood(box(0.08, 0.08, 0.08, at=(0, 0, 0.65))) | add(_dark(box(0.01, 0.01, 0.12, at=(0, 0, 0.75))))
+def _roof(s) = _tile(box(0.49, 0.64, 0.035) | rot(0, s*35, 0) | move(s*0.205, 0, 1.03))
+def _slab() = _stone2(box(0.36, 0.3, 0.07) | rot(10, 0, 0) | move(0, -0.45, 0.0))
+_whole = union([_body(), _water(), _frame(), _bucket(), _roof(1), _roof(-1), _slab()])
+well = _whole

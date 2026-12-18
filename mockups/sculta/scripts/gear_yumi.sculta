@@ -1,0 +1,7 @@
+# Yumi: tall asymmetric bow, grip low, red and black lacquer bands
+def _p(z) = (0, -0.03 + 0.115*(1 - ((z-0.24)/0.605)*((z-0.24)/0.605)), z)
+def _seg(i) = tube([_p(-0.365 + 1.21*(i + k/3.0 + 0.02*k/3.0)/8.0) for k in range(4)], r=0.014)
+red = union([_seg(i) for i in range(0,8,2)]) | mat("lacquer_red", color=(0.8,0.22,0.12), roughness=0.5)
+black = union([_seg(i) for i in range(1,8,2)]) | mat("lacquer_black", color=(0.08,0.08,0.09), roughness=0.5)
+string = tube([(0,-0.03,-0.36),(0,-0.03,0.84)], r=0.003) | mat("string", color=(0.88,0.88,0.84), roughness=0.9)
+grip = cyl(0.017, 0.12, segs=8, at=(0,0.065,0.0)) | mat("leather", color=(0.35,0.22,0.12), roughness=0.8)

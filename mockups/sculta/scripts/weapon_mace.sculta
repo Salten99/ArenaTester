@@ -1,0 +1,6 @@
+# Spiked mace, grip at origin
+mace_shaft = cyl(0.025, 0.65, segs=10, z0=-0.25) | mat("iron", color=(0.3,0.33,0.38), metallic=0.7, roughness=0.5)
+mace_wrap = cyl(0.032, 0.17, segs=10, z0=-0.1) | mat("leather", color=(0.45,0.33,0.22), roughness=0.9)
+mace_pommel = cone(0.04, 0.022, 0.07) | move(0,0,-0.25) | mat("iron_dark", color=(0.25,0.28,0.33), metallic=0.7, roughness=0.5)
+def _spike(x,y,z) = cone(0.045, 0.0, 0.1) | rot(0, acos(z/sqrt(x*x+y*y+z*z)) * 180 / pi, atan2(y, x) * 180 / pi) | move(x*0.14/sqrt(x*x+y*y+z*z), y*0.14/sqrt(x*x+y*y+z*z), 0.43 + z*0.14/sqrt(x*x+y*y+z*z))
+mace_head = union([sphere(0.125, segs=12, rings=8) | move(0,0,0.43), _spike(0,0,1),_spike(1,0,0),_spike(-1,0,0),_spike(0,1,0),_spike(0,-1,0),_spike(0.7,0.7,0),_spike(-0.7,0.7,0),_spike(0.7,-0.7,0),_spike(-0.7,-0.7,0),_spike(0.6,0,0.6),_spike(-0.6,0,0.6),_spike(0,0.6,0.6),_spike(0,-0.6,0.6),_spike(0.6,0,-0.6),_spike(-0.6,0,-0.6)]) | mat("steel", color=(0.35,0.4,0.47), metallic=0.8, roughness=0.4)

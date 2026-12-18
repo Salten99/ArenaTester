@@ -1,0 +1,5 @@
+# Pitchfork, tines up +Z
+def _tine(x) = revolve([(0,0),(0.014,0),(0.014,0.15),(0,0.24)],segs=6) | move(x,0,0.66)
+shaft = cyl(0.02,1.2,segs=10,z0=-0.54) | mat("wood",color=(0.45,0.27,0.14),roughness=0.8)
+bar = box(0.162,0.04,0.04,at=(0,0,0.66)) | mat("iron",color=(0.5,0.52,0.56),metallic=0.7,roughness=0.5)
+tines = union([_tine(0),_tine(0.067),_tine(-0.067)]) | mat("iron2",color=(0.5,0.52,0.56),metallic=0.7,roughness=0.5)

@@ -1,0 +1,7 @@
+# Spear, grip at origin, point up +Z
+shaft = cyl(0.026,1.5,segs=10,z0=-0.55) | mat("wood",color=(0.42,0.24,0.13),roughness=0.8)
+head = revolve([(0,0.93),(0.045,0.97),(0.082,1.06),(0.07,1.13),(0,1.264)],segs=8) | mat("steel",color=(0.55,0.62,0.7),metallic=0.8,roughness=0.35)
+socket = revolve([(0,0.88),(0.04,0.88),(0.032,0.96),(0,0.96)],segs=10) | mat("iron",color=(0.28,0.3,0.34),metallic=0.7,roughness=0.5)
+wrap1 = cyl(0.036,0.1,segs=10,z0=0.42) | mat("leather",color=(0.62,0.5,0.36),roughness=0.9)
+wrap2 = cyl(0.036,0.1,segs=10,z0=-0.05) | mat("leather",color=(0.62,0.5,0.36),roughness=0.9)
+butt = revolve([(0,-0.619),(0.03,-0.52),(0.034,-0.46),(0,-0.46)],segs=8) | mat("iron",color=(0.28,0.3,0.34),metallic=0.7,roughness=0.5)

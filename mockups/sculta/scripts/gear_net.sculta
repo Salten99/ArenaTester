@@ -1,0 +1,4 @@
+# Net on a pole: hoop at the top with a bundle of net
+pole = cyl(0.015, 0.46, segs=8, z0=-0.12) | mat("wood", color=(0.45,0.27,0.14), roughness=0.7)
+hoop = cyl(0.13, 0.026, segs=10, axis=y, at=(0,0,0.48)) | cut(cyl(0.106, 0.1, segs=10, axis=y, at=(0,0,0.48))) | mat("wood", color=(0.45,0.27,0.14), roughness=0.7)
+bundle = icosphere(0.1, subdiv=1) | scale(1,0.3,1) | move(0,0.028,0.48) | mat("net", color=(0.8,0.75,0.65), roughness=0.9)

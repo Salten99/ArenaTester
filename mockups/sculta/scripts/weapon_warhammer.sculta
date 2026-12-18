@@ -1,0 +1,9 @@
+# Warhammer, grip at origin, head across X at top
+warhammer_shaft = cyl(0.025, 0.58, segs=10, z0=-0.2) | mat("wood", color=(0.5,0.32,0.18), roughness=0.85)
+warhammer_wrap = cyl(0.033, 0.18, segs=10, z0=-0.1) | mat("leather", color=(0.5,0.38,0.27), roughness=0.9)
+warhammer_pommel = cone(0.04, 0.02, 0.07) | move(0,0,-0.2) | mat("iron_dark", color=(0.25,0.28,0.33), metallic=0.7, roughness=0.5)
+_core = box(0.2, 0.12, 0.14, at=(0,0,0.33)) | bevel(all, 0.015)
+_blockL = box(0.14, 0.268, 0.17, at=(-0.17,0,0.33)) | bevel(all, 0.02)
+_blockR = box(0.14, 0.268, 0.17, at=(0.17,0,0.33)) | bevel(all, 0.02)
+warhammer_head = union([_core, _blockL, _blockR]) | mat("steel", color=(0.45,0.53,0.6), metallic=0.8, roughness=0.4)
+warhammer_collar = cyl(0.045, 0.04, segs=10, z0=0.1) | mat("iron_dark2", color=(0.3,0.33,0.38), metallic=0.7, roughness=0.5)

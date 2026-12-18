@@ -1,0 +1,5 @@
+# Javelin, tail down, tip +Z
+shaft = cyl(0.013,1.08,segs=8,z0=-0.34) | mat("wood",color=(0.45,0.27,0.14),roughness=0.8)
+blade = extrude2d([(-0.018,0.7),(0.018,0.7),(0.0,0.84)],-0.012,0.012) | rot(90,0,0) | mat("steel",color=(0.72,0.74,0.78),metallic=0.8,roughness=0.35)
+guard = box(0.084,0.034,0.02,at=(0,0,0.69)) | mat("iron",color=(0.5,0.52,0.56),metallic=0.7,roughness=0.5)
+butt = revolve([(0,-0.36),(0.014,-0.33),(0.014,-0.3),(0,-0.3)],segs=8) | mat("bronze",color=(0.7,0.5,0.2),metallic=0.7,roughness=0.4)

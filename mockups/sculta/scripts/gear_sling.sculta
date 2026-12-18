@@ -1,0 +1,4 @@
+# Sling: leather handle at the grip, two cords, stone in the cradle
+handle = box(0.034,0.03,0.07, at=(0,-0.001,0)) | bevel(all, 0.004) | mat("leather", color=(0.4,0.22,0.12), roughness=0.8)
+cords = tube([(-0.012,0,0.03),(-0.026,-0.022,0.215)], r=0.004) | add(tube([(0.012,0,0.03),(0.026,-0.022,0.215)], r=0.004)) | mat("cord", color=(0.75,0.7,0.58), roughness=0.9)
+stone = icosphere(0.035, subdiv=1) | move(0,-0.022,0.222) | mat("stone", color=(0.45,0.28,0.17), roughness=0.9)

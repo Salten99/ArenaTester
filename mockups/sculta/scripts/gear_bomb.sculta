@@ -1,0 +1,4 @@
+bomb_body = icosphere(0.07, subdiv=1) | move(0,0,0.064) | mat("iron_black", color=(0.14,0.14,0.2), metallic=0.5, roughness=0.5)
+bomb_cap = cyl(0.02, 0.02, segs=8, z0=0.126) | mat("iron_cap", color=(0.25,0.25,0.3), metallic=0.6, roughness=0.5)
+bomb_fuse = tube([(0,0,0.14),(0.01,0,0.17),(0.03,0,0.195)], r=0.008) | mat("rope", color=(0.75,0.68,0.5), roughness=0.9)
+bomb_ember = icosphere(0.018, subdiv=0) | move(0.035,0,0.205) | mat("ember", color=(0.95,0.5,0.15), roughness=0.4, emissive=(1.0,0.4,0.1), emissive_strength=1.5)

@@ -1,0 +1,4 @@
+# Scythe: blade curves toward -X at top
+shaft = cyl(0.025,1.6,segs=10,z0=-0.54) | mat("wood",color=(0.4,0.22,0.12),roughness=0.8)
+blade = extrude2d([(0.03,1.0),(0.03,1.1),(-0.15,1.123),(-0.4,1.06),(-0.57,0.97),(-0.4,1.0),(-0.2,1.02)],-0.015,0.015) | rot(90,0,0) | mat("steel",color=(0.58,0.62,0.68),metallic=0.8,roughness=0.35)
+socket = box(0.112,0.06,0.09,at=(0,0,1.045)) | mat("iron",color=(0.28,0.3,0.34),metallic=0.7,roughness=0.5)

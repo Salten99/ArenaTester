@@ -1,0 +1,3 @@
+drum_handle = box(0.024,0.02,0.09, at=(0,0,0.015)) | mat("wood", color=(0.4,0.22,0.12), roughness=0.8)
+drum_rim = cyl(0.119, 0.048, axis=y, segs=14, at=(0,0,0.18)) | mat("lacquer", color=(0.75,0.2,0.15), roughness=0.5)
+drum_skin = cyl(0.106, 0.054, axis=y, segs=14, at=(0,0,0.18)) | mat("skin", color=(0.82,0.78,0.7), roughness=0.9)

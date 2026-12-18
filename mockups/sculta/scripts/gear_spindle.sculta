@@ -1,0 +1,2 @@
+spindle_stick = cyl(0.012, 0.3, segs=6, z0=-0.06) | mat("wood", color=(0.45,0.25,0.12), roughness=0.8)
+spindle_whorl = icosphere(0.036, subdiv=1) | scale(1,1,1.5) | move(0,0,0.1) | mat("stone", color=(0.75,0.75,0.72), roughness=0.9)
