@@ -6,7 +6,7 @@ extends EndlessArena
 
 const SCENE := "res://scenes/test_arena.tscn"
 ## The props to smash (Breakable kinds), on a ring this far from the middle.
-const TARGETS := ["barrel", "crate", "hay", "cart", "market_stand", "barrel", "crate", "hay"]
+const TARGETS := ["barrel", "crate", "hay", "cart", "market_stand", "barrel", "crate", "hay", "amphora"]
 const TARGET_RING := 5.5  # inside every layout's open middle (castle houses stand at 11 m)
 ## Seconds before a smashed prop stands again.
 const TARGET_BACK := 3.0

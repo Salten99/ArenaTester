@@ -705,6 +705,11 @@ func test_test_arena_and_start_menu() -> void:
 	await _frames(2)
 	check(get_tree().get_nodes_in_group("enemies").is_empty() and a.waves.reserve.is_empty(), "test mode has no enemies")
 	check(get_tree().get_nodes_in_group("breakables").size() == TestArena.TARGETS.size(), "a ring of props stands ready to smash")
+	var jar: Node3D = a._targets[TestArena.TARGETS.find("amphora")]
+	var jar_box := AABB()
+	for m: MeshInstance3D in jar.find_children("*", "MeshInstance3D", true, false):
+		jar_box = jar_box.merge(m.get_aabb()) if jar_box.size != Vector3.ZERO else m.get_aabb()
+	check(jar_box.size.y > 0.8 and jar_box.size.y < 1.0 and jar_box.size.x < 0.6, "the Sculta amphora stands upright at its size")
 	check(p.god_mode, "nothing hurts you in test mode")
 	a.switch_element(1)
 	check(p.god_id == ArenaMenu.elements()[1], "a number key switches your element")

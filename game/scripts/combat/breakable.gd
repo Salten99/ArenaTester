@@ -5,7 +5,7 @@ extends Node3D
 ## Pantheon Valley's tools/blender/make_props.py), which fly off from the hit, lie a while, then shrink away.
 ## Hits come from your swings, abilities and blasts (smash_near).
 
-const KINDS := ["barrel", "crate", "hay", "cart", "market_stand"]
+const KINDS := ["barrel", "crate", "hay", "cart", "market_stand", "amphora"]  # amphora: Sculta, tools/sculta
 const PIECES_LAST := 5.0  ## seconds the chunks lie about before they shrink away
 const PUSH := 5.0  ## m/s the chunks fly from the hit
 const UP := 3.0  ## and up
