@@ -358,3 +358,13 @@ func test_review_decisions() -> void:
 	t.max_ranged_attackers = saved
 	check(gap > 14.0, "a shooter without a turn holds its range (%.1f m away)" % gap)
 	archer.queue_free()
+
+
+
+## Review lane C (council 2026-12-18): the feel numbers that were constants in the code are in the
+## tuning file now, each with the value it had, so the game plays the same until you change one.
+func test_review_lane_c() -> void:
+	var was := {"cast_hold_time": 0.25, "cast_clip_time": 0.4, "wall_grace": 0.15, "grab_clamp_time": 0.08, "lunge_time": 0.15, "perfect_dodge_window": 0.2, "perfect_dodge_bonus": 60.0, "perfect_dodge_buff_time": 2.0, "poise_max": 100.0, "poise_rest": 1.2, "poise_recovery": 25.0, "poise_break_time": 2.5, "kite_near": 7.0, "charge_wind": 0.8, "charge_speed": 17.0, "charge_time": 1.1, "charge_cooldown": 6.0, "death_launch": 1.33, "ram_time": 1.2, "ram_radius": 1.2, "ram_min_speed": 3.0, "ram_min_power": 0.35, "enemy_item_throw_windup": 0.2, "thrown_stun": 1.5, "element_burst_radius": 4.5, "witch_circle_delay": 1.2, "witch_circle_radius": 2.6, "hurl_windup": 0.15, "crush_blood": 4.0, "hurl_up_share": 0.7, "hurl_boost": 1.33, "squeeze_heavies": 1.6, "grab_slam_radius": 3.5, "grab_slam_push": 11.0, "chain_yank_time": 0.6, "chain_wall_slam_damage": 1.4, "chain_kick_lead": 0.15, "wave_health_mult": 0.8, "wave_count_mult": 3.3, "wave_ramp_every": 12.0, "wave_gap": 5.0, "hazard_fire_radius": 2.2, "hazard_burn_every": 0.6}
+	var t: CombatTuning = load(GameData.TUNING_PATH)
+	var off: Array = was.keys().filter(func(k): return not is_equal_approx(float(t.get(k)), float(was[k])))
+	check(off.is_empty(), "the %d moved feel numbers keep their old values (changed: %s)" % [was.size(), off])

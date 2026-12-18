@@ -358,7 +358,7 @@ func test_arena_tactics() -> void:
 	zerk.queue_free()
 
 	# Shields block from the front only.
-	await _frames(int(Enemy.RAM_SECONDS * 60.0) + 5)  # the finished one's body has stopped knocking into others
+	await _frames(int(GameData.tuning.ram_time * 60.0) + 5)  # the finished one's body has stopped knocking into others
 	var s: Enemy = a.waves.spawn(WaveDirector.BASIC_UNIT + WaveDirector.SHIELD_TAG)
 	s.health.setup(10000.0)
 	ahead.call(s, 2.0)
@@ -393,7 +393,7 @@ func test_arena_tactics() -> void:
 	check(w.element_status in WaveDirector.WITCH_ELEMENTS, "a witch carries an element (%s)" % w.element_status)
 	var hp := p.health.hp
 	var circle := WitchCircle.cast(w, p.global_position, 10.0, w.element_status)
-	await _frames(int(WitchCircle.DELAY * 60.0) + 6)
+	await _frames(int(GameData.tuning.witch_circle_delay * 60.0) + 6)
 	check(p.health.hp < hp and not is_instance_valid(circle), "standing in a witch's circle hurts")
 	p.health.heal(1000.0)
 	p.statuses.clear()
@@ -454,7 +454,7 @@ func test_training_ground() -> void:
 	var after := input.read()
 	check(held.slide and held.slide_held and not still.slide and still.slide_held and not after.dodge, "held, it slides (no dash when let go)")
 	check(after.aim_point != Vector3.INF, "where you aim is known with no spell key held (each Kaminari pillar lands where you click)")
-	check(Enemy.DEATH_LAUNCH > 1.3 and Grabber.THROW_BOOST > 1.3 and Throwable.DEBRIS_SCALE > 1.3, "killing blows launch, throws and debris fly a third farther")
+	check(GameData.tuning.death_launch > 1.3 and GameData.tuning.hurl_boost > 1.3 and Throwable.DEBRIS_SCALE > 1.3, "killing blows launch, throws and debris fly a third farther")
 
 func test_playtest_run_log() -> void:
 	# Every run is logged (Council XI): its start (mode, god, seed), and its end (died or left) with time and kills.
@@ -485,7 +485,7 @@ func test_playtest_run_log() -> void:
 func test_endless_waves() -> void:
 	# Endless survival: each cleared wave brings a bigger one, kills are counted, and it never ends.
 	check(EndlessArena.wave_units(1).size() > EndlessArena.wave_units(0).size(), "each wave is bigger than the last")
-	check(EndlessArena.wave_units(0).size() == ceili(EndlessArena.START_SIZE * EndlessArena.COUNT_MULT), "waves are COUNT_MULT times bigger")
+	check(EndlessArena.wave_units(0).size() == ceili(EndlessArena.START_SIZE * GameData.tuning.wave_count_mult), "waves are wave_count_mult times bigger")
 	check(EndlessArena.wave_units(30).size() > EndlessArena.wave_units(10).size(), "waves keep growing")
 	check(EndlessArena.SETTINGS.size() == 4, "four arena settings")
 	_arena.queue_free()
@@ -513,10 +513,10 @@ func test_endless_waves() -> void:
 	var raider: Enemy = a.waves.spawn(WaveDirector.BASIC_UNIT)
 	var hit := a.light_hit_damage()
 	var hits := ceili(raider.health.max_hp / hit)
-	check(is_equal_approx(raider.health.max_hp, hit * EndlessArena.HEALTH_MULT * EndlessArena.HITS_TO_KILL[WaveDirector.BASIC_UNIT]), "enemies have HEALTH_MULT of their hits row")
+	check(is_equal_approx(raider.health.max_hp, hit * GameData.tuning.wave_health_mult * EndlessArena.HITS_TO_KILL[WaveDirector.BASIC_UNIT]), "enemies have wave_health_mult of their hits row")
 	check(hits >= 3 and hits <= 4, "a raider takes 3-4 light hits (%d: %.0f hp, %.0f a hit)" % [hits, raider.health.max_hp, hit])
 	raider.queue_free()
-	await _frames(int(EndlessArena.WAVE_GAP * 60.0) + 10)
+	await _frames(int(GameData.tuning.wave_gap * 60.0) + 10)
 	check(get_tree().get_nodes_in_group("arena_pickups").size() == 1, "a health orb waits between waves")
 	check(a.waves.wave == 1 and a.waves.alive() + a.waves.reserve.size() == EndlessArena.wave_units(1).size(), "wave 2 follows, bigger (%d)" % (a.waves.alive() + a.waves.reserve.size()))
 	# Pacing: one fighter closes in at a time, and a shooter may fire beside it.

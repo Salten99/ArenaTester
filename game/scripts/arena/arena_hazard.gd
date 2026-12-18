@@ -6,8 +6,6 @@ extends Node3D
 
 const SPIKE_REACH := 1.6  ## m from the wall's middle line where a thrown body is impaled
 const SPIKE_LENGTH := 4.0
-const FIRE_RADIUS := 2.2
-const BURN_EVERY := 0.6
 
 var kind := "spikes"
 var _burn_left := 0.0
@@ -72,8 +70,8 @@ func _build_spikes() -> void:
 func _build_fire() -> void:
 	var rim := MeshInstance3D.new()
 	var ring := TorusMesh.new()
-	ring.inner_radius = FIRE_RADIUS - 0.25
-	ring.outer_radius = FIRE_RADIUS + 0.15
+	ring.inner_radius = GameData.tuning.hazard_fire_radius - 0.25
+	ring.outer_radius = GameData.tuning.hazard_fire_radius + 0.15
 	rim.mesh = ring
 	rim.scale = Vector3(1.0, 0.6, 1.0)
 	var stone := StandardMaterial3D.new()
@@ -82,8 +80,8 @@ func _build_fire() -> void:
 	add_child(rim)
 	var coals := MeshInstance3D.new()
 	var disc := CylinderMesh.new()
-	disc.top_radius = FIRE_RADIUS - 0.2
-	disc.bottom_radius = FIRE_RADIUS - 0.2
+	disc.top_radius = GameData.tuning.hazard_fire_radius - 0.2
+	disc.bottom_radius = GameData.tuning.hazard_fire_radius - 0.2
 	disc.height = 0.05
 	coals.mesh = disc
 	var glow := StandardMaterial3D.new()
@@ -94,7 +92,7 @@ func _build_fire() -> void:
 	coals.material_override = glow
 	coals.position.y = 0.03
 	add_child(coals)
-	var flames := ElementFx.aura("Fire", FIRE_RADIUS * 0.9)
+	var flames := ElementFx.aura("Fire", GameData.tuning.hazard_fire_radius * 0.9)
 	if flames != null:
 		add_child(flames)
 		flames.emitting = true
@@ -129,14 +127,14 @@ func _check_fire(delta: float) -> void:
 	_burn_left -= delta
 	var burn := _burn_left <= 0.0
 	if burn:
-		_burn_left = BURN_EVERY
-	for e in Combat.enemies_in_radius(global_position, FIRE_RADIUS):
+		_burn_left = GameData.tuning.hazard_burn_every
+	for e in Combat.enemies_in_radius(global_position, GameData.tuning.hazard_fire_radius):
 		if e.thrown:
 			_kill(e, "Fire")
 		elif burn:
 			Combat.apply_status(e, "fire", 1, null)
 	var p: Node = Combat.camera_rig.target if is_instance_valid(Combat.camera_rig) else null
-	if burn and p != null and is_instance_valid(p) and not p.is_dead() and p.global_position.distance_to(global_position) <= FIRE_RADIUS \
+	if burn and p != null and is_instance_valid(p) and not p.is_dead() and p.global_position.distance_to(global_position) <= GameData.tuning.hazard_fire_radius \
 			and p.global_position.y < global_position.y + 1.5:
 		Combat.apply_status(p, "fire", 1, null)
 

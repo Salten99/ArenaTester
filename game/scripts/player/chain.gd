@@ -26,7 +26,6 @@ extends RefCounted
 enum Mode { OFF, FLYING, ROPE, YANK, PULL, KICK, ANCHOR, SLING, ORBIT, PENDULUM, ZIP, SWING }
 const CATCH_LAYER := 1 << 6  ## what only the chain catches on (a tree's branches): bodies and the camera pass through
 const RING_CONE_DEG := 5.0  ## a ring is taken only this near your aim, so the wall round it can be hooked too
-const YANK_TIME := 0.6  ## s a yank has to bring it into kicking reach
 
 var player: Player
 var mode := Mode.OFF
@@ -52,9 +51,7 @@ var _swing_dir := 1.0
 var _hold_at := Vector3.ZERO  ## where the spun body is
 var _hold_vel := Vector3.ZERO
 var _hook_at := Vector3.ZERO  ## a colossus: the hook point on its body, local to it
-const WALL_SLAM_DAMAGE := 1.4  ## spun into a wall: x a heavy hit
 const GRAVITY := 20.0  ## the same fall as thrown things
-const KICK_LEAD := 0.15  ## s before you reach a big one that the drop kick starts, so its strike frame lands on arrival
 ## A colossus's hook points, in units of its size on its body: shoulders, arms, back. Placeholder until its model has them.
 const COLOSSUS_HOOKS := [Vector3(-0.9, 1.4, 0.0), Vector3(0.9, 1.4, 0.0), Vector3(-1.2, 1.0, 0.0), Vector3(1.2, 1.0, 0.0), Vector3(0.0, 1.5, 0.5)]
 
@@ -253,7 +250,7 @@ func update(delta: float, intent: PlayerIntent) -> bool:
 					if is_instance_valid(e) and not e.is_dead():
 						kick(e)
 					return false
-				if _time > YANK_TIME:
+				if _time > GameData.tuning.chain_yank_time:
 					mode = Mode.ROPE
 			elif _length <= 0.5 and _body_pos().distance_to(_anchor(intent)) < 1.5:  # reeled all the way in: it's in your hand
 				var e := target
@@ -277,10 +274,10 @@ func update(delta: float, intent: PlayerIntent) -> bool:
 		Mode.PULL:
 			var to: Vector3 = target.global_position - player.global_position
 			var gap := Vector2(to.x, to.z).length()  # along the ground: a tall one's middle is no farther
-			if not _kick_started and gap <= t.chain_kick_reach + t.chain_pull_speed * _surge() * KICK_LEAD:
+			if not _kick_started and gap <= t.chain_kick_reach + t.chain_pull_speed * _surge() * GameData.tuning.chain_kick_lead:
 				_kick_started = true
 				if player.visual != null:
-					player.visual.play_strike("Melee_Unarmed_Attack_Kick", KICK_LEAD, KICK_LEAD + 0.35)
+					player.visual.play_strike("Melee_Unarmed_Attack_Kick", GameData.tuning.chain_kick_lead, GameData.tuning.chain_kick_lead + 0.35)
 			if gap <= t.chain_kick_reach or (_time > 1.5 and gap <= t.chain_kick_reach * 2.0):  # stopped close by: kick anyway
 				mode = Mode.KICK
 				_time = 0.0
@@ -467,7 +464,7 @@ func _fling(intent: PlayerIntent) -> void:
 	e.release_grab()
 	if _turned >= TAU * t.chain_bind_turns:
 		e.bound = t.chain_bind_time
-	e.hurl((look * t.hurl_speed + Vector3.UP * t.hurl_lift) * Grabber.THROW_BOOST * t.chain_swing_throw_scale * swing_power(), player, t.chain_damage)
+	e.hurl((look * t.hurl_speed + Vector3.UP * t.hurl_lift) * GameData.tuning.hurl_boost * t.chain_swing_throw_scale * swing_power(), player, t.chain_damage)
 	_stop()
 
 
@@ -488,7 +485,7 @@ func _wall_slam(at: Vector3, normal: Vector3, moving: Vector3) -> void:
 	e.release_grab()
 	_stop()
 	e.global_position = at + normal * 0.5 - Vector3.UP
-	var info := player.make_hit(player.moveset._base(player) * t.heavy_multiplier * t.chain_damage * WALL_SLAM_DAMAGE * power, "Physical", "Melee", e, DamageInfo.Kind.HEAVY)
+	var info := player.make_hit(player.moveset._base(player) * t.heavy_multiplier * t.chain_damage * GameData.tuning.chain_wall_slam_damage * power, "Physical", "Melee", e, DamageInfo.Kind.HEAVY)
 	info.no_launch = true
 	info.hitstop = t.hitstop_heavy
 	info.shake = t.shake_heavy
@@ -573,7 +570,7 @@ func kick(e: Node3D) -> void:
 	var away := Vector3(e.global_position.x - player.global_position.x, 0.0, e.global_position.z - player.global_position.z)
 	away = away.normalized() if away.length() > 0.05 else player.facing
 	if e.is_dead():
-		e.throw((away * t.launch_speed + Vector3.UP * t.launch_lift) * Enemy.DEATH_LAUNCH, player)
+		e.throw((away * t.launch_speed + Vector3.UP * t.launch_lift) * GameData.tuning.death_launch, player)
 	else:
 		e._knock = away * t.chain_kick_push
 

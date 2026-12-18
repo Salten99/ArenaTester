@@ -95,3 +95,12 @@ CLAUDE.md, ARCHITECTURE.md, CODE_MAP.md spot-checked: ON_FIELD, autoload list, t
 | B13 Shooters | Hold at range | A shooter in range with no turn waits where it stands. |
 | B1 Wave mix | Keep today's mix | The comments now say 1-2 beast-men and 2-4 shields a wave. |
 Test: test_review_decisions (all 5 checks fail on the old code).
+
+## Lane C results (2026-12-18)
+43 named feel constants moved into combat_tuning.gd, each with its old value; test_review_lane_c checks all 43 (it fails if one changes).
+- Player: cast_hold_time, cast_clip_time, wall_grace, grab_clamp_time, lunge_time, perfect_dodge_window/_bonus/_buff_time.
+- Enemies: poise_max/_rest/_recovery/_break_time, kite_near, charge_wind/_speed/_time/_cooldown, death_launch, ram_time/_radius/_min_speed/_min_power, enemy_item_throw_windup, thrown_stun, element_burst_radius, witch_circle_delay/_radius.
+- Grab, crush and hurl: hurl_windup, crush_blood, hurl_up_share, hurl_boost, squeeze_heavies, grab_slam_radius/_push, chain_yank_time, chain_wall_slam_damage, chain_kick_lead.
+- New group "Waves and arena hazards": wave_health_mult, wave_count_mult, wave_ramp_every, wave_gap, hazard_fire_radius, hazard_burn_every.
+Left as constants on purpose: collision layers, gravity, model and rope geometry, draw and update ranges, wave slot rules (CASTER_FROM and the like, which the B1 decision kept), ability_runner's own LUNGE_TIME (0.18, the leap's).
+Not moved yet: bare numbers inside functions (god_moves, spells, element_fx, vfx). They have no name to move, so each needs a name chosen first.

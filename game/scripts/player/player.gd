@@ -28,8 +28,6 @@ var _crosshair := Vector3.INF  ## what you're aiming at (PlayerIntent.crosshair)
 var throw_charge := -1.0
 var _cast_clip := "Throw"
 var _cast_slow := 1.0  ## the cast animation plays this many times longer (ultimates, the magma pull)
-const CAST_TIME := 0.25  ## a cast holds you this long (s)...
-const CAST_CLIP := 0.4  ## ...while its animation plays this long
 var input_source: Object  ## anything with read() -> PlayerIntent
 var is_large := false
 var god_mode := false
@@ -80,7 +78,6 @@ var _wall_run_left := 0.0  ## s of wall run left until you touch the ground agai
 var _wall_normal := Vector3.ZERO  ## the wall last touched, facing out, flat
 var _wall_climbable := false
 var _wall_grace := 0.0  ## s since touching it still counts: a jump just after leaving a wall still works
-const WALL_GRACE := 0.15
 
 ## The Guardian's shield (generated in Pantheon Valley; your own models/own/gear_shield.glb wins).
 const SHIELD := "gear_shield.glb"
@@ -336,7 +333,7 @@ func _update_state(delta: float, intent: PlayerIntent) -> void:
 				collision_mask = 0b101
 				_set_state(State.FREE)
 		State.CAST:
-			if _state_time >= CAST_TIME * _cast_slow and not abilities.beaming():
+			if _state_time >= GameData.tuning.cast_hold_time * _cast_slow and not abilities.beaming():
 				_set_state(State.FREE)
 		State.PARRY:
 			if _state_time >= t.parry_duration:
@@ -531,7 +528,7 @@ func _move(delta: float, intent: PlayerIntent, move_dir: Vector3) -> void:
 	_finish_move(delta)
 
 
-## Remembers the wall (world, not an enemy) the last move touched, for WALL_GRACE s.
+## Remembers the wall (world, not an enemy) the last move touched, for wall_grace s.
 func _touch_wall(delta: float) -> void:
 	_wall_grace = maxf(_wall_grace - delta, 0.0)
 	for i in get_slide_collision_count():
@@ -541,7 +538,7 @@ func _touch_wall(delta: float) -> void:
 		if absf(n.y) < 0.3 and body != null and body.collision_layer & 0b001:
 			_wall_normal = Vector3(n.x, 0.0, n.z).normalized()
 			_wall_climbable = body.is_in_group("climbable")
-			_wall_grace = WALL_GRACE
+			_wall_grace = GameData.tuning.wall_grace
 			return
 
 
@@ -638,7 +635,7 @@ func _update_throw(delta: float, intent: PlayerIntent) -> void:
 		throw_charge = 0.0
 		if visual != null:  # draws back on the weapon's throw clip and waits there until you let go
 			var wind := GameData.tuning.weapon_throw_charge_time
-			visual.play_strike(_throw_clip(), wind, wind + CAST_CLIP, true)
+			visual.play_strike(_throw_clip(), wind, wind + GameData.tuning.cast_clip_time, true)
 	if throw_charge < 0.0:
 		return
 	if state != State.FREE or weapon_id == GameData.FISTS:
@@ -770,7 +767,6 @@ func _heavy_recovery() -> float:
 
 
 var grabber := Grabber.new(self)
-const GRAB_CLAMP := 0.08  ## s from the grab to the hands closing on the minion
 var chain := Chain.new(self)
 
 
@@ -838,7 +834,7 @@ func _try_grab(intent: PlayerIntent = null) -> bool:
 	grabber.grab(e)
 	_set_state(State.GRAB)
 	if visual != null:  # the lunging punch, its hands landing within 0.1 s (the horde puncher's grab)
-		visual.play_strike("Melee_Unarmed_Attack_Punch_A", GRAB_CLAMP, GRAB_CLAMP + 0.1)
+		visual.play_strike("Melee_Unarmed_Attack_Punch_A", GameData.tuning.grab_clamp_time, GameData.tuning.grab_clamp_time + 0.1)
 	return true
 
 
@@ -1004,9 +1000,8 @@ func _after_weapon_hit(target: Node, _info: DamageInfo, _dealt: float) -> void:
 
 
 ## Moves the player by `offset`, stopping at walls (Blade dash-slash).
-## A quick dash by `offset` (the sword's heavy), over LUNGE_TIME rather than in one frame
+## A quick dash by `offset` (the sword's heavy), over lunge_time rather than in one frame
 ## (playtest 2026-11-08: it looked like a teleport); walls stop it, enemies don't.
-const LUNGE_TIME := 0.15
 var _lunge_done := 0.0
 var _lunge: Tween
 
@@ -1016,7 +1011,7 @@ func lunge(offset: Vector3) -> void:
 		_lunge.kill()  # a new lunge takes over from where you are; the old one's leftover would throw you
 	_lunge_done = 0.0
 	_lunge = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
-	_lunge.tween_method(_lunge_step.bind(offset), 0.0, 1.0, LUNGE_TIME)
+	_lunge.tween_method(_lunge_step.bind(offset), 0.0, 1.0, GameData.tuning.lunge_time)
 
 
 func _lunge_step(f: float, offset: Vector3) -> void:
@@ -1088,15 +1083,12 @@ var perfect_dodge := false
 var parry_for_all := false
 var no_stamina := false  ## nothing costs stamina
 var _perfect_done := false
-const PERFECT_DODGE_WINDOW := 0.2  ## s from the dodge's start
-const PERFECT_DODGE_BONUS := 60.0  ## damage % for PERFECT_DODGE_BUFF s
-const PERFECT_DODGE_BUFF := 2.0
 
 
 func _perfect_dodge() -> void:
 	_perfect_done = true
 	HitStop.slow(GameData.tuning.perfect_dodge_slow_time, GameData.tuning.perfect_dodge_slow_scale)
-	stats.add_timed("perfect_dodge", "damage_pct", PERFECT_DODGE_BONUS, PERFECT_DODGE_BUFF)
+	stats.add_timed("perfect_dodge", "damage_pct", GameData.tuning.perfect_dodge_bonus, GameData.tuning.perfect_dodge_buff_time)
 	Vfx.ring(global_position + Vector3.UP * 0.1, 2.2, Color(0.5, 0.85, 1.0), 0.35)
 	_flash(Color(0.55, 0.85, 1.0))
 	stamina = minf(max_stamina, stamina + GameData.tuning.dodge_stamina_cost)  # the dodge was free
@@ -1107,7 +1099,7 @@ func _finisher(e: Enemy) -> void:
 	var to: Vector3 = e.global_position - global_position
 	_face_yaw(atan2(-to.x, -to.z))
 	if visual != null:
-		visual.play_strike("Melee_Unarmed_Attack_Punch_A", GRAB_CLAMP, GRAB_CLAMP + 0.1)
+		visual.play_strike("Melee_Unarmed_Attack_Punch_A", GameData.tuning.grab_clamp_time, GameData.tuning.grab_clamp_time + 0.1)
 	HitStop.slow(GameData.tuning.finisher_slow_time, GameData.tuning.finisher_slow_scale)
 	var info := DamageInfo.make(e.health.hp + 1.0, "Physical", DamageInfo.Kind.HEAVY, self)
 	info.knockback = GameData.tuning.knockback_heavy
@@ -1269,7 +1261,7 @@ func crosshair_shown() -> bool:
 ## blow landing `windup` s in.
 func cast_again(clip: String, windup: float, seconds: float) -> void:
 	_cast_clip = clip if visual != null and visual.anim != null and visual.anim.has_animation(clip) else "Throw"
-	_cast_slow = seconds / CAST_TIME
+	_cast_slow = seconds / GameData.tuning.cast_hold_time
 	_set_state(State.CAST)
 	if visual != null:
 		visual.play_strike(_cast_clip, windup, seconds)
@@ -1303,9 +1295,9 @@ func _cast(slot: String, aim_yaw: float, at := Vector3.INF) -> void:
 		_cast_clip = clip if visual != null and visual.anim != null and visual.anim.has_animation(clip) else "Throw"
 		_cast_slow = 1.0
 		if slot == "Ultimate":
-			_cast_slow = GameData.tuning.ult_raise_time / CAST_TIME
+			_cast_slow = GameData.tuning.ult_raise_time / GameData.tuning.cast_hold_time
 		if GameData.text(abilities.defs.get(slot, {}), "shape") == "Magma":  # bent down pulling the ball out, until the throw
-			_cast_slow = (GameData.tuning.magma_pull_time + GameData.tuning.magma_hold_time + 0.1) / CAST_TIME
+			_cast_slow = (GameData.tuning.magma_pull_time + GameData.tuning.magma_hold_time + 0.1) / GameData.tuning.cast_hold_time
 		_set_state(State.CAST)
 
 
@@ -1316,7 +1308,7 @@ var _last_hurt_msec := -100000
 
 func take_hit(info: DamageInfo) -> float:
 	if is_invulnerable():
-		if perfect_dodge and state == State.DODGE and _state_time <= PERFECT_DODGE_WINDOW and not _perfect_done \
+		if perfect_dodge and state == State.DODGE and _state_time <= GameData.tuning.perfect_dodge_window and not _perfect_done \
 				and info.kind == DamageInfo.Kind.ENEMY:
 			_perfect_dodge()
 		return 0.0
@@ -1499,11 +1491,11 @@ func _update_animation() -> void:
 		State.DODGE:
 			visual.play("Dodge_Forward", GameData.tuning.dodge_duration)
 		State.CAST:
-			visual.play(_cast_clip, CAST_CLIP * _cast_slow)
+			visual.play(_cast_clip, GameData.tuning.cast_clip_time * _cast_slow)
 		State.PARRY:
 			visual.play("Melee_Block", GameData.tuning.parry_duration)
 		State.GRAB:
-			if not grabber.throwing() and _state_time > GRAB_CLAMP + 0.1:
+			if not grabber.throwing() and _state_time > GameData.tuning.grab_clamp_time + 0.1:
 				visual.play("Melee_Blocking")  # both arms in front, holding it
 		State.CHAIN:
 			match chain.mode:

@@ -189,6 +189,18 @@ extends Resource
 ## stone staggers). 0 = off.
 @export_range(0.0, 2.0, 0.05) var element_hit_share := 0.3
 
+@export_range(0.0, 1.0, 0.01) var cast_hold_time := 0.25  ## a cast holds you this long (s)...
+@export_range(0.0, 1.6, 0.01) var cast_clip_time := 0.4  ## ...while its animation plays this long
+## s after leaving a wall that a jump still counts as off the wall.
+@export_range(0.0, 0.6, 0.01) var wall_grace := 0.15
+@export_range(0.0, 0.32, 0.01) var grab_clamp_time := 0.08  ## s from the grab to the hands closing on the minion
+## s a heavy's dash forward (the sword) takes, so it doesn't look like a teleport.
+@export_range(0.0, 0.6, 0.01) var lunge_time := 0.15
+## A perfect dodge (a hit within this many s of the dodge's start) gives +bonus % damage for buff_time s.
+@export_range(0.0, 0.8, 0.01) var perfect_dodge_window := 0.2  ## s from the dodge's start
+@export_range(0.0, 240.0, 0.5) var perfect_dodge_bonus := 60.0  ## damage % for perfect_dodge_buff_time s
+@export_range(0.0, 8.0, 0.05) var perfect_dodge_buff_time := 2.0
+
 @export_group("God moves")
 ## Each god's moves built into your dodge, combo finisher, heavy and hits (GodMoves, user 2026-11-25).
 ## Base damage of a dodge touching an enemy (Ember Dash, Frost Dash, Bolt Step), before your bonuses.
@@ -516,6 +528,35 @@ extends Resource
 ## ...starting this many seconds after you were last hit.
 @export_range(0.0, 30.0, 0.5) var rest_regen_delay := 5.0
 
+## Posture: hits fill it (light 30, heavy 70, magic 50) to poise_max, which breaks it: it reels for poise_break_time s,
+## and a grab finishes it. poise_rest s after the last hit it drains at poise_recovery a second.
+@export_range(0.0, 400.0, 0.5) var poise_max := 100.0
+@export_range(0.0, 4.8, 0.05) var poise_rest := 1.2
+@export_range(0.0, 100.0, 0.5) var poise_recovery := 25.0  ## per second, after poise_rest
+@export_range(0.0, 10.0, 0.05) var poise_break_time := 2.5
+@export_range(0.0, 28.0, 0.05) var kite_near := 7.0  ## shooters back off when you come closer than this
+## The barbarian's, minotaur's and beast-man's charge: it winds up (s), rushes at this speed (m/s) for charge_time s, then waits charge_cooldown s.
+@export_range(0.0, 3.2, 0.01) var charge_wind := 0.8
+@export_range(0.0, 68.0, 0.5) var charge_speed := 17.0
+@export_range(0.0, 4.4, 0.05) var charge_time := 1.1
+@export_range(0.0, 24.0, 0.05) var charge_cooldown := 6.0
+## A killing blow that knocks back launches the body this much harder (user, 2026-11-19: "launched").
+@export_range(0.0, 5.32, 0.05) var death_launch := 1.33
+## A body launched by your weapon knocks into the enemies it passes for ram_time s, within ram_radius m.
+@export_range(0.0, 4.8, 0.05) var ram_time := 1.2
+@export_range(0.0, 4.8, 0.05) var ram_radius := 1.2
+@export_range(0.0, 12.0, 0.05) var ram_min_speed := 3.0  ## m/s along the ground: slower, it just tumbles
+@export_range(0.0, 1.4, 0.01) var ram_min_power := 0.35  ## a chain stops passing it on below this
+## s before an enemy's thrown item leaves its hands that the throw clip starts.
+@export_range(0.0, 0.8, 0.01) var enemy_item_throw_windup := 0.2
+## s an enemy hit by a thrown body stays stunned.
+@export_range(0.0, 6.0, 0.05) var thrown_stun := 1.5
+## m an element burst (an elemental enemy dying) reaches.
+@export_range(0.0, 18.0, 0.05) var element_burst_radius := 4.5
+## The witch's ring: it fills in over this many s, then bursts, this many m across (radius).
+@export_range(0.0, 4.8, 0.05) var witch_circle_delay := 1.2
+@export_range(0.0, 10.4, 0.05) var witch_circle_radius := 2.6
+
 @export_group("Weapons, shots and launches")
 ## Every weapon in a hand is drawn this much bigger (user, 2026-11-01: 30%).
 @export_range(0.5, 3.0, 0.05) var weapon_scale := 1.3
@@ -689,6 +730,19 @@ extends Resource
 ## feet at this speed (m/s); it slows like any knockback. Small ones are launched instead.
 @export_range(0.0, 60.0, 1.0) var chain_kick_push := 38.0  # 28 until 2026-11-28
 
+@export_range(0.0, 0.6, 0.01) var hurl_windup := 0.15  ## s from right click to letting go (the reels: a short wind-back)
+@export_range(0, 16) var crush_blood := 4  ## a squeeze kill's blood: x blood_kill_drops
+@export_range(0.0, 2.8, 0.01) var hurl_up_share := 0.7  ## a throw straight up goes this share of hurl_speed
+@export_range(0.0, 5.32, 0.05) var hurl_boost := 1.33  ## your throws (hand and chain) fly a third faster than hurl_speed (user, 2026-11-19)
+## Squeeze damage (arena tactics) x your heavy hit: a minion with more health left is slammed instead.
+@export_range(0.0, 6.4, 0.05) var squeeze_heavies := 1.6
+## A held minion slammed down: m it knocks enemies within, and how hard it pushes them.
+@export_range(0.0, 14.0, 0.05) var grab_slam_radius := 3.5
+@export_range(0.0, 44.0, 0.5) var grab_slam_push := 11.0
+@export_range(0.0, 2.4, 0.01) var chain_yank_time := 0.6  ## s a yank has to bring it into kicking reach
+@export_range(0.0, 5.6, 0.05) var chain_wall_slam_damage := 1.4  ## spun into a wall: x a heavy hit
+@export_range(0.0, 0.6, 0.01) var chain_kick_lead := 0.15  ## s before you reach a big one that the drop kick starts, so its strike frame lands on arrival
+
 @export_group("Colossus")
 ## A colossus (a giant boss): its size (x a man), how far (m) its hook points take the chain, how hard your
 ## move keys pump the swing (m/s each second), and how much faster you fly off when you let go.
@@ -759,6 +813,20 @@ extends Resource
 @export_range(0.5, 8.0, 0.1) var ballista_reach := 2.5
 @export_range(0.5, 8.0, 0.1) var banner_reach := 3.0
 @export_range(0.5, 8.0, 0.1) var rack_reach := 2.2
+
+@export_group("Waves and arena hazards")
+## Enemy health is wave_health_mult of its HITS_TO_KILL row (user, 2026-11-24: a little less health, for the bigger crowds).
+@export_range(0.0, 3.2, 0.01) var wave_health_mult := 0.8
+## Every wave has this many times more enemies than its base size, and waves grow without a cap
+## (1.33 from 2026-11-22; 3.3 from 2026-11-24, user: 2-3x more enemies).
+@export_range(0.0, 13.2, 0.05) var wave_count_mult := 3.3
+## While a wave goes on, one more enemy joins every this many seconds (user, 2026-11-22).
+@export_range(0.0, 48.0, 0.5) var wave_ramp_every := 12.0
+## Seconds between waves, and the health orb and barrel left in that pause.
+@export_range(0.0, 20.0, 0.05) var wave_gap := 5.0
+## A fire pit: m across (radius), and s between burns for whoever is in it.
+@export_range(0.0, 8.8, 0.05) var hazard_fire_radius := 2.2
+@export_range(0.0, 2.4, 0.01) var hazard_burn_every := 0.6
 
 @export_group("Sound")
 ## Every sound effect's volume (dB; 0 = the file as recorded). Heavy blows add 3 dB on top.

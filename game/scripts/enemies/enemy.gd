@@ -74,10 +74,6 @@ var _ram_left := 0.0  ## seconds a weapon-launched body still knocks into enemie
 var _ram_hit: Array = []  ## who it already knocked (and who knocked it)
 var _ram_power := 1.0
 var _ram_by: Node  ## the player whose blow started it
-const RAM_SECONDS := 1.2
-const RAM_RADIUS := 1.2
-const RAM_MIN_SPEED := 3.0  ## m/s along the ground: slower, it just tumbles
-const RAM_MIN_POWER := 0.35  ## a chain stops passing it on below this
 var _pin_weapon := ""  ## the thrown weapon carrying it, shown through it once pinned ("" = a plain bolt)
 const DETOUR_TIME := 0.9
 var _marker: MeshInstance3D
@@ -92,27 +88,18 @@ var tactics := false
 var shielded := false  ## blocks light and heavy hits from the front; grab, chain, throws and hits from behind get through
 var element_status := ""  ## a witch's element: her circles carry it, and it bursts onto those near her when she dies
 var poise := 0.0  ## fills with your hits; full = broken (staggered, and a grab finishes it)
-var _poise_rest := 0.0  ## s since the last hit: posture recovers after POISE_REST
+var _poise_rest := 0.0  ## s since the last hit: posture recovers after poise_rest
 var _broken_left := 0.0
 var _broken_tag: Label3D
 var _charge_dir := Vector3.ZERO
 var _charge_cd := 3.0
 var _charge_hit: Array = []
-const POISE_MAX := 100.0
 const POISE_BY_KIND := {DamageInfo.Kind.LIGHT: 30.0, DamageInfo.Kind.HEAVY: 70.0, DamageInfo.Kind.ABILITY: 50.0}
-const POISE_REST := 1.2
-const POISE_RECOVERY := 25.0  ## per second, after POISE_REST
-const BREAK_TIME := 2.5
 const SHIELD_ARC := 0.35  ## a hit is "from the front" when the attacker is within this dot of where it faces
-const KITE_NEAR := 7.0  ## shooters back off when you come closer than this
 const CHARGER := WaveDirector.TOUGH_UNIT  ## the barbarian
 const CHARGERS := [CHARGER, "minotaur_labrys_warrior"]  ## the barbarian and the minotaur
 ## Also charges like the barbarian: the Arcadian beast-man darts in.
 const DARTER := WaveDirector.DARTER_UNIT
-const CHARGE_WIND := 0.8
-const CHARGE_SPEED := 17.0
-const CHARGE_TIME := 1.1
-const CHARGE_COOLDOWN := 6.0
 
 
 ## A colossus (rig "Colossus..."): a giant boss that takes the chain at its hook points (Chain).
@@ -460,13 +447,13 @@ func _think(delta: float) -> void:
 				pass
 			elif target == null:
 				state = State.CHASE  # you're down: it stands
-			elif tactics and _kites() and dist < KITE_NEAR:
+			elif tactics and _kites() and dist < GameData.tuning.kite_near:
 				state = State.CHASE
 				desired = -to_target.normalized() * speed  # a shooter backs off to shoot again
 			elif tactics and (unit_id in CHARGERS or unit_id == DARTER) and _charge_cd <= 0.0 and at_player and dist > 5.0 and dist < 15.0:
 				_charge_dir = to_target.normalized()
-				_enter(State.CHARGE_WIND, CHARGE_WIND)
-				Vfx.ring(global_position + Vector3.UP * 0.05, 1.4, Color(1.0, 0.25, 0.1), CHARGE_WIND)
+				_enter(State.CHARGE_WIND, GameData.tuning.charge_wind)
+				Vfx.ring(global_position + Vector3.UP * 0.05, 1.4, Color(1.0, 0.25, 0.1), GameData.tuning.charge_wind)
 			elif dist <= reach + 0.2 and _attack_lock <= 0.0 and _may_attack(at_player):
 				_enter(State.WINDUP, t.enemy_telegraph * (t.large_slowdown if is_large else 1.0))
 			elif is_ranged() and at_player and dist <= reach + 0.2:
@@ -497,12 +484,12 @@ func _think(delta: float) -> void:
 				if target != null:
 					_charge_dir = to_target.normalized()
 				_charge_hit = [self]
-				_enter(State.CHARGE, CHARGE_TIME)
+				_enter(State.CHARGE, GameData.tuning.charge_time)
 		State.CHARGE:
-			desired = _charge_dir * CHARGE_SPEED
+			desired = _charge_dir * GameData.tuning.charge_speed
 			_charge_hits()
 			if _state_time >= _state_len:
-				_charge_cd = CHARGE_COOLDOWN
+				_charge_cd = GameData.tuning.charge_cooldown
 				_enter(State.RECOVER, 0.6)
 		State.RECOVER, State.STAGGER, State.DOWN, State.FROZEN:
 			if _state_time >= _state_len:
@@ -571,8 +558,6 @@ func _think(delta: float) -> void:
 ## Thrown back hard (a hurl, a bull rush): people go limp and fly, animals fly whole.
 ## Hitting a tree, house or rock hurts (_impact); alive, it gets back up after.
 ## Your heavy or magic hit sends this enemy flying. Bosses stand their ground (minibosses still fly, user 2026-12-05).
-## A killing blow that knocks back launches the body this much harder (user, 2026-11-19: "launched").
-const DEATH_LAUNCH := 1.33
 
 
 func launch_from_hit(info: DamageInfo) -> void:
@@ -589,14 +574,14 @@ func launch_from_hit(info: DamageInfo) -> void:
 	if info.explosive:
 		k *= t.explosion_launch_scale
 	if state == State.DEAD:
-		k *= DEATH_LAUNCH  # the killing blow sends it flying harder (user, 2026-11-19)
+		k *= GameData.tuning.death_launch  # the killing blow sends it flying harder (user, 2026-11-19)
 	k *= info.launch_scale
 	# A weapon's blow drives it back, not up, into whoever stands behind (user, 2026-11-20).
 	var weapon := info.source is Player and info.kind == DamageInfo.Kind.HEAVY and info.category in ["Melee", "Missile"]
 	var speed := t.weapon_launch_speed if weapon else t.launch_speed
 	var lift := t.weapon_launch_lift if weapon else t.launch_lift
-	if weapon and info.category == "Melee" and info.launch_scale >= RAM_MIN_POWER:  # a thrown weapon goes through them all itself
-		_ram_left = RAM_SECONDS
+	if weapon and info.category == "Melee" and info.launch_scale >= GameData.tuning.ram_min_power:  # a thrown weapon goes through them all itself
+		_ram_left = GameData.tuning.ram_time
 		_ram_hit = [self]
 		_ram_power = info.launch_scale
 		_ram_by = info.source
@@ -631,7 +616,6 @@ func wears_metal() -> bool:
 var _item: Node3D  ## the item it lifts over its head, or null
 var _item_time := 0.0
 var _item_wait := 0.0
-const ITEM_THROW_WINDUP := 0.2
 
 
 ## True while it's lifting an item to throw (it stands still meanwhile).
@@ -645,8 +629,8 @@ func _carry_item(delta: float, to_target: Vector3, dist: float) -> bool:
 		_item_time += delta
 		if to_target.length() > 0.1:
 			rotation.y = atan2(-to_target.x, -to_target.z)
-		if model != null and _item_time >= t.item_lift_time - ITEM_THROW_WINDUP and _item_time - delta < t.item_lift_time - ITEM_THROW_WINDUP:
-			model.play_strike("Throw", ITEM_THROW_WINDUP, ITEM_THROW_WINDUP + 0.4)  # lets go on the clip's release frame
+		if model != null and _item_time >= t.item_lift_time - GameData.tuning.enemy_item_throw_windup and _item_time - delta < t.item_lift_time - GameData.tuning.enemy_item_throw_windup:
+			model.play_strike("Throw", GameData.tuning.enemy_item_throw_windup, GameData.tuning.enemy_item_throw_windup + 0.4)  # lets go on the clip's release frame
 		if _item_time >= t.item_lift_time:
 			var aim: Vector3 = target.global_position + Vector3.UP * 1.0
 			var from: Vector3 = _item.global_position
@@ -812,15 +796,14 @@ func _hurl_blow(p: Player, targets: Array, at: Vector3, speed := -1.0) -> void:
 	Enemy.bowled_over(targets)
 
 
-const THROW_STUN := 1.5
 
 
 ## Hit by a thrown body or item (arena tactics): knocked flat and stunned, posture broken.
 static func bowled_over(targets: Array) -> void:
 	for e in targets:
 		if e is Enemy and is_instance_valid(e) and e.tactics and not e.is_dead():
-			e.add_poise(POISE_MAX)
-			e.stun(THROW_STUN)
+			e.add_poise(GameData.tuning.poise_max)
+			e.stun(GameData.tuning.thrown_stun)
 
 
 ## The floor under this unit (a ray straight down), or its own height if there is none.
@@ -902,11 +885,11 @@ func _update_ram(delta: float) -> void:
 		if state == State.DEAD and not _pinning:
 			set_physics_process(false)
 		return
-	if flat.length() < RAM_MIN_SPEED:
+	if flat.length() < GameData.tuning.ram_min_speed:
 		return
 	var t: CombatTuning = GameData.tuning
 	var at: Vector3 = body.global_position + (Vector3.ZERO if limp else Vector3.UP)
-	for e in Combat.enemies_in_radius(at, RAM_RADIUS * size_scale, _ram_hit):
+	for e in Combat.enemies_in_radius(at, GameData.tuning.ram_radius * size_scale, _ram_hit):
 		_ram_hit.append(e)
 		var info := DamageInfo.make(t.ram_damage, "Physical", DamageInfo.Kind.HEAVY, _ram_by)
 		info.category = "Melee"
@@ -1340,19 +1323,19 @@ func add_poise(amount: float) -> void:
 		return
 	_poise_rest = 0.0
 	poise += amount * (0.5 if is_large else 1.0)
-	if poise >= POISE_MAX:
+	if poise >= GameData.tuning.poise_max:
 		_break()
 
 
-## Broken: it reels for BREAK_TIME with a gold mark over its head, and a grab finishes it.
+## Broken: it reels for poise_break_time with a gold mark over its head, and a grab finishes it.
 func _break() -> void:
 	if state == State.DEAD:
 		return
 	poise = 0.0
-	_broken_left = BREAK_TIME
+	_broken_left = GameData.tuning.poise_break_time
 	if not thrown and held_by == null:
 		_cancel_attack()
-		_enter(State.STAGGER, BREAK_TIME)
+		_enter(State.STAGGER, GameData.tuning.poise_break_time)
 	Vfx.ring(global_position + Vector3.UP * 0.1, 1.2 * size_scale, Color(1.0, 0.8, 0.25), 0.4)
 	if _broken_tag == null:
 		_broken_tag = Label3D.new()
@@ -1376,8 +1359,8 @@ func _update_poise(delta: float) -> void:
 			_broken_tag.visible = false
 		return
 	_poise_rest += delta
-	if _poise_rest >= POISE_REST:
-		poise = maxf(0.0, poise - POISE_RECOVERY * delta)
+	if _poise_rest >= GameData.tuning.poise_rest:
+		poise = maxf(0.0, poise - GameData.tuning.poise_recovery * delta)
 
 
 ## Knocked flat for `seconds` (hit by a thrown body or item). Large ones only reel.
@@ -1426,7 +1409,7 @@ func _charge_hits() -> void:
 		info.knockback_dir = _charge_dir
 		info.knockdown = true
 		Combat.deal(target, info)
-		_charge_cd = CHARGE_COOLDOWN
+		_charge_cd = GameData.tuning.charge_cooldown
 		_enter(State.RECOVER, 0.8)
 		return
 	if director == null:
@@ -1453,7 +1436,7 @@ func _hit_a_wall() -> bool:
 
 ## The charge ends in a wall: it's dazed and open (broken), and the impact hurts.
 func _crash() -> void:
-	_charge_cd = CHARGE_COOLDOWN
+	_charge_cd = GameData.tuning.charge_cooldown
 	Vfx.burst(global_position + Vector3.UP, 1.2, Color(0.9, 0.85, 0.7, 0.9), 0.15)
 	Combat.shake(0.25)
 	Combat.deal(self, DamageInfo.make(health.max_hp * 0.15, "Physical", DamageInfo.Kind.STATUS, null))  # through Combat, so a death here counts as a kill
@@ -1461,15 +1444,14 @@ func _crash() -> void:
 		_break()
 
 
-const ELEMENT_BURST_RADIUS := 4.5
 
 
 ## A dead witch's element bursts out onto everyone near her (the kill is yours, so is the status).
 func _element_burst(at: Vector3) -> void:
 	var dt := GameData.text(GameData.status(element_status), "damage_type", "Physical")
-	ElementFx.area(dt, at, ELEMENT_BURST_RADIUS)
+	ElementFx.area(dt, at, GameData.tuning.element_burst_radius)
 	var by: Node = player if is_instance_valid(player) else null
-	for e in Combat.enemies_in_radius(at, ELEMENT_BURST_RADIUS):
+	for e in Combat.enemies_in_radius(at, GameData.tuning.element_burst_radius):
 		Combat.apply_status(e, element_status, 2, by)
 
 
@@ -1554,7 +1536,7 @@ func _on_died() -> void:
 		model.set_blood(1.0)
 		Vfx.blood_pool(Vector3(global_position.x, global_position.y + 0.03, global_position.z), 1.1 * size_scale, 2.0, RAGDOLL_SECONDS, 1.4)
 	var tw := create_tween()
-	var push := (Vector3(_knock.x, 0.0, _knock.z).limit_length(9.0) + Vector3.UP * 2.5) * DEATH_LAUNCH
+	var push := (Vector3(_knock.x, 0.0, _knock.z).limit_length(9.0) + Vector3.UP * 2.5) * GameData.tuning.death_launch
 	if _pinned:  # it stays on the wall until it's gone
 		if model != null:
 			model.set_tint(Color(0.1, 0.1, 0.1, 0.25))

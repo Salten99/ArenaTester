@@ -10,17 +10,11 @@ var player: Player
 var held: Node3D  ## the minion in your hand, or null
 var _crush := 0.0
 var _throw := -1.0  ## s since right click started the throw (the minion lets go on the clip's release frame), -1 = not throwing
-const THROW_WINDUP := 0.15  ## s from right click to letting go (the reels: a short wind-back)
-const CRUSH_BLOOD := 4  ## a squeeze kill's blood: x blood_kill_drops
-const UP_TOSS := 0.7   ## a throw straight up goes this share of hurl_speed
-const THROW_BOOST := 1.33  ## your throws (hand and chain) fly a third faster than hurl_speed (user, 2026-11-19)
 const SHOULDER := 1.2  ## m above your feet that a held minion swings from
 const HANG := 0.75     ## how far a held minion's feet hang below the point you hold it by
 const REACH := 0.85    ## arm's length
 const PITCH_MIN := -0.6
 const PITCH_MAX := 1.45  ## nearly straight up: toss it skyward and let it fall
-## Squeeze damage (arena tactics) x your heavy hit: a minion with more health left is slammed instead.
-const SQUEEZE_HEAVIES := 1.6
 var aim_yaw := 0.0
 var aim_pitch := 0.0
 
@@ -108,7 +102,7 @@ func hold_point() -> Vector3:
 	var front := player.global_position + Vector3.UP * (SHOULDER - HANG) + aim_dir() * REACH
 	front.y = maxf(front.y, player.global_position.y + 0.1)  # not into the ground when you look down
 	if _throw >= 0.0:
-		var k := clampf(_throw / THROW_WINDUP, 0.0, 1.0)
+		var k := clampf(_throw / GameData.tuning.hurl_windup, 0.0, 1.0)
 		return front.lerp(player.global_position - player.facing * 0.3 + Vector3.UP * 2.0, k)
 	var squeeze := clampf(_crush / GameData.tuning.crush_time, 0.0, 1.0) if not held is Throwable else 0.0
 	var side := player.facing.cross(Vector3.UP)
@@ -126,7 +120,7 @@ func update(delta: float, intent: PlayerIntent) -> bool:
 		return false
 	if _throw >= 0.0:  # winding up the throw: it lets go on the release frame
 		_throw += delta
-		if _throw >= THROW_WINDUP:
+		if _throw >= GameData.tuning.hurl_windup:
 			_throw = -1.0
 			hurl()
 			return false
@@ -135,7 +129,7 @@ func update(delta: float, intent: PlayerIntent) -> bool:
 		_throw = 0.0
 		if player.visual != null:
 			var ball := held is Throwable and player.visual.anim != null and player.visual.anim.has_animation("Human_ThrowBall")  # items go overhand
-			player.visual.play_strike("Human_ThrowBall" if ball else "Throw", THROW_WINDUP, THROW_WINDUP + 0.4)
+			player.visual.play_strike("Human_ThrowBall" if ball else "Throw", GameData.tuning.hurl_windup, GameData.tuning.hurl_windup + 0.4)
 		return true
 	if not intent.light_held:
 		drop()
@@ -153,11 +147,9 @@ func update(delta: float, intent: PlayerIntent) -> bool:
 
 
 func squeeze_damage() -> float:
-	return player.moveset._base(player) * GameData.tuning.heavy_multiplier * SQUEEZE_HEAVIES
+	return player.moveset._base(player) * GameData.tuning.heavy_multiplier * GameData.tuning.squeeze_heavies
 
 
-const SLAM_RADIUS := 3.5
-const SLAM_PUSH := 11.0
 
 
 ## Slammed into the ground at your feet (user, 2026-11-19): a heavy blow, it's left limp, and the
@@ -180,17 +172,17 @@ func slam() -> void:
 	Combat.deal(e, info)
 	if not e.is_dead():
 		e.throw(Vector3.UP * 1.5, player)  # bounced off the ground, limp
-	for n in Combat.enemies_in_radius(e.global_position, SLAM_RADIUS, [e]):
+	for n in Combat.enemies_in_radius(e.global_position, GameData.tuning.grab_slam_radius, [e]):
 		var away: Vector3 = n.global_position - e.global_position
 		away.y = 0.0
 		var push := DamageInfo.make(0.0, "Physical", DamageInfo.Kind.CHAIN, player)
-		push.knockback = SLAM_PUSH
+		push.knockback = GameData.tuning.grab_slam_push
 		push.knockback_dir = away.normalized() if away.length() > 0.05 else player.facing
 		Combat.deal(n, push)
 		if n.has_method("stun"):
 			n.stun(0.6)
-	Vfx.ring(e.global_position + Vector3.UP * 0.05, SLAM_RADIUS, Color(0.9, 0.8, 0.6), 0.3)
-	ElementFx.area("Physical", e.global_position, SLAM_RADIUS)
+	Vfx.ring(e.global_position + Vector3.UP * 0.05, GameData.tuning.grab_slam_radius, Color(0.9, 0.8, 0.6), 0.3)
+	ElementFx.area("Physical", e.global_position, GameData.tuning.grab_slam_radius)
 	if e.bleeds():
 		Vfx.blood(e.global_position + Vector3.UP * 0.5, Vector3.UP, t.blood_kill_drops)
 		Vfx.blood_stains(e.global_position, player.facing, t.blood_stains_per_hit * 2, 1.4)
@@ -218,7 +210,7 @@ func crush() -> void:
 		e.model.pop_head()
 	if e.bleeds():
 		# A fountain from the neck, a red cloud, the ground soaked all round.
-		Vfx.blood(head, Vector3.UP, t.blood_kill_drops * CRUSH_BLOOD)
+		Vfx.blood(head, Vector3.UP, t.blood_kill_drops * GameData.tuning.crush_blood)
 		Vfx.blood(head, player.facing + Vector3.UP, t.blood_kill_drops * 2)
 		Vfx.burst(head, 1.1, Color(0.6, 0.0, 0.0, 0.85), 0.2)
 		for k in 4:
@@ -235,10 +227,10 @@ func hurl() -> void:
 	var t: CombatTuning = GameData.tuning
 	var dir := aim_dir()  # where you look, up or down too: straight up and it falls back hard (Enemy._impact)
 	e.release_grab()
-	# Straight up it goes UP_TOSS of the speed: about 12 m up, which is plenty of fall.
+	# Straight up it goes hurl_up_share of the speed: about 12 m up, which is plenty of fall.
 	var up := clampf(dir.y, 0.0, 1.0)
 	var far := t.large_throw_factor if carrying_large() else 1.0
-	e.hurl((dir * t.hurl_speed * lerpf(1.0, UP_TOSS, up) + Vector3.UP * t.hurl_lift * (1.0 - up)) * THROW_BOOST * far, player)
+	e.hurl((dir * t.hurl_speed * lerpf(1.0, GameData.tuning.hurl_up_share, up) + Vector3.UP * t.hurl_lift * (1.0 - up)) * GameData.tuning.hurl_boost * far, player)
 	pass  # the throw clip is already playing (update) and reaches its release frame now
 
 

@@ -8,13 +8,6 @@ extends Arena
 ## Enemies in the first wave, and how many more each wave brings (user, 2026-11-19: fewer, tougher).
 const START_SIZE := 4
 const GROWTH := 1
-## Every wave has this many times more enemies than that, and waves grow without a cap
-## (1.33 from 2026-11-22; 3.3 from 2026-11-24, user: 2-3x more enemies).
-## Enemy health is HEALTH_MULT of its HITS_TO_KILL row (user, 2026-11-24: a little less health, for the bigger crowds).
-const HEALTH_MULT := 0.8
-const COUNT_MULT := 3.3
-## While a wave goes on, one more enemy joins every this many seconds (user, 2026-11-22).
-const RAMP_EVERY := 12.0
 ## The arena is this much larger than the gladiator arena model (user, 2026-11-22).
 const ARENA_SCALE := 1.25
 ## The main enemy: skeletons and goblins take turns (user, 2026-11-21).
@@ -51,8 +44,6 @@ const ON_FIELD := 8  # 4 until 2026-11-22 (user: twice as many at once)
 const SHIELD_FROM := 1
 ## The arena's pace (user, 2026-11-19: "a little faster combat"): quicker swings and feet, stamina back sooner.
 const PACE := {"attack_speed_pct": 20.0, "move_speed_pct": 10.0, "stamina_regen_pct": 25.0}
-## Seconds between waves, and the health orb and barrel left in that pause.
-const WAVE_GAP := 5.0
 ## The traps: two spike walls and two fire pits on a ring around the middle.
 const HAZARD_RING := 15.0 * ARENA_SCALE
 ## Who fights in each wave slot (rework plan phase 2). A setting's "roster" overrides some slots.
@@ -105,7 +96,7 @@ var gate: Area3D
 ## The units for wave `index` (0 = the first).
 static func wave_units(index: int, roster: Dictionary = ROSTER) -> Array:
 	var r := ROSTER.merged(roster, true)
-	var count := ceili((START_SIZE + GROWTH * index) * COUNT_MULT)
+	var count := ceili((START_SIZE + GROWTH * index) * GameData.tuning.wave_count_mult)
 	var units: Array = []
 	var cast := index >= CASTER_FROM
 	for i in count:
@@ -164,7 +155,7 @@ func _begin() -> void:
 	waves.spawn_points = spawn_points()
 	_queue_wave(0)
 	camera_rig.first_person = true  # FightQuest's view (user, 2026-11-19); T switches back
-	waves.hit_damage = light_hit_damage() * HEALTH_MULT
+	waves.hit_damage = light_hit_damage() * GameData.tuning.wave_health_mult
 	waves.hits_to_kill = HITS_TO_KILL
 	waves.tactics = true
 	director.max_attackers = ATTACKERS
@@ -209,7 +200,7 @@ func _begin() -> void:
 func _start_fight() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	hud.show_message(HINT, 6.0)
-	get_tree().create_timer(WAVE_GAP, false).timeout.connect(_continue_waves)
+	get_tree().create_timer(GameData.tuning.wave_gap, false).timeout.connect(_continue_waves)
 
 
 ## The gladiator arena, plus walls and heights to run, climb and chain up (ArenaCourse).
@@ -588,8 +579,8 @@ func _process(delta: float) -> void:
 	if waves == null or not waves.running:  # the director stops running once a wave is cleared
 		return
 	_wave_time += delta
-	if _wave_time >= RAMP_EVERY:  # the longer a wave lasts, the more join it
-		_wave_time -= RAMP_EVERY
+	if _wave_time >= GameData.tuning.wave_ramp_every:  # the longer a wave lasts, the more join it
+		_wave_time -= GameData.tuning.wave_ramp_every
 		var r := roster()
 		waves.reserve.append(r.basic if RunRng.chance(50) else r.basic_alt)
 
@@ -652,7 +643,7 @@ A gate has opened in the middle: step through" % (index + 1), 4.0)
 		return
 	hud.show_message("Wave %d survived" % (index + 1), 1.5)
 	scatter_weapons()
-	get_tree().create_timer(WAVE_GAP, false).timeout.connect(_continue_waves)
+	get_tree().create_timer(GameData.tuning.wave_gap, false).timeout.connect(_continue_waves)
 
 
 ## The exit gate: a glowing ring standing in the middle. Walk into it to go on to the next setting.

@@ -1,11 +1,9 @@
 class_name WitchCircle
 extends Node3D
 ## A witch's spell (arena tactics, user 2026-11-19): a ring glows on the ground where you stood and
-## fills in over DELAY, then bursts. Step out of it. Hit or grab the witch first and it still lands,
+## fills in over witch_circle_delay, then bursts. Step out of it. Hit or grab the witch first and it still lands,
 ## but kill her and it fizzles. Enemies standing in it get her element too (lure them in).
 
-const DELAY := 1.2
-const RADIUS := 2.6
 
 var caster: Node
 var damage := 12.0
@@ -33,16 +31,16 @@ func _ready() -> void:
 		_color = ElementFx.color(GameData.text(GameData.status(status), "damage_type", "Physical"))
 	var edge := MeshInstance3D.new()
 	var ring := TorusMesh.new()
-	ring.inner_radius = RADIUS - 0.12
-	ring.outer_radius = RADIUS
+	ring.inner_radius = GameData.tuning.witch_circle_radius - 0.12
+	ring.outer_radius = GameData.tuning.witch_circle_radius
 	edge.mesh = ring
 	edge.scale = Vector3(1.0, 0.15, 1.0)
 	edge.material_override = _glow(Color(_color, 0.9))
 	add_child(edge)
 	_fill = MeshInstance3D.new()
 	var disc := CylinderMesh.new()
-	disc.top_radius = RADIUS
-	disc.bottom_radius = RADIUS
+	disc.top_radius = GameData.tuning.witch_circle_radius
+	disc.bottom_radius = GameData.tuning.witch_circle_radius
 	disc.height = 0.02
 	_fill.mesh = disc
 	_fill.material_override = _glow(Color(_color, 0.35))
@@ -64,16 +62,16 @@ func _physics_process(delta: float) -> void:
 		queue_free()  # she fell: the spell fizzles
 		return
 	_time += delta
-	var k := clampf(_time / DELAY, 0.0, 1.0)
+	var k := clampf(_time / GameData.tuning.witch_circle_delay, 0.0, 1.0)
 	_fill.scale = Vector3(k, 1.0, k)
-	if _time >= DELAY:
+	if _time >= GameData.tuning.witch_circle_delay:
 		_burst()
 
 
 func _burst() -> void:
 	var at := global_position
 	var element := GameData.text(GameData.status(status), "damage_type", "Physical") if status != "" else "Physical"
-	ElementFx.area(element, at, RADIUS)
+	ElementFx.area(element, at, GameData.tuning.witch_circle_radius)
 	var player: Node = caster.get("player")
 	if is_instance_valid(player) and _inside(player):
 		var info := DamageInfo.make(damage, element, DamageInfo.Kind.ENEMY, caster)
@@ -85,7 +83,7 @@ func _burst() -> void:
 			info.with_status(status)
 		Combat.deal(player, info)
 	if status != "":
-		for e in Combat.enemies_in_radius(at, RADIUS, [caster]):
+		for e in Combat.enemies_in_radius(at, GameData.tuning.witch_circle_radius, [caster]):
 			Combat.apply_status(e, status, 1, null)
 	queue_free()
 
@@ -93,4 +91,4 @@ func _burst() -> void:
 func _inside(n: Node) -> bool:
 	var d: Vector3 = (n as Node3D).global_position - global_position
 	d.y = 0.0
-	return d.length() <= RADIUS
+	return d.length() <= GameData.tuning.witch_circle_radius
