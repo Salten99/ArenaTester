@@ -13,12 +13,12 @@ Gathered 2026-12-19. Each source gets read in Stage 0 and sorted into **fixed** 
 ## Plans and maps in this repo (valley-mode)
 | Source | What it plans | Date |
 |---|---|---|
-| plans/modular-destruction/PLAN.md + 01-council.md | Modular pieces, breaking, terrain digging, sketch and map tools; 17 open questions (section 9); "For the 2.0 plan" section | 12-19 |
+| plans/modular-destruction/PLAN.md + 01-council.md (**final for now**, d98ac82) | Modular pieces, breaking, terrain digging, sketch and map tools. Entry point: its "For the 2.0 plan" section (needs, gives, gate, milestones A-D, first playable moment). Gets its own 2.0 branch, "Destruction and modular building"; the 15 open questions in section 9 become its tickets (#10 and the map-tool half of #12 are decided) | 12-19 |
 | plans/small-magic-overhaul/ (PLAN, 00-analysis, 01-brief, 02-map, 03-council, research/destruction, spells, arena_inventory) | Destruction, Cleave, spell feel, warm look; two phases | 12-18/19 |
 | docs/wayfinder/MAP.md + tickets 01-42 | The itch.io demo map (destination now stale against 2.0) plus the Small Magic branch | 11-24 to 12-18 |
 | docs/wayfinder/movesets/MAP.md + tickets 01-08 | God movesets: slots, input, dash, double jump, special, signature/ultimate, ride ultimates | 12-05 |
 | PANTHEON_MERGE_PLAN.md, HANDOFF.md | The valley-as-a-mode merge; 4 open questions (fists in the valley pick, tower climb gap, animation picks, retro filter) | 12-18 |
-| docs/AUDIT_2026-12-19.md, docs/AUDIT_2026-12-19b.md | Code audits; 19b leaves 4 gameplay questions | 12-19 |
+| docs/AUDIT_2026-12-19.md, docs/AUDIT_2026-12-19b.md | Code audits; 19b leaves 4 gameplay questions (jump clips, the stretch fix applying to all clips, shrine wakes logged as run ends, recap numbers), each a ticket on its 2.0 branch | 12-19 |
 | docs/council/ (Council XI 12-11, review council 12-18, audit swarm, baseline) | Freeze-and-play verdict; bugs B1-B16; lean list; ~80 feel numbers outside combat_tuning.tres | 12-11/18 |
 | docs/SAND_FX_PLAN.md | Sand effects | 12-05 |
 | MAGIC_ANIMATIONS.md | Magic animation list | 11-20 |
