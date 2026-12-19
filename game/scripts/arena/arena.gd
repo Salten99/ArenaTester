@@ -128,13 +128,18 @@ func _has_own_body(m: Node) -> bool:
 
 ## Starts play once everything exists (EndlessArena starts its waves here).
 func _begin() -> void:
-	if auto_start:
+	if encounter_id != "":
+		_start_encounter()
+	elif auto_start:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
 ## A fresh fight state, with the god picked in the arena menu (Flow).
 ## You start with your fists (Run.start_new); weapons lie about the arena (scatter_weapons).
 func _prepare_run() -> void:
+	encounter_id = Flow.pending_encounter if Run.active else ""  # opened from the valley: the run's fight
+	if encounter_id != "":
+		return
 	var god := Flow.practice_god if Flow.practice_god != "" else START_GOD
 	Run.start_new(START_RACE, god, run_seed)
 
@@ -381,6 +386,8 @@ func _start_encounter() -> void:
 	EncounterSystem.start(Run.state, encounter_id)
 	Playtest.fight_started(encounter_id)
 	waves.health_mult = 1.0  # enemies keep their sheet health (pivot, 2026-11-18)
+	waves.foe_team = Enemy.Team.HOSTILE  # the valley's sides: its foes fight, the arena's do not
+	_wire_waves()
 	waves.plan_waves = _one_battle(plan.get("waves", []), plan.get("reserve", []))
 	waves.overlap = GameData.tuning.wave_overlap
 	waves.boss = plan.get("boss", "")  # after the last wave: a mini boss, or the champion
@@ -394,6 +401,16 @@ func _start_encounter() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	hud.show_message("%s: %s" % [GameData.text(def, "display_name"), GameData.text(def, "objective")], 3.0)
 	get_tree().create_timer(GameData.tuning.time_between_waves, false).timeout.connect(_continue_waves)
+
+
+## The wave director and kills feed this fight (encounters and custom battles; the endless arena wires its own).
+func _wire_waves() -> void:
+	if waves.wave_started.is_connected(_on_wave_started):
+		return
+	waves.wave_started.connect(_on_wave_started)
+	waves.wave_cleared.connect(_on_wave_cleared)
+	waves.boss_started.connect(_on_boss_started)
+	Combat.killed.connect(_on_killed)
 
 
 ## The plan's waves as one big battle of battle_size enemies (user, 2026-11-09). Their health

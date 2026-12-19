@@ -127,9 +127,9 @@ func abilities_for(god_id: String) -> Dictionary:
 	return out
 
 
-## Any unit row: army units or barbarians and beasts.
+## Any unit row: army units, barbarians and beasts, champions or tribe members (villagers).
 func unit(id: String) -> Dictionary:
-	for table in ["army_units", "barbarians_beasts"]:
+	for table in ["army_units", "barbarians_beasts", "champions", "tribe_members"]:
 		var r := row(table, id)
 		if not r.is_empty():
 			return r
