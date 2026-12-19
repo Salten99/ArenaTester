@@ -2,7 +2,7 @@
 
 Stage 1 output, 2026-12-19. Every line comes from the user's answers in [01-stage1-answers.md](01-stage1-answers.md) or from the decisions already recorded in [00-plan-for-the-plan.md](00-plan-for-the-plan.md) Part 1.3. Lines marked **consequence** are Claude's reading of what an answer implies; they hold only if the user says yes to this brief.
 
-**Status: draft, waiting for the user's yes.**
+**Status: approved by the user, 2026-12-19 ("Yes, start Stage 2"), consequences included.**
 
 ## Destination
 **Pantheon Valley 2.0**: a playable game built to a release standard but not published.

@@ -2169,4 +2169,3 @@ func _bull_rush(delta: float) -> void:
 		Combat.deal(e, info)
 		if _rush_time >= t.mount_throw_after:
 			e.throw(info.knockback_dir * t.mount_throw_speed + Vector3.UP * t.mount_throw_lift, self)
-
