@@ -9,7 +9,7 @@ It doesn't replace tickets 17–21 and 28 in `docs/wayfinder/tickets`. It gives 
 ## End goal (user, 2026-12-19)
 
 **Whole maps built from modular pieces**, so the environment and the terrain break and dig like Small Magic's. That means:
-- **no generated assets (user, 2026-12-19):** you make the individual modular pieces (blocks, beams, planks, tiles, trims) by hand. The tools only *place* them: the builder layers your pieces into structures, and the map tool places structures on maps. No generated buildings, props or whole models are shipped;
+- **no generated assets (user, 2026-12-19):** you make the individual modular pieces (blocks, beams, planks, tiles, trims) by hand. The tools only *place* them: the builder layers your pieces into structures, and the map tool places structures on maps. No generated buildings, props or whole models are shipped in the end. The rule covers every generated model (people, weapons, creatures and trees too), but today's generated models **stay for now**, until replaced. Models from Polyfork or free online sources are fine (licence checked); only script-generated models are out;
 - every building, wall, bridge, tower and set piece on a map is a structure of 0.5 m blocks, beams and tiles;
 - every patch of ground can be dug, cratered and trenched;
 - trees fell, props smash, rubble stays where it lands;
