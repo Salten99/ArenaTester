@@ -8,6 +8,7 @@ extends Node
 
 const ARENA := preload("res://scenes/main.tscn")
 const VALLEY := preload("res://scenes/valley.tscn")
+const ENDLESS := preload("res://scenes/endless_arena.tscn")
 
 var _failures: Array = []
 var _passed := 0
@@ -333,6 +334,7 @@ func test_godly_gift_offer_and_duo() -> void:
 
 func test_searing_strikes_ignites_slam() -> void:
 	var p: Player = _arena.player
+	p.equip("warhammer")  # the arena's fists kick one foe in a 45-degree arc; a hammer's heavy is the slam (arena weapons, 2026-11-20)
 	p.godly_gifts.add_godly_gift("forge_searing_strikes")
 	var enemies := _cluster(5, 2.5, "barb_warlord")
 	var s := _scripted()
@@ -553,26 +555,28 @@ func test_wall_occluders() -> void:
 
 
 func test_wave_and_godly_gift_flow() -> void:
-	# Replace the test arena with one that starts like a real run.
+	# Replace the test arena with one that starts like a real run. Arena update: the endless fight
+	# starts its waves on request (auto_start off, as in tests_arena) and has no godly gift offers.
 	_arena.queue_free()
 	await _frames(1)
-	_arena = ARENA.instantiate()
+	_arena = ENDLESS.instantiate()
+	_arena.auto_start = false
 	_arena.run_seed = 99
 	add_child(_arena)
 	await _frames(2)
 	var hud: Hud = _arena.hud
-	check(hud.is_choosing() and get_tree().paused, "run starts with a paused godly_gift choice")
-	hud._pick(0)
-	check(not get_tree().paused and _arena.player.godly_gifts.owned.size() == 1, "picking a godly_gift unpauses and adds it")
-	await _frames(int(GameData.tuning.time_between_waves * 60.0) + 10)
-	var first_wave := GameData.tuning.wave_sizes[0]
-	check(_arena.waves.wave == 0 and _arena.waves.alive() == first_wave, "wave 1 spawned %d enemies (got %d)" % [first_wave, _arena.waves.alive()])
-	for e in get_tree().get_nodes_in_group("enemies"):
-		Combat.deal(e, DamageInfo.make(9999.0, "Physical", DamageInfo.Kind.GODLY_GIFT, _arena.player))
+	check(not hud.is_choosing(), "an endless fight opens with no godly_gift choice")
+	_arena._continue_waves()
 	await _frames(40)
-	check(hud.is_choosing(), "clearing the wave offers another godly_gift")
-	check(GameData.text(GameData.god("storm_god"), "display_name") in hud._choice_title.text, "second offer comes from the Storm Caller (Storm)")
-	hud._pick(0)
+	var first_wave: int = EndlessArena.wave_units(0).size()
+	check(_arena.waves.wave == 0 and _arena.waves.alive() == mini(EndlessArena.ON_FIELD, first_wave) and _arena.waves.alive() + _arena.waves.reserve.size() == first_wave,
+		"wave 1's %d walk in %d at a time (%d in, %d waiting)" % [first_wave, EndlessArena.ON_FIELD, _arena.waves.alive(), _arena.waves.reserve.size()])
+	for i in 6:  # kill whoever's in, and the next ones as they come (as tests_arena does)
+		for e in get_tree().get_nodes_in_group("enemies"):
+			Combat.deal(e, DamageInfo.make(9999.0, "Physical", DamageInfo.Kind.GODLY_GIFT, _arena.player))
+		await _frames(30)
+	await _frames(int(GameData.tuning.wave_gap * 60.0) + 40)
+	check(_arena.waves.wave == 1 and not hud.is_choosing(), "clearing the wave brings the next one, with no offer")
 
 
 func test_kiln_heart_on_burning_kill() -> void:
