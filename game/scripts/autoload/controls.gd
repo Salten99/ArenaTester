@@ -12,7 +12,7 @@ const KEYS := {
 	"debug_help": [KEY_F1], "debug_spawn": [KEY_F2], "debug_spawn_large": [KEY_F3],
 	"debug_god_mode": [KEY_F6],
 	"debug_kill_all": [KEY_F7], "debug_next_wave": [KEY_F8], "debug_restart": [KEY_F9],
-	"playtest_overlay": [KEY_F11],
+	"debug_teleport": [KEY_F10], "playtest_overlay": [KEY_F11], "debug_final_battle": [KEY_F12],
 }
 const MOUSE := {
 	"attack_light": MOUSE_BUTTON_LEFT, "attack_heavy": MOUSE_BUTTON_RIGHT,

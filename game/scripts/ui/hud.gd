@@ -34,7 +34,8 @@ P god mode  ·  Esc menu
 
 Debug:  F1 this help  ·  F2 spawn 10 skeletons  ·  F3 spawn a cyclops
 F6 god mode (fly: Space / Ctrl)  ·  F7 kill all  ·  F8 skip to next wave  ·  F9 restart
-F11 playtest numbers (deaths, kills, frame time; deaths also logged to playtest_log.txt)"""
+F11 playtest numbers (deaths, kills, frame time; deaths also logged to playtest_log.txt)
+Valley:  F10 jump to the next place  ·  F12 the final battle"""
 
 
 func _ready() -> void:

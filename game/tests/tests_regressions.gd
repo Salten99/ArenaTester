@@ -412,3 +412,49 @@ func test_get_up_keeps_bones_sized() -> void:
 	var sk: Skeleton3D = foe.model._skeleton
 	var zero: Array = range(sk.get_bone_count()).filter(func(i): return is_zero_approx(sk.get_bone_pose(i).basis.determinant()))
 	check(zero.is_empty(), "no zero-sized bones as it gets up (%d)" % zero.size())
+
+
+## Playtest's overlay is built in _ready. If that never ran, its frame must skip the overlay, not error every frame
+## (a headless run once logged 1 GB of this error).
+func test_playtest_frame_without_overlay() -> void:
+	var pt: Node = load("res://scripts/autoload/playtest.gd").new()
+	pt._process(0.016)
+	pt.free()
+	check(true, "a frame with no overlay runs without a script error")
+
+## Every input action the scripts ask about is registered (audit 2026-12-19b: the valley asked for "debug_teleport",
+## which didn't exist, so Godot printed an error for each key press it saw, and F10 and F12 did nothing).
+func test_input_actions_registered() -> void:
+	var missing: Array = []
+	var re := RegEx.create_from_string("is_action(?:_just)?(?:_pressed|_released)?\\(\"([a-z_0-9]+)\"")
+	var dirs: Array = ["res://scripts"]
+	while not dirs.is_empty():
+		var d: String = dirs.pop_back()
+		for sub in DirAccess.get_directories_at(d):
+			dirs.append(d.path_join(sub))
+		for f in DirAccess.get_files_at(d):
+			if f.ends_with(".gd"):
+				for m in re.search_all(FileAccess.get_file_as_string(d.path_join(f))):
+					if not InputMap.has_action(m.get_string(1)) and not m.get_string(1) in missing:
+						missing.append(m.get_string(1))
+	check(missing.is_empty(), "every input action the scripts use is registered (missing: %s)" % ", ".join(missing))
+	check(InputMap.has_action("debug_teleport") and InputMap.has_action("debug_final_battle"), "the valley's F10 and F12 are bound")
+
+
+## The endless arena's ramp rolls the run's dice on physics ticks, not drawn frames, so a seed plays the same
+## at any frame rate (audit 2026-12-19b: it ran in _process).
+func test_wave_ramp_on_physics_ticks() -> void:
+	_arena.queue_free()
+	await _frames(1)
+	_arena = ENDLESS.instantiate()
+	_arena.auto_start = false
+	_arena.run_seed = 7
+	add_child(_arena)
+	await _frames(2)
+	var a: EndlessArena = _arena
+	a.waves.running = true
+	a._wave_time = 0.0
+	var before: int = a.waves.reserve.size()
+	a._physics_process(GameData.tuning.wave_ramp_every)
+	check(a.waves.reserve.size() == before + 1, "a long wave gets one more foe each wave_ramp_every, on a physics tick")
+	a.waves.running = false

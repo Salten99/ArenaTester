@@ -1060,6 +1060,8 @@ func _finish_encounter(won: bool) -> void:
 ## Falling doesn't end the run (DECISIONS, pivot 2026-11-18): you wake at the last shrine you
 ## rested at, at full health; a fight you were in starts over when you come back to it.
 func _on_player_died() -> void:
+	if encounter_id != "":
+		Playtest.fight_ended(encounter_id, false)  # the log counts the fight you fell in as lost
 	if battle.is_empty():
 		if not wake_at_shrine():
 			super()

@@ -578,7 +578,9 @@ func _paint(body: Node3D, color: Color) -> void:
 		((m as MeshInstance3D).material_override as StandardMaterial3D).albedo_color = color
 
 
-func _process(delta: float) -> void:
+## On physics ticks, not drawn frames: the ramp rolls the run's dice, so a seed must replay at any frame rate.
+func _physics_process(delta: float) -> void:
+	super(delta)
 	if waves == null or not waves.running:  # the director stops running once a wave is cleared
 		return
 	_wave_time += delta

@@ -62,7 +62,7 @@ func _process(delta: float) -> void:
 			_peak_foes = maxi(_peak_foes, awake("enemies"))
 			_peak_friends = maxi(_peak_friends, awake("allies"))
 		_peak_draws = maxi(_peak_draws, int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)))
-	if _layer.visible:
+	if _layer != null and _layer.visible:  # _ready builds the overlay; without it this would error every frame
 		_label.text = summary()
 
 

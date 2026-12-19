@@ -120,6 +120,7 @@ func _ready() -> void:
 		"test_batch_2026_11_09",
 		"test_wall_occluders",
 		"test_audit_2026_12_19",
+		"test_fight_death_is_logged",
 	]
 	if OS.get_environment("ONLY") != "":  # ONLY=test_mount,test_stealth runs just those
 		tests = tests.filter(func(name): return name in OS.get_environment("ONLY").split(","))
@@ -3077,3 +3078,14 @@ func test_item_field() -> void:
 	if again != null:
 		again.queue_free()
 
+
+## Falling in a valley fight logs that fight as lost (audit 2026-12-19b: it was never logged, so the run log
+## missed every fight you died in).
+func test_fight_death_is_logged() -> void:
+	var v: Valley = await _valley(80)
+	var camp: String = v.sites.keys().filter(func(id): return v.sites[id].auto)[0]
+	v.start_site(camp)
+	var before: int = Playtest.fights.size()
+	v.shrines.spots = []  # no shrine to wake at: the fall shows "Try again" here instead of reloading the valley
+	v._on_player_died()
+	check(Playtest.fights.size() == before + 1 and not Playtest.fights.back().won and Playtest._fight_id == "", "the fight you fell in is logged as lost")

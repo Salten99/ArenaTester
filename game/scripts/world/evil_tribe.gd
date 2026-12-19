@@ -19,7 +19,6 @@ const HORDE_BOSS := "horde_evil_dragon"
 const HORDE_LEADER := "horde_count_fuckula"
 ## How high he sits on the dragon, in meters.
 const LEADER_SEAT := 3.35
-const HORDE_ROW := {"race_id": HORDE, "display_name": "Horde", "village_name": "Golgoth"}
 
 
 ## Seconds between pushes (Evil Tribe sheet: advance_interval_min), scaled by run length.
