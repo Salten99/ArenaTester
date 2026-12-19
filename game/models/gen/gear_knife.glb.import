@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://clo2n7h78d2nu"
-path="res://.godot/imported/weapon_twin_khopesh.glb-6a869f811bd6e22833692ebfd41ec943.scn"
+uid="uid://cxctdu1mdd6io"
+path="res://.godot/imported/gear_knife.glb-57632b0614e7ba4e275637c672a3adf6.scn"
 
 [deps]
 
-source_file="res://models/gen/fennec/weapon_twin_khopesh.glb"
-dest_files=["res://.godot/imported/weapon_twin_khopesh.glb-6a869f811bd6e22833692ebfd41ec943.scn"]
+source_file="res://models/gen/gear_knife.glb"
+dest_files=["res://.godot/imported/gear_knife.glb-57632b0614e7ba4e275637c672a3adf6.scn"]
 
 [params]
 

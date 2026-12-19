@@ -300,13 +300,16 @@ func test_weapons_and_classes() -> void:
 	check(ModelRegistry.weapon_model("naginata", "macaque") == ModelRegistry.OWN + "weapon_naginata.glb"
 		and ModelRegistry.weapon_model("naginata", "minotaur").ends_with("minotaur/weapon_naginata.glb") and ModelRegistry.weapon_model("naginata", "frog").ends_with("frog/weapon_naginata.glb"),
 		"polearms by race: your naginata for the macaques, the minotaurs' and frogfolk's own (user, 2026-11-09; the dwarves' is your lance, below)")
-	# Every race has its own set of the weapons (user, 2026-11-09).
+	# Every race has its own set of the weapons (user, 2026-11-09), except the twin khopesh: every race
+	# carries the one new khopesh from the Sculta review (user, 2026-12-18).
 	var shared: Array = []
 	for r in GameData.rows("races"):
 		for w in found:
-			if not ModelRegistry.weapon_model(w, r.race_id).contains("/%s/" % r.race_id):
+			if w != "twin_khopesh" and not ModelRegistry.weapon_model(w, r.race_id).contains("/%s/" % r.race_id):
 				shared.append("%s %s" % [r.race_id, w])
 	check(shared == ["macaque naginata"], "every race has its own version of every weapon; only the macaques' polearm is your naginata (%s)" % [shared])
+	check(GameData.rows("races").all(func(r): return ModelRegistry.weapon_model("twin_khopesh", r.race_id) == ModelRegistry.GEN + "weapon_twin_khopesh.glb"),
+		"every race carries the one new khopesh")
 	check(ModelRegistry.weapon_model("naginata", "nobody") == ModelRegistry.weapon_model("naginata"), "and the normal weapon where there is no race version")
 	# Each race has the same classes, each with its own look (user, 2026-11-17): own/<race>/<class>/.
 	check(ModelRegistry.weapon_model("greatsword", "dwarf") == ModelRegistry.OWN + "dwarf/guardian/weapon.glb"

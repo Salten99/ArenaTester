@@ -81,7 +81,20 @@ if name == 'weapon_twin_khopesh':
     out.append('def bronze(m) = m | flat() | mat("bronze", color=(0.72, 0.42, 0.22), metallic=0.8, roughness=0.3)')
     out.append('def bronze_light(m) = m | flat() | mat("bronze_light", color=(0.85, 0.56, 0.32), metallic=0.8, roughness=0.3)')
     out.append('# whole side-view outline traced from khopesh_ref.jpg (grip, collar, pommel, neck, sickle)')
-    out.append(f'body = bronze(extrude2d({fmt(poly_from(mask, 0))}, -0.011, 0.011) | rot(90, 0, 0))')
+    # outline split by rows (measured from khopesh_ref.jpg): pommel flare, grip, ring collar, blade
+    out.append('def leather(m) = m | flat() | mat("handle_leather", color=(0.16, 0.09, 0.05), roughness=0.9)')
+    out.append('def wrap_band(m) = m | flat() | mat("handle_band", color=(0.24, 0.14, 0.08), roughness=0.9)')
+    out.append(f'body = bronze(extrude2d({fmt(poly_from(mask[ytop:ybot - 133], ytop))}, -0.011, 0.011) | rot(90, 0, 0))')
+    out.append(f'collar = bronze(extrude2d({fmt(poly_from(mask[ybot - 134:ybot - 110], ybot - 134))}, -0.011, 0.011) | rot(90, 0, 0))')
+    out.append(f'pommel = bronze(extrude2d({fmt(poly_from(mask[ybot - 45:ybot + 1], ybot - 45))}, -0.011, 0.011) | rot(90, 0, 0))')
+    gp = revolve_pts(ybot - 110, ybot - 46)
+    out.append(f'grip = leather(revolve({fmtr(gp)}, segs=8))')
+    gr = sum(r for r, _ in gp) / len(gp)
+    bands = []
+    for f in [0.2, 0.5, 0.8]:
+        zc = cfg['z0'] + (ybot - (ybot - 110 + f * 64)) * s
+        bands.append(f'cyl({gr + 0.004:.4f}, 0.008, segs=8) | align_z0({zc - 0.004:.4f})')
+    out.append('wraps = wrap_band(union([' + ', '.join(bands) + ']))')
     # fluting: thin ridge down the middle of the blade, from the picture's run centres
     L, R = [], []
     for y in range(ytop, ybot + 1):
@@ -111,7 +124,8 @@ elif name == 'weapon_trident':
     if cur:
         bands.append((cur[0], cur[-1]))
     out.append('def gold(m) = m | flat() | mat("gold", color=(0.85, 0.66, 0.25), metallic=0.8, roughness=0.3)')
-    out.append('def leather(m) = m | flat() | mat("leather", color=(0.35, 0.20, 0.12), roughness=0.9)')
+    out.append('def leather(m) = m | flat() | mat("handle_leather", color=(0.16, 0.09, 0.05), roughness=0.9)')
+    out.append('def wrap_band(m) = m | flat() | mat("handle_band", color=(0.24, 0.14, 0.08), roughness=0.9)')
     out.append('def gem(m) = m | flat() | mat("gem_dark", color=(0.10, 0.18, 0.35), metallic=0.3, roughness=0.3)')
     out.append('# head (prongs, barbs, crossbar) traced from trident_ref.jpg')
     out.append(f'head = gold(extrude2d({fmt(poly_from(mask[ytop:head_end + 1], ytop))}, -0.02, 0.02) | rot(90, 0, 0))')

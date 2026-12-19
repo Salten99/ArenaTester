@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://db4w0gl2vh3b5"
-path="res://.godot/imported/weapon_twin_khopesh.glb-9abc88115b73e3db707687a9e0c3381e.scn"
+uid="uid://cpo6lf0x4yk47"
+path="res://.godot/imported/weapon_claws.glb-7a433d75599114c42e9e36dea20df9ce.scn"
 
 [deps]
 
-source_file="res://models/gen/frog/weapon_twin_khopesh.glb"
-dest_files=["res://.godot/imported/weapon_twin_khopesh.glb-9abc88115b73e3db707687a9e0c3381e.scn"]
+source_file="res://models/gen/weapon_claws.glb"
+dest_files=["res://.godot/imported/weapon_claws.glb-7a433d75599114c42e9e36dea20df9ce.scn"]
 
 [params]
 

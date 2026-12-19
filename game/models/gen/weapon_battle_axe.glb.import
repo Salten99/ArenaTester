@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://dks3s48dnrga2"
-path="res://.godot/imported/weapon_twin_khopesh.glb-b2399ca3d7f44baf26271a1cff67b67d.scn"
+uid="uid://cioxotaooikmp"
+path="res://.godot/imported/weapon_battle_axe.glb-28f7b217d56584d6f21b4ab6d1e437b0.scn"
 
 [deps]
 
-source_file="res://models/gen/ratfolk/weapon_twin_khopesh.glb"
-dest_files=["res://.godot/imported/weapon_twin_khopesh.glb-b2399ca3d7f44baf26271a1cff67b67d.scn"]
+source_file="res://models/gen/weapon_battle_axe.glb"
+dest_files=["res://.godot/imported/weapon_battle_axe.glb-28f7b217d56584d6f21b4ab6d1e437b0.scn"]
 
 [params]
 

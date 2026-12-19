@@ -13,10 +13,10 @@ def gold(m) = m | flat() | mat("gold", color=(0.85, 0.66, 0.25), metallic=0.8, r
 # blade: traced from style_ref/guandao_ref.jpg (points are (width, length) in metres)
 blade = steel(extrude2d({fmt(pts)}, -0.02, 0.02) | rot(90, 0, 0))
 # shaft ends at the gold collar
-shaft = steel(cone(0.036, 0.028, 0.75, segs=6) | align_z0(-0.5) | rot(0, 0, 30))
+shaft = steel(cone(0.036, 0.028, 2.05, segs=6) | align_z0(-1.80) | rot(0, 0, 30))
 collar = gold(box(0.09, 0.06, 0.10, at=(0, 0, 0.30)))
 snout = gold(cone(0.03, 0.0, 0.06, segs=4) | rot(0, -90, 0) | move(-0.05, 0, 0.30))
-cap = gold(cone(0.04, 0.004, 0.12, segs=6) | rot(180, 0, 0) | align_z0(-0.559))
+cap = gold(cone(0.04, 0.004, 0.12, segs=6) | rot(180, 0, 0) | align_z0(-1.86))
 '''
 open(OUT, 'w').write(text)
 print('wrote', OUT)

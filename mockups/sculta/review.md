@@ -73,3 +73,23 @@ Images: `review2/NN_<name>.png`.
 | 32 | gear_chakram | polyfork | Polyfork chakram-fe3ecf as is; move its grip to the origin. |
 | 34 | weapon_claws | round 2 | |
 | 37 | gear_wand | polyfork | Polyfork magic-wand-83682a as is; move its grip to the origin. |
+
+# Round 3 picks (user, 2026-12-18)
+Images: `review3/NN_<name>.png` (round 3 | reference).
+| # | weapon | pick | feedback |
+|---|---|---|---|
+| 4 | gear_katana | change | Handle 25% shorter and 25% thinner again. |
+| 8 | weapon_twin_khopesh | change | Shape approved. Give the grip (below the ring collar, down to the pommel flare) its own handle material, e.g. a leather or wood wrap, instead of bronze. |
+| 13 | weapon_trident | round 3 | |
+| 14 | weapon_guandao | change | Head approved as is. Make the shaft longer (the reference's shaft is about 2.5x the blade length). |
+| 18 | gear_club | round 3 | |
+| 20 | weapon_warhammer | keep current | |
+| 22 | weapon_battle_axe | polyfork | Polyfork double-bit-greataxe-d4f81b; move its grip to the origin. |
+| 29 | weapon_crossbow | round 3 | |
+| 35 | gear_hooks | round 3 | |
+| 4 | gear_katana | change | Round 4 grip kept. Make the guard (tsuba) smaller and star-shaped, as in katana_ref.jpg's orange-gold star guard. |
+| 8 | weapon_twin_khopesh | change | Darker handle leather. |
+| 14 | weapon_guandao | round 4 | 3.0 m long. |
+| 8 | weapon_twin_khopesh | round 5 | Darker handle approved. |
+| 4 | gear_katana | change | Pommel cap (kashira) 2 mm proud of the grip all round. Guard: a rounded rectangle instead of the star, its long side parallel to the blade (along the edge-to-spine width). |
+| 4 | gear_katana | round 6 | Approved. |
