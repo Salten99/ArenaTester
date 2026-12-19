@@ -531,6 +531,8 @@ func take_weapon(w: String) -> void:
 
 
 func _on_choice_made(kind: String, id: String) -> void:
+	if kind == "event_gift":
+		_offer_level_up.call_deferred()  # a level-up banked behind the gift menu comes next (as Arena does after a god)
 	if kind == "weapon":
 		if id != "leave":
 			take_weapon(id)

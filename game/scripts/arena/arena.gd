@@ -80,6 +80,7 @@ func _ready() -> void:
 	hud.waves = waves
 	hud.director = director
 	add_child(hud)
+	hud.level_up_chosen.connect(_on_level_up_chosen)  # the valley's level-ups (removed with the arena's gift menus, restored)
 
 	var debug := DebugTools.new()  # only P (god mode) works in a release .exe
 	debug.arena = self

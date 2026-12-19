@@ -117,9 +117,9 @@ func weapon_targets(center: Vector3, radius: float, exclude: Array = []) -> Arra
 func enemies_in_radius(center: Vector3, radius: float, exclude: Array = []) -> Array:
 	var out: Array = []
 	# The fight's crowd grid finds the nearby ones; without it (no arena), every enemy.
-	var pool: Array = crowd.near(center, radius + 0.4, Enemy.Team.HOSTILE) if is_instance_valid(crowd) else get_tree().get_nodes_in_group("enemies")
-	for e in pool:
-		if not is_instance_valid(e) or not e.is_in_group("enemies") or e in exclude or e.is_dead():
+	var pool: Array = crowd.near(center, radius + 0.4) if is_instance_valid(crowd) else get_tree().get_nodes_in_group("enemies")
+	for e in pool:  # arena foes are team -1; the valley's friendly and neutral sides (1, 2) are not hit
+		if not is_instance_valid(e) or not e.is_in_group("enemies") or e in exclude or e.is_dead() or e.team > Enemy.Team.HOSTILE:
 			continue
 		var d: Vector3 = e.global_position - center
 		d.y = 0.0
