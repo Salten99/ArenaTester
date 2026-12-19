@@ -58,3 +58,7 @@ Read by `coverage.py`. One line per item the text search misses: `- group | item
 - Pantheon Valley planning docs | GodsGame/docs/MAGIC_EFFECTS.md | 23-03, 23-05 | spell effects
 - Pantheon Valley planning docs | GodsGame/docs/PLAYTEST.md | 34-01 | playtesting
 - Pantheon Valley planning docs | GodsGame/docs/TEXTURES.md | 22-08, 28-02 | textures
+- Decisions ledger | D154 No generated assets of any kind in the finished game: models, sound an | 24-06, 25-05, 20-06 | 2c ruling, written into those tickets
+- Decisions ledger | D155 Tickets about build order plan the order only; nothing is built before | 18-25, 33-10, 23-01 | 2c ruling, written into those tickets
+- Decisions ledger | D156 Jail, Practice and Custom battle have no screens or music in 2.0; what | 26-01, 26-02, 03-02 | 2c ruling, written into those tickets
+- Decisions ledger | D157 Whether shelved gods' data stays parked on disk is a code question for | 11-02, 29-07 | 2c ruling, written into those tickets

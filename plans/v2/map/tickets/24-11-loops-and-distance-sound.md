@@ -3,7 +3,7 @@ Type: grilling
 Branch: 24 Sound effects
 Status: open
 Blocked by: How many sounds play at once; Sound buses and ducking
-Needs from other branches: 19: the fire and wind sources in the world; 25: music loops
+Needs from other branches: 19-13 Fire in the arena (fire sources); 19-14 Nature and environment: wind sources in the world (wind sources in the world); 25-02 Where music plays (music loops)
 Sources: docs/wayfinder/tickets/30-audio-buses-cues.md (Question bullet 3; council "Phase 1 ... loops and distance delay are Phase 2"); 00-state/J-audio.md section 7 and section 8 (loop flag unchecked)
 
 ## Question

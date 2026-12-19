@@ -3,7 +3,7 @@ Type: grilling
 Branch: 24 Sound effects
 Status: open
 Blocked by: Free sound sources for stone, sand, crowd, spells and UI; Where the game's sounds come from
-Needs from other branches: 18: the list of destruction events (what breaks, falls, digs); 8: Cleave's cut events
+Needs from other branches: 18-16 Breaking rules per piece and material (the destruction events (what breaks, falls, digs)); 08-10 Cleave: keep the freeze and clip-plane split, rebuild the ring question (Cleave's cut events)
 Sources: ticket 30 Question bullet 3 ("which new sounds destruction and Cleave need: stone crack, rubble, slide, glint"); 00-state/J-audio.md section 5 (destruction row); plans/small-magic-overhaul/03-council.md (debris matrix, audio buses)
 
 ## Question

@@ -13,6 +13,7 @@ Which rules does the style guide fix, for every asset that follows it? Each rule
 - Face or triangle budget per kind: STYLE.md says most weapons 60-400 faces; median stand-in people about 1,350 triangles; median `own/` about 2,900 (lane F section 2). Which budget per kind?
 - Texture size: most stand-ins are 128 px, `free/` mostly none (lane F section 2). Which size?
 - Credit rule for CC BY models (Polyfork, see 20-07).
+Also (from 26-03): the fonts for the one UI look (font choice for the one UI look).
 
 ## Facts it rests on
 - Lane F section 2 counts and section 7 table (renders in `plans/v2/00-state/renders/`).

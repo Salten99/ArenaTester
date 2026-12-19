@@ -3,7 +3,7 @@ Type: grilling
 Branch: 22 Materials, shaders, lighting and atmosphere
 Status: open
 Blocked by: 22-05 Warm grade and arena lighting: before and after
-Needs from other branches: 31: the frame budget for each mode (rendered numbers are not measured yet)
+Needs from other branches: 31-03 Performance budgets: a frame budget for each mode (the frame budget for each mode)
 Sources: lane H section 3 (cost notes); lane I (frame times, headless only); ticket 25 and 26
 
 ## Question

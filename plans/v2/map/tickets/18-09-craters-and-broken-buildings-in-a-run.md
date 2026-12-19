@@ -3,7 +3,7 @@ Type: grilling
 Branch: 18 Destruction and modular building
 Status: open
 Blocked by: Arena structures after a wave
-Needs from other branches: 04: the 2.0 save system (ticket in branch 04)
+Needs from other branches: 04-02 Progression and meta: save system and Quit (the 2.0 save system)
 Sources: modular-destruction PLAN.md section 9 #8; section 6.3 (whether craters last)
 
 ## Question

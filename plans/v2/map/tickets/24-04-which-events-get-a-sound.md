@@ -3,7 +3,7 @@ Type: grilling
 Branch: 24 Sound effects
 Status: open
 Blocked by: Sound effects: earlier decisions
-Needs from other branches: 9: weapon classes and their hits; 10: spells and gods; 13: enemies; 6: movement; 18: destruction; 15 or the field battle branch: army sounds; 26: UI sounds; 16: wave and level flow; 17: pickups
+Needs from other branches: 09-05 Weapon moves per class (weapon_moveset.gd): keep, rework or rebuild (weapon hits); 10-09 Abilities per god and how often you cast (spells and gods); 13-02 Enemy roster for 2.0 (enemies); 06-03 Walk, run, sprint and acceleration: keep, rework or rebuild (movement); 18-16 Breaking rules per piece and material (destruction events); 15-04 Army composition in a field battle (army sounds); 26-09 UI, HUD and menus: menu and HUD actions that get a sound (UI sounds); 14-02 Wave tuning: check the readers and the stall path (wave and level flow); 09-09 Weapon pickups, racks and the potion key (H) (pickups)
 Sources: 00-state/J-audio.md section 5 (silent events table) and section 6 (contradiction 3); breadth 24 answer
 
 ## Question

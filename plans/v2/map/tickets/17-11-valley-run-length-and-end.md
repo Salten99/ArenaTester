@@ -3,7 +3,7 @@ Type: grilling
 Branch: 17 Valley mode content
 Status: open
 Blocked by: Valley mode content: earlier decisions
-Needs from other branches: 03: the modes and their front door; 05: how every mode ends and the recap
+Needs from other branches: 03-03 Modes and flow: the front door (the modes and their front door); 05-04 Score, failure and endings: how Play and Tutorial end + 05-05 Score, failure and endings: how Field Battle ends (how every mode ends and the recap)
 Sources: ledger D75 (2-4 hours, marked UNCLEAR for 2.0), D76 (runs reset; deaths do not end them), D77; 02-breadth.md (03 and 05: every mode gets a clear end)
 
 ## Question

@@ -3,7 +3,7 @@ Type: grilling
 Branch: 13 Enemies and AI
 Status: open
 Blocked by: Enemy roster for 2.0; Enemy roles in a fight
-Needs from other branches: 21: which reaction clips exist or are made for stagger, knockdown and get-up (old map ticket 14, open, branch 21)
+Needs from other branches: 21-05 Enemy hit, stagger, knockdown and get-up clips (which reaction clips exist or are made for stagger, knockdown and get-up)
 Sources: 00-state/G-animation.md sections 1, 9 and 10 ("Gaps"); 00-state/E2-world.md section 1; 00-decisions-ledger.md D55, D118; L-paper-trail.md section 2.1 (old ticket 14, open)
 
 ## Question

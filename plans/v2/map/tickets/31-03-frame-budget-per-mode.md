@@ -3,7 +3,7 @@ Type: grilling
 Branch: 31 Performance budgets
 Status: open
 Blocked by: Performance budgets: the target machine
-Needs from other branches: 3: the modes that remain (Pantheon Valley, Play with Tutorial, Field Battle; Test as developer tool)
+Needs from other branches: 03-02 which modes stay and what happens to the rest (the modes that remain)
 Sources: 00-state/I-performance.md "Gaps" and "Windowed numbers"; 02-breadth.md row 31; 01-brief.md "Scope in" (modes)
 
 ## Question

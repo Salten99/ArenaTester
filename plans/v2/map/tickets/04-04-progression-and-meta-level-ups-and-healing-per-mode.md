@@ -3,7 +3,7 @@ Type: grilling
 Branch: 04 Progression and meta
 Status: open
 Blocked by: Modes and flow: which modes stay and what happens to the rest
-Needs from other branches: 17: whether shrines exist in 2.0 valley-only or in any mode
+Needs from other branches: 17-14 Valley mode content: shrines in 2.0, valley only or any mode (whether shrines exist in 2.0, valley-only or in any mode)
 Sources: ledger D77, D78, D79; 00-state/C-data.md section 2 (level_up_options read by arena/arena.gd:500); 00-state/D-modes.md section 4 (arena modes end with Try again)
 
 ## Question

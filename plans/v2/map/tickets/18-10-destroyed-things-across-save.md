@@ -3,7 +3,7 @@ Type: grilling
 Branch: 18 Destruction and modular building
 Status: open
 Blocked by: Craters and broken buildings inside a run
-Needs from other branches: 04: the 2.0 save system
+Needs from other branches: 04-02 Progression and meta: save system and Quit (the 2.0 save system)
 Sources: modular-destruction PLAN.md section 9 #15; 'For the 2.0 plan' (Save, to be decided)
 
 ## Question

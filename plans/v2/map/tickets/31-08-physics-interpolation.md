@@ -3,7 +3,7 @@ Type: prototype
 Branch: 31 Performance budgets
 Status: open
 Blocked by: none
-Needs from other branches: 6: which movement feel the change must keep
+Needs from other branches: 06-01 earlier decisions (movement feel the change must keep)
 Sources: 00-state/L-paper-trail.md section 2 row 41 ("physics interpolation", open, branch 31); 00-state/N-bugs.md A19b-3 (wave ramp moved to physics ticks)
 
 ## Question

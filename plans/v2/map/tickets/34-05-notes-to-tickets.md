@@ -3,7 +3,7 @@ Type: grilling
 Branch: 34 Playtesting and logging
 Status: open
 Blocked by: Playtesting and logging: what each run writes to the log
-Needs from other branches: 33: the rhythm and the review after each 10 tickets
+Needs from other branches: 33-03 a weekly rhythm for 5 to 10 hours (the rhythm and the review after each 10 tickets)
 Sources: 02-breadth.md row 34 ("a way for notes to become tickets"); 01-brief.md "How the plan is worked"; plans/v2/map/TICKET-RULES.md (ticket format)
 
 ## Question

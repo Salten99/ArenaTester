@@ -3,7 +3,7 @@ Type: grilling
 Branch: 18 Destruction and modular building
 Status: open
 Blocked by: One hit: whole building or steps
-Needs from other branches: 14: the wave gap length (WAVE_GAP, 5 s today)
+Needs from other branches: 14-02 Wave tuning: check the readers and the stall path (the wave gap length (WAVE_GAP, 5 s today))
 Sources: modular-destruction PLAN.md section 9 #4; docs/wayfinder/tickets/19-breaking-rules.md (rebuild in the wave gap); 00-state/L-paper-trail.md
 
 ## Question

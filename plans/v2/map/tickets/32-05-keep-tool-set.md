@@ -3,7 +3,8 @@ Type: grilling
 Branch: 32 Tools
 Status: open
 Blocked by: Tools: earlier decisions
-Needs from other branches: 30: which hand-run scenes stay; 34: the logging tool, if any
+Needs from other branches: 34-02 what each run writes to the log (the logging tool)
+Informs: 30-05 Testing and quality: the hand-run scenes (which tools stay can be decided before which hand-run scenes stay)
 Sources: 02-breadth.md row 32 ("keep what helps 2.0 (harness, map and sketch tools)"); 00-state/M-branches-tools.md section 4 (full tool table); 00-plan-for-the-plan.md section 5.1 branch 32 (list of tools)
 
 ## Question

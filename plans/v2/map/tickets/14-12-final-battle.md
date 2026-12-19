@@ -3,7 +3,7 @@ Type: grilling
 Branch: 14 Waves, encounters and bosses
 Status: open
 Blocked by: Valley fight shape
-Needs from other branches: 5: what ends a valley run; 15: which allies join the final battle
+Needs from other branches: 05-02 Score, failure and endings: does a death end a valley run (what ends a valley run); 15-08 Allies in valley fights and in Play (which allies join the final battle)
 Sources: 00-state/E2-world.md section 2; 00-decisions-ledger.md D75, D80, D94
 
 ## Question

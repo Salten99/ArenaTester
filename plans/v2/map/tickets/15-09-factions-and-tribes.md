@@ -3,7 +3,7 @@ Type: grilling
 Branch: 15 Allies, factions and armies
 Status: open
 Blocked by: Allies, factions and armies: earlier decisions; Army and villager rows in use: check at runtime
-Needs from other branches: 17: what camps, home base and tribes are for; 2: the naming rule for factions (no invented names)
+Needs from other branches: 17-05 What barbarian camps are for in 2.0 + 17-06 Is there a home base in 2.0, and what is it for + 17-07 What tribes do in 2.0 (what camps, home base and tribes are for); 02-03 World, setting and tone: names and titles (the naming rule for factions (no invented names))
 Sources: 00-state/E2-world.md section 6 (diplomacy); 00-state/C-data.md sections 1, 3 and 7 item 5; 00-decisions-ledger.md D81, D103
 
 ## Question

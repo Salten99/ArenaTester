@@ -3,7 +3,7 @@ Type: grilling
 Branch: 27 Controls and input
 Status: open
 Blocked by: Keep the input map and rebinding; Gamepad action map
-Needs from other branches: 26: where help lives (the help text is inside the in-fight HUD today)
+Needs from other branches: 26-02 Which screens 2.0 has (where help lives)
 Sources: 02-breadth.md branch 27 ("fix the help"); 00-state/K-ui-controls.md section 6, section 8 items 2 and 4, section 10 questions 2 and 3
 
 ## Question

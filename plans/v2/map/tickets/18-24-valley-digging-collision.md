@@ -3,7 +3,7 @@ Type: grilling
 Branch: 18 Destruction and modular building
 Status: open
 Blocked by: none
-Needs from other branches: 19: Valley ground determinism check (a task; no edit code before it passes)
+Needs from other branches: 19-05 Valley ground determinism check (Valley ground determinism check (a task; no edit code before it passes))
 Sources: modular-destruction PLAN.md section 9 #13; section 6.2 (valley, edits only, 32 m tiles); docs/wayfinder/tickets/28-sand-floor.md
 
 ## Question

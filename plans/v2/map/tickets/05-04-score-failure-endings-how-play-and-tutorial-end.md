@@ -3,7 +3,7 @@ Type: grilling
 Branch: 05 Score, failure and endings
 Status: open
 Blocked by: Score, failure and endings: earlier decisions
-Needs from other branches: 14: the wave list (count of waves; what ends the last wave; the wave_sizes setting, whose location is unchecked)
+Needs from other branches: 14-03 Arena wave mix and count (count of waves, what ends the last wave, wave_sizes setting (location unchecked))
 Sources: 00-state/D-modes.md section 4 (Play, Tutorial) and section 4 ("Victory"); arena.gd:521-540; ticket 06 (docs/wayfinder/tickets/06-run-loop.md, questions on restart and the death screen); 00-state/D-modes.md Q4 (no best score)
 
 ## Question

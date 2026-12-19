@@ -3,7 +3,8 @@ Type: grilling
 Branch: 10 Gods and magic
 Status: open
 Blocked by: Lord of the Forge's spells on the new systems
-Needs from other branches: 27: the input map and gamepad layout for the ability slots (plans/v2/02-breadth.md row 27)
+Needs from other branches: none
+Informs: 27-03 Gamepad action map (the abilities per god can be decided before the gamepad layout of the ability slots)
 Sources: docs/wayfinder/tickets/10-magic-redesign.md ("whether there should be more than 3", "cooldowns and how often you cast"); docs/wayfinder/movesets/tickets/02-slot-data-model.md; plans/v2/00-state/E1-player.md 4.3 (cast timing, cooldown scale)
 
 ## Question

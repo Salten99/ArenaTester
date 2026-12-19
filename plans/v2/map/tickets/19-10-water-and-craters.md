@@ -3,7 +3,7 @@ Type: grilling
 Branch: 19 Nature and environment
 Status: open
 Blocked by: How long dug ground lasts
-Needs from other branches: 17: whether valleys have a lake and islands (ticket in branch 17)
+Needs from other branches: 17-12 Are the giant lake and floating islands in 2.0 (whether valleys have a lake and islands)
 Sources: modular-destruction PLAN.md section 4.7 (water level per area: river, lake, sea) and section 6.3 (crater next to the river could fill; later, if wanted)
 
 ## Question

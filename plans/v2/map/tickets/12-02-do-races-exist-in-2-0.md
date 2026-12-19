@@ -3,7 +3,7 @@ Type: grilling
 Branch: 12 Races and the player's look
 Status: open
 Blocked by: Races and the player's look: earlier decisions
-Needs from other branches: 17: whether tribes are of a race and what a tribe's race does (plans/v2/02-breadth.md row 17)
+Needs from other branches: 17-07 What tribes do in 2.0 (whether tribes are of a race and what a tribe's race does)
 Sources: plans/v2/00-state/L-paper-trail.md (races OPEN for branch 12: docs/RACE_UPGRADES_PLAN.md, docs/RACE_REFERENCES.md, docs/EXPANSION_PROPOSAL.md); plans/v2/00-state/C-data.md; plans/v2/00-state/E1-player.md (gliding, section 9 "angel or bird")
 
 ## Question

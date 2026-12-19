@@ -3,7 +3,7 @@ Type: grilling
 Branch: 23 Visual effects
 Status: closed (duplicate)
 Blocked by: none
-Needs from other branches: 18: what knocks a piece loose and what happens after; 33: the Phase 2 go or stop (old ticket 36)
+Needs from other branches: 18-02 One hit: whole building or steps + 18-16 Breaking rules per piece and material (what knocks a piece loose and what happens after); 18-26 Phase two: go or stop for destruction (the Phase 2 go or stop (the need as written names branch 33; see Conflicts))
 Sources: old ticket 29 (fire in the arena, open, phase 2); old ticket 36 (Phase 2 go or stop, open, branch 33)
 
 ## Question

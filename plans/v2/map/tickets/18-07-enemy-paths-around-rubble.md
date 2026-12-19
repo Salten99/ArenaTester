@@ -3,7 +3,7 @@ Type: grilling
 Branch: 18 Destruction and modular building
 Status: open
 Blocked by: Arena structures after a wave
-Needs from other branches: 13: enemy pathing and how enemies choose a route (ticket in branch 13)
+Needs from other branches: 13-09 Enemies and AI: enemy pathing and movement (enemy pathing and how enemies choose a route)
 Sources: modular-destruction PLAN.md section 9 #6
 
 ## Question

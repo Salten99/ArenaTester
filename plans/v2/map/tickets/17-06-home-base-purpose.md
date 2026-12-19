@@ -3,7 +3,7 @@ Type: grilling
 Branch: 17 Valley mode content
 Status: open
 Blocked by: Which valley data rows are read at runtime
-Needs from other branches: 04: where build-ups and upgrades are kept (meta progression); 03: which modes have a base
+Needs from other branches: 04-03 Progression and meta: what counts across modes (where build-ups and upgrades are kept (meta progression)); 03-02 Modes and flow: which modes stay and what happens to the rest (which modes have a base)
 Sources: 00-state/C-data.md lines 30, 76, 100 (home_base_buildings.json: 9 rows, no reader; "home base is a term of the old valley design"); 00-state/E2-world.md lines 111, 159 (starting options that build base buildings); 02-breadth.md (17: "decide what the home base is for")
 
 ## Question

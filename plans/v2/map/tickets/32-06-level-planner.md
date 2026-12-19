@@ -3,7 +3,7 @@ Type: grilling
 Branch: 32 Tools
 Status: open
 Blocked by: Tools: which tools 2.0 keeps
-Needs from other branches: 16: how levels are built (from modular pieces with the map tool)
+Needs from other branches: 16-04 Which map is the first built fully from pieces (how levels are built from modular pieces)
 Sources: 00-state/M-branches-tools.md section 4 (`docs/level_planner.html`); 02-breadth.md row 16 ("Maps rebuilt ... with the map tool")
 
 ## Question

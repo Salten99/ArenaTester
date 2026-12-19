@@ -3,7 +3,7 @@ Type: grilling
 Branch: 14 Waves, encounters and bosses
 Status: open
 Blocked by: Waves, encounters and bosses: earlier decisions
-Needs from other branches: 16: which map each arena setting is played on
+Needs from other branches: 16-02 Which maps 2.0 ships + 16-03 What each 2.0 map is for, and its size and layout (which map each arena setting is played on)
 Sources: 02-breadth.md (14: settle the bosses); 00-state/E2-world.md section 2; 00-state/G-animation.md section 10
 
 ## Question

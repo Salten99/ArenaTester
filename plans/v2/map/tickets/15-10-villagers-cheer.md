@@ -3,7 +3,7 @@ Type: grilling
 Branch: 15 Allies, factions and armies
 Status: open
 Blocked by: none
-Needs from other branches: 21: which clip set the villagers use (the cheer clip is missing today)
+Needs from other branches: 21-11 Valley animation picks: restore or drop (which clip set the villagers use; the cheer clip is missing today)
 Sources: 00-state/N-bugs.md row A19-15 (LEFT) and question 3; 00-state/E2-world.md section 1 and section 11 item 5; 00-state/G-animation.md section 3
 
 ## Question

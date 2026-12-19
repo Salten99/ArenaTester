@@ -3,7 +3,7 @@ Type: grilling
 Branch: 8 Core combat
 Status: open
 Blocked by: 08-02 Check which combat feel gaps are built, and whether the Cleave ring is gone
-Needs from other branches: 9: what each class's heavy does
+Needs from other branches: 09-05 Weapon moves per class (weapon_moveset.gd): keep, rework or rebuild (what each class's heavy does)
 Sources: E1-player.md 2.2; ledger D41, D55; ticket 05 ("heavies root you" changed 2026-11-25)
 
 ## Question

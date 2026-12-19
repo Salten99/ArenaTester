@@ -3,7 +3,8 @@ Type: grilling
 Branch: 04 Progression and meta
 Status: open
 Blocked by: Modes and flow: which modes stay and what happens to the rest
-Needs from other branches: 18: whether destroyed terrain, rubble and buildings must survive a save (the small-magic brief keeps rubble for the wave; the destruction plan's save questions are open)
+Needs from other branches: none
+Informs: 18-10 Destroyed things across save and reload (the save system can be decided before what survives a save)
 Sources: plans/modular-destruction/PLAN.md ("Save state (2.0 save system) to be decided", open, branch 4); plans/modular-destruction/01-council.md (save-state finding, open); L-paper-trail.md section 1.1 and 1.4; 00-state/D-modes.md section 6 and Q6; 00-state/E2-world.md section 4
 
 ## Question

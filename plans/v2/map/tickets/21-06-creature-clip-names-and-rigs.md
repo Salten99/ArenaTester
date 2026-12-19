@@ -3,7 +3,7 @@ Type: grilling
 Branch: 21 Characters, creatures and animation
 Status: open
 Blocked by: none
-Needs from other branches: 14: the list of creatures in each wave and boss (which creatures need which clips)
+Needs from other branches: 14-03 Arena wave mix and count + 14-08 Bosses per arena setting and valley (the list of creatures in each wave and boss)
 Sources: lane G sections 2, 8, 12 (question 5), unchecked item 3; old ticket 12
 
 ## Question

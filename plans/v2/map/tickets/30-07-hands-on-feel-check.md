@@ -3,7 +3,7 @@ Type: prototype
 Branch: 30 Testing and quality
 Status: open
 Blocked by: Testing and quality: define a major bug
-Needs from other branches: 34: how the runs are logged and who plays; 8: the combat feel rules; 6: the movement feel rules
+Needs from other branches: 34-06 who plays, how many runs, and when (how the runs are logged and who plays); 08-01 earlier decisions (combat feel rules); 06-01 earlier decisions (movement feel rules)
 Sources: 00-state/A-build-tests.md (the suite "can't judge feel"); 02-breadth.md row 30 ("a hands-on feel check"); 00-state/L-paper-trail.md row 42 ("feel lab", open, branch 30)
 
 ## Question

@@ -1,0 +1,345 @@
+01-01  Vision and pillars: earlier decisions
+01-02  Vision and pillars: the pillars
+01-03  Vision and pillars: pitch and comparisons
+02-01  World, setting and tone: earlier decisions
+02-02  World, setting and tone: where lore text appears and the opening clip
+02-03  World, setting and tone: names and titles
+03-01  Modes and flow: earlier decisions
+03-02  Modes and flow: which modes stay and what happens to the rest
+03-03  Modes and flow: the front door
+03-04  Modes and flow: how long a run lasts in each mode
+04-01  Progression and meta: earlier decisions
+04-02  Progression and meta: save system and Quit
+04-03  Progression and meta: what counts across modes
+04-04  Progression and meta: level-ups and healing per mode
+04-05  Progression and meta: godly gifts per mode
+04-06  Progression and meta: unlocks between runs
+04-07  Progression and meta: starting options table
+04-08  Progression and meta: race upgrades plan
+05-01  Score, failure and endings: earlier decisions
+05-02  Score, failure and endings: does a death end a valley run
+05-03  Score, failure and endings: a valley death before any shrine
+05-04  Score, failure and endings: how Play and Tutorial end
+05-05  Score, failure and endings: how Field Battle ends
+05-06  Score, failure and endings: shrine wake in the playtest log
+05-07  Score, failure and endings: what the run recap shows
+05-08  Score, failure and endings: score and record per mode
+05-09  Score, failure and endings: the 2026-12-18 left endings
+06-01  Movement and traversal: earlier decisions
+06-02  Record a movement feel session to react to
+06-03  Walk, run, sprint and acceleration: keep, rework or rebuild
+06-04  Jump, charged jump, fall gravity and double jump
+06-05  Dash, dodge and the god dash rows
+06-06  Slide: which time stays
+06-07  Wall run, wall jump and wall grace
+06-08  Climbing mossy walls and tower climbs
+06-09  Vault over low obstacles
+06-10  Ledges: check how the ledge grab works, then decide
+06-11  Swimming: keep, rework or rebuild
+06-12  Gliding for angel and bird races: keep or drop
+06-13  The mount: keep, rework or rebuild in the arena
+06-14  Ride ultimate steering: which branch owns it
+07-01  Camera: earlier decisions
+07-02  Check the camera's starting view before deciding the default
+07-03  Default view: first person or third person
+07-04  Record the camera in first and third person, then react
+07-05  Third person: distance, shoulder, side, field of view and aim pitch
+07-06  Lock-on: wanted in 2.0 or not
+07-07  Camera shake and kick
+07-08  Spyglass (Z): keep, rework or drop
+07-09  Camera: crowd readability, how close enemies read in a crowd
+08-01  Core combat: earlier decisions
+08-02  Check which combat feel gaps are built, and whether the Cleave ring is gone
+08-03  Light attack and combo: keep, rework or rebuild
+08-04  Heavy attack and heavy charge
+08-05  Stamina: one pool, its costs and its regeneration
+08-06  Record a hit in a horde to judge the hit-stop freeze
+08-07  Hit-stop: keep, change or drop
+08-08  Lunge: keep, rework or drop
+08-09  Knockback, knockdown and enemy launches
+08-10  Cleave: keep the freeze and clip-plane split, rebuild the ring question
+08-11  Grab, crush and hurl: keep, rework or rebuild
+08-12  Throwing your weapon (G): keep, rework or drop
+08-13  The chain (grapple hook): keep, rework or drop
+08-14  Blocking and parrying: who can parry, and whether blocking exists
+08-15  Friendly fire: does your own side get hurt
+08-16  Damage, crit and the element share on hits
+08-17  Health and damage taken: the base number and the held-minion rule
+08-18  Where the combat numbers live: the tuning file or the code
+08-19  One pace for the world: time control
+08-20  Core combat: melee spacing, how close a fight gets
+09-01  Weapon classes and movesets: earlier decisions
+09-02  List the weapon classes as the data has them
+09-03  Which classes stay in 2.0 and what each one is
+09-04  Weapon numbers: damage, attack speed, reach and heavy per weapon
+09-05  Weapon moves per class (weapon_moveset.gd): keep, rework or rebuild
+09-06  Fists and the starting kit
+09-07  Sidearms: the bow and the staff on C and the wheel
+09-08  Homing knife (V): keep, rework or drop
+09-09  Weapon pickups, racks and the potion key (H)
+09-10  Weapon look: size, god-colour glow and which models stay
+09-11  Class signature moves: one per class
+10-01  Gods and magic: earlier decisions
+10-02  Lord of the Forge's spells on the new systems
+10-03  Warden of Winter's spells on the new systems
+10-04  Storm Caller's spells on the new systems
+10-05  Lord of Beasts' spells on the new systems
+10-06  Dune Keeper's spells on the new systems
+10-07  The ultimates: keep unchanged or rework
+10-08  A hit-charged meter that feeds the ultimate
+10-09  Abilities per god and how often you cast
+11-01  Elements and status effects: earlier decisions
+11-02  Statuses of the shelved gods: drop or park
+11-03  Reactions that need Water or Poison
+11-04  Stacking, removal and chaining rules
+11-05  Element damage numbers: weapon share and weakness
+11-06  Move the element and reaction numbers into tuning
+12-01  Races and the player's look: earlier decisions
+12-02  Do races exist in 2.0, and what do they do
+12-03  Which races stay in the data
+12-04  Race stats and race columns: keep or remove
+12-05  The character pick at the start
+12-06  The elemental avatar: the Fire skin in play
+12-07  The other three elemental skins: colours and bodies
+12-08  Fists as a starting weapon
+13-01  Enemies and AI: earlier decisions
+13-02  Enemy roster for 2.0
+13-03  Enemy roles in a fight
+13-04  Crowd touch limit: check the code
+13-05  Crowd touch limit: how many can reach you
+13-06  Enemy data columns: check what reads them
+13-07  Enemy reactions to hits
+13-08  Cleave and enemies: can an enemy be cut
+13-09  Enemies and AI: enemy pathing and movement
+14-01  Waves, encounters and bosses: earlier decisions
+14-02  Wave tuning: check the readers and the stall path
+14-03  Arena wave mix and count
+14-04  Reinforcements while a wave stalls
+14-05  Encounter data: check the columns and rows read
+14-06  Encounter families and their modes
+14-07  Valley fight shape
+14-08  Bosses per arena setting and valley
+14-09  Colossus: check its model name resolves
+14-10  Colossus: role and model
+14-11  Mini bosses and giant animals
+14-12  Final battle of a valley run
+14-13  Waves, encounters and bosses: monster and encounter mix per valley region
+15-01  Allies, factions and armies: earlier decisions
+15-02  Paper fights
+15-03  Army and villager rows in use: check at runtime
+15-04  Army composition in a field battle
+15-05  Ally formation layout
+15-06  Morale, routs and the rally banner
+15-07  What the player can order in a field battle
+15-08  Allies in valley fights and in Play
+15-09  Factions and tribes
+15-10  Villagers' cheer
+16-01  Levels and maps: earlier decisions
+16-02  Which maps 2.0 ships
+16-03  What each 2.0 map is for, and its size and layout
+16-04  Which map is the first built fully from pieces
+16-05  Field battle map size for 2.0
+16-06  The level planner: keep it, replace it, or retire it
+17-01  Valley mode content: earlier decisions
+17-02  Audit what the valley generator builds
+17-03  Which valley data rows are read at runtime
+17-04  Which of the 11 valley regions stay in 2.0
+17-05  What barbarian camps are for in 2.0
+17-06  Is there a home base in 2.0, and what is it for
+17-07  What tribes do in 2.0
+17-08  The name of the evil tribe settings file
+17-09  Height of the tower climb gap
+17-10  Are caves and castles dungeons in 2.0
+17-11  How long a valley run is, and what ends it
+17-12  Are the giant lake and floating islands in 2.0
+17-13  Villages: keep the D112 layout or change it
+17-14  Valley mode content: shrines in 2.0, valley only or any mode
+17-15  Valley mode content: valley events that bring people to a fight
+17-16  Valley mode content: swimming and emotes in valley mode, stay or go
+18-01  Destruction and modular building: earlier decisions
+18-02  One hit: whole building or steps
+18-03  Falling debris: what it does to enemies
+18-04  Debris and the player
+18-05  Arena structures after a wave
+18-06  Swings and stone
+18-07  Enemy paths around rubble
+18-08  The pit and the Colosseum set pieces
+18-09  Craters and broken buildings inside a run
+18-10  Destroyed things across save and reload
+18-11  Hold-then-rearm time
+18-12  Structure file format
+18-13  Materials and their numbers
+18-14  Support graph and course patterns
+18-15  Drawing and collision of pieces
+18-16  Breaking rules per piece and material
+18-17  Cascade when a support breaks
+18-18  Debris collision layers
+18-19  Debris settling, freezing and fading
+18-20  World verbs spells call
+18-21  Destruction bench: measured budget
+18-22  Sketch tool and map tool: one editor plugin or two
+18-23  Navigation rebuild after digging and rubble
+18-24  Valley digging: collision now or cosmetic first
+18-25  Milestones A to D and the first playable moment
+18-26  Phase two: go or stop for destruction
+18-27  Destruction and modular building: ground shaders on destruction pieces
+19-01  Nature and environment: earlier decisions
+19-02  Terrain and plants: what stays
+19-03  Sand effects plan: go ahead as written
+19-04  The arena pit as a height grid
+19-05  Valley ground determinism check
+19-06  How long dug ground lasts
+19-07  Ground types and how each digs
+19-08  Dug ground and crater slowdown
+19-09  Felled trees: the scripted fall
+19-10  Water and craters
+19-11  Arena pit: smooth back between waves or stay dug
+19-12  Dug sand and quicksand: effects on enemies
+19-13  Fire in the arena
+19-14  Nature and environment: wind sources in the world
+20-01  Art direction: earlier decisions
+20-02  Which looks the look prototype builds
+20-03  Look prototype: the same scene in 2-3 looks
+20-04  Style guide: what it must fix
+20-05  Licence and source of the free and KayKit models
+20-06  Script-made models: which files count as generated
+20-07  Polyfork picks: copy into the game, and with which credit
+20-08  Which models the user makes by hand
+20-09  Replacing the stand-in models: order and who
+20-10  Eighteen data names with no model file
+21-01  Characters, creatures and animation: earlier decisions
+21-02  Where the UAL animation packs are, and their licence
+21-03  UAL clips: in the game, or dropped
+21-04  Player attack clips for each moveset
+21-05  Enemy hit, stagger, knockdown and get-up clips
+21-06  Creature clip names and rigs
+21-07  Check what the Colossus name resolves to
+21-08  Colossus model: which, and who makes it
+21-09  Stretch fix: all clips or only the spawn clips
+21-10  Air jump pose
+21-11  Valley animation picks: restore or drop
+21-12  Clip names for each god's specials and casts
+21-13  Characters, creatures and animation: grab, carry and chain animations
+21-14  Characters, creatures and animation: god body models
+22-01  Materials, shaders, lighting and atmosphere: earlier decisions
+22-02  The retro screen filter: default on or off, and kept or not
+22-03  The sky and fog: one set for all modes, or three
+22-04  Tone mapping: which curve for 2.0
+22-05  Warm grade and arena lighting: before and after
+22-06  Colosseum post stack: which passes stay
+22-07  Element skin shader: keep, cheapen or drop
+22-08  Which shaders stay under the chosen look
+23-01  Visual effects: earlier decisions
+23-02  Effect look: follows the style guide
+23-03  Placeholder effects: which are replaced first
+23-04  Three screen effects: shockwave, cut line, flash
+23-05  What a great fire spell and a great hit look like
+23-06  Find the Small Magic research that planned the spell feel
+23-07  Pools for effects, labels, sounds and enemy bodies
+23-08  Damage numbers and blood: cap, pool, setting, or none
+23-09  Warm up every effect while the arena loads
+23-10  Feedback kit: hit-stop, squash, shake and jolt
+23-11  Read the effect code not yet read: cost and state
+23-12  Fire in the sand arena
+24-01  Sound effects: earlier decisions
+24-02  Sound buses and ducking
+24-03  How many sounds play at once
+24-04  Which events get a sound in 2.0
+24-05  Free sound sources for stone, sand, crowd, spells and UI
+24-06  Where the game's sounds come from
+24-07  Check where the four cloth sounds came from
+24-08  When sound comes in (X14)
+24-09  Sounds for destruction and Cleave
+24-10  Does a sound change with size, charge and phase?
+24-11  Looping sounds and distance sound
+24-12  How often the crowd swells
+25-01  Music and voice: earlier decisions
+25-02  Where music plays
+25-03  Music style for each place
+25-04  Music sources and licences
+25-05  Where the music comes from
+25-06  How music reacts to combat
+26-01  UI, HUD and menus: earlier decisions
+26-02  Which screens 2.0 has
+26-03  One look for every screen (prototype)
+26-04  What the settings screen holds
+26-05  Accessibility basics
+26-06  Quit and save behaviour
+26-07  What the in-fight HUD shows
+26-08  Menus and HUD that work with a gamepad
+26-09  UI, HUD and menus: menu and HUD actions that get a sound
+27-01  Controls and input: earlier decisions
+27-02  Gamepad button support research
+27-03  Gamepad action map
+27-04  Keep the input map and rebinding
+27-05  Check the wheel binding and leftover gamepad bindings
+27-06  Help screen rewrite
+27-07  Debug keys in release builds
+27-08  Check how the shipped build is exported
+28-01  Asset production plan: earlier decisions
+28-02  Asset production plan: master asset list
+28-03  Asset production plan: who makes each asset
+28-04  Asset production plan: order of the user's modular pieces
+28-05  Asset production plan: order for replacing stand-in models
+28-06  Asset production plan: licence check for models already on disk
+28-07  Asset production plan: licence check for Polyfork picks and new sources
+28-08  Asset production plan: where credits and licences are kept
+28-09  Asset production plan: check the missing model and data files
+28-10  Asset production plan: the blocked Round 3 weapon rebuild
+28-11  Asset production plan: naming and folder rules for assets
+28-12  Asset production plan: the route from Blender to Godot
+29-01  Code architecture and health: earlier decisions
+29-02  Code architecture and health: when to split the big files
+29-03  Code architecture and health: the "from Pantheon Valley" sections
+29-04  Code architecture and health: feel numbers into the tuning file
+29-05  Code architecture and health: which open bugs are fixed before building
+29-06  Code architecture and health: dead code and duplicates
+29-07  Code architecture and health: unread data columns and tables
+29-08  Code architecture and health: which docs are rewritten, and when
+29-09  Code architecture and health: check the whole game for functions with no caller
+29-10  Code architecture and health: data formats for 2.0
+30-01  Testing and quality: earlier decisions
+30-02  Testing and quality: define a major bug
+30-03  Testing and quality: a fast smoke set
+30-04  Testing and quality: find the cause of the flaky tutorial test
+30-05  Testing and quality: the hand-run scenes
+30-06  Testing and quality: the leak lines printed at exit
+30-07  Testing and quality: the hands-on feel check
+30-08  Testing and quality: systems with no test
+30-09  Testing and quality: the test-quality findings
+31-01  Performance budgets: earlier decisions
+31-02  Performance budgets: the target machine
+31-03  Performance budgets: a frame budget for each mode
+31-04  Performance budgets: why the field battle tests got slower
+31-05  Performance budgets: measure the known per-frame hot spots
+31-06  Performance budgets: caps for damage numbers, blood and effects
+31-07  Performance budgets: the crowd split (Council X phase 2)
+31-08  Performance budgets: physics interpolation
+31-09  Performance budgets: effect warm-up
+31-10  Performance budgets: a windowed frame-time test
+31-11  Performance budgets: debris and rubble caps
+32-01  Tools: earlier decisions
+32-02  Tools: the Sculta compiler
+32-03  Tools: the Sculta scripts and review scripts
+32-04  Tools: the generator tools
+32-05  Tools: which tools 2.0 keeps
+32-06  Tools: the level planner
+32-07  Tools: the agent harness
+32-08  Tools: the Blender helper scripts for the user's own models
+32-09  Tools: the feel lab
+33-01  Production and workflow: earlier decisions
+33-02  Production and workflow: 2.0 milestones
+33-03  Production and workflow: a weekly rhythm for 5 to 10 hours
+33-04  Production and workflow: the scope check against "it never gets finished"
+33-05  Production and workflow: sessions, worktrees and branches
+33-06  Production and workflow: clean up the old branches and worktrees
+33-07  Production and workflow: when to push
+33-08  Production and workflow: Godot's import files in git
+33-09  Production and workflow: when valley-mode merges into main
+33-10  Production and workflow: Small Magic phase two, go or wait
+34-01  Playtesting and logging: earlier decisions
+34-02  Playtesting and logging: what each run writes to the log
+34-03  Playtesting and logging: the result kinds for a run
+34-04  Playtesting and logging: arena deaths and the profile
+34-05  Playtesting and logging: how notes from play become tickets
+34-06  Playtesting and logging: who plays, how many runs, and when

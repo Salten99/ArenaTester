@@ -3,7 +3,7 @@ Type: grilling
 Branch: 27 Controls and input
 Status: open
 Blocked by: Check how the shipped build is exported
-Needs from other branches: 34: whether the playtest log and overlay stay in the shipped game
+Needs from other branches: 34-02 what each run writes to the log (whether the playtest log and overlay stay in the shipped game)
 Sources: 02-breadth.md branch 27 ("debug keys out of release"); 00-state/K-ui-controls.md section 4 and section 8 item 3; 00-state/L-paper-trail.md (AUDIT: "F10/F12 dead"; N lane, branch 29)
 
 ## Question

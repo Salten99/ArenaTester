@@ -3,7 +3,7 @@ Type: grilling
 Branch: 34 Playtesting and logging
 Status: open
 Blocked by: Playtesting and logging: what each run writes to the log
-Needs from other branches: 5: how each mode ends (score, failure and endings)
+Needs from other branches: 05-02 does a death end a valley run (how a valley run ends); 05-04 how Play and Tutorial end (how Play and Tutorial end); 05-05 how Field Battle ends (how Field Battle ends)
 Sources: 00-state/N-bugs.md A19b-8 (shrine wake counted as run end); 00-state/P1-modes-seen.md; 00-state/STATE.md section 6 (the "left" endings on 12-18, 30:03 with 890 kills and 45:12 with 71 kills: were they deaths)
 
 ## Question

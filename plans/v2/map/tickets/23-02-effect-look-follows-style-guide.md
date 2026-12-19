@@ -3,7 +3,7 @@ Type: grilling
 Branch: 23 Visual effects
 Status: open
 Blocked by: none
-Needs from other branches: 20: the chosen look (20-03) and the style guide (20-04)
+Needs from other branches: 20-03 Look prototype: the same scene in 2-3 looks + 20-04 Style guide: what it must fix (the chosen look (20-03) and the style guide (20-04))
 Sources: old ticket 11 (effects look, closed, taken over by the Small Magic overhaul); lane H section 5; plans/small-magic-overhaul/PLAN.md
 
 ## Question

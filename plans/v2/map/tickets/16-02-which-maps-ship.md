@@ -3,7 +3,7 @@ Type: grilling
 Branch: 16 Levels and maps
 Status: open
 Blocked by: Levels and maps: earlier decisions
-Needs from other branches: 03: which maps each mode uses (the three modes and the Test tool)
+Needs from other branches: 03-02 Modes and flow: which modes stay and what happens to the rest (which maps each mode uses (the three modes and the Test tool))
 Sources: 00-state/E2-world.md lines 55-66 (arena settings, field battle map); 00-state/L-paper-trail.md (16 Levels and maps, plan item 16 "which maps exist"); 00-plan-for-the-plan.md Part 5.1 item 16
 
 ## Question

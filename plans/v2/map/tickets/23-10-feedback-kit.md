@@ -3,7 +3,8 @@ Type: grilling
 Branch: 23 Visual effects
 Status: open
 Blocked by: none
-Needs from other branches: 08: the core combat feel (hit-stop and hit pauses belong to combat)
+Needs from other branches: none
+Informs: 08-07 Hit-stop: keep, change or drop (the feedback kit can be decided before the hit-stop keep/change/drop)
 Sources: old ticket 24 (feedback kit, open; branches 23 and 8); Small Magic brief (separate shake and jolt channels); `docs/COMBAT_FEEL_PLAN.md` (GodsGame, draft 2026-11-18, reels)
 
 ## Question

@@ -3,7 +3,7 @@ Type: grilling
 Branch: 16 Levels and maps
 Status: open
 Blocked by: What each 2.0 map is for, and its size and layout
-Needs from other branches: 32: the map tool's save format and the one-editor-plugin question (ticket in branch 18)
+Needs from other branches: 32-06 Tools: the level planner + 18-22 Sketch tool and map tool: one editor plugin or two (the map tool's save format and the one-editor-plugin question)
 Sources: 00-state/M-branches-tools.md line 84 and docs/level_planner.html (tool, 2026-11-22); 00-plan-for-the-plan.md Part 5.1 item 32 (tools); 00-state/L-paper-trail.md line 49 (level planner, branches 16 and 32)
 
 ## Question

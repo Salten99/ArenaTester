@@ -3,7 +3,7 @@ Type: grilling
 Branch: 19 Nature and environment
 Status: open
 Blocked by: Terrain and plants: what stays
-Needs from other branches: 21: the tree's fall animation is a prop, not a rig (no character rig needed)
+Needs from other branches: 21-06 Creature clip names and rigs (the tree's fall animation is a prop, not a rig)
 Sources: modular-destruction PLAN.md section 7 (scripted fall, bounce, dust, log bodies, MultiMesh copy hidden); 00-state/E2-world.md line 140 (Cleave trees)
 
 ## Question

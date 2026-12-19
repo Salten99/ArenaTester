@@ -3,7 +3,7 @@ Type: grilling
 Branch: 8 Core combat
 Status: open
 Blocked by: none
-Needs from other branches: 21: knockdown, get-up and stagger clips (the branch 21 answer says none exist yet); 13: enemy weight rules
+Needs from other branches: 21-05 Enemy hit, stagger, knockdown and get-up clips (knockdown, get-up and stagger clips (the branch 21 answer says none exist yet)); 13-07 Enemy reactions to hits (enemy weight rules)
 Sources: E1-player.md 2.7; ledger D55 (launches and ragdolls); branch 21 answer (no stagger, knockdown or get-up)
 
 ## Question

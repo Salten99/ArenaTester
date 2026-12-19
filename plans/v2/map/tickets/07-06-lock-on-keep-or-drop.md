@@ -3,7 +3,7 @@ Type: grilling
 Branch: 7 Camera
 Status: open
 Blocked by: none
-Needs from other branches: 8: the chain and the combat aim rules
+Needs from other branches: 08-13 The chain (grapple hook): keep, rework or drop (the chain and the combat aim rules)
 Sources: E1-player.md 1.13 "Lock-on: NOT FOUND" and question 1; the 2.0 request that listed lock-on
 
 ## Question

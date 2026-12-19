@@ -3,7 +3,7 @@ Type: grilling
 Branch: 32 Tools
 Status: open
 Blocked by: Tools: the Sculta compiler
-Needs from other branches: 9: which weapon classes need Sculta restyles
+Needs from other branches: 09-10 Weapon look: size, god-colour glow and which models stay (which weapon classes need Sculta restyles)
 Sources: 00-state/M-branches-tools.md section 4 (`tools/sculta/`, `mockups/sculta/scripts/`); 00-state/F-art.md section 8
 
 ## Question

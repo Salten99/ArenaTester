@@ -168,6 +168,10 @@ Date shorthand: "12-18" = 2026-12-18.
 | D151 | Start Stage 0 (after housekeeping). | Coordinator message (the user): "Start Stage 0" | HOLDS |
 | D152 | Stage 0 lane P (the user plays each mode) is the only lane that asks the user for time. Its timing is the user's call. | `plans/v2/00-plan-for-the-plan.md` Part 3, Lane P | HOLDS (plan; not yet run) |
 | D153 | Planning files are written only under `plans/v2/`, each committed after each step. | `plans/v2/00-plan-for-the-plan.md` 1.4 and 1.6 | HOLDS |
+| D154 | No generated assets of any kind in the finished game: models, sound and music (AI music such as ACE-Step included). | "Yes, all asset kinds" / "They plan order only" / "Screens out; 03-02 decides code" / "Let 11-02 ask it" (2c conflict round) | 2026-12-19 | `plans/v2/02-links.md` | HOLDS |
+| D155 | Tickets about build order plan the order only; nothing is built before every ticket on the map is closed (D86 overtaken). | "Yes, all asset kinds" / "They plan order only" / "Screens out; 03-02 decides code" / "Let 11-02 ask it" (2c conflict round) | 2026-12-19 | `plans/v2/02-links.md` | HOLDS |
+| D156 | Jail, Practice and Custom battle have no screens or music in 2.0; what happens to their code is ticket 03-02. | "Yes, all asset kinds" / "They plan order only" / "Screens out; 03-02 decides code" / "Let 11-02 ask it" (2c conflict round) | 2026-12-19 | `plans/v2/02-links.md` | HOLDS |
+| D157 | Whether shelved gods' data stays parked on disk is a code question for 11-02 and 29-07, not a scope conflict. | "Yes, all asset kinds" / "They plan order only" / "Screens out; 03-02 decides code" / "Let 11-02 ask it" (2c conflict round) | 2026-12-19 | `plans/v2/02-links.md` | HOLDS |
 
 ---
 

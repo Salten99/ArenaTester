@@ -3,7 +3,7 @@ Type: grilling
 Branch: 22 Materials, shaders, lighting and atmosphere
 Status: open
 Blocked by: none
-Needs from other branches: 20: the look chosen in the look prototype (20-03)
+Needs from other branches: 20-03 Look prototype: the same scene in 2-3 looks (the look chosen in the look prototype)
 Sources: lane H section 3 and section 8 (contradiction 2); L-paper-trail X10 context; `game/scenes/gladiator_arena.tscn`; `game/scripts/arena/arena.gd` lines 284-300; `game/scripts/valley/valley_world.gd` lines 199-232
 
 ## Question

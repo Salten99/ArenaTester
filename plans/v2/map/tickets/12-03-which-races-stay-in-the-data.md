@@ -3,7 +3,7 @@ Type: grilling
 Branch: 12 Races and the player's look
 Status: open
 Blocked by: Do races exist in 2.0, and what do they do
-Needs from other branches: 17: which tribes and camps use a race (plans/v2/02-breadth.md row 17)
+Needs from other branches: 17-05 What barbarian camps are for in 2.0 (which camps use a race); 17-07 What tribes do in 2.0 (which tribes use a race)
 Sources: plans/v2/00-state/C-data.md (START_HIDDEN_RACES, SHELVED_RACES); plans/v2/00-decisions-ledger.md D110, D71, D72
 
 ## Question

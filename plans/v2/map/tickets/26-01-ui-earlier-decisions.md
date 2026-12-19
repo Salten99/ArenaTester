@@ -8,7 +8,7 @@ Sources: ticket rule 1; 02-breadth.md branch 26 answer (Rebuild); 01-brief.md (f
 
 ## Question
 Go through each earlier decision about the UI and keep, change or drop it:
-- The menu list. D130 (2026-11-24) said "a menu with Tutorial and Play" for the demo; it is stale. D1 (2026-12-18) names the 2.0 menu: Endless, Tutorial, Field Battle, Test, Jail, Valley. Which list does 2.0 use? (The brief says Jail, Practice and Custom battle are out; that list is still for branch 3.)
+- The menu list. D130 (2026-11-24) said "a menu with Tutorial and Play" for the demo; it is stale. D1 (2026-12-18) named the menu Endless, Tutorial, Field Battle, Test, Jail, Valley. 2.0 has no Jail, Practice or Custom battle screens (2c conflict ruling, the user, 2026-12-19); the modes are Pantheon Valley, Play with Tutorial, Field Battle, and Test for the developer (R2-5). Confirm the 2.0 menu list.
 - D39: the retro filter. O toggles it (valley, 2026-11-09); the arena dropped it (2026-12-18). Its look is decided in branch 22; this ticket only covers the on/off setting.
 - Breadth answer: one UI design for every screen, settings, accessibility basics, gamepad-ready.
 - Brief: friends and family are the audience.

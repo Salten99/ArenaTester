@@ -10,7 +10,7 @@ Sources: TICKET-RULES rule 1; ledger D40, D41, D42, D86, D143; ticket 11 resolut
 Each earlier decision in this branch, with its date. For each: keep, change or drop.
 - D41 Combat feel: over-the-top round blood drops whose stains last 20 s, a steel swing trail, a charge bar and metal sparks (2026-11-18, four reference reels). Keep?
 - D42 Blood: hits spray drops; slams spray more and leave a pool; skeletons, slimes and Treekin do not bleed (2026-11-01, valley). Keep for 2.0?
-- D86 The first Cleave is built before the three recorded runs (2026-12-18). Keep?
+- D86 The first Cleave is built before the three recorded runs (2026-12-18). Overtaken: the three-run gate is dropped (R2-6) and nothing is built before the map is closed (2c conflict ruling, the user, 2026-12-19). Confirm it is closed.
 - D143 Effects are code placeholders until `models/own/fx/<ability_id>.tscn` exists (movesets map). Keep?
 - D40 Warm grade, studied from Small Magic. Keep? (See 22-05.)
 - Ticket 11 resolution (2026-12-18): Cleave in gold and indigo. Keep?

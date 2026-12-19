@@ -3,7 +3,7 @@ Type: task
 Branch: 6 Movement and traversal
 Status: open
 Blocked by: none
-Needs from other branches: 16: whether levels place ledge anchors
+Needs from other branches: 16-03 What each 2.0 map is for, and its size and layout (whether levels place ledge anchors)
 Sources: E1-player.md 6.1 (ledge grab unchecked), 6.1 placement in endless_arena.gd:287, 380, 561 and field_battle.gd:350
 
 ## Question

@@ -3,7 +3,7 @@ Type: grilling
 Branch: 14 Waves, encounters and bosses
 Status: open
 Blocked by: Waves, encounters and bosses: earlier decisions; Wave tuning: check the readers and the stall path
-Needs from other branches: 13: the enemy roles that fill each slot (13-03)
+Needs from other branches: 13-03 Enemy roles in a fight (the enemy roles that fill each slot)
 Sources: 02-breadth.md (14: retune the mix); 00-state/E2-world.md section 2; 00-state/N-bugs.md row B1
 
 ## Question

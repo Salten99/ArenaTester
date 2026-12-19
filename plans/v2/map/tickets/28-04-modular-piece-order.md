@@ -3,7 +3,7 @@ Type: grilling
 Branch: 28 Asset production plan
 Status: open
 Blocked by: Asset production plan: who makes each asset
-Needs from other branches: 18: the full list of modular pieces the destruction plan needs; 16: which maps need which pieces first
+Needs from other branches: 18-15 Drawing and collision of pieces (the full list of modular pieces); 16-03 What each 2.0 map is for, and its size and layout (which maps need which pieces)
 Sources: 00-state/L-paper-trail.md section 1.1 (row "The user's modelling time is the critical path", open, branch 28); 01-brief.md "Who does what"; plans/modular-destruction/PLAN.md (kit list, unchecked for this ticket)
 
 ## Question

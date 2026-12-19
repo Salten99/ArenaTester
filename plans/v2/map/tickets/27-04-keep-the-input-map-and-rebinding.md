@@ -3,7 +3,7 @@ Type: grilling
 Branch: 27 Controls and input
 Status: open
 Blocked by: Controls and input: earlier decisions
-Needs from other branches: 26: where the Controls menu lives (screen inventory and settings)
+Needs from other branches: 26-02 Which screens 2.0 has (where the Controls menu lives)
 Sources: 02-breadth.md branch 27 ("keep the input map"); 00-state/K-ui-controls.md section 2 (controls menu), section 3, section 7 and section 10 question 7
 
 ## Question

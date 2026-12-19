@@ -3,7 +3,7 @@ Type: grilling
 Branch: 8 Core combat
 Status: open
 Blocked by: none
-Needs from other branches: 9: the class list (only Guardian parries today)
+Needs from other branches: 09-03 Which classes stay in 2.0 and what each one is (the class list (only Guardian parries today))
 Sources: E1-player.md 1.6 (parry_for_all flag unchecked); ledger D74, D101; brief item "blocking and parrying (if any)" (plan 5.1 branch 8)
 
 ## Question

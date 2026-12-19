@@ -3,7 +3,7 @@ Type: grilling
 Branch: 16 Levels and maps
 Status: open
 Blocked by: Which maps 2.0 ships
-Needs from other branches: 31: frame budget for 400 soldiers on one map (the milestone C target is 400 soldiers)
+Needs from other branches: 31-03 Performance budgets: a frame budget for each mode (frame budget for 400 soldiers on one map)
 Sources: 00-state/E2-world.md lines 84-91 and 208-223 (valley-mode 160 x 700 vs festive 400 square); ledger D91; modular-destruction PLAN.md Milestone C ("the field battle maps at 400 soldiers"); 00-state/L-paper-trail.md (festive branch, "paper fights" and "your regiments" not in valley-mode)
 
 ## Question

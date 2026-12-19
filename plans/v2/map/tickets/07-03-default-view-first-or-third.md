@@ -3,7 +3,7 @@ Type: grilling
 Branch: 7 Camera
 Status: open
 Blocked by: 07-02 Check the camera's starting view before deciding the default
-Needs from other branches: 16: whether the opening area is a special map (the old opening hill)
+Needs from other branches: 16-03 What each 2.0 map is for, and its size and layout (whether the opening area is a special map (the old opening hill))
 Sources: L-paper-trail (Council XI left the camera open); ledger D51; E1-player.md 1.13
 
 ## Question

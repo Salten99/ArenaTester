@@ -3,7 +3,7 @@ Type: grilling
 Branch: 04 Progression and meta
 Status: open
 Blocked by: Progression and meta: earlier decisions
-Needs from other branches: 12: whether races have stats, passives or actives in 2.0
+Needs from other branches: 12-04 Race stats and race columns: keep or remove (whether races have stats, passives or actives in 2.0)
 Sources: L-paper-trail.md section 1.3 (docs/RACE_UPGRADES_PLAN.md: not built; 32 alternative passives and actives need names, refunds, free looks; OPEN for branches 12 and 4); ledger D4 (race actives dropped); ledger D106 (arena: no race stats)
 
 ## Question

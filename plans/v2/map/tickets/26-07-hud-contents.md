@@ -3,7 +3,7 @@ Type: grilling
 Branch: 26 UI, HUD and menus
 Status: open
 Blocked by: Which screens 2.0 has
-Needs from other branches: 27: the help screen keys (Help screen rewrite); 23: effect and hit feedback that the HUD may show; 31: HUD update cost (unchecked)
+Needs from other branches: 27-06 Help screen rewrite (help screen keys); 23-10 Feedback kit: hit-stop, squash, shake and jolt (effect and hit feedback); 31-10 Performance budgets: a windowed frame-time test (also the HUD update cost; unchecked, no ticket checks it)
 Sources: 00-state/K-ui-controls.md section 2 (HUD table) and section 9 (unchecked); 02-breadth.md branch 26
 
 ## Question

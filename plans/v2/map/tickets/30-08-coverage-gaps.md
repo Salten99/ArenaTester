@@ -3,7 +3,7 @@ Type: grilling
 Branch: 30 Testing and quality
 Status: open
 Blocked by: none
-Needs from other branches: 13: enemy rules to test; 11: status rules to test
+Needs from other branches: 13-01 earlier decisions (enemy rules to test); 11-01 earlier decisions (status rules to test)
 Sources: 00-state/N-bugs.md TEST-5; 00-state/A-build-tests.md "Gaps"
 
 ## Question

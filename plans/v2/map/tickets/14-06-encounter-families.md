@@ -3,7 +3,9 @@ Type: grilling
 Branch: 14 Waves, encounters and bosses
 Status: open
 Blocked by: Waves, encounters and bosses: earlier decisions; Encounter data: check the columns and rows read
-Needs from other branches: 17: what camps, home base and tribes are for (decides whether the camp and tribe families stay); 3: the three modes and where encounters sit in each
+Needs from other branches: 17-06 Is there a home base in 2.0, and what is it for; 03-02 Modes and flow: which modes stay and what happens to the rest (the three modes and where encounters sit in each)
+Informs: 17-07 What tribes do in 2.0 (the encounter families can be decided before what tribes do)
+Informs: 17-05 What barbarian camps are for in 2.0 (the encounter families can be decided before what camps are for)
 Sources: 02-breadth.md (14: clear encounters per mode); 00-state/E2-world.md section 6; 00-state/C-data.md section 4
 
 ## Question

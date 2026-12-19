@@ -3,7 +3,7 @@ Type: grilling
 Branch: 9 Weapon classes and movesets
 Status: open
 Blocked by: 09-02 List the weapon classes as the data has them
-Needs from other branches: 12: whether races exist (classes are the same for every race, D102)
+Needs from other branches: 12-02 Do races exist in 2.0, and what do they do (whether races exist (classes are the same for every race, D102))
 Sources: ledger D74, D102, D106; E1-player.md 2.3 and 3.1; L-paper-trail (weapon class decisions, branch 9)
 
 ## Question

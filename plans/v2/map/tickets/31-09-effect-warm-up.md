@@ -3,7 +3,7 @@ Type: task
 Branch: 31 Performance budgets
 Status: closed (duplicate)
 Blocked by: none
-Needs from other branches: 23: which effects 2.0 keeps
+Needs from other branches: 23-03 Placeholder effects: which are replaced first (which effects 2.0 keeps)
 Sources: 00-state/L-paper-trail.md section 2 row 40 ("effect warm-up", open, branch 31); 00-state/L-paper-trail.md row 27 (particle pools)
 
 ## Question

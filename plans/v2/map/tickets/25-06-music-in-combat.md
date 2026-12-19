@@ -3,7 +3,7 @@ Type: grilling
 Branch: 25 Music and voice
 Status: open
 Blocked by: Music style for each place; Where the music comes from
-Needs from other branches: 24: the Music bus and ducking (Sound buses and ducking); 16: wave and enemy counts that drive the layers
+Needs from other branches: 24-02 Sound buses and ducking (the Music bus and ducking); 14-03 Arena wave mix and count (wave and enemy counts that drive the layers)
 Sources: docs/wayfinder/tickets/30-audio-buses-cues.md (Question bullet 5, added 2026-12-18); 02-breadth.md branch 25 ("how it reacts to combat is a ticket")
 
 ## Question

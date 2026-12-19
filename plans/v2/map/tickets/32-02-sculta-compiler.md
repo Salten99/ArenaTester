@@ -3,7 +3,8 @@ Type: grilling
 Branch: 32 Tools
 Status: open
 Blocked by: none
-Needs from other branches: 28: whether the Round 3 weapon rebuild is still wanted
+Needs from other branches: none
+Informs: 28-10 Asset production plan: the blocked Round 3 weapon rebuild (the Sculta compiler decision can be made before the Round 3 rebuild)
 Sources: 00-state/M-branches-tools.md section 5 and section 4; 00-state/F-art.md section 1 and section 8; 00-state/L-paper-trail.md section 1.1 (Sculta row, blocked)
 
 ## Question

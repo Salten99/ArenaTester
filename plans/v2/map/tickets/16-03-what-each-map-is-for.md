@@ -3,7 +3,9 @@ Type: grilling
 Branch: 16 Levels and maps
 Status: open
 Blocked by: Which maps 2.0 ships
-Needs from other branches: 14: each map's wave mix and boss (the arena settings each have their own roster and boss)
+Needs from other branches: none
+Informs: 14-08 Bosses per arena setting and valley (what each map is for can be decided before its bosses)
+Informs: 14-03 Arena wave mix and count (what each map is for can be decided before its wave mix)
 Sources: 00-plan-for-the-plan.md Part 5.1 item 16 ("what each is for, its size, its layout"); 00-state/E2-world.md lines 55-66; ticket 20 (old Colosseum breakables, sources 16 and 18)
 
 ## Question

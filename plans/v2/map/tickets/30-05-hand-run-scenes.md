@@ -3,7 +3,7 @@ Type: grilling
 Branch: 30 Testing and quality
 Status: open
 Blocked by: none
-Needs from other branches: 32: which tools the 2.0 tool set keeps
+Needs from other branches: 32-05 which tools 2.0 keeps (which tools the 2.0 tool set keeps)
 Sources: 00-state/A-build-tests.md "Questions for the user" item 3 and the table "Hand-run scenes in game/tests"; 00-state/N-bugs.md LEAN-4 (user kept all 9 in the 2026-12-18 review)
 
 ## Question

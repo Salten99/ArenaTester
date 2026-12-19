@@ -3,7 +3,7 @@ Type: grilling
 Branch: 18 Destruction and modular building
 Status: open
 Blocked by: Enemy paths around rubble
-Needs from other branches: 13: enemy pathing (the navigation owner is not in any plan)
+Needs from other branches: 13-09 Enemies and AI: enemy pathing and movement (enemy pathing; the navigation owner is not in any plan)
 Sources: modular-destruction PLAN.md section 9 #14 (re-path after the rubble settles, not on each piece; how navigation is rebuilt is still open); 'For the 2.0 plan' (Navigation: not yet owned by any plan); 01-council.md (navigation missing)
 
 ## Question

@@ -3,7 +3,7 @@ Type: grilling
 Branch: 8 Core combat
 Status: open
 Blocked by: 08-02 Check which combat feel gaps are built, and whether the Cleave ring is gone
-Needs from other branches: 13: the enemy weights (which enemies can be grabbed); 21: grab and carry animations
+Needs from other branches: 13-07 Enemy reactions to hits (which enemies can be grabbed (enemy weights)); 21-13 Characters, creatures and animation: grab, carry and chain animations (grab and carry animations)
 Sources: E1-player.md 2.8; audit B5 (held minion takes unscaled blows, UNVERIFIED: audit line 15, 82); council hard-coded list (audit-swarm.md:103)
 
 ## Question

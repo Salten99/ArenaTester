@@ -3,7 +3,7 @@ Type: grilling
 Branch: 21 Characters, creatures and animation
 Status: open
 Blocked by: 21-03 UAL clips: in the game, or dropped
-Needs from other branches: 13: the enemy roles (what each enemy is for), which decide how many reactions each needs
+Needs from other branches: 13-03 Enemy roles in a fight (the enemy roles, which decide how many reactions each needs)
 Sources: old ticket 14 (enemy reaction animations, open, blocked by 12); lane G sections 7, 9, 12 (question 1)
 
 ## Question

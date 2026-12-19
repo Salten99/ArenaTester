@@ -3,7 +3,7 @@ Type: grilling
 Branch: 19 Nature and environment
 Status: open
 Blocked by: The arena pit as a height grid
-Needs from other branches: 17: the valley's run (whether craters are part of the valley run)
+Needs from other branches: 17-11 How long a valley run is, and what ends it (whether craters are part of the valley run)
 Sources: modular-destruction PLAN.md section 6.3 (last bullet: whether craters last, fade or stay is a gameplay choice); section 6.2 (valley edits saved per 32 m tile)
 
 ## Question

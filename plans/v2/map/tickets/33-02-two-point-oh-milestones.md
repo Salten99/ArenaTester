@@ -3,13 +3,14 @@ Type: grilling
 Branch: 33 Production and workflow
 Status: open
 Blocked by: Production and workflow: earlier decisions
-Needs from other branches: 1: the pillars (milestones are checked against them)
+Needs from other branches: 01-02 the pillars (the pillars (milestones are checked against them))
 Sources: 02-breadth.md row 33 ("2.0 milestones"); 01-brief.md ("Stop rule: every ticket on the map is closed before 2.0 building starts"); 00-decisions-ledger.md D84 (old milestones, overtaken) and D75
 
 ## Question
 How many milestones does 2.0 have, and what does each one end with? Old milestones are overtaken: Milestone 1 (a short run) and Milestone 2 (sound and an exe a friend can finish) are replaced by the 2.0 destination. Choices: milestones by mode (one per mode working), by system (combat, art, sound, UI), or a single build with a playable checkpoint at a set date. No deadline is set.
 
 ## Facts it rests on
+- The user set no deadline and no limit (Stage 1 Q7); milestones here are an order, and any date is the user's own choice.
 - Old milestones: D84 (overtaken by D75, the pivot) and D75 (2 to 4 hour run; unclear for 2.0) (00-decisions-ledger.md section 5).
 - 2.0 destination: every mode works, no major bugs, smooth and correct play, stable art (01-brief.md "Destination").
 - No deadline; planning has no time limit (01-brief.md "Limits").

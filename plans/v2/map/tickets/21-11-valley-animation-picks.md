@@ -3,7 +3,7 @@ Type: grilling
 Branch: 21 Characters, creatures and animation
 Status: open
 Blocked by: none
-Needs from other branches: 17: whether swimming and emotes stay in valley mode
+Needs from other branches: 17-16 Valley mode content: swimming and emotes in valley mode, stay or go (whether swimming and emotes stay in valley mode)
 Sources: ArenaGame `HANDOFF.md` line 32 (picks removed); lane N HO-3 (LEFT, play-test needed); lane M line 136
 
 ## Question
@@ -11,6 +11,7 @@ The valley's own animation picks (POOLS in `character_model.gd`, from `models/pi
 - A: Restore the valley picks for valley mode only.
 - B: Drop them; use the arena clips everywhere (swim and emote get a plain pose).
 - C: Something else, named by the user.
+Also (from 15-10): which clip set the villagers use; the cheer clip is missing today.
 
 ## Facts it rests on
 - `HANDOFF.md` line 32 (ArenaGame) and lane N row HO-3, status LEFT (play-test needed).

@@ -3,7 +3,7 @@ Type: grilling
 Branch: 15 Allies, factions and armies
 Status: open
 Blocked by: Allies, factions and armies: earlier decisions; Army and villager rows in use: check at runtime
-Needs from other branches: 13: the enemy roles (13-03), so each army type has a role
+Needs from other branches: 13-03 Enemy roles in a fight (the enemy roles, so each army type has a role)
 Sources: 00-state/E2-world.md section 3; 00-decisions-ledger.md D91; 02-breadth.md (15)
 
 ## Question

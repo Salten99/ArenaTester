@@ -3,7 +3,7 @@ Type: grilling
 Branch: 15 Allies, factions and armies
 Status: open
 Blocked by: Allies, factions and armies: earlier decisions
-Needs from other branches: 27: the input map for any order key
+Needs from other branches: 27-03 Gamepad action map (the input map for any order key)
 Sources: memory field-battle-vision.md ("avoid RTS-style top-down control unless asked"); 00-decisions-ledger.md D54, D2; 00-state/E2-world.md section 3
 
 ## Question

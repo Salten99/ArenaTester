@@ -3,7 +3,7 @@ Type: grilling
 Branch: 10 Gods and magic
 Status: open
 Blocked by: Lord of the Forge's spells on the new systems
-Needs from other branches: 18: the world verbs (docs/wayfinder/tickets/21-world-verbs.md); 23: the feedback kit (docs/wayfinder/tickets/24-feedback-kit.md)
+Needs from other branches: 18-20 World verbs spells call (the world verbs); 23-10 Feedback kit: hit-stop, squash, shake and jolt (the feedback kit)
 Sources: docs/wayfinder/tickets/34-storm-spells.md (Phase 2); docs/wayfinder/tickets/10-magic-redesign.md candidate list and "Built"; docs/wayfinder/movesets/tickets/04-dash-specs.md, 06-special-specs.md; plans/v2/00-state/E1-player.md 4.2
 
 ## Question

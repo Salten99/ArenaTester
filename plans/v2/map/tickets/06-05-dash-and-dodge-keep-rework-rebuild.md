@@ -3,7 +3,7 @@ Type: grilling
 Branch: 6 Movement and traversal
 Status: open
 Blocked by: 06-02 Record a movement feel session to react to
-Needs from other branches: 10: which god dash rows exist (Forge, Ice, Storm, Earth, Sand)
+Needs from other branches: 10-09 Abilities per god and how often you cast (which god dash rows exist (Forge, Ice, Storm, Earth, Sand))
 Sources: E1-player.md 1.4, 1.5; ledger D59 (dash is the dodge); movesets MAP and ticket 04 (dash specs); docs/council (Ember Dash trail bug, ticket 01)
 
 ## Question

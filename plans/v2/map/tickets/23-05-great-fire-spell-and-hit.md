@@ -3,7 +3,7 @@ Type: prototype
 Branch: 23 Visual effects
 Status: open
 Blocked by: 23-02 Effect look follows the style guide; 23-04 Three screen effects: shockwave, cut line, flash
-Needs from other branches: 10: the fire spell (Lord of the Forge) and its kit
+Needs from other branches: 10-02 Lord of the Forge's spells on the new systems (the fire spell (Lord of the Forge) and its kit)
 Sources: old ticket 11 (effects look, what a great fire spell and a great hit look like); old ticket 26 (before and after of one fire spell and one hit); ticket 26 readability rule
 
 ## Question

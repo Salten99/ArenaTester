@@ -3,7 +3,7 @@ Type: grilling
 Branch: 10 Gods and magic
 Status: open
 Blocked by: Gods and magic: earlier decisions
-Needs from other branches: 18: the world verbs every spell calls (ticket docs/wayfinder/tickets/21-world-verbs.md); 23: the feedback kit, meaning charge, shake, jolt and FOV (docs/wayfinder/tickets/24-feedback-kit.md)
+Needs from other branches: 18-20 World verbs spells call (the world verbs every spell calls); 23-10 Feedback kit: hit-stop, squash, shake and jolt (the feedback kit: charge, shake, jolt, FOV)
 Sources: docs/wayfinder/tickets/32-forge-spells.md (the template ticket); docs/wayfinder/tickets/10-magic-redesign.md candidate list and "Built"; docs/wayfinder/movesets/tickets/05-double-jump-specs.md, 06-special-specs.md; plans/small-magic-overhaul/02-map.md
 
 ## Question

@@ -3,7 +3,7 @@ Type: grilling
 Branch: 04 Progression and meta
 Status: open
 Blocked by: Modes and flow: which modes stay and what happens to the rest
-Needs from other branches: 10: which gods (and so which gifts) exist in 2.0
+Needs from other branches: 10-01 Gods and magic: earlier decisions (which gods (and so which gifts) exist in 2.0)
 Sources: 00-state/C-data.md section 2 (godly_gifts 94 rows; duo_godly_gifts 20 rows; both read by arena and valley code); ledger D79 (food drops and godly gifts)
 
 ## Question

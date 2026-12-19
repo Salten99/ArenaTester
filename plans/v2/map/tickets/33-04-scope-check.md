@@ -3,7 +3,7 @@ Type: grilling
 Branch: 33 Production and workflow
 Status: open
 Blocked by: Production and workflow: 2.0 milestones
-Needs from other branches: 1: the pillars the scope is checked against
+Needs from other branches: 01-02 the pillars (the pillars the scope is checked against)
 Sources: 01-brief.md "Biggest worry" ("It never gets finished"); 01-brief.md "How the plan is worked" (review after every 10 closed tickets); 00-state/STATE.md section 6
 
 ## Question

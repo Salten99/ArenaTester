@@ -3,7 +3,7 @@ Type: grilling
 Branch: 24 Sound effects
 Status: open
 Blocked by: Sound effects: earlier decisions
-Needs from other branches: 26: the settings screen must hold one volume slider per bus that is chosen here
+Needs from other branches: 26-04 What the settings screen holds (one volume slider per bus)
 Sources: docs/wayfinder/tickets/30-audio-buses-cues.md (Question, bullet 1; "From the council" bullet 1); 00-state/L-paper-trail.md OPEN item 30 and council finding "audio buses" (plans/small-magic-overhaul/03-council.md); 00-state/J-audio.md section 9 question 1
 
 ## Question

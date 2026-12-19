@@ -3,7 +3,7 @@ Type: grilling
 Branch: 03 Modes and flow
 Status: open
 Blocked by: Modes and flow: which modes stay and what happens to the rest
-Needs from other branches: 12: whether the race is picked at the start in 2.0 (ledger D72 says the dwarf only, for now)
+Needs from other branches: 12-05 The character pick at the start (whether the race is picked at the start in 2.0; ledger D72 says the dwarf only, for now)
 Sources: 02-breadth.md (branch 3: "one clear front door"); 00-state/D-modes.md sections 1 and 6; 00-state/K-ui-controls.md (help and menus; unchecked here)
 
 ## Question

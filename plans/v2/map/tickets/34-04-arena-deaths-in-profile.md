@@ -3,7 +3,7 @@ Type: task
 Branch: 34 Playtesting and logging
 Status: open
 Blocked by: none
-Needs from other branches: 4: the profile and save design (open in branch 4)
+Needs from other branches: 04-02 save system and Quit (the profile and save design)
 Sources: the Stage 2 question text for branch 34 ("arena deaths don't reach the profile"; not checked); 00-state/STATE.md section 6 ("arena results in the profile"); 00-state/N-bugs.md A19-16 (Play kills and the bestiary)
 
 ## Question

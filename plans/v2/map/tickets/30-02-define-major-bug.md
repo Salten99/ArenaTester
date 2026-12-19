@@ -3,7 +3,7 @@ Type: grilling
 Branch: 30 Testing and quality
 Status: open
 Blocked by: none
-Needs from other branches: 27: which debug keys ship; 34: how runs are logged, so bugs can be reported from a run
+Needs from other branches: 27-07 Debug keys in release builds (which debug keys ship); 34-02 what each run writes to the log (how runs are logged)
 Sources: 00-state/STATE.md section 1 and the Stage 1 answer on "done" (done = no major bugs and smooth, correct play); 02-breadth.md row 30 ("define major bug"); 00-state/N-bugs.md (bug kinds BUG and DESIGN)
 
 ## Question

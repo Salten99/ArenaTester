@@ -3,7 +3,7 @@ Type: grilling
 Branch: 23 Visual effects
 Status: open
 Blocked by: 23-02 Effect look follows the style guide
-Needs from other branches: 10: which spells each god has (the spells with the most effect work)
+Needs from other branches: 10-02 Lord of the Forge's spells on the new systems + 10-03 Warden of Winter's spells on the new systems + 10-04 Storm Caller's spells on the new systems + 10-05 Lord of Beasts' spells on the new systems + 10-06 Dune Keeper's spells on the new systems (which spells each god has (the spells with the most effect work))
 Sources: lane H section 5 (effects file table); lane H section 7 (gaps)
 
 ## Question

@@ -3,7 +3,7 @@ Type: grilling
 Branch: 21 Characters, creatures and animation
 Status: closed (duplicate)
 Blocked by: 21-07 Check what the Colossus name resolves to
-Needs from other branches: 14: the boss is settled (the Colossus is a boss or a unit); 20: who makes models by hand (20-08)
+Needs from other branches: 14-08 Bosses per arena setting and valley + 14-10 Colossus: role and model (the boss is settled (the Colossus is a boss or a unit)); 20-08 Which models the user makes by hand (who makes models by hand)
 Sources: lane G section 12 (question 4); lane G section 10; `game/scripts/arena/endless_arena.gd` line 32
 
 ## Question

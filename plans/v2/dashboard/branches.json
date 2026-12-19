@@ -61,7 +61,7 @@
    "breadth": "Decide in its tickets",
    "asked": 1,
    "tickets_closed": 0,
-   "tickets_total": 8
+   "tickets_total": 9
   },
   {
    "branch": 8,
@@ -70,7 +70,7 @@
    "breadth": "Decide in its tickets",
    "asked": 1,
    "tickets_closed": 0,
-   "tickets_total": 19
+   "tickets_total": 20
   },
   {
    "branch": 9,
@@ -115,7 +115,7 @@
    "breadth": "Rework",
    "asked": 1,
    "tickets_closed": 0,
-   "tickets_total": 8
+   "tickets_total": 9
   },
   {
    "branch": 14,
@@ -124,7 +124,7 @@
    "breadth": "Rework",
    "asked": 1,
    "tickets_closed": 0,
-   "tickets_total": 12
+   "tickets_total": 13
   },
   {
    "branch": 15,
@@ -151,7 +151,7 @@
    "breadth": "Rework",
    "asked": 1,
    "tickets_closed": 0,
-   "tickets_total": 13
+   "tickets_total": 16
   },
   {
    "branch": 18,
@@ -160,7 +160,7 @@
    "breadth": "Keep the plan",
    "asked": 1,
    "tickets_closed": 1,
-   "tickets_total": 26
+   "tickets_total": 27
   },
   {
    "branch": 19,
@@ -169,7 +169,7 @@
    "breadth": "Rework",
    "asked": 1,
    "tickets_closed": 0,
-   "tickets_total": 13
+   "tickets_total": 14
   },
   {
    "branch": 20,
@@ -187,7 +187,7 @@
    "breadth": "Rework",
    "asked": 1,
    "tickets_closed": 2,
-   "tickets_total": 12
+   "tickets_total": 14
   },
   {
    "branch": 22,
@@ -232,7 +232,7 @@
    "breadth": "Rebuild",
    "asked": 1,
    "tickets_closed": 0,
-   "tickets_total": 8
+   "tickets_total": 9
   },
   {
    "branch": 27,
@@ -277,7 +277,7 @@
    "breadth": "Rework",
    "asked": 1,
    "tickets_closed": 2,
-   "tickets_total": 10
+   "tickets_total": 11
   },
   {
    "branch": 32,

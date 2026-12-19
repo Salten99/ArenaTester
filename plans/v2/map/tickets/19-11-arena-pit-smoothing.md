@@ -3,7 +3,7 @@ Type: grilling
 Branch: 19 Nature and environment
 Status: open
 Blocked by: The arena pit as a height grid
-Needs from other branches: 14: the wave gap (5 s today) and how waves start
+Needs from other branches: 14-02 Wave tuning: check the readers and the stall path + 14-04 Reinforcements while a wave stalls (the wave gap (5 s today) and how waves start)
 Sources: modular-destruction PLAN.md section 6.3 (smoothing back between waves in the arena); section 9 #4 (rebuild in the wave gap)
 
 ## Question

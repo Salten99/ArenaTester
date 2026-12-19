@@ -3,7 +3,7 @@ Type: grilling
 Branch: 20 Art direction and style guide
 Status: open
 Blocked by: 20-05 Licence and source of the free and KayKit models; 20-06 Script-made models: in or out
-Needs from other branches: 32: the status of the Sculta compiler (decides whether the Sculta round 3 weapons can be built)
+Needs from other branches: 32-02 Tools: the Sculta compiler (the status of the Sculta compiler (decides whether the Sculta round 3 weapons can be built))
 Sources: lane F sections 5, 8, 12 (questions 3 and 6); `mockups/sculta/review.md`, `review2`, `review3`; `mockups/sculta/polyfork/SOURCE.md`
 
 ## Question

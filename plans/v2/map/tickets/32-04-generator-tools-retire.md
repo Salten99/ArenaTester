@@ -3,7 +3,7 @@ Type: grilling
 Branch: 32 Tools
 Status: open
 Blocked by: none
-Needs from other branches: 28: which stand-in models are replaced, and in what order
+Needs from other branches: 28-05 order for replacing stand-in models (which stand-in models are replaced, and in what order)
 Sources: 00-state/M-branches-tools.md section 4 (`tools/build_monster.py`, `tools/build_model.py`, `tools/blender/make_arena_monster.py`, `tools/blender/arena_monsters/`, `tools/blender/arena_props/`); 02-breadth.md row 32 ("retire generator tools"); 00-decisions-ledger.md D23, D24
 
 ## Question

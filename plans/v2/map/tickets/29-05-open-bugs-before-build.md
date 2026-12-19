@@ -3,7 +3,7 @@ Type: grilling
 Branch: 29 Code architecture and health
 Status: open
 Blocked by: Code architecture and health: earlier decisions
-Needs from other branches: 11: the status rules for shelved gods; 30: the definition of a major bug
+Needs from other branches: 11-02 Statuses of the shelved gods: drop or park (status rules for shelved gods); 30-02 define a major bug (the definition of a major bug)
 Sources: 00-state/N-bugs.md "The open pure bugs" (summary) and the table rows SCALE-1, SCALE-2, SCALE-3, SCALE-5, SCALE-6, SCALE-8, TEST-1, TEST-2, TEST-3, BL-1, RISK-1, RISK-4, B11, B14b; 00-state/L-paper-trail.md section 3
 
 ## Question

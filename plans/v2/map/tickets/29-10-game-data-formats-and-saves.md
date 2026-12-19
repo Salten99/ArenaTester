@@ -3,7 +3,7 @@ Type: grilling
 Branch: 29 Code architecture and health
 Status: open
 Blocked by: Code architecture and health: unread data columns and tables
-Needs from other branches: 4: the save system's shape (open in branch 4)
+Needs from other branches: 04-02 save system and Quit (the save system's shape)
 Sources: 00-state/L-paper-trail.md section 1.1 (save state "to be decided", branch 4); 00-state/B-code.md "Autoloads" (Meta, Run, GameData); 02-breadth.md row 29
 
 ## Question

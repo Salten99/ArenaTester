@@ -3,7 +3,7 @@ Type: grilling
 Branch: 23 Visual effects
 Status: open
 Blocked by: none
-Needs from other branches: 27: the player controls for effects (a setting for gore or effect density, if any)
+Needs from other branches: 26-04 What the settings screen holds (the player controls for effects (a setting for gore or effect density, if any))
 Sources: lane H section 5 and section 10 (question 3); lane N SCALE-1 (CONFIRMED), SCALE-2 (UNCHECKED); ledger D41, D42; 2026-12-18 audit
 
 ## Question

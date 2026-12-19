@@ -3,7 +3,7 @@ Type: task
 Branch: 19 Nature and environment
 Status: open
 Blocked by: none
-Needs from other branches: 31: the valley height cost (performance, if it fails the check)
+Needs from other branches: 31-05 Performance budgets: measure the known per-frame hot spots (the valley height cost (performance, if it fails the check))
 Sources: modular-destruction PLAN.md section 6.2 (valley edits only, needs deterministic flats and lakes from the seed); 00-state/E2-world.md line 173 (valley terrain not audited)
 
 ## Question

@@ -3,7 +3,7 @@ Type: grilling
 Branch: 9 Weapon classes and movesets
 Status: open
 Blocked by: 09-02 List the weapon classes as the data has them
-Needs from other branches: 8: the throw (G) rules
+Needs from other branches: 08-12 Throwing your weapon (G): keep, rework or drop (the throw (G) rules)
 Sources: E1-player.md 2.10; ledger D2 (kept), D3 (key overtaken by the merge)
 
 ## Question

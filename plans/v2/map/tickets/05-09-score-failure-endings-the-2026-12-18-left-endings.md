@@ -3,7 +3,7 @@ Type: grilling
 Branch: 05 Score, failure and endings
 Status: open
 Blocked by: none
-Needs from other branches: 34: whether the playtest log's "left" line is changed after this answer
+Needs from other branches: 34-03 Playtesting and logging: the result kinds for a run (whether the playtest log's "left" line is changed after this answer)
 Sources: 00-state/E2-world.md question 3 and section 10 (playtest log: two endless runs and one field battle ended "left" on 2026-12-18); 00-state/D-modes.md section 7
 
 ## Question

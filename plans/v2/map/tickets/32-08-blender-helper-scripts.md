@@ -3,7 +3,7 @@ Type: task
 Branch: 32 Tools
 Status: open
 Blocked by: none
-Needs from other branches: 28: the route from Blender to Godot
+Needs from other branches: 28-12 the route from Blender to Godot (the route from Blender to Godot)
 Sources: 00-state/M-branches-tools.md section 4 (`make_player_body.py` needs `models/humanoid_base.glb`, unchecked); 00-state/F-art.md section 6 (`own/` built by tools, which files unchecked)
 
 ## Question

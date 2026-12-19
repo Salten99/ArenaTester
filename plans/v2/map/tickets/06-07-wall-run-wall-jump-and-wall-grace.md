@@ -3,7 +3,7 @@ Type: grilling
 Branch: 6 Movement and traversal
 Status: open
 Blocked by: 06-02 Record a movement feel session to react to
-Needs from other branches: 16: which levels have walls to run on
+Needs from other branches: 16-03 What each 2.0 map is for, and its size and layout (which levels have walls to run on)
 Sources: E1-player.md 1.8
 
 ## Question

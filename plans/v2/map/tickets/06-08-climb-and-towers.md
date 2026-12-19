@@ -3,7 +3,8 @@ Type: grilling
 Branch: 6 Movement and traversal
 Status: open
 Blocked by: none
-Needs from other branches: 16: which levels have climbable walls and towers
+Needs from other branches: 16-03 What each 2.0 map is for, and its size and layout (which levels have climbable walls and towers)
+Informs: 17-09 Height of the tower climb gap (the climbing rules can be decided before the tower climb gap height)
 Sources: E1-player.md 1.9; ledger D95; HANDOFF.md (ArenaGame) lines 19-20 (tower climb gap); L-paper-trail HANDOFF row (branch 6, climb gap)
 
 ## Question

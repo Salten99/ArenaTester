@@ -3,7 +3,7 @@ Type: grilling
 Branch: 33 Production and workflow
 Status: open
 Blocked by: Production and workflow: sessions, worktrees and branches
-Needs from other branches: 15: whether the battle work in `claude/festive-meitner-b5a1be` is kept
+Needs from other branches: 15-01 earlier decisions (whether the battle work in claude/festive-meitner-b5a1be is kept)
 Sources: 00-plan-for-the-plan.md Part 2 H3 and D9; 00-state/M-branches-tools.md sections 1, 2 and 3; 00-state/L-paper-trail.md section 1.2
 
 ## Question

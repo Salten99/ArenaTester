@@ -3,7 +3,7 @@ Type: grilling
 Branch: 29 Code architecture and health
 Status: open
 Blocked by: Code architecture and health: earlier decisions
-Needs from other branches: 21: the jump clips decision (A19b-6, `_air_clip`); 11: the shelved gods' statuses (B2)
+Needs from other branches: 21-10 Air jump pose (the jump clips decision (_air_clip)); 11-02 Statuses of the shelved gods: drop or park (the shelved gods' statuses)
 Sources: 00-state/B-code.md summary items 6, 7 and "Dead code and duplicates"; 00-state/N-bugs.md A19b-6 and LEAN-2 and LEAN-3; 00-state/L-paper-trail.md section 1.1 (A19b item 6)
 
 ## Question

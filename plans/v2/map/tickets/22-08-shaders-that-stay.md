@@ -3,7 +3,7 @@ Type: grilling
 Branch: 22 Materials, shaders, lighting and atmosphere
 Status: open
 Blocked by: 22-05 Warm grade and arena lighting: before and after
-Needs from other branches: 20: the chosen look (20-03); 18: whether destruction pieces use the ground shaders
+Needs from other branches: 20-03 Look prototype: the same scene in 2-3 looks (the chosen look (20-03)); 18-27 Destruction and modular building: ground shaders on destruction pieces (whether destruction pieces use the ground shaders)
 Sources: lane H section 2 (ten shaders, two materials); lane H section 6
 
 ## Question

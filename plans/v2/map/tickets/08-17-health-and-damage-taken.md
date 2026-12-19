@@ -3,7 +3,7 @@ Type: grilling
 Branch: 8 Core combat
 Status: open
 Blocked by: none
-Needs from other branches: 4: health upgrades; 13: enemy damage per enemy type (enemy_damage_scale)
+Needs from other branches: 04-04 Progression and meta: level-ups and healing per mode (health upgrades); 13-03 Enemy roles in a fight (enemy damage per enemy type (enemy_damage_scale))
 Sources: E1-player.md 1.12; ledger D105 (health tripled to 600, valley, UNCLEAR for 2.0); audit B5
 
 ## Question

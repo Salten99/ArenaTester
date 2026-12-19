@@ -3,7 +3,7 @@ Type: grilling
 Branch: 14 Waves, encounters and bosses
 Status: open
 Blocked by: Bosses per arena setting and valley; Colossus: check its model name resolves
-Needs from other branches: 20: the chosen look, for the boss model; 21: the rig it uses (stone humanoid); 28: whether a model for it is on the asset list (generated models stay until replaced, D24)
+Needs from other branches: 20-03 Look prototype: the same scene in 2-3 looks (the chosen look, for the boss model); 21-06 Creature clip names and rigs (the rig it uses (stone humanoid)); 28-02 Asset production plan: master asset list (whether a model for it is on the asset list (generated models stay until replaced, D24))
 Sources: 00-state/E2-world.md section 2 ("Colossus"); 00-state/G-animation.md section 10; 00-decisions-ledger.md D23, D24
 
 ## Question

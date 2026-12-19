@@ -3,7 +3,7 @@ Type: grilling
 Branch: 15 Allies, factions and armies
 Status: open
 Blocked by: Allies, factions and armies: earlier decisions
-Needs from other branches: 16: which field battle map or maps 2.0 has (the valley is 160 m by 700 m today)
+Needs from other branches: 16-02 Which maps 2.0 ships + 16-03 What each 2.0 map is for, and its size and layout (which field battle map or maps 2.0 has)
 Sources: 00-state/E2-world.md sections 3 and 9 (table row for 77d3230, and the open-ground row a367937); 02-breadth.md (15: formations)
 
 ## Question

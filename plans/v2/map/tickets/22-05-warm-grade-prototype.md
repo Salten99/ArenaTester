@@ -3,7 +3,7 @@ Type: prototype
 Branch: 22 Materials, shaders, lighting and atmosphere
 Status: open
 Blocked by: 22-03 The sky and fog: one set for all modes, or three
-Needs from other branches: 20: the look chosen in 20-03; 23: the readability rule (the cut glow and the hit flash must read with 40 enemies and the grade on)
+Needs from other branches: 20-03 Look prototype: the same scene in 2-3 looks (the look chosen in 20-03); 23-02 Effect look: follows the style guide (the readability rule (the cut glow and the hit flash must read with 40 enemies and the grade on))
 Sources: old ticket 26 (warm grade and arena lighting, open, phase 1); small-magic PLAN; lane H section 6
 
 ## Question

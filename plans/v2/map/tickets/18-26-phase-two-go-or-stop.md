@@ -3,7 +3,7 @@ Type: grilling
 Branch: 18 Destruction and modular building
 Status: closed (duplicate)
 Blocked by: Destruction bench: measured budget
-Needs from other branches: 08: the charged Cleave heavy (ticket 22 in the old map, branch 8); 10: the Lord of the Forge's spells on the new systems
+Needs from other branches: 08-04 Heavy attack and heavy charge (the charged Cleave heavy (ticket 22 in the old map)); 10-02 Lord of the Forge's spells on the new systems (the Lord of the Forge's spells on the new systems)
 Sources: docs/wayfinder/tickets/36-phase-two-go.md (old ticket 36); docs/wayfinder/tickets/28-sand-floor.md and 29-arena-fire.md (Phase 2 items); small-magic-overhaul PLAN.md 'Scope by phase'
 
 ## Question

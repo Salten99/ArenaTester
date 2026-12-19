@@ -3,7 +3,7 @@ Type: grilling
 Branch: 31 Performance budgets
 Status: open
 Blocked by: Performance budgets: why the field battle tests got slower
-Needs from other branches: 15: the battle and crowd design the split serves
+Needs from other branches: 15-04 Army composition in a field battle (the battle and crowd design the split serves)
 Sources: 00-state/L-paper-trail.md section 1.1 (`docs/PERFORMANCE_PLAN.md`: Phase 2 crowd split needs the user's approval, not given)
 
 ## Question

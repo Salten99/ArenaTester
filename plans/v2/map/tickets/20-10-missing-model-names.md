@@ -3,7 +3,7 @@ Type: grilling
 Branch: 20 Art direction and style guide
 Status: open
 Blocked by: none
-Needs from other branches: 17: whether the god shrines stay in valley mode (shrine_* rows); 12: whether the element avatars keep a body slot per god
+Needs from other branches: 17-14 Valley mode content: shrines in 2.0, valley only or any mode (whether the god shrines stay in valley mode, shrine_* rows); 12-06 The elemental avatar: the Fire skin in play + 12-07 The other three elemental skins: colours and bodies (whether the element avatars keep a body slot per god)
 Sources: lane F sections 4, 12 (question 5), unchecked item 3; ticket 08 resolution (body slot `body_<god>.glb` is not built)
 
 ## Question

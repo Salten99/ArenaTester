@@ -3,7 +3,7 @@ Type: grilling
 Branch: 8 Core combat
 Status: open
 Blocked by: none
-Needs from other branches: 9: which weapons can be thrown (weapon classes)
+Needs from other branches: 09-03 Which classes stay in 2.0 and what each one is (which weapons can be thrown)
 Sources: E1-player.md 2.9; ledger D2 (G throws your weapon)
 
 ## Question

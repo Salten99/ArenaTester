@@ -3,7 +3,7 @@ Type: grilling
 Branch: 24 Sound effects
 Status: open
 Blocked by: Sound effects: earlier decisions
-Needs from other branches: 33: the 2.0 build order (which branches are built first)
+Needs from other branches: 33-02 2.0 milestones (the build order)
 Sources: 00-state/L-paper-trail.md item X14 (sound: "stays in Milestone 2" vs Council XI "impact sound first"); 01-brief.md "Still open: X14, when sound comes in"
 
 ## Question

@@ -3,7 +3,7 @@ Type: grilling
 Branch: 6 Movement and traversal
 Status: open
 Blocked by: none
-Needs from other branches: 19: where deep water goes in 2.0 terrain; 16: which maps have water
+Needs from other branches: 19-10 Water and craters (where deep water goes in 2.0 terrain); 16-02 Which maps 2.0 ships (which maps have water)
 Sources: E1-player.md 6.2; L-paper-trail (valley water monsters, audit item 4)
 
 ## Question

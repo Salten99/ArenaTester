@@ -3,7 +3,7 @@ Type: grilling
 Branch: 9 Weapon classes and movesets
 Status: open
 Blocked by: none
-Needs from other branches: 20: the style guide (look of weapons); 28: who makes each weapon model; 32: the compiler for the Sculta tools (Round 3 weapon rebuild blocked)
+Needs from other branches: 20-04 Style guide: what it must fix (the style guide (look of weapons)); 28-03 Asset production plan: who makes each asset (who makes each weapon model); 32-02 Tools: the Sculta compiler (the compiler for the Sculta tools (Round 3 weapon rebuild blocked))
 Sources: L-paper-trail (weapon review picks, Round 3 blocked, mockups/sculta/review.md); ledger D23, D27, D29, D56; docs/RACE_WEAPONS.md and docs/WEAPON_PROMPTS.md (stale by D23)
 
 ## Question

@@ -3,7 +3,7 @@ Type: grilling
 Branch: 20 Art direction and style guide
 Status: open
 Blocked by: 20-04 Style guide: what it must fix
-Needs from other branches: 28: the asset list the user's time is planned against
+Needs from other branches: 28-02 Asset production plan: master asset list (the asset list the user's time is planned against)
 Sources: plans/v2/01-brief.md ("some models (which ones is a ticket)"); ledger D31; lane F section 12 (question 7)
 
 ## Question

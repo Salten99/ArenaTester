@@ -3,7 +3,7 @@ Type: grilling
 Branch: 19 Nature and environment
 Status: open
 Blocked by: Nature and environment: earlier decisions
-Needs from other branches: 18: breaking rules per piece and material, and Phase two go or stop; 10: which spells set things on fire (Lord of the Forge); 23: fire effects
+Needs from other branches: 18-16 Breaking rules per piece and material + 33-10 Production and workflow: Small Magic phase two, go or wait (breaking rules per piece and material, and Phase two go or stop); 10-02 Lord of the Forge's spells on the new systems (which spells set things on fire); 23-05 What a great fire spell and a great hit look like (fire effects)
 Sources: docs/wayfinder/tickets/29-arena-fire.md (old ticket 29, Phase 2, blocked by the breaking rules); modular-destruction PLAN.md section 7 (burning trees and regrowth belong to ticket 29)
 
 ## Question

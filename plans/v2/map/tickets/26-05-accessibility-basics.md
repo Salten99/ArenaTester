@@ -3,7 +3,7 @@ Type: grilling
 Branch: 26 UI, HUD and menus
 Status: open
 Blocked by: Which screens 2.0 has
-Needs from other branches: 23: which effects flash or shake the screen; 24: sound cues that need a visual stand-in
+Needs from other branches: 23-04 Three screen effects: shockwave, cut line, flash (effects that flash or shake the screen); 24-04 Which events get a sound in 2.0 (sound cues that need a visual stand-in)
 Sources: 00-state/K-ui-controls.md section 5 (no accessibility options found) and section 10 question 6; 01-brief.md ("settings and accessibility basics"); 02-breadth.md branch 26; the old plan's list "text size, colour-blind modes, screen shake toggle" (00-plan-for-the-plan.md Part 5.1, branch 26)
 
 ## Question

@@ -3,7 +3,7 @@ Type: grilling
 Branch: 17 Valley mode content
 Status: open
 Blocked by: Valley mode content: earlier decisions; Which valley data rows are read at runtime
-Needs from other branches: 15: how tribe members fight beside you (allies and factions); 14: the events that bring a tribe in
+Needs from other branches: 15-08 Allies in valley fights and in Play (how tribe members fight beside you (allies and factions)); 14-06 Encounter families and their modes (the events that bring a tribe in)
 Sources: ledger D81 (tribes never conquered; they join through events), D112 (villages), D103 and D120 (overtaken); 00-state/E2-world.md lines 14-15 (tribe_members.json 80 rows; evil_tribe.json has no unit rows), 97; 02-breadth.md (17: "decide what tribes are for")
 
 ## Question

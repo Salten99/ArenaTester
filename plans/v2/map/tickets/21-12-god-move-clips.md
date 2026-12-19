@@ -3,7 +3,7 @@ Type: grilling
 Branch: 21 Characters, creatures and animation
 Status: open
 Blocked by: 21-04 Player attack clips for each moveset
-Needs from other branches: 10: each god's kit (the specials and casts each god has)
+Needs from other branches: 10-09 Abilities per god and how often you cast (each god's kit (the specials and casts each god has))
 Sources: `docs/wayfinder/movesets/MAP.md` (Ice double jump names none yet, out of scope list); lane G sections 3 and 9 (spells); old tickets 32-35 (spells per god, branch 10)
 
 ## Question

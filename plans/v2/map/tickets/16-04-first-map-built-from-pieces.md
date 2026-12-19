@@ -3,7 +3,7 @@ Type: grilling
 Branch: 16 Levels and maps
 Status: open
 Blocked by: What each 2.0 map is for, and its size and layout
-Needs from other branches: 18: the structure format and the first kit (pieces made by the user); 18: the first playable moment (Colosseum pillar in the Test arena)
+Needs from other branches: 18-12 Structure file format (the structure format and the first kit (pieces made by the user)); 18-25 Milestones A to D and the first playable moment (the first playable moment (Colosseum pillar in the Test arena))
 Sources: modular-destruction PLAN.md section 9 #12 (first map built fully from pieces; its suggestion: the Colosseum, then a field battle map); section 9 #17; 00-state/L-paper-trail.md (destruction questions, branch 18)
 
 ## Question

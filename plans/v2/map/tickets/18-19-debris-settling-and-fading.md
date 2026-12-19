@@ -3,7 +3,7 @@ Type: grilling
 Branch: 18 Destruction and modular building
 Status: open
 Blocked by: Debris collision layers
-Needs from other branches: 31: the debris and rubble caps (ticket in branch 31)
+Needs from other branches: 31-11 Performance budgets: debris and rubble caps (the debris and rubble caps)
 Sources: docs/wayfinder/tickets/19-breaking-rules.md (when pieces settle and freeze, when rubble fades, the caps); modular-destruction PLAN.md section 5.5 (one budget)
 
 ## Question

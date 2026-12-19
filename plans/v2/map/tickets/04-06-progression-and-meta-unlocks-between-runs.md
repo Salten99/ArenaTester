@@ -3,7 +3,7 @@ Type: grilling
 Branch: 04 Progression and meta
 Status: open
 Blocked by: Progression and meta: what counts across modes
-Needs from other branches: 12: which races are unlocked at start in 2.0 (races.unlocked_at_start drives unlocking; unlock_condition is blank in all 20 rows)
+Needs from other branches: 12-03 Which races stay in the data (which races are unlocked at start in 2.0; races.unlocked_at_start drives unlocking, unlock_condition blank in all 20 rows)
 Sources: ledger D133 (UNCLEAR; out of the old demo); 00-state/C-data.md section 3 (unlock columns) and section 7 item 8; L-paper-trail.md 2.1 (ticket 06 open); plans/v2/00-plan-for-the-plan.md 5.1 branch 4 ("unlocks between runs (ruled out in the old map, open again for 2.0)")
 
 ## Question

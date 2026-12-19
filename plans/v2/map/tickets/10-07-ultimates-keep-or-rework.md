@@ -3,7 +3,7 @@ Type: grilling
 Branch: 10 Gods and magic
 Status: open
 Blocked by: Lord of the Forge's spells on the new systems
-Needs from other branches: 21: the cast animations and the ride animations (docs/wayfinder/tickets/10-magic-redesign.md "New cast animations ... wait for the animation pack"); 23: the ultimate's visual effects
+Needs from other branches: 21-12 Clip names for each god's specials and casts (the cast and ride animations); 23-05 What a great fire spell and a great hit look like (the ultimate's visual effects)
 Sources: docs/wayfinder/tickets/10-magic-redesign.md "Rules" (ultimates unchanged); plans/v2/00-state/E1-player.md 4.3 (ultimate tuning) and 4.2; docs/wayfinder/movesets/tickets/08-ride-ultimates.md; plans/v2/02-breadth.md row 10 ("reshape spells")
 
 ## Question

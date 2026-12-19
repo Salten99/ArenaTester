@@ -3,7 +3,7 @@ Type: prototype
 Branch: 25 Music and voice
 Status: open
 Blocked by: Where music plays
-Needs from other branches: 22: the look the music should match (the look is chosen by prototype in branch 20 and 22); 20: art direction
+Needs from other branches: 20-03 Look prototype: the same scene in 2-3 looks (the look the music should match); 20-04 Style guide: what it must fix (art direction); 22-05 Warm grade and arena lighting: before and after (materials and grade)
 Sources: 02-breadth.md branch 25; 00-state/L-paper-trail.md (the look is settled by a prototype, brief "How the plan is worked"); ledger D92 (field battle feel: a big army battle, played from the ground)
 
 ## Question

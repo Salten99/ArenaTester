@@ -3,7 +3,7 @@ Type: grilling
 Branch: 17 Valley mode content
 Status: open
 Blocked by: Which valley data rows are read at runtime
-Needs from other branches: 14: camp fights as encounters (encounter types); 05: whether a camp counts as a run end
+Needs from other branches: 14-06 Encounter families and their modes (camp fights as encounters); 05-02 Score, failure and endings: does a death end a valley run (whether a camp counts as a run end)
 Sources: 00-state/C-data.md lines 10, 94, 131 (barbarian_camps has no reader); ledger D76, D77 (shrine beside every camp; falling wakes you at the last shrine, your camp's until then); 00-state/E2-world.md lines 156-158 (encounter rows: clear camp, camp purge); 02-breadth.md (17: "decide what camps are for")
 
 ## Question

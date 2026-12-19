@@ -3,7 +3,7 @@ Type: grilling
 Branch: 31 Performance budgets
 Status: open
 Blocked by: Performance budgets: a frame budget for each mode
-Needs from other branches: 23: effect rules (what each effect is); 18: destruction piece count limits
+Needs from other branches: 23-03 Placeholder effects: which are replaced first (effect rules (what each effect is)); 18-21 Destruction bench: measured budget (destruction piece count limits)
 Sources: 00-state/N-bugs.md SCALE-1, SCALE-2 and Questions for the user item 1 ("is a cap wanted, and what cap"); 00-state/L-paper-trail.md section 2 row 40 (effect warm-up) and row 27 (particle pools)
 
 ## Question

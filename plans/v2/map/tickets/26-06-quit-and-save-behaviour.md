@@ -3,7 +3,7 @@ Type: grilling
 Branch: 26 UI, HUD and menus
 Status: open
 Blocked by: Which screens 2.0 has
-Needs from other branches: 4: the 2.0 save system (open in branch 4, progression and saves)
+Needs from other branches: 04-02 save system and Quit (the 2.0 save system)
 Sources: 00-state/D-modes.md section 6 question Q6; 00-state/D-modes.md section 3 (run save), section 4; 00-state/L-paper-trail.md (branch 4 save state, OPEN)
 
 ## Question

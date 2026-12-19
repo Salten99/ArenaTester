@@ -3,7 +3,7 @@ Type: grilling
 Branch: 13 Enemies and AI
 Status: open
 Blocked by: Crowd touch limit: check the code; Enemies and AI: earlier decisions
-Needs from other branches: 7: camera and how close enemies read in a crowd (fog, see 13.md); 8: how close a fight gets (core combat)
+Needs from other branches: 07-09 Camera: crowd readability, how close enemies read in a crowd (how close enemies read in a crowd); 08-20 Core combat: melee spacing, how close a fight gets (how close a fight gets)
 Sources: 00-state/E2-world.md section 1; 00-state/N-bugs.md rows B13 and SCALE-4; 02-breadth.md (13: keep the crowd system)
 
 ## Question

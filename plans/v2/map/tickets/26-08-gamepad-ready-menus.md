@@ -3,7 +3,7 @@ Type: grilling
 Branch: 26 UI, HUD and menus
 Status: open
 Blocked by: Which screens 2.0 has
-Needs from other branches: 27: the gamepad button layout (ticket "Gamepad action map"); 27: the research result (ticket "Gamepad button support research")
+Needs from other branches: 27-03 Gamepad action map (the gamepad button layout); 27-02 Gamepad button support research (the research result)
 Sources: 01-brief.md (Windows, keyboard and mouse, full gamepad support); 02-breadth.md branch 26 ("gamepad-ready"); 00-state/K-ui-controls.md section 3 (no gamepad support)
 
 ## Question

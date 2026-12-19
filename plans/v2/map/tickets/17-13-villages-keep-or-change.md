@@ -3,7 +3,7 @@ Type: grilling
 Branch: 17 Valley mode content
 Status: open
 Blocked by: What tribes do in 2.0
-Needs from other branches: 19: the village ground and its plants (ticket in branch 19)
+Needs from other branches: 19-02 Terrain and plants: what stays (the village ground and its plants)
 Sources: ledger D112 (villages double size, race-built walls, three roads; 2026-11-01 and 2026-11-03); 00-state/E2-world.md lines 97, 163 (village.gd)
 
 ## Question

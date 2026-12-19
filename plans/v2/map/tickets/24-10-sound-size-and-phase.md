@@ -3,7 +3,7 @@ Type: grilling
 Branch: 24 Sound effects
 Status: open
 Blocked by: Sound effects: earlier decisions
-Needs from other branches: 8: the charge and cut sizes; 10: spell phases
+Needs from other branches: 08-04 Heavy attack and heavy charge (charge and cut sizes); 10-09 Abilities per god and how often you cast (spell phases)
 Sources: docs/wayfinder/tickets/30-audio-buses-cues.md (Question bullet 2, "the cue contract")
 
 ## Question

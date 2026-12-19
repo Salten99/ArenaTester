@@ -3,7 +3,7 @@ Type: grilling
 Branch: 9 Weapon classes and movesets
 Status: open
 Blocked by: none
-Needs from other branches: 16: where pickups and racks are placed; 4: potions and healing items in 2.0 progression
+Needs from other branches: 16-03 What each 2.0 map is for, and its size and layout (where pickups and racks are placed); 04-04 Progression and meta: level-ups and healing per mode (potions and healing items in 2.0 progression)
 Sources: E1-player.md 3.3 and 3.4 (potion unchecked, dead key until verified)
 
 ## Question

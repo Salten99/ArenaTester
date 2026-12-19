@@ -3,7 +3,7 @@ Type: grilling
 Branch: 9 Weapon classes and movesets
 Status: open
 Blocked by: 09-02 List the weapon classes as the data has them
-Needs from other branches: 4: sidearm unlocks, if any
+Needs from other branches: 04-06 Progression and meta: unlocks between runs (sidearm unlocks, if any)
 Sources: E1-player.md 3.2; ledger D2 (kept), D99 (revolver, UNCLEAR for 2.0), D100 (overtaken), D132 (guns out of the demo)
 
 ## Question

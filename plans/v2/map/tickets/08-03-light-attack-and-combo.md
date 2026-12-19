@@ -3,7 +3,7 @@ Type: grilling
 Branch: 8 Core combat
 Status: open
 Blocked by: 08-02 Check which combat feel gaps are built, and whether the Cleave ring is gone
-Needs from other branches: 9: the combo length per weapon class
+Needs from other branches: 09-05 Weapon moves per class (weapon_moveset.gd): keep, rework or rebuild (combo length per weapon class)
 Sources: E1-player.md 2.1; ledger D41 (25% faster light attacks per class); ticket 05
 
 ## Question

@@ -3,7 +3,7 @@ Type: grilling
 Branch: 8 Core combat
 Status: open
 Blocked by: 08-06 Record a hit in a horde to judge the hit-stop freeze
-Needs from other branches: 23: the feedback kit (hit feel as one kit); 13: horde size
+Needs from other branches: 23-10 Feedback kit: hit-stop, squash, shake and jolt (hit feel as one kit); 13-05 Crowd touch limit: how many can reach you (horde size)
 Sources: E1-player.md 2.6; L-paper-trail ticket 24 (feedback kit)
 
 ## Question

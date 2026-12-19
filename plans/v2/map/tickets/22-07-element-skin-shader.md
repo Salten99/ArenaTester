@@ -3,7 +3,7 @@ Type: grilling
 Branch: 22 Materials, shaders, lighting and atmosphere
 Status: open
 Blocked by: none
-Needs from other branches: 12: whether the four elemental avatars stay in 2.0 and which of them get a skin
+Needs from other branches: 12-06 The elemental avatar: the Fire skin in play + 12-07 The other three elemental skins: colours and bodies (whether the four elemental avatars stay in 2.0 and which of them get a skin)
 Sources: old ticket 08 (elemental avatars, closed 2026-11-24); lane H section 2; lane N SCALE-7 (DESIGN, look); lane H section 8 (contradiction 4)
 
 ## Question

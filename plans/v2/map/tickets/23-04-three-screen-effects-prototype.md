@@ -3,7 +3,7 @@ Type: prototype
 Branch: 23 Visual effects
 Status: open
 Blocked by: none
-Needs from other branches: 22: the warm grade (22-05); 31: the frame cost budget at 1080p
+Needs from other branches: 22-05 Warm grade and arena lighting: before and after (the warm grade); 31-03 Performance budgets: a frame budget for each mode (the frame cost budget at 1080p)
 Sources: old ticket 25 (full-screen spell pass, open, phase 1) and its council note (2026-12-18); lane H section 6; lane H section 2 (`retro_screen` is the only screen pass today)
 
 ## Question

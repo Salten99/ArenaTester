@@ -3,7 +3,7 @@ Type: prototype
 Branch: 8 Core combat
 Status: open
 Blocked by: none
-Needs from other branches: 13: how many enemies a horde has in the test scene
+Needs from other branches: 13-05 Crowd touch limit: how many can reach you (horde size in the test scene)
 Sources: E1-player.md 2.6; L-paper-trail ticket 22 (whether a 0.1 s freeze reads as lag in a horde)
 
 ## Question

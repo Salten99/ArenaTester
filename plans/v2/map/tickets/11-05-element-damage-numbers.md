@@ -3,7 +3,8 @@ Type: grilling
 Branch: 11 Elements and status effects
 Status: open
 Blocked by: none
-Needs from other branches: 8: how a weapon hit reads in combat (docs/wayfinder/tickets/05-combat-feel-gaps.md, branch 8)
+Needs from other branches: none
+Informs: 08-16 Damage, crit and the element share on hits (which elements exist can be decided before how a weapon hit reads)
 Sources: plans/v2/00-state/E1-player.md 2.12 (element share) and 1.x (weakness); game/data/gods.json (dmg_element_pct, weak_element, weak_element_pct); plans/v2/00-state/C-data.md
 
 ## Question

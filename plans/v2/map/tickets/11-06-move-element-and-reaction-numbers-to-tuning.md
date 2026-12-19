@@ -3,7 +3,7 @@ Type: task
 Branch: 11 Elements and status effects
 Status: open
 Blocked by: Stacking, removal and chaining rules; Reactions that need Water or Poison
-Needs from other branches: 29: the code split and numbers-in-tuning rule (plans/v2/02-breadth.md row 29)
+Needs from other branches: 29-04 Code architecture and health: feel numbers into the tuning file (the numbers-in-tuning rule)
 Sources: plans/v2/00-state/E1-player.md 5.3 and section 6 ("hard-coded feel numbers outside T"); plans/v2/00-decisions-ledger.md D15; plans/v2/02-breadth.md row 11 ("numbers into tuning")
 
 ## Question

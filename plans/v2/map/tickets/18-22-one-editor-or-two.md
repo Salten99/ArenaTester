@@ -3,7 +3,7 @@ Type: grilling
 Branch: 18 Destruction and modular building
 Status: open
 Blocked by: Destruction and modular building: earlier decisions
-Needs from other branches: 32: the tools branch (one editor, the harness and feel lab)
+Needs from other branches: 32-05 Tools: which tools 2.0 keeps + 32-06 Tools: the level planner (the tools branch (one editor, the harness and feel lab))
 Sources: modular-destruction PLAN.md section 4.6 and 4.7; 00-state/M-branches-tools.md line 18 (split on claude/destruction-council-5ebeb3, overtaken by D22); 00-sources.md (map tool questions: one editor plugin with the sketch tool or separate)
 
 ## Question

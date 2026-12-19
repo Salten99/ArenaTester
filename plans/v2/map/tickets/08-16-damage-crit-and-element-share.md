@@ -3,7 +3,7 @@ Type: grilling
 Branch: 8 Core combat
 Status: open
 Blocked by: none
-Needs from other branches: 11: which elements exist and how they react; 10: the god's element rule
+Needs from other branches: 11-05 Element damage numbers: weapon share and weakness (which elements exist and how they react); 10-01 Gods and magic: earlier decisions (the god's element rule)
 Sources: E1-player.md 2.12; ledger D41 (blood and element colour); L-paper-trail (audit item 6 fixed)
 
 ## Question

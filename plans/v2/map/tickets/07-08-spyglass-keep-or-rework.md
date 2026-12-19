@@ -3,7 +3,7 @@ Type: grilling
 Branch: 7 Camera
 Status: open
 Blocked by: none
-Needs from other branches: 4: whether the bestiary fills from arena kills and runs; 6: mount orders through the spyglass
+Needs from other branches: 04-03 Progression and meta: what counts across modes (whether the bestiary fills from arena kills and runs); 06-13 The mount: keep, rework or rebuild in the arena (mount orders through the spyglass)
 Sources: E1-player.md 6.5 and audit item 16 (play kills do not fill the bestiary); ledger D2, D54, D97
 
 ## Question

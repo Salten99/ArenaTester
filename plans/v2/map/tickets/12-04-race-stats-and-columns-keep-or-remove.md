@@ -3,7 +3,7 @@ Type: grilling
 Branch: 12 Races and the player's look
 Status: open
 Blocked by: Do races exist in 2.0, and what do they do
-Needs from other branches: 4: the clear-out of unread tables (plans/v2/02-breadth.md row 4); 29: the numbers-in-tuning rule (row 29)
+Needs from other branches: 29-07 Code architecture and health: unread data columns and tables (the clear-out of unread tables); 29-04 Code architecture and health: feel numbers into the tuning file (the numbers-in-tuning rule)
 Sources: plans/v2/00-state/C-data.md (races stat columns, section 3 items 2 and 5; race active columns); plans/v2/00-decisions-ledger.md D4, D106
 
 ## Question

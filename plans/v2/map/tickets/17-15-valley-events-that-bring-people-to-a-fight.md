@@ -1,0 +1,16 @@
+# Valley mode content: valley events that bring people to a fight
+Type: grilling
+Branch: 17 Valley mode content
+Status: open
+Blocked by: Valley mode content: earlier decisions
+Needs from other branches: none
+Sources: 15-08 Allies in valley fights and in Play
+
+## Question
+Which valley events bring people into a fight in the valley? The user picks the list of events.
+
+## Facts it rests on
+- Raised as an unlinked need in 15-08 ("which valley events bring people to a fight")
+
+## Resolution
+(empty until closed)

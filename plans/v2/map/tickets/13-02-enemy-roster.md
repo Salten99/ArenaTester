@@ -3,7 +3,7 @@ Type: grilling
 Branch: 13 Enemies and AI
 Status: open
 Blocked by: Enemies and AI: earlier decisions
-Needs from other branches: 16: which map or setting each arena enemy roster is used on; 3: which modes use which roster (the brief already names the three modes)
+Needs from other branches: 16-03 What each 2.0 map is for, and its size and layout (which map or setting each arena enemy roster is used on); 03-02 Modes and flow: which modes stay and what happens to the rest (which modes use which roster)
 Sources: 02-breadth.md (13: trim); 00-state/E2-world.md section 1; 00-state/C-data.md section 1 and 7; L-paper-trail.md section 2.1 (old ticket 09 "race enemies", stale in part: orc and minotaur as enemies)
 
 ## Question

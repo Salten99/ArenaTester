@@ -3,7 +3,7 @@ Type: prototype
 Branch: 12 Races and the player's look
 Status: open
 Blocked by: Do races exist in 2.0, and what do they do
-Needs from other branches: 20: the style guide's colours and materials for the skin (plans/v2/02-breadth.md row 20)
+Needs from other branches: 20-04 Style guide: what it must fix (the style guide's colours and materials for the skin)
 Sources: docs/wayfinder/tickets/08-elemental-avatars.md ("The user should play the Forge god and react"); plans/v2/00-state/E1-player.md section 9
 
 ## Question

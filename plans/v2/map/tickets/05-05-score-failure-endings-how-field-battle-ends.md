@@ -3,7 +3,7 @@ Type: grilling
 Branch: 05 Score, failure and endings
 Status: open
 Blocked by: Score, failure and endings: earlier decisions
-Needs from other branches: 15: what a field battle wins and loses on (the army rout; the paper fights are not in valley-mode)
+Needs from other branches: 15-06 Morale, routs and the rally banner (what a field battle wins and loses on (the army rout; paper fights are not in valley-mode))
 Sources: 00-state/D-modes.md section 2 and section 4 (Field Battle); field_battle.gd:506 and 516 (cited in D-modes); 00-state/E2-world.md section 2 (paper fights not in valley-mode)
 
 ## Question

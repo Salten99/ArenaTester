@@ -3,7 +3,7 @@ Type: research
 Branch: 25 Music and voice
 Status: findings ready
 Blocked by: none
-Needs from other branches: 28: the licence and credits list for each music file (asset production plan)
+Needs from other branches: 28-08 where credits and licences are kept (licence and credits entry per music file)
 Sources: docs/wayfinder/tickets/30-audio-buses-cues.md (Question bullet 4: ACE-Step 1.5, "check its terms for using its output in a release"); 00-state/J-audio.md section 9 question 4; 00-state/L-paper-trail.md (CREDITS.md licence check per model, D25)
 
 ## Question
@@ -14,6 +14,7 @@ Options to check:
 - Paid libraries (report only; paid choices are not chosen here).
 
 ## Facts it rests on
+- Generated music is out of the finished game (2c conflict ruling, the user, 2026-12-19); the ACE-Step findings below stay as record only.
 - ACE-Step's MIT licence and PC-local running are stated in ticket 30 and are not yet checked against the repository (unchecked).
 - Terms for the output of ACE-Step are not known (unchecked).
 - The brief allows free online sources and Polyfork for models with licences checked (01-brief.md "Who does what"); this rule is written for models, and whether it covers music is unchecked.

@@ -3,7 +3,7 @@ Type: grilling
 Branch: 10 Gods and magic
 Status: open
 Blocked by: Lord of the Forge's spells on the new systems
-Needs from other branches: 18: the world verbs, incl. the stone fissure and the pillar (docs/wayfinder/tickets/21-world-verbs.md); 19: the terrain and digging the spells cut into (docs/wayfinder/tickets/28-sand-floor.md, Phase 2)
+Needs from other branches: 18-20 World verbs spells call (the world verbs, incl. the stone fissure and the pillar); 19-07 Ground types and how each digs (the terrain and digging the spells cut into)
 Sources: docs/wayfinder/tickets/35-beasts-spells.md (Phase 2); docs/wayfinder/tickets/10-magic-redesign.md candidate list and "Built"; docs/wayfinder/movesets/tickets/05-double-jump-specs.md, 06-special-specs.md; plans/v2/00-state/E1-player.md 4.4
 
 ## Question

@@ -3,7 +3,7 @@ Type: grilling
 Branch: 25 Music and voice
 Status: open
 Blocked by: Music and voice: earlier decisions
-Needs from other branches: 3: the list of modes 2.0 keeps (brief: Pantheon Valley, Play with its Tutorial, Field Battle; Test is developer-only; Jail, Practice and Custom battle are out)
+Needs from other branches: 03-02 which modes stay and what happens to the rest (modes 2.0 keeps)
 Sources: 02-breadth.md branch 25 answer ("Music for menus and modes"); 01-brief.md scope in and out; 00-state/J-audio.md section 5; 00-state/D-modes.md section 1 (start menu buttons)
 
 ## Question

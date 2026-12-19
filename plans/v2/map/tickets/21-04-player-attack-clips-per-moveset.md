@@ -3,7 +3,7 @@ Type: grilling
 Branch: 21 Characters, creatures and animation
 Status: open
 Blocked by: 21-03 UAL clips: in the game, or dropped
-Needs from other branches: 09: the weapon classes and movesets (Fists, Heavy, Blade, Twin, Polearm) and what each one needs
+Needs from other branches: 09-03 Which classes stay in 2.0 and what each one is + 09-05 Weapon moves per class (weapon_moveset.gd): keep, rework or rebuild (the weapon classes and movesets (Fists, Heavy, Blade, Twin, Polearm) and what each one needs)
 Sources: old ticket 13 (player attack animations, open, blocked by 12); lane G sections 6, 9; movesets map (Ice double jump names none yet)
 
 ## Question

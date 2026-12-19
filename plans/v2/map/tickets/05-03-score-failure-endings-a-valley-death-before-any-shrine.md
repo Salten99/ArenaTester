@@ -3,7 +3,7 @@ Type: grilling
 Branch: 05 Score, failure and endings
 Status: open
 Blocked by: Score, failure and endings: does a death end a valley run
-Needs from other branches: 17: whether the valley start has a shrine or a home base where the player wakes
+Needs from other branches: 17-06 Is there a home base in 2.0, and what is it for (whether the valley start has a shrine or a home base where the player wakes)
 Sources: 00-state/D-modes.md Q2 and section 8 (no-shrine death reload); arena.gd:249-253; valley.gd:1062-1073
 
 ## Question

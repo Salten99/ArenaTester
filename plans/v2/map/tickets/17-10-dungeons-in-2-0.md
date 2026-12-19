@@ -3,7 +3,8 @@ Type: grilling
 Branch: 17 Valley mode content
 Status: open
 Blocked by: Audit what the valley generator builds
-Needs from other branches: 05: whether a dungeon cleared is shown in the recap (19b item 9)
+Needs from other branches: none
+Informs: 05-07 Score, failure and endings: what the run recap shows (whether dungeons exist does not need the recap display decided first)
 Sources: ledger D98 (every cave and castle is a dungeon, 2026-11-06); 00-state/E2-world.md line 131 (dungeons cleared counted, not shown); 00-state/L-paper-trail.md (AUDIT 19b item 9)
 
 ## Question

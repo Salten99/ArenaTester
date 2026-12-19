@@ -3,7 +3,7 @@ Type: grilling
 Branch: 19 Nature and environment
 Status: open
 Blocked by: The arena pit as a height grid
-Needs from other branches: 13: enemy movement on soft ground
+Needs from other branches: 13-09 Enemies and AI: enemy pathing and movement (enemy movement on soft ground)
 Sources: docs/wayfinder/tickets/28-sand-floor.md (effects on enemy movement, quicksand, hazards); docs/SAND_FX_PLAN.md step 9 (quicksand: enemies caught sink a little)
 
 ## Question

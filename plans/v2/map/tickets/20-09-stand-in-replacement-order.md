@@ -3,7 +3,7 @@ Type: grilling
 Branch: 20 Art direction and style guide
 Status: open
 Blocked by: 20-04 Style guide: what it must fix
-Needs from other branches: 28: who makes each replacement and when
+Needs from other branches: 28-05 Asset production plan: order for replacing stand-in models + 28-03 Asset production plan: who makes each asset (who makes each replacement and when)
 Sources: lane F section 12 (question 1), section 11 (unchecked item 1); ledger D24; plans/v2/01-brief.md ("today's stay until replaced")
 
 ## Question

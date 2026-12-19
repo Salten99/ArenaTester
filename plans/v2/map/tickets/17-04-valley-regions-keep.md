@@ -3,7 +3,7 @@ Type: grilling
 Branch: 17 Valley mode content
 Status: open
 Blocked by: Valley mode content: earlier decisions; Which valley data rows are read at runtime
-Needs from other branches: 19: the terrain and plant set each region uses (ticket in branch 19); 14: the monster and encounter mix per region
+Needs from other branches: 19-02 Terrain and plants: what stays (the terrain and plant set each region uses); 14-13 Waves, encounters and bosses: monster and encounter mix per valley region (the monster and encounter mix per region)
 Sources: 00-state/E2-world.md line 155 (valley_regions.json, 11 regions); ledger D113; 00-plan-for-the-plan.md Part 5.1 item 17 (regions)
 
 ## Question

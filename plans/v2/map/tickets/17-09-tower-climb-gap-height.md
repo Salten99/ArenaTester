@@ -3,7 +3,7 @@ Type: grilling
 Branch: 17 Valley mode content
 Status: open
 Blocked by: Valley mode content: earlier decisions
-Needs from other branches: 06: the jump height the arena uses (traversal); 06: the climb rule for towers
+Needs from other branches: 06-04 Jump, charged jump, fall gravity and double jump (the jump height the arena uses (traversal)); 06-08 Climbing mossy walls and tower climbs (the climb rule for towers)
 Sources: 00-state/L-paper-trail.md line 40 and X15 (tower climb gap, unresolved); ledger D95; ArenaGame HANDOFF.md lines 18-20; GodsGame DECISIONS.md line 363
 
 ## Question

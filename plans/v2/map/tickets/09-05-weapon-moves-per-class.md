@@ -3,7 +3,10 @@ Type: grilling
 Branch: 9 Weapon classes and movesets
 Status: open
 Blocked by: 09-03 Which classes stay in 2.0 and what each one is
-Needs from other branches: 21: the attack clips each move plays (branch 21 answer: one punch and one kick, 76 clips); 8: heavy and cleave rules
+Needs from other branches: none
+Informs: 21-04 Player attack clips for each moveset (the per-class weapon moves can be decided before the attack clips)
+Informs: 08-10 Cleave: keep the freeze and clip-plane split, rebuild the ring question (the per-class weapon moves can be decided before the cleave rule)
+Informs: 08-04 Heavy attack and heavy charge (the per-class weapon moves can be decided before the heavy rule)
 Sources: E1-player.md 2.3; movesets MAP and tickets 04-08 (dash specs, double jump, special, signature, ultimate)
 
 ## Question

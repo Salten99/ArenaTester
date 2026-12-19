@@ -3,7 +3,7 @@ Type: grilling
 Branch: 12 Races and the player's look
 Status: open
 Blocked by: Do races exist in 2.0, and what do they do
-Needs from other branches: 26: the start screen and menu design (plans/v2/02-breadth.md row 26)
+Needs from other branches: 26-02 Which screens 2.0 has (the start screen and menu design)
 Sources: docs/wayfinder/tickets/08-elemental-avatars.md ("how the avatar replaces race selection in the menu and the code"); plans/v2/00-decisions-ledger.md D73, D83, D102; plans/v2/00-state/E1-player.md section 4.1 ("the player already picks a god")
 
 ## Question

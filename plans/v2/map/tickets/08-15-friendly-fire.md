@@ -3,7 +3,7 @@ Type: grilling
 Branch: 8 Core combat
 Status: open
 Blocked by: none
-Needs from other branches: 15: allies, the mount, companions and villagers in a fight
+Needs from other branches: 15-08 Allies in valley fights and in Play (allies, the mount, companions and villagers in a fight)
 Sources: brief item "friendly fire" (plan 5.1 branch 8); E1-player.md 6.4 (mount headbutt and trample)
 
 ## Question

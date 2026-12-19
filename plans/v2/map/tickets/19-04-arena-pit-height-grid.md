@@ -3,7 +3,7 @@ Type: prototype
 Branch: 19 Nature and environment
 Status: open
 Blocked by: Nature and environment: earlier decisions
-Needs from other branches: 18: Phase two go or stop (this pit is Phase 2 work); 31: the budget for batched height updates
+Needs from other branches: 33-10 Production and workflow: Small Magic phase two, go or wait (Phase two go or stop (this pit is Phase 2 work)); 31-05 Performance budgets: measure the known per-frame hot spots (the budget for batched height updates)
 Sources: docs/wayfinder/tickets/28-sand-floor.md (cell size, collision update, shader, crater and trench shapes); docs/wayfinder/tickets/16-jolt-destruction-facts.md (60 m pit at 0.5 m is 121 x 121 vertices); modular-destruction PLAN.md section 6.2
 
 ## Question

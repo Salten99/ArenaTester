@@ -3,7 +3,7 @@ Type: grilling
 Branch: 6 Movement and traversal
 Status: open
 Blocked by: none
-Needs from other branches: 12: whether angel and bird races exist in 2.0
+Needs from other branches: 12-02 Do races exist in 2.0, and what do they do (whether angel and bird races exist in 2.0)
 Sources: E1-player.md 6.3 (races.json not read)
 
 ## Question

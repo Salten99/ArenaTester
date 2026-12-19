@@ -3,7 +3,8 @@ Type: grilling
 Branch: 28 Asset production plan
 Status: open
 Blocked by: Asset production plan: who makes each asset
-Needs from other branches: 32: which Blender scripts stay
+Needs from other branches: none
+Informs: 32-08 Tools: the Blender helper scripts for the user's own models (the route from Blender to Godot can be decided before which Blender scripts stay)
 Sources: 00-plan-for-the-plan.md section 5.1 branch 28 ("the Blender-to-Godot route"); 00-state/M-branches-tools.md section 4 (Blender 5.2 present; `tools/blender/` scripts); 00-state/F-art.md section 6
 
 ## Question

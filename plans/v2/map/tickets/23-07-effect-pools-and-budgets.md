@@ -3,7 +3,7 @@ Type: grilling
 Branch: 23 Visual effects
 Status: open
 Blocked by: none
-Needs from other branches: 31: the measured budget for effects during a fight (the destruction bench, old ticket 17)
+Needs from other branches: 18-21 Destruction bench: measured budget + 31-05 Performance budgets: measure the known per-frame hot spots (the measured budget for effects during a fight (the destruction bench, old ticket 17))
 Sources: old ticket 27 (particle pools and a soft cap, open); old ticket 17 (bench evidence: 24-67 ms frames when things are made mid-fight, from the plan's text, unchecked here); lane H section 5 (SCALE items); lane N SCALE-1, SCALE-3, SCALE-6
 
 ## Question

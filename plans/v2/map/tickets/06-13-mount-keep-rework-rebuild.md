@@ -3,7 +3,7 @@ Type: grilling
 Branch: 6 Movement and traversal
 Status: open
 Blocked by: none
-Needs from other branches: 3: which modes have the mount; 16: where mounts are used (roads, fields)
+Needs from other branches: 03-02 Modes and flow: which modes stay and what happens to the rest (which modes have the mount); 16-03 What each 2.0 map is for, and its size and layout (where mounts are used (roads, fields))
 Sources: E1-player.md 6.4; ledger D2, D54, D104, D116; HANDOFF (kept from valley)
 
 ## Question

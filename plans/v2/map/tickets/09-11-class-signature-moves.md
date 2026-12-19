@@ -3,7 +3,8 @@ Type: grilling
 Branch: 9 Weapon classes and movesets
 Status: open
 Blocked by: 09-03 Which classes stay in 2.0 and what each one is
-Needs from other branches: 8: the parry and lunge rules; 6: the Rogue roll into stealth (stealth rule)
+Needs from other branches: 08-14 Blocking and parrying: who can parry, and whether blocking exists (the parry rule); 06-05 Dash, dodge and the god dash rows (the Rogue roll into stealth)
+Informs: 08-08 Lunge: keep, rework or drop (the class signature moves can be decided before the lunge rule)
 Sources: ledger D74 (one signature move per class); E1-player.md 1.6 and 2.5
 
 ## Question

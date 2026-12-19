@@ -3,7 +3,7 @@ Type: grilling
 Branch: 6 Movement and traversal
 Status: open
 Blocked by: none
-Needs from other branches: 10: the ride ultimates (Ice Serpent, Sand Demon) and their keys
+Needs from other branches: 10-07 The ultimates: keep unchanged or rework (the ride ultimates (Ice Serpent, Sand Demon) and their keys)
 Sources: ledger D61; E1-player.md 4.2 (ride steering unchecked); movesets MAP
 
 ## Question

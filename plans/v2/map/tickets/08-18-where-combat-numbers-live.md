@@ -3,7 +3,7 @@ Type: grilling
 Branch: 8 Core combat
 Status: open
 Blocked by: none
-Needs from other branches: 29: the code health rules (branch 29 decides the file layout)
+Needs from other branches: 29-04 Code architecture and health: feel numbers into the tuning file (the code health rules (the file layout))
 Sources: E1-player.md section 5.3 and the coverage summary; ledger D15 (feel numbers go in combat_tuning.tres); CLAUDE.md "Feel numbers belong in combat_tuning.tres"; docs/council/audit-swarm-2026-12-18.md:61
 
 ## Question

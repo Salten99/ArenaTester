@@ -3,7 +3,7 @@ Type: grilling
 Branch: 34 Playtesting and logging
 Status: open
 Blocked by: none
-Needs from other branches: 5: the run recap and the result kinds (ended, won, died, quit); 3: the run structure in each mode
+Needs from other branches: 05-07 what the run recap shows (the run recap and the result kinds); 03-04 how long a run lasts in each mode (the run structure in each mode)
 Sources: 02-breadth.md row 34 ("every run logged with a result"); 00-state/N-bugs.md A19b-2, A19b-4, A19b-8, A19b-9; 00-state/STATE.md section 6 (Quit saving; shrine wakes in the log); the Stage 2 question text for branch 34 (55 run starts and 0 deaths in the log, many runs with no end line; not checked against the log file here)
 
 ## Question

@@ -3,7 +3,7 @@ Type: grilling
 Branch: 28 Asset production plan
 Status: open
 Blocked by: Asset production plan: master asset list
-Needs from other branches: 20: the style guide's naming needs
+Needs from other branches: 20-04 Style guide: what it must fix (the style guide's naming needs)
 Sources: 00-plan-for-the-plan.md section 5.1 branch 28 ("naming"); 00-state/F-art.md sections 2 and 6 (folders `gen/`, `free/`, `own/`, `kaykit/`, `fx/`, `world/`); 00-state/F-art.md section 11
 
 ## Question

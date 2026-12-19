@@ -3,7 +3,7 @@ Type: grilling
 Branch: 12 Races and the player's look
 Status: closed (duplicate)
 Blocked by: none
-Needs from other branches: 9: the starting weapon list and weapon classes (plans/v2/02-breadth.md row 9)
+Needs from other branches: 09-06 Fists and the starting kit (the starting weapon list and weapon classes)
 Sources: plans/v2/00-state/L-paper-trail.md row 40 (HANDOFF.md open question: fists in the valley starting pick); plans/v2/00-state/C-data.md (weapons table, fists row)
 
 ## Question

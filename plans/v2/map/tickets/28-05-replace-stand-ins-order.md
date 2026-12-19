@@ -3,7 +3,7 @@ Type: grilling
 Branch: 28 Asset production plan
 Status: open
 Blocked by: Asset production plan: who makes each asset; Asset production plan: master asset list
-Needs from other branches: 20: the chosen look (which stand-ins fail it)
+Needs from other branches: 20-03 Look prototype: the same scene in 2-3 looks (the chosen look (which stand-ins fail it))
 Sources: 00-decisions-ledger.md D24 (keep generated models until each is replaced; do not delete unless asked); 00-state/F-art.md sections 1 and 6; 00-state/L-paper-trail.md section 1.1 (row "Replace gen/ by hand or wait"); 00-state/STATE.md section 6
 
 ## Question

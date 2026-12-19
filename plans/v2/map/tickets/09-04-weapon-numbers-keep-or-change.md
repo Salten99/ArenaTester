@@ -3,7 +3,7 @@ Type: grilling
 Branch: 9 Weapon classes and movesets
 Status: open
 Blocked by: 09-03 Which classes stay in 2.0 and what each one is
-Needs from other branches: 8: the damage and crit rules
+Needs from other branches: 08-16 Damage, crit and the element share on hits (the damage and crit rules)
 Sources: E1-player.md 2.3 table (weapons.json); ledger D56
 
 ## Question

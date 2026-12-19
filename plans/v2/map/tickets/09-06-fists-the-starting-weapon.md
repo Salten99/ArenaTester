@@ -3,7 +3,7 @@ Type: grilling
 Branch: 9 Weapon classes and movesets
 Status: open
 Blocked by: 09-03 Which classes stay in 2.0 and what each one is
-Needs from other branches: 12: the valley starting pick (HANDOFF open question on fists); 4: starting options
+Needs from other branches: 12-05 The character pick at the start (the valley starting pick (HANDOFF open question on fists)); 04-07 Progression and meta: starting options table (starting options)
 Sources: E1-player.md 3.1 (FISTS default, game_data.gd:40-41); ticket 05 ("you start with only your fists and the chain"); HANDOFF.md open question (fists in the valley starting pick)
 
 ## Question

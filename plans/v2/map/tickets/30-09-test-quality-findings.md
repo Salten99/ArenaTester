@@ -3,7 +3,7 @@ Type: grilling
 Branch: 30 Testing and quality
 Status: open
 Blocked by: none
-Needs from other branches: 29: the open bug list decision (bugs in test code are in both)
+Needs from other branches: 29-05 which open bugs are fixed before building (the open bug list decision)
 Sources: 00-state/N-bugs.md TEST-1, TEST-2, TEST-3, TEST-4; 00-state/A-build-tests.md "Hand list vs test functions"
 
 ## Question

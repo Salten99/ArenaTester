@@ -3,7 +3,7 @@ Type: grilling
 Branch: 8 Core combat
 Status: open
 Blocked by: 08-02 Check which combat feel gaps are built, and whether the Cleave ring is gone
-Needs from other branches: 9: which classes lunge (Lancer's signature)
+Needs from other branches: 09-11 Class signature moves: one per class (which classes lunge (Lancer's signature))
 Sources: E1-player.md 2.5 (audit B6 fixed); ticket 05 gap 3 (lunge into hits); ledger D74 (Lancer lunge)
 
 ## Question

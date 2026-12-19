@@ -3,7 +3,8 @@ Type: grilling
 Branch: 17 Valley mode content
 Status: open
 Blocked by: Which of the 11 valley regions stay in 2.0
-Needs from other branches: 19: water (a lake's water level and what a dug crater does next to it)
+Needs from other branches: none
+Informs: 19-10 Water and craters (whether a lake exists can be decided before its water level)
 Sources: ledger D117 (giant lake and floating islands in every valley, 2026-11-07); 00-state/E2-world.md (water and lake in valley_terrain.gd, unchecked); modular-destruction PLAN.md section 4.7 (water per area)
 
 ## Question

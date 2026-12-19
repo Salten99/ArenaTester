@@ -3,7 +3,9 @@ Type: grilling
 Branch: 11 Elements and status effects
 Status: open
 Blocked by: Statuses of the shelved gods: drop or park
-Needs from other branches: 10: Warden of Winter's frost and Lord of the Forge's fire spells (their rules are set in 10-02 and 10-03)
+Needs from other branches: none
+Informs: 10-03 Warden of Winter's spells on the new systems (the stacking rules can be decided before each god spell rule)
+Informs: 10-02 Lord of the Forge's spells on the new systems (the stacking rules can be decided before each god spell rule)
 Sources: plans/v2/00-state/L-paper-trail.md (the open "rules for stacking" in plans/v2/01-brief.md scope, branch 11); docs/wayfinder/tickets/29-arena-fire.md (frost and sand put fire out); plans/v2/00-state/N-bugs.md B4
 
 ## Question
