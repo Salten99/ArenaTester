@@ -4,7 +4,7 @@ stages = [
  {"order":1,"stage":"Housekeeping","done":4,"total":4,"note":"Backup pushed; CLAUDE.md and branch cleanup after Stage 0"},
  {"order":2,"stage":"Stage 0: where we are","done":15,"total":16,"note":"Lane P part 2 (you play) waits until the plan is done"},
  {"order":3,"stage":"Stage 1: what 2.0 is","done":1,"total":1,"note":"Brief approved"},
- {"order":4,"stage":"Stage 2: the map","done":4,"total":5,"note":"Breadth round, map, tickets and in-branch links done; research agents running"},
+ {"order":4,"stage":"Stage 2: the map","done":5,"total":5,"note":"Map done; 7 research tickets have findings for your review"},
  {"order":5,"stage":"Stage 2b/2c: coverage and links","done":0,"total":2,"note":""},
  {"order":6,"stage":"Stage 3: council","done":0,"total":1,"note":""},
  {"order":7,"stage":"Stage 4: fold back, PLAN.md","done":0,"total":1,"note":""},

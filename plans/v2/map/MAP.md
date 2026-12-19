@@ -390,7 +390,7 @@ Work order: **01-02 Vision and pillars: the pillars** first (breadth answer for 
 - [ ] [20-02 Which looks the look prototype builds](tickets/20-02-target-look-crisp-or-ps1.md) · grilling · open
 - [ ] [20-03 Look prototype: the same scene in 2-3 looks](tickets/20-03-look-prototype-three-looks.md) · prototype · open
 - [ ] [20-04 Style guide: what it must fix](tickets/20-04-style-guide-contents.md) · grilling · open
-- [ ] [20-05 Licence and source of the free and KayKit models](tickets/20-05-licence-check-free-models.md) · research · open
+- [ ] [20-05 Licence and source of the free and KayKit models](tickets/20-05-licence-check-free-models.md) · research · findings ready
 - [ ] [20-06 Script-made models: in or out of the no-generated-assets rule](tickets/20-06-script-made-models-rule.md) · grilling · open
 - [ ] [20-07 Polyfork picks: copy into the game, and with which credit](tickets/20-07-polyfork-picks-copy-in.md) · grilling · open
 - [ ] [20-08 Which models the user makes by hand](tickets/20-08-models-the-user-makes.md) · grilling · open
@@ -399,7 +399,7 @@ Work order: **01-02 Vision and pillars: the pillars** first (breadth answer for 
 
 ### 21 Characters, creatures and animation · [not yet specified](fog/21.md)
 - [ ] [21-01 Characters, creatures and animation: earlier decisions](tickets/21-01-characters-animation-earlier-decisions.md) · grilling · open
-- [ ] [21-02 Where the UAL animation packs are, and their licence](tickets/21-02-ual-pack-location-and-licence.md) · research · open
+- [ ] [21-02 Where the UAL animation packs are, and their licence](tickets/21-02-ual-pack-location-and-licence.md) · research · findings ready
 - [ ] [21-03 UAL clips: in the game, or dropped](tickets/21-03-ual-in-or-out.md) · grilling · open
 - [ ] [21-04 Player attack clips for each moveset](tickets/21-04-player-attack-clips-per-moveset.md) · grilling · open
 - [ ] [21-05 Enemy hit, stagger, knockdown and get-up clips](tickets/21-05-enemy-reaction-clips.md) · grilling · open
@@ -440,7 +440,7 @@ Work order: **01-02 Vision and pillars: the pillars** first (breadth answer for 
 - [ ] [24-02 Sound buses and ducking](tickets/24-02-sound-buses-and-ducking.md) · grilling · open
 - [ ] [24-03 How many sounds play at once](tickets/24-03-sound-playback-limits.md) · grilling · open
 - [ ] [24-04 Which events get a sound in 2.0](tickets/24-04-which-events-get-a-sound.md) · grilling · open
-- [ ] [24-05 Free sound sources for stone, sand, crowd, spells and UI](tickets/24-05-free-sound-sources-research.md) · research · open
+- [ ] [24-05 Free sound sources for stone, sand, crowd, spells and UI](tickets/24-05-free-sound-sources-research.md) · research · findings ready
 - [ ] [24-06 Where the game's sounds come from](tickets/24-06-sound-source-choice.md) · grilling · open
 - [ ] [24-07 Check where the four cloth sounds came from](tickets/24-07-check-cloth-sound-origin.md) · task · open
 - [ ] [24-08 When sound comes in (X14)](tickets/24-08-when-sound-comes-in.md) · grilling · open
@@ -453,7 +453,7 @@ Work order: **01-02 Vision and pillars: the pillars** first (breadth answer for 
 - [ ] [25-01 Music and voice: earlier decisions](tickets/25-01-music-and-voice-earlier-decisions.md) · grilling · open
 - [ ] [25-02 Where music plays](tickets/25-02-where-music-plays.md) · grilling · open
 - [ ] [25-03 Music style for each place](tickets/25-03-music-style-per-mode.md) · prototype · open
-- [ ] [25-04 Music sources and licences](tickets/25-04-music-sources-research.md) · research · open
+- [ ] [25-04 Music sources and licences](tickets/25-04-music-sources-research.md) · research · findings ready
 - [ ] [25-05 Where the music comes from](tickets/25-05-music-source-choice.md) · grilling · open
 - [ ] [25-06 How music reacts to combat](tickets/25-06-music-in-combat.md) · grilling · open
 
@@ -469,7 +469,7 @@ Work order: **01-02 Vision and pillars: the pillars** first (breadth answer for 
 
 ### 27 Controls and input · [not yet specified](fog/27.md)
 - [ ] [27-01 Controls and input: earlier decisions](tickets/27-01-controls-earlier-decisions.md) · grilling · open
-- [ ] [27-02 Gamepad button support research](tickets/27-02-gamepad-button-support-research.md) · research · open
+- [ ] [27-02 Gamepad button support research](tickets/27-02-gamepad-button-support-research.md) · research · findings ready
 - [ ] [27-03 Gamepad action map](tickets/27-03-gamepad-action-map.md) · grilling · open
 - [ ] [27-04 Keep the input map and rebinding](tickets/27-04-keep-the-input-map-and-rebinding.md) · grilling · open
 - [ ] [27-05 Check the wheel binding and leftover gamepad bindings](tickets/27-05-wheel-and-leftover-bindings-check.md) · task · open
@@ -483,8 +483,8 @@ Work order: **01-02 Vision and pillars: the pillars** first (breadth answer for 
 - [ ] [28-03 Asset production plan: who makes each asset](tickets/28-03-who-makes-each-asset.md) · grilling · open
 - [ ] [28-04 Asset production plan: order of the user's modular pieces](tickets/28-04-modular-piece-order.md) · grilling · open
 - [ ] [28-05 Asset production plan: order for replacing stand-in models](tickets/28-05-replace-stand-ins-order.md) · grilling · open
-- [ ] [28-06 Asset production plan: licence check for models already on disk](tickets/28-06-licence-check-on-disk-sources.md) · research · open
-- [ ] [28-07 Asset production plan: licence check for Polyfork picks and new sources](tickets/28-07-licence-check-new-sources.md) · research · open
+- [ ] [28-06 Asset production plan: licence check for models already on disk](tickets/28-06-licence-check-on-disk-sources.md) · research · findings ready
+- [ ] [28-07 Asset production plan: licence check for Polyfork picks and new sources](tickets/28-07-licence-check-new-sources.md) · research · findings ready
 - [ ] [28-08 Asset production plan: where credits and licences are kept](tickets/28-08-credits-file.md) · grilling · open
 - [ ] [28-09 Asset production plan: check the missing model and data files](tickets/28-09-missing-files-check.md) · task · open
 - [ ] [28-10 Asset production plan: the blocked Round 3 weapon rebuild](tickets/28-10-round-3-weapon-rebuild.md) · grilling · open

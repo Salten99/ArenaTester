@@ -48,7 +48,7 @@ def blockers(t):
 
 
 def is_open(t):
-    return t["status"] == "open"
+    return not (t["status"].startswith("closed") or t["status"].startswith("out of scope"))
 
 
 frontier = [t for t in tickets if is_open(t) and all(b in closed for b in blockers(t))
