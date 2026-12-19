@@ -203,7 +203,7 @@ func best_near(e: Node3D, team: int, radius: float, score: Callable) -> Node3D:
 		_build_grid()
 	var here: Vector3 = e.global_position
 	var c := Vector2i(floori(here.x / FAR_CELL), floori(here.z / FAR_CELL))
-	var cells: Dictionary = _far.get(team, {})
+	var cells: Dictionary = _far  # one grid for every side; the team check below picks the side
 	var best: Node3D = null
 	var best_s := INF
 	for ring in ceili(radius / FAR_CELL) + 1:
@@ -214,7 +214,7 @@ func best_near(e: Node3D, team: int, radius: float, score: Callable) -> Node3D:
 				if maxi(absi(dx), absi(dz)) != ring:
 					continue  # inner rings were searched already
 				for u in cells.get(c + Vector2i(dx, dz), []):
-					if u == e or not is_instance_valid(u):
+					if u == e or not is_instance_valid(u) or u.team != team:
 						continue
 					var d: float = here.distance_to(u.global_position)
 					if d > radius:

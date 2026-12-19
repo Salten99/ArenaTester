@@ -26,6 +26,8 @@ var spawn_points: Array = []
 var center := Vector3.ZERO
 ## Ground raycasts start this far above the reference height.
 var ray_height := 20.0
+## The side the waves fight for: -1 an arena foe; the valley sets Enemy.Team.HOSTILE.
+var foe_team := -1
 var running := false
 ## Planned waves ([[unit_id, ...], ...]).
 var plan_waves: Array = []
@@ -62,7 +64,7 @@ func next_wave() -> void:
 		running = false
 		return
 	for id in plan_waves[wave]:
-		spawn(id)
+		spawn(id, Vector3.INF, foe_team)
 	wave_started.emit(wave, total())
 
 
@@ -136,7 +138,7 @@ func _physics_process(delta: float) -> void:
 	_alive_check = 0.25
 	var left := alive()
 	for i in mini(REINFORCE_PER_CHECK, mini(reserve.size(), (battle_size if battle_size > 0 else GameData.tuning.battle_size) - left)):
-		spawn(reserve.pop_front())
+		spawn(reserve.pop_front(), Vector3.INF, foe_team)
 		left += 1
 	if left + reserve.size() <= 0:  # the fight isn't over while reinforcements are still coming
 		running = false

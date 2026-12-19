@@ -187,6 +187,11 @@ func _begin() -> void:
 	items.target = player
 	add_child(items)
 	waves.ray_height = 80.0
+	waves.foe_team = Enemy.Team.HOSTILE
+	# Arena only wires these in EndlessArena; a valley fight needs them to finish (GodsGame arena.gd 2026-12-18).
+	waves.wave_started.connect(_on_wave_started)
+	waves.wave_cleared.connect(_on_wave_cleared)
+	waves.boss_started.connect(_on_boss_started)
 	camera_rig.yaw = 0.0  # face north, up the valley toward Count Fuckula
 	valley_hud = ValleyHud.new()
 	valley_hud.valley = self

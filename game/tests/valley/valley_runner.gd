@@ -2023,7 +2023,9 @@ func test_fog_of_war() -> void:
 
 func test_stealth() -> void:
 	var p: Player = _arena.player
-	var e: Enemy = _arena.waves.spawn("barb_raider", p.global_position + Vector3(0, 0, -15))
+	# A wild valley side (HOSTILE): arena foes (team -1) don't notice you, they always chase.
+	var e: Enemy = _arena.waves.spawn("barb_raider", p.global_position + Vector3(0, 0, -15), Enemy.Team.HOSTILE)
+	e.global_position = p.global_position + Vector3(0, 0, -15)  # the spawn spot can be moved: place it
 	e.aggro_radius = 22.0
 	e._aggroed = false
 	e.rotation.y = 0.0  # looks toward -Z, away from the player

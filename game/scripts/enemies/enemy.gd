@@ -1202,6 +1202,8 @@ func aim_height() -> float:
 func _pick_target() -> Node3D:
 	if fleeing:
 		return null
+	if team == Team.HOSTILE:  # valley wild sides notice you first (arena foes are team -1)
+		return _pick_wild_target()
 	if team >= 0:
 		if in_crowd and target is Enemy and is_instance_valid(target) and not target.is_dead() and global_position.distance_squared_to(target.global_position) < KEEP_FOE * KEEP_FOE:
 			return target  # already at close quarters: no new search
@@ -1837,6 +1839,47 @@ func _target_score(u: Node3D, d: float) -> float:
 		return d
 	var ahead := Vector3(-sin(rotation.y), 0.0, -cos(rotation.y)).dot(to / to.length())
 	return d * (1.0 + 0.5 * (1.0 - ahead))
+
+
+## Wild hostile sides (valley): notice you within aggro_radius (less while you sneak), then fight
+## you or your warriors until you get away. Ported from GodsGame enemy.gd (2026-12-18).
+func _pick_wild_target() -> Node3D:
+	if civilian or team == Team.NEUTRAL or (peaceful and not _aggroed) or director == null:
+		return null
+	var best: Node3D = null
+	var best_d := INF
+	best = director.best_near(self, Team.FRIENDLY, ALLY_SIGHT, func(u: Enemy, d: float) -> float:
+		if u.is_dead() or (water_bound and not _in_water(u)):
+			return INF  # on land you're safe from them
+		return _target_score(u, d))
+	if faction != "" or water_bound:  # rival wild sides nearby, and prey knocked into the water
+		var other := director.best_near(self, Team.HOSTILE, maxf(aggro_radius, 25.0) * 2.0, func(u: Enemy, d: float) -> float:
+			var rival := faction != "" and u.faction != "" and u.faction != faction
+			var prey := water_bound and not u.water_bound and not u.flying and _in_water(u)
+			return _target_score(u, d) if not u.is_dead() and (rival or prey) else INF)
+		if other != null and (best == null or _target_score(other, global_position.distance_to(other.global_position)) < _target_score(best, global_position.distance_to(best.global_position))):
+			best = other
+	var near := INF  # how far the pick is, for noticing it: its real distance, not its score
+	if best != null:
+		near = global_position.distance_to(best.global_position)
+		best_d = _target_score(best, near)
+	if is_instance_valid(player) and not player.is_dead() and not (water_bound and not _in_water(player)):
+		var d: float = global_position.distance_to(player.global_position) * 0.8
+		if not _aggroed and aggro_radius > 0.0:
+			d *= aggro_radius / _notice_distance()
+		if d < best_d:
+			best_d = d
+			best = player
+			near = d
+	if aggro_radius > 0.0:
+		if not _aggroed:
+			if best == null or near > aggro_radius:
+				return null
+			_aggroed = true
+		elif best == null or near > aggro_radius * 2.5 or (post != Vector3.INF and global_position.distance_to(post) > aggro_radius * 4.0):
+			_aggroed = false  # you got away: give up and head home
+			return null
+	return best
 
 
 ## Moving with nothing to fight: villagers flee battles or wander, guards keep
