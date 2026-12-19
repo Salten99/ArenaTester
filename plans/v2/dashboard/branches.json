@@ -1,0 +1,310 @@
+{
+ "rows": [
+  {
+   "branch": 1,
+   "name": "Vision and pillars",
+   "group": "Direction",
+   "breadth": "Not asked yet",
+   "asked": 0,
+   "tickets_closed": 0,
+   "tickets_total": 0
+  },
+  {
+   "branch": 2,
+   "name": "World, setting and tone",
+   "group": "Direction",
+   "breadth": "Light: text only",
+   "asked": 1,
+   "tickets_closed": 0,
+   "tickets_total": 0
+  },
+  {
+   "branch": 3,
+   "name": "Modes and flow",
+   "group": "Structure",
+   "breadth": "Rework",
+   "asked": 1,
+   "tickets_closed": 0,
+   "tickets_total": 0
+  },
+  {
+   "branch": 4,
+   "name": "Progression and meta",
+   "group": "Structure",
+   "breadth": "Rework",
+   "asked": 1,
+   "tickets_closed": 0,
+   "tickets_total": 0
+  },
+  {
+   "branch": 5,
+   "name": "Score, failure and endings",
+   "group": "Structure",
+   "breadth": "Rework",
+   "asked": 1,
+   "tickets_closed": 0,
+   "tickets_total": 0
+  },
+  {
+   "branch": 6,
+   "name": "Movement and traversal",
+   "group": "The player",
+   "breadth": "Decide in its tickets",
+   "asked": 1,
+   "tickets_closed": 0,
+   "tickets_total": 0
+  },
+  {
+   "branch": 7,
+   "name": "Camera",
+   "group": "The player",
+   "breadth": "Decide in its tickets",
+   "asked": 1,
+   "tickets_closed": 0,
+   "tickets_total": 0
+  },
+  {
+   "branch": 8,
+   "name": "Core combat",
+   "group": "The player",
+   "breadth": "Decide in its tickets",
+   "asked": 1,
+   "tickets_closed": 0,
+   "tickets_total": 0
+  },
+  {
+   "branch": 9,
+   "name": "Weapon classes and movesets",
+   "group": "The player",
+   "breadth": "Decide in its tickets",
+   "asked": 1,
+   "tickets_closed": 0,
+   "tickets_total": 0
+  },
+  {
+   "branch": 10,
+   "name": "Gods and magic",
+   "group": "The player",
+   "breadth": "Not asked yet",
+   "asked": 0,
+   "tickets_closed": 0,
+   "tickets_total": 0
+  },
+  {
+   "branch": 11,
+   "name": "Elements and status effects",
+   "group": "The player",
+   "breadth": "Not asked yet",
+   "asked": 0,
+   "tickets_closed": 0,
+   "tickets_total": 0
+  },
+  {
+   "branch": 12,
+   "name": "Races and the player's look",
+   "group": "The player",
+   "breadth": "Not asked yet",
+   "asked": 0,
+   "tickets_closed": 0,
+   "tickets_total": 0
+  },
+  {
+   "branch": 13,
+   "name": "Enemies and AI",
+   "group": "Opposition and allies",
+   "breadth": "Not asked yet",
+   "asked": 0,
+   "tickets_closed": 0,
+   "tickets_total": 0
+  },
+  {
+   "branch": 14,
+   "name": "Waves, encounters and bosses",
+   "group": "Opposition and allies",
+   "breadth": "Not asked yet",
+   "asked": 0,
+   "tickets_closed": 0,
+   "tickets_total": 0
+  },
+  {
+   "branch": 15,
+   "name": "Allies, factions and armies",
+   "group": "Opposition and allies",
+   "breadth": "Not asked yet",
+   "asked": 0,
+   "tickets_closed": 0,
+   "tickets_total": 0
+  },
+  {
+   "branch": 16,
+   "name": "Levels and maps",
+   "group": "The world",
+   "breadth": "Not asked yet",
+   "asked": 0,
+   "tickets_closed": 0,
+   "tickets_total": 0
+  },
+  {
+   "branch": 17,
+   "name": "Valley mode content",
+   "group": "The world",
+   "breadth": "Not asked yet",
+   "asked": 0,
+   "tickets_closed": 0,
+   "tickets_total": 0
+  },
+  {
+   "branch": 18,
+   "name": "Destruction and modular building",
+   "group": "The world",
+   "breadth": "Not asked yet",
+   "asked": 0,
+   "tickets_closed": 0,
+   "tickets_total": 0
+  },
+  {
+   "branch": 19,
+   "name": "Nature and environment",
+   "group": "The world",
+   "breadth": "Not asked yet",
+   "asked": 0,
+   "tickets_closed": 0,
+   "tickets_total": 0
+  },
+  {
+   "branch": 20,
+   "name": "Art direction and style guide",
+   "group": "Look and sound",
+   "breadth": "Not asked yet",
+   "asked": 0,
+   "tickets_closed": 0,
+   "tickets_total": 0
+  },
+  {
+   "branch": 21,
+   "name": "Characters, creatures and animation",
+   "group": "Look and sound",
+   "breadth": "Not asked yet",
+   "asked": 0,
+   "tickets_closed": 0,
+   "tickets_total": 0
+  },
+  {
+   "branch": 22,
+   "name": "Materials, shaders, lighting",
+   "group": "Look and sound",
+   "breadth": "Not asked yet",
+   "asked": 0,
+   "tickets_closed": 0,
+   "tickets_total": 0
+  },
+  {
+   "branch": 23,
+   "name": "Visual effects",
+   "group": "Look and sound",
+   "breadth": "Not asked yet",
+   "asked": 0,
+   "tickets_closed": 0,
+   "tickets_total": 0
+  },
+  {
+   "branch": 24,
+   "name": "Sound effects",
+   "group": "Look and sound",
+   "breadth": "Not asked yet",
+   "asked": 0,
+   "tickets_closed": 0,
+   "tickets_total": 0
+  },
+  {
+   "branch": 25,
+   "name": "Music and voice",
+   "group": "Look and sound",
+   "breadth": "Not asked yet",
+   "asked": 0,
+   "tickets_closed": 0,
+   "tickets_total": 0
+  },
+  {
+   "branch": 26,
+   "name": "UI, HUD and menus",
+   "group": "Look and sound",
+   "breadth": "Not asked yet",
+   "asked": 0,
+   "tickets_closed": 0,
+   "tickets_total": 0
+  },
+  {
+   "branch": 27,
+   "name": "Controls and input",
+   "group": "Look and sound",
+   "breadth": "Not asked yet",
+   "asked": 0,
+   "tickets_closed": 0,
+   "tickets_total": 0
+  },
+  {
+   "branch": 28,
+   "name": "Asset production plan",
+   "group": "Making it",
+   "breadth": "Not asked yet",
+   "asked": 0,
+   "tickets_closed": 0,
+   "tickets_total": 0
+  },
+  {
+   "branch": 29,
+   "name": "Code architecture and health",
+   "group": "Making it",
+   "breadth": "Not asked yet",
+   "asked": 0,
+   "tickets_closed": 0,
+   "tickets_total": 0
+  },
+  {
+   "branch": 30,
+   "name": "Testing and quality",
+   "group": "Making it",
+   "breadth": "Not asked yet",
+   "asked": 0,
+   "tickets_closed": 0,
+   "tickets_total": 0
+  },
+  {
+   "branch": 31,
+   "name": "Performance budgets",
+   "group": "Making it",
+   "breadth": "Not asked yet",
+   "asked": 0,
+   "tickets_closed": 0,
+   "tickets_total": 0
+  },
+  {
+   "branch": 32,
+   "name": "Tools",
+   "group": "Making it",
+   "breadth": "Not asked yet",
+   "asked": 0,
+   "tickets_closed": 0,
+   "tickets_total": 0
+  },
+  {
+   "branch": 33,
+   "name": "Production and workflow",
+   "group": "Making it",
+   "breadth": "Not asked yet",
+   "asked": 0,
+   "tickets_closed": 0,
+   "tickets_total": 0
+  },
+  {
+   "branch": 34,
+   "name": "Playtesting and logging",
+   "group": "Making it",
+   "breadth": "Not asked yet",
+   "asked": 0,
+   "tickets_closed": 0,
+   "tickets_total": 0
+  }
+ ]
+}
