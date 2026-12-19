@@ -17,6 +17,29 @@ The user's answers, in order, before they're written up as `01-brief.md`. Each o
 | Q7 | Deadline; limit on planning time | **No deadline, no limit.** |
 | Q8 | What the user makes (besides the modular building pieces, fixed earlier) | **Levels and maps; writing and lore.** Not ticked: other models, sound and music. |
 
+## Round 2
+| # | Question | Answer (user) |
+|---|---|---|
+| R2-1 | How "a game to release" and "not published" fit | **Built to a release standard, published later.** Publishing is a separate step after 2.0, planned then. |
+| R2-2 | How the ~100 ledger decisions are handled | **Re-confirmed in each branch.** Each branch's first ticket lists its old decisions; the user keeps, changes or drops each. |
+| R2-3 | Where models other than the building pieces come from | **Free online sources and Polyfork, and the user will model some after all** (which ones: a ticket). Not chosen: paid packs, Claude modelling in Blender. |
+| R2-4 | Teaching vs doing | **Claude does the work and explains plainly;** teaching only when the user asks. (Settles contradiction X9.) |
+| R2-5 | Modes in 2.0 | **Pantheon Valley, Play (endless arena, with its Tutorial), Field Battle.** Out: Jail, Practice, Custom battle. Test stays as a developer-only tool. |
+| R2-6 | The Council XI gate (three runs to death before building) | **Dropped** for 2.0. (Settles X13.) |
+| R2-7 | When valley-mode merges into main | **When planning ends,** right before 2.0 building starts. |
+| R2-8 | The Pantheon Valley repo (GodsGame) | **Kept as a read-only reference;** no more work there. |
+| R2-9 | How the look is decided | **A prototype ticket in the art branch:** the same scene in 2-3 looks built from real free/Polyfork models; the user picks from screenshots. (X5 goes there.) |
+| R2-10 | Which gods | **Today's 5:** Lord of the Forge, Warden of Winter, Storm Caller, Lord of Beasts, Dune Keeper. The other 10 stay shelved. (Settles X6, X16, X18.) |
+| R2-11 | Platform and controls | **Windows; keyboard and mouse, and full gamepad support.** |
+| R2-12 | Out of scope | **Multiplayer, translation, consoles and mobile, mod support.** |
+
+## Round 3
+| # | Question | Answer (user) |
+|---|---|---|
+| R3-1 | Stop rule | **Every ticket closed** before 2.0 building starts. |
+| R3-2 | How often the map is checked | **Every 10 closed tickets.** |
+| R3-3 | Biggest worry | **It never gets finished.** |
+
 ## What round 1 opens up (for round 2)
 - Q1 and Q2 together: 2.0 is built as a game to release, but "done" doesn't include publishing. Whether publishing is a step after 2.0, and to what standard 2.0 is built, needs one question.
 - Q5: since nothing is off limits, how the ~100 ledger decisions are handled (re-confirmed area by area, or all reopened) needs a question.
