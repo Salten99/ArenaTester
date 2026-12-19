@@ -1151,3 +1151,4 @@ func test_field_battle_maps() -> void:
 	await _frames(2)
 	check(_arena.armies[0][0].global_position.y < FieldBattle.WATER_Y, "the beach's enemy comes out of the sea")
 	FieldBattle.map = "river"  # the other field battle tests use the river
+

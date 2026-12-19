@@ -396,3 +396,19 @@ func test_audit_fixes_7() -> void:
 	foe._spin_barrels()
 	foe.model = model
 	check(foe._barrels == null, "no model, no barrels, no crash")
+
+
+## A soldier getting up after a ragdoll never has zero-sized bones (field battles, 2026-12-19): KayKit's
+## Spawn_Ground starts at zero size, and the hand IK on those zero-length arms threw the mesh across the screen.
+func test_get_up_keeps_bones_sized() -> void:
+	var p: Player = _arena.player
+	p.god_mode = true
+	var foe: Enemy = _cluster(1, 4.0)[0]
+	foe.health.setup(9999.0)
+	await _frames(2)
+	foe.throw(Vector3(0, 4, -6), p)
+	await _frames(20)
+	foe._get_up(foe.global_position)
+	var sk: Skeleton3D = foe.model._skeleton
+	var zero: Array = range(sk.get_bone_count()).filter(func(i): return is_zero_approx(sk.get_bone_pose(i).basis.determinant()))
+	check(zero.is_empty(), "no zero-sized bones as it gets up (%d)" % zero.size())

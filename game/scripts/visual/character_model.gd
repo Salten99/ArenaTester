@@ -1261,6 +1261,7 @@ static func _library_for(skeleton: Skeleton3D) -> AnimationLibrary:
 					var clip: Animation = source.get_animation(a).duplicate(true)
 					clip.loop_mode = Animation.LOOP_LINEAR if a in LOOPING else Animation.LOOP_NONE
 					_refit(clip, skeleton)
+					_no_zero_scale(clip)
 					lib.add_animation(a, clip)
 		scene.free()
 	if ResourceLoader.exists(HUMAN_CLIPS):  # the throws, converted to this rig (tests/retarget_human.gd)
@@ -1271,6 +1272,18 @@ static func _library_for(skeleton: Skeleton3D) -> AnimationLibrary:
 			lib.add_animation(a, clip)
 	_libraries[key] = lib
 	return lib
+
+
+## KayKit's Spawn clips pop the body in from zero size on their first frame. We use Spawn_Ground to
+## get up, so a zero-sized body showed for a frame, or for longer in a field battle (crowds step
+## their animation every few frames), and the hand IK on zero-length arms threw the mesh across the
+## screen. Those keys become full size.
+static func _no_zero_scale(clip: Animation) -> void:
+	for t in clip.get_track_count():
+		if clip.track_get_type(t) == Animation.TYPE_SCALE_3D:
+			for k in clip.track_get_key_count(t):
+				if (clip.track_get_key_value(t, k) as Vector3).is_zero_approx():
+					clip.track_set_key_value(t, k, Vector3.ONE)
 
 
 ## The bones the animation files move by position (_refit re-bases each on the rig's own rest).
