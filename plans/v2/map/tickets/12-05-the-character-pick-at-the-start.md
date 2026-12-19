@@ -1,0 +1,21 @@
+# The character pick at the start
+Type: grilling
+Branch: 12 Races and the player's look
+Status: open
+Blocked by: Do races exist in 2.0, and what do they do
+Needs from other branches: 26: the start screen and menu design (plans/v2/02-breadth.md row 26)
+Sources: docs/wayfinder/tickets/08-elemental-avatars.md ("how the avatar replaces race selection in the menu and the code"); plans/v2/00-decisions-ledger.md D73, D83, D102; plans/v2/00-state/E1-player.md section 4.1 ("the player already picks a god")
+
+## Question
+What does the player pick before a run in 2.0? Choose one:
+- The god only (the arena today: a god and the element, the body is shared).
+- The god and a class (four classes, the same for every race: D102).
+- The god, a class and a race or body (only if races exist, see the race ticket).
+
+## Facts it rests on
+- Play always uses START_RACE "dwarf"; the player picks a god (docs/wayfinder/tickets/08-elemental-avatars.md, resolved 2026-11-24).
+- The four classes are Barbarian, Rogue, Guardian and Lancer; the Guardian's parry was built (D101, D74).
+- The valley start screen offers two picks, race and class; the god is chosen in the game (D73; the valley build, ArenaGame state unchecked).
+
+## Resolution
+(empty until closed)

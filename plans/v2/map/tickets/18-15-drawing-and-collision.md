@@ -1,0 +1,21 @@
+# Drawing and collision of pieces
+Type: grilling
+Branch: 18 Destruction and modular building
+Status: open
+Blocked by: Support graph and course patterns
+Needs from other branches: 31: the piece count and draw budget (ticket in branch 31)
+Sources: docs/wayfinder/tickets/18-structure-format.md (drawing: one MultiMesh per material?; collision: one box per piece?); docs/wayfinder/tickets/16-jolt-destruction-facts.md (MultiMesh vs nodes); docs/wayfinder/tickets/17-destruction-bench.md
+
+## Question
+How are pieces drawn and how do they collide?
+- Drawing: one MultiMesh per material, or nodes for each piece?
+- Collision: one box per piece, or one body per structure?
+Both choices are measured in the destruction bench (ticket "Destruction bench: measured budget") before one is picked.
+
+## Facts it rests on
+- MultiMesh draws thousands of instances in one call, but culling is all-or-nothing (ticket 16, Answer "Bodies and sleep").
+- No published benchmark gives Jolt body counts at 60 fps; the number must be measured (ticket 16, caveat).
+- Each released piece is a Jolt body with a MultiMesh for its visuals is the research's recommendation, unverified (ticket 16).
+
+## Resolution
+(empty until closed)

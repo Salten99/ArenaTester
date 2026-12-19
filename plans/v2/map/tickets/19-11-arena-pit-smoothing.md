@@ -1,0 +1,18 @@
+# Arena pit: smooth back between waves or stay dug
+Type: grilling
+Branch: 19 Nature and environment
+Status: open
+Blocked by: The arena pit as a height grid
+Needs from other branches: 14: the wave gap (5 s today) and how waves start
+Sources: modular-destruction PLAN.md section 6.3 (smoothing back between waves in the arena); section 9 #4 (rebuild in the wave gap)
+
+## Question
+After a wave, does the arena pit smooth back flat, or stay dug for the rest of the run? If it smooths: over what time, and does the smoothing skip ground with a body in it?
+
+## Facts it rests on
+- The plan lists smoothing back between waves in the arena as a choice (PLAN section 6.3).
+- The wave gap is 5 s (docs/wayfinder/tickets/19-breaking-rules.md).
+- The rebuild of structures in the wave gap is a separate question (destruction ticket "Arena structures after a wave").
+
+## Resolution
+(empty until closed)

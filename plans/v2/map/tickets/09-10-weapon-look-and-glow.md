@@ -1,0 +1,18 @@
+# Weapon look: size, god-colour glow and which models stay
+Type: grilling
+Branch: 9 Weapon classes and movesets
+Status: open
+Blocked by: none
+Needs from other branches: 20: the style guide (look of weapons); 28: who makes each weapon model; 32: the compiler for the Sculta tools (Round 3 weapon rebuild blocked)
+Sources: L-paper-trail (weapon review picks, Round 3 blocked, mockups/sculta/review.md); ledger D23, D27, D29, D56; docs/RACE_WEAPONS.md and docs/WEAPON_PROMPTS.md (stale by D23)
+
+## Question
+Which weapon looks stay? The user picked some in mockups/sculta/review.md ("keep current", "approve", "change"); the open changes wait on the Sculta compiler, which is missing on this PC. Also: is the 30% size rule (D56) and the god-colour glow kept in the arena? The user says yes or no for each.
+
+## Facts it rests on
+- Review picks are FIXED in mockups/sculta/review.md; open changes are OPEN (L-paper-trail).
+- Sculta compiler missing on this PC (L-paper-trail, Lane M).
+- D23: the user models pieces by hand; generated weapons are placeholders (D29 overtaken).
+
+## Resolution
+(empty until closed)

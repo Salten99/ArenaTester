@@ -1,0 +1,17 @@
+# Sounds for destruction and Cleave
+Type: grilling
+Branch: 24 Sound effects
+Status: open
+Blocked by: Free sound sources for stone, sand, crowd, spells and UI; Where the game's sounds come from
+Needs from other branches: 18: the list of destruction events (what breaks, falls, digs); 8: Cleave's cut events
+Sources: ticket 30 Question bullet 3 ("which new sounds destruction and Cleave need: stone crack, rubble, slide, glint"); 00-state/J-audio.md section 5 (destruction row); plans/small-magic-overhaul/03-council.md (debris matrix, audio buses)
+
+## Question
+Which of these new sounds does 2.0 get, and for which event: stone crack, rubble, slide, glint, and any others the destruction branch lists? For each one: yes or no, and the sound source (from ticket 24-06).
+
+## Facts it rests on
+- No destruction sound exists today: breakables, Cleave cut, structure fall, rubble, chunks and armour pieces are silent (J-audio.md section 5).
+- Kenney impacts are plates and metal, not stone or sand (J-audio.md section 2; ticket 30 council).
+
+## Resolution
+(empty until closed)

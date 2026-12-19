@@ -1,0 +1,17 @@
+# Clip names for each god's specials and casts
+Type: grilling
+Branch: 21 Characters, creatures and animation
+Status: open
+Blocked by: 21-04 Player attack clips for each moveset
+Needs from other branches: 10: each god's kit (the specials and casts each god has)
+Sources: `docs/wayfinder/movesets/MAP.md` (Ice double jump names none yet, out of scope list); lane G sections 3 and 9 (spells); old tickets 32-35 (spells per god, branch 10)
+
+## Question
+Each god has special moves and casts. Which clip does each one use? Today there are five `Ranged_Magic_*` clips (`Raise`, `Shoot`, `Spellcasting`, `Spellcasting_Long`, `Summon`) and no cast differs per element. Ice's double jump names no clip yet. For each god, the user picks the clip or asks for a new one.
+
+## Facts it rests on
+- Magic clips: `Rig_Medium_CombatRanged.glb`, `Ranged_Magic_*` (lane G section 3, 5 clips).
+- Movesets map: Ice's double jump names no animation yet (movesets map, "Not yet specified").
+
+## Resolution
+(empty until closed)

@@ -1,0 +1,18 @@
+# Fists and the starting kit
+Type: grilling
+Branch: 9 Weapon classes and movesets
+Status: open
+Blocked by: 09-03 Which classes stay in 2.0 and what each one is
+Needs from other branches: 12: the valley starting pick (HANDOFF open question on fists); 4: starting options
+Sources: E1-player.md 3.1 (FISTS default, game_data.gd:40-41); ticket 05 ("you start with only your fists and the chain"); HANDOFF.md open question (fists in the valley starting pick)
+
+## Question
+What does the player start with? Options: fists and the chain only (ticket 05), or a starting weapon. Does fist combat stay as a class of its own (fist kick heavy, 3 combo hits, 3.6 attacks per second)? The user picks.
+
+## Facts it rests on
+- FISTS default when no weapon, game_data.gd:40-41 (E1 3.1).
+- Fists row: damage 8, 3.6/s, reach 1.6 m, heavy front kick knockback (E1 2.3).
+- The valley fists question is open in HANDOFF.md (branch 12 owns the starting pick).
+
+## Resolution
+(empty until closed)

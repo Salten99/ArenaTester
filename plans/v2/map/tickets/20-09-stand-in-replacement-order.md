@@ -1,0 +1,22 @@
+# Replacing the stand-in models: order and who
+Type: grilling
+Branch: 20 Art direction and style guide
+Status: open
+Blocked by: 20-04 Style guide: what it must fix
+Needs from other branches: 28: who makes each replacement and when
+Sources: lane F section 12 (question 1), section 11 (unchecked item 1); ledger D24; plans/v2/01-brief.md ("today's stay until replaced")
+
+## Question
+The 1,092 stand-ins stay until each one is replaced (fixed). In what order are they replaced, and by whom? Choices for the user to set:
+- By kind: people first, or creatures, weapons, props, buildings, plants?
+- By scene: the Colosseum first, or the valley first?
+- By source: user, free online, or Polyfork (licence checked, see 20-05)?
+- Whether a stand-in is removed the moment its replacement is in, or kept until the 2.0 art pass ends.
+
+## Facts it rests on
+- Stand-ins by kind: people about 800, creatures about 290, weapons about 290, props about 60, buildings about 50, plants about 110 (lane F section 3, approximate).
+- Generator scripts for `gen/` are not in this repo (lane F section 6).
+- D24: generated models stay until each is replaced; no deletion unless asked.
+
+## Resolution
+(empty until closed)

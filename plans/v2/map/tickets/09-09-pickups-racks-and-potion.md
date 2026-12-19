@@ -1,0 +1,17 @@
+# Weapon pickups, racks and the potion key (H)
+Type: grilling
+Branch: 9 Weapon classes and movesets
+Status: open
+Blocked by: none
+Needs from other branches: 16: where pickups and racks are placed; 4: potions and healing items in 2.0 progression
+Sources: E1-player.md 3.3 and 3.4 (potion unchecked, dead key until verified)
+
+## Question
+(a) Do weapon pickups (6 per map, weapon_pickups 6) and weapon racks (throwing spears, F to interact) stay in 2.0? (b) The potion key H exists in controls.gd but nothing in player code uses it. Build a potion, or remove the key? The user picks.
+
+## Facts it rests on
+- weapon_pickup.gd 110 lines; weapon_rack.gd 46 lines (rack gives throwing spears, weapon_rack.gd:3). weapon_pickups 6 (combat_tuning.gd:596). Pickups in 8 test files, racks 7.
+- Potion: key bound (controls.gd:9, 29); "potion" appears in run_state.gd; no handler in player.gd or player_input.gd (E1 3.4, unchecked whether it works).
+
+## Resolution
+(empty until closed)

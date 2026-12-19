@@ -1,0 +1,17 @@
+# Placeholder effects: which are replaced first
+Type: grilling
+Branch: 23 Visual effects
+Status: open
+Blocked by: 23-02 Effect look follows the style guide
+Needs from other branches: 10: which spells each god has (the spells with the most effect work)
+Sources: lane H section 5 (effects file table); lane H section 7 (gaps)
+
+## Question
+Which placeholder effects are replaced first? The current placeholders in `vfx.gd`: ring (TorusMesh, per call), burst (SphereMesh, per call), bolt (BoxMesh, per call), damage numbers (Label3D with tween), blood drops and stains (cached meshes), sparks, armour pieces, chunks, blood splat, blood pool, box, ghost after-image. And in `element_fx.gd` (621 lines) and `ultimate_fx.gd` (414 lines). The user chooses the order.
+
+## Facts it rests on
+- `vfx.gd` line numbers: ring 10, burst 24, bolt 43, damage 54, blood 78, stains 116, sparks 166, armour 196, chunks 242, blood splat 273, blood pool 291, box 310, ghost 342 (lane H section 5).
+- No effect pool exists (lane H section 7).
+
+## Resolution
+(empty until closed)

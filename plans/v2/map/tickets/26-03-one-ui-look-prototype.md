@@ -1,0 +1,19 @@
+# One look for every screen (prototype)
+Type: prototype
+Branch: 26 UI, HUD and menus
+Status: open
+Blocked by: Which screens 2.0 has
+Needs from other branches: 20: art direction and the chosen look; 22: materials, fonts and grade that the look uses
+Sources: 02-breadth.md branch 26 ("one UI design for every screen"); 01-brief.md ("the look is settled by a prototype ticket in the art branch"); 00-state/K-ui-controls.md section 1 and section 5 (fonts are set in code in `ui_style.gd`)
+
+## Question
+Which look do the menus and HUD share? The user picks from screenshots.
+Prototype: the same two screens (the start menu and the in-fight HUD) built in 2-3 looks, using real free or Polyfork assets, not generated ones. The user picks one, or asks for a change.
+
+## Facts it rests on
+- Fonts and styling are set in code (`scripts/ui/ui_style.gd`, K-ui-controls.md section 1).
+- The brief requires the look to be picked from a prototype (01-brief.md).
+- The look of the whole game is open (ledger D38: "retro-but-realistic"; D35 and D37 are the look-level decisions, UNCLEAR).
+
+## Resolution
+(empty until closed)

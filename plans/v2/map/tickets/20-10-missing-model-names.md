@@ -1,0 +1,21 @@
+# Eighteen data names with no model file
+Type: grilling
+Branch: 20 Art direction and style guide
+Status: open
+Blocked by: none
+Needs from other branches: 17: whether the god shrines stay in valley mode (shrine_* rows); 12: whether the element avatars keep a body slot per god
+Sources: lane F sections 4, 12 (question 5), unchecked item 3; ticket 08 resolution (body slot `body_<god>.glb` is not built)
+
+## Question
+Eighteen model names in `game/data/*.json` have no file on disk: 15 `shrine_*_god` and `shrine_void`, plus `corruption_set` and `villain_avatar`. For each group, which should happen?
+- A: Remove the name from the data.
+- B: Keep the name; a model will be made for it (by whom: see 20-08).
+- C: Something else, named by the user.
+
+## Facts it rests on
+- The list of 18 names and their absence on disk: lane F section 4.
+- Whether the game loads them at runtime is unchecked (lane F section 4 and 11, item 3).
+- The arena uses no god shrines (lane F section 4 note: the names look like Pantheon Valley leftovers).
+
+## Resolution
+(empty until closed)

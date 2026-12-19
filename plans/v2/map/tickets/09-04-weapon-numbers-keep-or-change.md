@@ -1,0 +1,18 @@
+# Weapon numbers: damage, attack speed, reach and heavy per weapon
+Type: grilling
+Branch: 9 Weapon classes and movesets
+Status: open
+Blocked by: 09-03 Which classes stay in 2.0 and what each one is
+Needs from other branches: 8: the damage and crit rules
+Sources: E1-player.md 2.3 table (weapons.json); ledger D56
+
+## Question
+Which weapon numbers stay? For each weapon the user picks keep or change: base damage, attacks per second, reach (metres), and the heavy move. Parts to check: fists 8 dmg, 3.6/s, 1.6 m; warhammer 22, 1.2/s, 2.8 m, ground slam; greatsword 24, 1.1/s, 3.2 m, dash-slash; twin khopesh 10, 2.8/s, 2.2 m, flurry; naginata 19, 1.3/s, 3.8 m, sweep; bow 13, 2/s, 35 m, pinning arrow; staff 12, 1.8/s, 20 m, blast 8 m ahead.
+
+## Facts it rests on
+- weapons.json rows as in E1 2.3 (FACT).
+- Hard-coded numbers in weapon_moveset.gd _base (91-98) are unchecked (E1 2.3).
+- weapon_damage_mult 1.3 on weapon and fist hits (combat_tuning.gd:197).
+
+## Resolution
+(empty until closed)

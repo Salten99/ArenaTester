@@ -1,0 +1,19 @@
+# Final battle of a valley run
+Type: grilling
+Branch: 14 Waves, encounters and bosses
+Status: open
+Blocked by: Valley fight shape
+Needs from other branches: 5: what ends a valley run; 15: which allies join the final battle
+Sources: 00-state/E2-world.md section 2; 00-decisions-ledger.md D75, D80, D94
+
+## Question
+Does a valley run end in a final battle in 2.0, and if so, how big is it? The choices are: a final battle of the size in code (500 on the field); a smaller one; no final battle (the run ends another way, which branch 5 decides); or other.
+
+## Facts it rests on
+- `final_battle_on_field := 500` (`combat_tuning.gd:1120`) (E2 section 2).
+- D80: allies ride in for the final battle (ledger D80, holds).
+- D75: a run is 2 to 4 hours from arrival to the final battle (ledger D75, UNCLEAR for 2.0).
+- D94: the war chest buys a veteran and a giant champion for the final battle (ledger D94, UNCLEAR).
+
+## Resolution
+(empty until closed)

@@ -1,0 +1,17 @@
+# Testing and quality: define a major bug
+Type: grilling
+Branch: 30 Testing and quality
+Status: open
+Blocked by: none
+Needs from other branches: 27: which debug keys ship; 34: how runs are logged, so bugs can be reported from a run
+Sources: 00-state/STATE.md section 1 and the Stage 1 answer on "done" (done = no major bugs and smooth, correct play); 02-breadth.md row 30 ("define major bug"); 00-state/N-bugs.md (bug kinds BUG and DESIGN)
+
+## Question
+What counts as a major bug for 2.0? "Done" means no major bugs. The user has not defined "major". Write the definition as a list of kinds, with a rule for each. Choices to decide: which kinds count (for example crash, soft-lock, lost save or score, wrong result in a mode, broken input, performance below budget). Each kind is yes or no for "major".
+
+## Facts it rests on
+- The Stage 1 answer: "done" means no major bugs, smooth and correct play (00-plan-for-the-plan.md Part 4 answers; 01-brief.md Destination).
+- Bug kinds in the lane N table are BUG (pure) and DESIGN (needs a call) (00-state/N-bugs.md key).
+
+## Resolution
+(empty until closed)

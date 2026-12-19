@@ -1,0 +1,18 @@
+# Fire in the arena
+Type: grilling
+Branch: 19 Nature and environment
+Status: open
+Blocked by: Nature and environment: earlier decisions
+Needs from other branches: 18: breaking rules per piece and material, and Phase two go or stop; 10: which spells set things on fire (Lord of the Forge); 23: fire effects
+Sources: docs/wayfinder/tickets/29-arena-fire.md (old ticket 29, Phase 2, blocked by the breaking rules); modular-destruction PLAN.md section 7 (burning trees and regrowth belong to ticket 29)
+
+## Question
+Where does fire apply in a sand arena: timber pieces and props, awnings, burning oil, scorched sand. How does it spread; how do frost and sand put it out; does burning weaken supports so a structure can burn down? Burning trees and regrowth belong here too.
+
+## Facts it rests on
+- Fire is Phase 2 (ticket 29 header; ticket 36 gate).
+- Burning trees and regrowth are assigned to this ticket by the destruction plan (PLAN section 7).
+- Fire weakening supports depends on the breaking rules (ticket 29 blocker).
+
+## Resolution
+(empty until closed)

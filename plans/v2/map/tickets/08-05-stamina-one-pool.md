@@ -1,0 +1,19 @@
+# Stamina: one pool, its costs and its regeneration
+Type: grilling
+Branch: 8 Core combat
+Status: open
+Blocked by: none
+Needs from other branches: 6: sprint, dodge and swim costs; 10: spell costs; 4: any stamina upgrades
+Sources: E1-player.md 1.11
+
+## Question
+Does one stamina pool stay for dodge, sprint, swim sprint, spells, parry and heavy charge? Which costs and regeneration numbers stay? The user picks keep, rework or rebuild for the pool, and for each cost.
+
+## Facts it rests on
+- base_stamina 100, stamina_regen 35 per second, stamina_regen_delay 0.6 s (combat_tuning.gd 137-140).
+- Costs: signature 20, movement 15, ultimate 35 (T:150-152); heavy charge 30 (T:166); swim sprint 15 (T:1076); parry 15 (T:130); dodge 15 (T:120).
+- Rest regen: rest_regen_pct 4, rest_regen_delay 5 (T:542-544).
+- spend_stamina at player.gd:1007. Stamina appears in 6 test files.
+
+## Resolution
+(empty until closed)

@@ -1,0 +1,19 @@
+# Blocking and parrying: who can parry, and whether blocking exists
+Type: grilling
+Branch: 8 Core combat
+Status: open
+Blocked by: none
+Needs from other branches: 9: the class list (only Guardian parries today)
+Sources: E1-player.md 1.6 (parry_for_all flag unchecked); ledger D74, D101; brief item "blocking and parrying (if any)" (plan 5.1 branch 8)
+
+## Question
+Who can parry, and does blocking exist at all? The user picks one: only the Guardian (as built), everyone (the parry_for_all flag), or the Guardian plus another class. Also: is there a block separate from the parry? Code found none in the parry notes (unchecked).
+
+## Facts it rests on
+- Parry on the dodge key for class Guardian only (player.gd:312-315; parries() 1255-1256).
+- parry_window 0.25 (combat_tuning.gd:127), parry_duration 0.45 (T:129), parry_stamina_cost 15 (T:130), parry_stagger 1.4 (T:132), riposte_time 1.5, riposte_speed_pct 60, riposte_damage_pct 50 (T:134-136).
+- parry_for_all variable at player.gd:1196 (default false). Whether any code sets it true: unchecked.
+- Parry appears in 4 test files.
+
+## Resolution
+(empty until closed)

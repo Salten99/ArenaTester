@@ -1,0 +1,19 @@
+# Is there a home base in 2.0, and what is it for
+Type: grilling
+Branch: 17 Valley mode content
+Status: open
+Blocked by: Which valley data rows are read at runtime
+Needs from other branches: 04: where build-ups and upgrades are kept (meta progression); 03: which modes have a base
+Sources: 00-state/C-data.md lines 30, 76, 100 (home_base_buildings.json: 9 rows, no reader; "home base is a term of the old valley design"); 00-state/E2-world.md lines 111, 159 (starting options that build base buildings); 02-breadth.md (17: "decide what the home base is for")
+
+## Question
+Does 2.0 have a home base? If yes, what is it for, and which of the 9 buildings (shrine, forge, healers_hut, war_camp, stable, watchtower, market, training_grounds, race_hall) stay? If no, the table home_base_buildings.json and the starting options that build base buildings (so_watchtower, so_market, so_training_grounds, so_stable) are cut.
+
+## Facts it rests on
+- home_base_buildings.json: 9 rows, 7 columns, no code reader (C-data.md line 30, 100).
+- The term "home base" is from the old valley design (C-data.md line 100).
+- The valley village code is scripts/valley/village.gd; whether it replaced the home base is unchecked (C-data.md line 100).
+- The starting options that refer to base buildings have no reader (C-data.md line 94).
+
+## Resolution
+(empty until closed)

@@ -1,0 +1,18 @@
+# Encounter families and their modes
+Type: grilling
+Branch: 14 Waves, encounters and bosses
+Status: open
+Blocked by: Waves, encounters and bosses: earlier decisions; Encounter data: check the columns and rows read
+Needs from other branches: 17: what camps, home base and tribes are for (decides whether the camp and tribe families stay); 3: the three modes and where encounters sit in each
+Sources: 02-breadth.md (14: clear encounters per mode); 00-state/E2-world.md section 6; 00-state/C-data.md section 4
+
+## Question
+Which encounter families does 2.0 keep, and in which mode does each one run: Pantheon Valley only, Play as well, or neither? The choices per family are: keep in the valley; keep in Play as well; drop; or other.
+
+## Facts it rests on
+- Families and row counts: raid defense, clear camp, escort caravan, hunt beast, border defense; champion duel; apostle in peril, war party, camp purge, shrine trial; raid home, first raid. 14 rows in total (E2 section 6).
+- Play (the arena) reads the encounters table at `arena/arena.gd:386` (C-data section 1). What it reads is the task ticket's question.
+- The brief's three modes are Pantheon Valley, Play (with Tutorial) and Field Battle (brief, scope in).
+
+## Resolution
+(empty until closed)

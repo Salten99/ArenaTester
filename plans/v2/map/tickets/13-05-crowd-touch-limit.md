@@ -1,0 +1,19 @@
+# Crowd touch limit: how many can reach you
+Type: grilling
+Branch: 13 Enemies and AI
+Status: open
+Blocked by: Crowd touch limit: check the code; Enemies and AI: earlier decisions
+Needs from other branches: 7: camera and how close enemies read in a crowd (fog, see 13.md); 8: how close a fight gets (core combat)
+Sources: 00-state/E2-world.md section 1; 00-state/N-bugs.md rows B13 and SCALE-4; 02-breadth.md (13: keep the crowd system)
+
+## Question
+How many enemies may be touching the player at once in 2.0, and do shooters count against that number? The choices are: keep a total limit of 6 for all enemies; set a limit per enemy type; keep the limit but let shooters stand outside it (as the B13 decision implies); or other.
+
+## Facts it rests on
+- `MAX_TOUCHING := 6` (`crowd_director.gd:87`); whether it is per token or total is answered by the check ticket (E2 section 1).
+- Shooters are refused a token and hold at range (B13, decided 2026-12-18, code d1045ed; N row B13). `full()` still counts melee only.
+- Crowd sizes: `battle_size := 35` on the field in an arena wave; the rest wait in the reserve (E2 section 1, `combat_tuning.gd:635`).
+- Far crowd: soldiers past `crowd_impostor_range` are drawn as one MultiMesh per unit type (E2 section 1, `far_crowd.gd`).
+
+## Resolution
+(empty until closed)

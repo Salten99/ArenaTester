@@ -1,0 +1,18 @@
+# Light attack and combo: keep, rework or rebuild
+Type: grilling
+Branch: 8 Core combat
+Status: open
+Blocked by: 08-02 Check which combat feel gaps are built, and whether the Cleave ring is gone
+Needs from other branches: 9: the combo length per weapon class
+Sources: E1-player.md 2.1; ledger D41 (25% faster light attacks per class); ticket 05
+
+## Question
+Which light attack parts stay, change or go? Parts: the combo chain (length per weapon), the queued tap during a swing, the combo window, the arc, the reach bonus, light speed, move factor while swinging, the 0.3 s windup.
+
+## Facts it rests on
+- light_windup_fraction 0.25 (combat_tuning.gd:157), combo_window 0.45 (T:281), light_arc_degrees 95 (T:192), swing_reach_bonus 0.9 (T:194), light_speed_mult 1.25 (T:665), attack_move_factor 0.7 (T:113).
+- Combo length from weapons.json light_combo_hits (fists 3, warhammer 3).
+- Combo appears in 4 test files (names not read).
+
+## Resolution
+(empty until closed)

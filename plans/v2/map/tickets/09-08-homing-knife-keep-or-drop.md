@@ -1,0 +1,18 @@
+# Homing knife (V): keep, rework or drop
+Type: grilling
+Branch: 9 Weapon classes and movesets
+Status: open
+Blocked by: 09-02 List the weapon classes as the data has them
+Needs from other branches: 8: the throw (G) rules
+Sources: E1-player.md 2.10; ledger D2 (kept), D3 (key overtaken by the merge)
+
+## Question
+Does the homing knife stay, and on which key? Parts: the throw (V), the sure-target cone and range (sure_target 1871, sure_range 1863), the homing flight (homing_knife.gd 220 lines), and whether it works in the arena and the valley.
+
+## Facts it rests on
+- throw_knife player.gd:1887; knife flight _update_thrown 1910; controls V (controls.gd).
+- Knife tuning fields not checked (E1 2.10, 09-02).
+- Knife appears in 2 test files; homing in 1.
+
+## Resolution
+(empty until closed)

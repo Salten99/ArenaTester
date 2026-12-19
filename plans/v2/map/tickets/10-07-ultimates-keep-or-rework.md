@@ -1,0 +1,25 @@
+# The ultimates: keep unchanged or rework
+Type: grilling
+Branch: 10 Gods and magic
+Status: open
+Blocked by: Lord of the Forge's spells on the new systems
+Needs from other branches: 21: the cast animations and the ride animations (docs/wayfinder/tickets/10-magic-redesign.md "New cast animations ... wait for the animation pack"); 23: the ultimate's visual effects
+Sources: docs/wayfinder/tickets/10-magic-redesign.md "Rules" (ultimates unchanged); plans/v2/00-state/E1-player.md 4.3 (ultimate tuning) and 4.2; docs/wayfinder/movesets/tickets/08-ride-ultimates.md; plans/v2/02-breadth.md row 10 ("reshape spells")
+
+## Question
+The 2026-11-25 rule kept all five ultimates unchanged. The breadth answer says reshape the spells. Decide, for each ultimate, one of:
+- keep it unchanged for 2.0;
+- rework it (say what changes);
+- replace it.
+
+The five ultimates: Dragons of the Forge (Lord of the Forge), Call of the Frost Serpent (Warden of Winter, a ride), Kaminari (Storm Caller), Crushing Pillars (Lord of Beasts), Sand Demon (Dune Keeper, a ride).
+
+## Facts it rests on
+- The rule "ultimates unchanged" was the user's rule on 2026-11-25 (docs/wayfinder/tickets/10-magic-redesign.md "Built").
+- Ultimates are tuned in combat_tuning.tres under the ult_* values (E1-player.md 4.3).
+- The ride ultimates' steering is set in the Spells code; its steering in code is unchecked (E1-player.md 4.2).
+- Forge's ultimate already sends a dragon from each circle (docs/wayfinder/movesets/MAP.md, "Built").
+- The 2026-11-25 rule and the breadth answer for branch 10 disagree on whether the ultimates change; this ticket decides it.
+
+## Resolution
+(empty until closed)

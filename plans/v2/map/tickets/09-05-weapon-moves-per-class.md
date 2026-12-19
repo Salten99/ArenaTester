@@ -1,0 +1,18 @@
+# Weapon moves per class (weapon_moveset.gd): keep, rework or rebuild
+Type: grilling
+Branch: 9 Weapon classes and movesets
+Status: open
+Blocked by: 09-03 Which classes stay in 2.0 and what each one is
+Needs from other branches: 21: the attack clips each move plays (branch 21 answer: one punch and one kick, 76 clips); 8: heavy and cleave rules
+Sources: E1-player.md 2.3; movesets MAP and tickets 04-08 (dash specs, double jump, special, signature, ultimate)
+
+## Question
+Which per-class moves stay? The code has light_hit, heavy_hit, _swing, _smash_ahead, _smash_around and _base, and a match on weapon_class. The user says, per class, whether the light, heavy and special moves stay, change or go.
+
+## Facts it rests on
+- weapon_moveset.gd: light_hit 47, heavy_hit 55, _swing 71, _smash_ahead 78, _smash_around 83, _base 91, match at 98; comment at 108 says swords have wide fast arcs and a dash-slash heavy (E1 2.3).
+- One punch and one kick in the clip list (branch 21 answer).
+- Moveset MAP and old tickets 04-08 name per-god specs, not per-weapon moves (L-paper-trail 2.2).
+
+## Resolution
+(empty until closed)

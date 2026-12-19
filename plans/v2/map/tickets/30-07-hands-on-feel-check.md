@@ -1,0 +1,17 @@
+# Testing and quality: the hands-on feel check
+Type: prototype
+Branch: 30 Testing and quality
+Status: open
+Blocked by: Testing and quality: define a major bug
+Needs from other branches: 34: how the runs are logged and who plays; 8: the combat feel rules; 6: the movement feel rules
+Sources: 00-state/A-build-tests.md (the suite "can't judge feel"); 02-breadth.md row 30 ("a hands-on feel check"); 00-state/L-paper-trail.md row 42 ("feel lab", open, branch 30)
+
+## Question
+The suite cannot judge feel. What is the hands-on check, and when is it run? Choices to settle: who plays (the user, friends and family, or both); how many runs per check; what the pass line is (a checklist of feel points, or a rating); whether the check happens per branch or once before building. The feel lab (old ticket 42) is the tool side and is ticket "Tools: the feel lab" in branch 32.
+
+## Facts it rests on
+- The suite has no feel check; the test suite cannot judge feel (00-state/A-build-tests.md; 02-breadth.md row 30).
+- Old ticket 42 (feel lab) is open (00-state/L-paper-trail.md section 2 row 42).
+
+## Resolution
+(empty until closed)

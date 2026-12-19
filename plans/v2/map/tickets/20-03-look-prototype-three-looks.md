@@ -1,0 +1,24 @@
+# Look prototype: the same scene in 2-3 looks
+Type: prototype
+Branch: 20 Art direction and style guide
+Status: open
+Blocked by: 20-02 The target look: crisp pixel graphics or realistic PS1 era
+Needs from other branches: none
+Sources: 2026-12-19 brief ("the look is picked from a prototype"); lane F sections 7 and 8; lane H; old ticket 11 (effects look, closed, taken over); plans/v2/01-brief.md
+
+## Question
+Build the same scene in 2-3 looks, made from real free and Polyfork models, for the user to pick from screenshots. Open choices the user must set first:
+- Which 2-3 looks. Candidates already in the repo: the three reference pictures in `mockups/sculta/style_ref/` (ref1 warm low-poly, ref2 clean medieval, ref3 dark fantasy). The user may name others.
+- Which scene: the Colosseum arena fight, or a smaller test scene.
+- Which sources for the models: free online models (licence checked, see 20-05) and the Polyfork catalogue.
+- Whether the current stand-in look goes in as a control picture.
+
+## Facts it rests on
+- 1,208 `.glb` files; 1,092 are script-made stand-ins in `game/models/gen/` (lane F section 1).
+- Stand-ins measured in renders: small, blocky people; flat colour (lane F section 7, `plans/v2/00-state/renders/contact_sheet.png`).
+- Polyfork catalogue: 4,303 models in `mockups/polyfork_catalog/catalog.json`; licence per model unchecked (lane F section 5).
+- Free set `game/models/free/` has no licence file on disk (lane F section 5; see 20-05).
+- Style references: `mockups/sculta/style_ref/STYLE.md` names the three pictures and a 60-400 face budget for most weapons.
+
+## Resolution
+(empty until closed) The user's pick, with the date and the screenshots chosen.

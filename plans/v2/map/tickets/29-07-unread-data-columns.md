@@ -1,0 +1,18 @@
+# Code architecture and health: unread data columns and tables
+Type: grilling
+Branch: 29 Code architecture and health
+Status: open
+Blocked by: Code architecture and health: earlier decisions
+Needs from other branches: 4: which progression tables 2.0 keeps; 12: whether races exist in 2.0 and which stats they use
+Sources: 00-state/N-bugs.md LEAN-1, LEAN-2; 00-state/L-paper-trail.md section 1.1 (unread tables, race stat columns); 02-breadth.md row 4 ("clear out or wire the unread tables")
+
+## Question
+`races.json` has 24 stat columns that nothing reads; more unread columns sit in gods, units, weapons and abilities. The user kept every `races.json` column in the earlier lean review (LEAN-1). Does 2.0 keep them, wire them up, or clear them out? The answer is asked per table. Decision on races belongs to branch 12; this ticket covers the data format only.
+
+## Facts it rests on
+- `races.json` has 24 stat columns unread; the user kept them in the 2026-12-18 review (00-state/N-bugs.md LEAN-1).
+- The Rings spell code (`_rings`) is kept by the user's earlier answer (LEAN-2, status UNCHECKED for this part).
+- The data files are `game/data/*.json`, edited directly (CLAUDE.md).
+
+## Resolution
+(empty until closed)

@@ -1,0 +1,17 @@
+# Tools: the level planner
+Type: grilling
+Branch: 32 Tools
+Status: open
+Blocked by: Tools: which tools 2.0 keeps
+Needs from other branches: 16: how levels are built (from modular pieces with the map tool)
+Sources: 00-state/M-branches-tools.md section 4 (`docs/level_planner.html`); 02-breadth.md row 16 ("Maps rebuilt ... with the map tool")
+
+## Question
+What does the level planner do in 2.0? Choices: keep it as it is, fold its level data into the map tool, or retire it. The user chooses.
+
+## Facts it rests on
+- The planner is one HTML page with level tabs and saves each field on its own; it loads a web font from the internet (00-state/M-branches-tools.md section 4).
+- Whether its level data matches the game's format is unchecked (00-state/M-branches-tools.md section 4).
+
+## Resolution
+(empty until closed)

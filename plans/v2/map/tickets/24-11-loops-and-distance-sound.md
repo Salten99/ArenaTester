@@ -1,0 +1,21 @@
+# Looping sounds and distance sound
+Type: grilling
+Branch: 24 Sound effects
+Status: open
+Blocked by: How many sounds play at once; Sound buses and ducking
+Needs from other branches: 19: the fire and wind sources in the world; 25: music loops
+Sources: docs/wayfinder/tickets/30-audio-buses-cues.md (Question bullet 3; council "Phase 1 ... loops and distance delay are Phase 2"); 00-state/J-audio.md section 7 and section 8 (loop flag unchecked)
+
+## Question
+Which sounds loop in 2.0, and does distance change how a sound is heard (delay and muffling)?
+Decide:
+1. Which loops: fire, wind, crowd, others the world branch lists.
+2. Whether distance adds delay and muffling, or only volume (today: volume only).
+3. Whether loops are part of 2.0 or Phase 2 after the first release build.
+
+## Facts it rests on
+- Today the 3D sound uses distance attenuation only; no reverb, delay or muffling (`sfx.gd:61`, `unit_size = 8.0`; J-audio.md section 3).
+- No looping sound exists. The import loop flag of each `.ogg` is unchecked (J-audio.md section 7, 8).
+
+## Resolution
+(empty until closed)

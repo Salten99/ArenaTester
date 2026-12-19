@@ -1,0 +1,20 @@
+# Valley animation picks: restore or drop
+Type: grilling
+Branch: 21 Characters, creatures and animation
+Status: open
+Blocked by: none
+Needs from other branches: 17: whether swimming and emotes stay in valley mode
+Sources: ArenaGame `HANDOFF.md` line 32 (picks removed); lane N HO-3 (LEFT, play-test needed); lane M line 136
+
+## Question
+The valley's own animation picks (POOLS in `character_model.gd`, from `models/picked`) were removed when the arena's clips took over. Swim and emote clips may now show as a plain pose. Which should happen?
+- A: Restore the valley picks for valley mode only.
+- B: Drop them; use the arena clips everywhere (swim and emote get a plain pose).
+- C: Something else, named by the user.
+
+## Facts it rests on
+- `HANDOFF.md` line 32 (ArenaGame) and lane N row HO-3, status LEFT (play-test needed).
+- `game/models/picked` was not checked against the valley picks (lane M line 136, unchecked).
+
+## Resolution
+(empty until closed)

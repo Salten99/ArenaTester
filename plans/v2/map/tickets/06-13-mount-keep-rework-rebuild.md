@@ -1,0 +1,18 @@
+# The mount: keep, rework or rebuild in the arena
+Type: grilling
+Branch: 6 Movement and traversal
+Status: open
+Blocked by: none
+Needs from other branches: 3: which modes have the mount; 16: where mounts are used (roads, fields)
+Sources: E1-player.md 6.4; ledger D2, D54, D104, D116; HANDOFF (kept from valley)
+
+## Question
+What parts of the mount stay in 2.0? Parts: riding (speeds, double jump, jump speed), attack force, absorb, headbutt, trample, companion, send away and come back (X), the mark, and the road speed bonus (D116). For each part: keep, rework or drop. Also: is the mount in the arena at all?
+
+## Facts it rests on
+- Mount code: mount.gd, 417 lines (ride 94, dismount 115, double_jump 157, attack_force 161, absorb 177, _headbutt 230, _trample 242, companion 268, send_away 288, order 297, come_back 321).
+- Mount tuning: swim_mount_factor 1.5 (combat_tuning.gd 1072). Other mount tuning fields are unchecked (E1 unchecked list).
+- Ledger D104 mounts are in (valley); D2 kept from the valley; D54 mount orders; D116 road speed 25% (Claude's suggestion inside the row, status UNCLEAR).
+
+## Resolution
+(empty until closed)

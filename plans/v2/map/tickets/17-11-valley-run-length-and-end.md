@@ -1,0 +1,18 @@
+# How long a valley run is, and what ends it
+Type: grilling
+Branch: 17 Valley mode content
+Status: open
+Blocked by: Valley mode content: earlier decisions
+Needs from other branches: 03: the modes and their front door; 05: how every mode ends and the recap
+Sources: ledger D75 (2-4 hours, marked UNCLEAR for 2.0), D76 (runs reset; deaths do not end them), D77; 02-breadth.md (03 and 05: every mode gets a clear end)
+
+## Question
+What is the target length of one valley run in 2.0: the 2 to 4 hours in D75, a different length, or no fixed length? And what ends a run: the final battle (as in D75), reaching a goal, or running out of time?
+
+## Facts it rests on
+- D75: "2-4 hours from arrival to the final battle" (ledger, 2026-11-18), UNCLEAR for 2.0 (the arena's run is endless).
+- D76: runs reset; deaths do not end them (ledger, 2026-11-18).
+- D77: falling wakes you at the last shrine you rested at (ledger, 2026-11-19).
+
+## Resolution
+(empty until closed)

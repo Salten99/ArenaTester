@@ -1,0 +1,18 @@
+# Spyglass (Z): keep, rework or drop
+Type: grilling
+Branch: 7 Camera
+Status: open
+Blocked by: none
+Needs from other branches: 4: whether the bestiary fills from arena kills and runs; 6: mount orders through the spyglass
+Sources: E1-player.md 6.5 and audit item 16 (play kills do not fill the bestiary); ledger D2, D54, D97
+
+## Question
+Does the spyglass stay? Parts: the narrow view (hold Z), its zoom (12 degrees), the identify range (450 m), the bestiary link, and the mount orders through it. Also: should arena kills and sightings fill the bestiary (audit item 16, left to the user)?
+
+## Facts it rests on
+- spyglass_fov 12 degrees, spyglass_range 450 m (combat_tuning.gd 909-913). Creatures go in the bestiary (meta.gd:50). Bestiary is valley only.
+- Spyglass appears in 1 test file (thin).
+- D97: bestiary of every creature discovered across runs (valley).
+
+## Resolution
+(empty until closed)

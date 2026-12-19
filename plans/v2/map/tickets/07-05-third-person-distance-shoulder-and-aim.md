@@ -1,0 +1,19 @@
+# Third person: distance, shoulder, side, field of view and aim pitch
+Type: grilling
+Branch: 7 Camera
+Status: open
+Blocked by: 07-04 Record the camera in first and third person, then react
+Needs from other branches: none
+Sources: E1-player.md 1.13; ledger D50, D51
+
+## Question
+Which third-person parts stay, change or go? Parts: spring arm distance, aim shoulder offset (over the right shoulder for bow, crossbow and spell weapon), side offset, aim field of view, the pitch range (D50: nearly straight up and down), and the slide camera offset.
+The user picks keep, rework or rebuild for each.
+
+## Facts it rests on
+- aim_shoulder_offset 0.8 (combat_tuning.gd:624), aim_fov 58 (T:190), camera_side_deg 15 (T:627), camera_kick 0.2 (T:656), slide_camera_offset -0.6 (T:111).
+- Spring arm and mouse look in camera_rig.gd (118 lines); pitch limits not read (unchecked).
+- Aim anywhere, no homing spells (D50).
+
+## Resolution
+(empty until closed)

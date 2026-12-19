@@ -1,0 +1,23 @@
+# The retro screen filter: default on or off, and kept or not
+Type: grilling
+Branch: 22 Materials, shaders, lighting and atmosphere
+Status: open
+Blocked by: none
+Needs from other branches: 27: the control keys (the O toggle is in the controls)
+Sources: L-paper-trail X10 (Not resolved, needs the user, D39); ArenaGame `HANDOFF.md` lines 25-27; GodsGame `HANDOFF.md` lines 33-35; lane H section 4 and 8 (contradiction 1); lane N
+
+## Question
+The arena HANDOFF says the retro filter is off; the code says on. Which should the 2.0 default be, and is the filter kept at all?
+- A: On by default; the player can switch it off.
+- B: Off by default; the player can switch it on.
+- C: Removed from the game.
+- D: Something else, named by the user.
+
+## Facts it rests on
+- `game/scripts/autoload/retro_look.gd` line 57: `visible = Meta.data.get("retro_look", true)`, so on when the profile has no key.
+- Toggle key O (`controls.gd:11`), stored in the profile (line 68).
+- The filter reads the full-screen image every frame (`retro_screen.gdshader`); the full-size world is still drawn first (lane H section 2).
+- Whether the user's `profile.json` has `retro_look` set is unchecked (lane H section 4).
+
+## Resolution
+(empty until closed)

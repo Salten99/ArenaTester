@@ -1,0 +1,19 @@
+# Cleave and enemies: can an enemy be cut
+Type: grilling
+Branch: 13 Enemies and AI
+Status: open
+Blocked by: Enemies and AI: earlier decisions
+Needs from other branches: 8: Cleave's rules as a whole (old map ticket 22 "cleave", open, branch 8)
+Sources: L-paper-trail.md section 2.1 (old ticket 23 "cutting enemies", open, blocked by 22); 00-state/E2-world.md section 5 (`cleave.gd` header lines 3-8); 00-decisions-ledger.md D55
+
+## Question
+When Cleave's line passes through an enemy, what happens to that enemy? The choices are: the enemy is cut in two (as props, trees and rocks are); the enemy is hit like any other hit; the enemy is launched; or other.
+
+## Facts it rests on
+- `scripts/combat/cleave.gd` (235 lines) cuts props, trees and rocks in two along a line. Its header says it also hits enemies on the line (E2 section 5, header lines 3-8).
+- Live halves are capped at 6 (E2 section 5, from the destruction plan).
+- Old ticket 23 asks this exact question and is still open (L-paper-trail section 2.1).
+- D55: heavy attacks launch enemies (ledger D55).
+
+## Resolution
+(empty until closed)
