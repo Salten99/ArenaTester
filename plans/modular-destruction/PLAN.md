@@ -118,7 +118,7 @@ All three produce the same thing: a **structure file** (`game/data/structures/<n
 
 ### 4.3 The import step
 
-A small tool reads a kit-assembled `.glb` and writes the structure file. It's run once per building, like the prop tools in Pantheon Valley. It:
+A small tool reads a kit-assembled `.glb` and writes the structure file. It's run once per building. It:
 - reads each object's name → material and kit mesh;
 - snaps positions to the grid and warns about pieces that float or overlap;
 - finds touching faces → the support graph (section 5.2), saved in the file so the game doesn't compute it at load;
@@ -205,7 +205,7 @@ The existing maps (Colosseum, the field battle's river and beach) are the first 
                                       │
                  budget full / wave ends
                                       ▼
-                       faded (small bits) or rebuilt (in the wave gap)
+                       faded (small bits) or rebuilt (in the wave gap, if section 9 #4 says so)
 ```
 
 ### 5.2 The support graph
@@ -230,7 +230,7 @@ A piece breaks loose when the force at its distance passes its material's toughn
 
 ### 5.4 Debris that hurts
 
-- A new **DEBRIS physics layer**. It collides with the ground, structures and enemies, but **not you and not ragdolls** (council rule; debris you can't see shouldn't hurt you).
+- A new **DEBRIS physics layer**. It collides with the ground, structures and enemies, but **not ragdolls**, and **not you** as the suggested start (section 9 #3).
 - Heavy loose pieces report contacts (only 4–8 each, as the Jolt facts ticket advises). A hit counts when mass × speed passes a threshold; damage and knockdown scale with it.
 - What debris does to enemies (damage, stagger, crush) is a gameplay choice (section 9).
 
@@ -292,15 +292,15 @@ Each step ends with something you can try in the Test arena, a test in `tools\ru
 | # | Step | What you get | Tickets |
 |---|---|---|---|
 | 0 | **Settle the open decisions** (section 9), as a grilling session | A clear spec | 18, 19 |
+| 0b | **Budget stub (council)** | The bench needs the caps, so a stub budget with named caps (no rules yet) comes first. Step 2 fills it in. | 17 |
 | 1 | **The bench** | A test scene that drops N pieces with 8 enemies fighting and reports worst frame and 95th-percentile frame. The budget numbers. | 17 |
 | 2 | **Materials file + debris layer + budget** | One place that counts everything. `Breakable`, `Cleave` and chunks moved onto it. Debris can hit enemies. No visible change yet, except debris now bonks enemies. | 19, 21 |
-| 2a | **Budget stub (council)** | Step 1's bench needs the caps, so a stub budget with named caps (no rules yet) lands before the bench. | 17 |
 | 3 | **Structure, built in code** | A Structure node: pieces in MultiMeshes, one static body, the support graph, the release queue, pooled bodies, settled rubble. Proven on **one pillar** and **one wall stretch** in the Test arena. | 18, 20 |
 | 4 | **The sketch tool** | The editor plugin: draw an outline, add openings, pick roof and materials, live preview, smash button, save. Walls and openings first, then floors, then roofs. Until your kit exists (step 6) it uses plain grey test boxes, for tests and the bench only; they never ship. The step 3 pillar and wall are re-made with it. | new: sketch tool |
 | 5 | **World verbs** | `blast`, `fling`, `heave`, `cleave`, `hang` called by swings, spells, Cleave and thrown enemies. Every existing spell now breaks structures. | 21 |
 | 6 | **Your first kit** | You model a small stone, brick, timber and tile kit of 0.5 m blocks in Blender. A sketched house is built from it, and the import step turns one hand-assembled house into a structure file too. It stands and breaks in the Test arena. | new: kit import |
 | 7 | **Diggable sand** | The pit's height grid, the floor shader, craters and trenches. Walls on dug sand lose support. | 28 |
-| 8 | **The Colosseum** | The podium wall and the four columns rebuilt as structures with the code builder. Rebuilt in the wave gap. Outer stands stay solid (overhaul rule). | 20 |
+| 8 | **The Colosseum** | The podium wall and the four columns rebuilt as structures with the code builder. Rebuilt in the wave gap if section 9 #4 says so. Outer stands stay solid (overhaul rule). | 20 |
 | 9 | **The map tool** | Terrain sculpting and painting, placing sketches, linked walls and bridges, scatter, water, one map file. The Colosseum is re-made in it. Stays in this plan (user, 2026-12-19), after steps 1–8. | new: map tool |
 | 10 | **Field battles** | The river and beach maps re-made in the map tool: fort, towers, village and bridge as structures, diggable everywhere. Checked with 400 soldiers. | new |
 | 11 | **The valley** | Determinism test first (same seed, same ground). Then tiles rebuilt from formula + saved edits, diggable everywhere. Buildings sketched from your kit replace today's generated ones race by race; the generated buildings and the slicer are removed once the last is replaced. | new |
@@ -323,14 +323,14 @@ These change how the game plays, so they're left open. Each has a suggested star
 | 5 | Can your swings break stone, or only spells and heavy weapons? | Swings chip timber and tiles; stone needs heavy weapons, spells or thrown enemies |
 | 6 | Do enemies path around rubble, climb it, or smash through? | Walk around; large enemies push through timber |
 | 7 | Which structures go in the pit (shrine, watchtower, barricades) and what are they for? | Ticket 20 |
-| 8 | Does a map or the valley stay wrecked when you come back? | Craters: yes, they're cheap to store. Broken buildings: reset when the area unloads, for now (saving every piece is a big job) |
+| 8 | Within one run, does a map or the valley stay wrecked when you come back to a place? | Craters: yes, they're cheap to store. Broken buildings: reset when the area unloads, for now (saving every piece is a big job) |
 | 9 | Do craters slow movement? | A little on the rim, not in the bowl |
 | 10 | ~~Piece size~~ | **Decided (user, 2026-12-19):** 0.5 m blocks showing bricks, 0.25 m grid |
 | 11 | Structure files as JSON (like the rest of the game data) or Godot resources | JSON, to match `game/data` |
 | 12 | Which map is the first one built fully from pieces? ~~Is the map tool its own plan?~~ | The Colosseum (small, already the main game), then a field battle map. **Map tool decided (user, 2026-12-19):** it stays part of this plan and the 2.0 plan, not split out (the council had suggested splitting it) |
 | 13 | Does a valley dig change real collision, or only look right? | Cosmetic first in the valley; real collision only in the arena and field battles (council) |
 | 14 | Do enemies re-path around fresh rubble and dug ground? When? | Re-path after the rubble settles, not on each piece (council). How navigation data is rebuilt is still open |
-| 15 | Are destroyed structures and craters kept across a reload? | Not in the first version: reset with the area (council) |
+| 15 | Are destroyed structures and craters kept across a save and reload? | Not in the first version: reset with the area (council) |
 | 16 | How long is hold-then-rearm? | 3 s to start, in `combat_tuning.tres` (council; the earlier 3–4 s was a guess) |
 | 17 | What is the first playable moment for each part of the plan? | The Colosseum pillar (smallest, already the main game), named in the 2.0 section |
 
@@ -340,12 +340,12 @@ These change how the game plays, so they're left open. Each has a suggested star
 
 1. **Too many bodies at once.** Mitigated by sleeping structures, the release queue, pooled bodies, frozen rubble and one budget. The bench decides the caps before any level is converted.
 2. **Making nodes mid-fight causes hitches** (already measured: up to 67 ms). Everything that appears in a fight comes from a pool.
-3. **Kits are a lot of modelling, and with no generated stand-ins your pieces are on the critical path:** nothing ships as a structure until its pieces exist. Start with one small kit (stone, timber, tile) so steps 3–8 aren't waiting. Today's generated buildings and the slicer stay only until they're replaced.
+3. **Kits are a lot of modelling, and with no generated stand-ins your pieces are on the critical path:** nothing ships as a structure until its pieces exist. Start with one small kit (stone, brick, timber, tile, as step 6) so steps 3–8 aren't waiting; Polyfork or free kits can fill gaps. Today's generated buildings and the slicer stay only until they're replaced.
 4. **Rubble blocks paths and the crowd system.** Settled rubble is static collision, so enemy steering sees it. Big piles in a gate are tested with the field battle's 400 soldiers (step 10).
 4a. **Navigation goes stale.** Dug ground and new rubble change where enemies can walk, and this plan does not yet say how navigation data is rebuilt (section 9 #14, step 3 and step 7).
 4b. **Save state.** Craters, rubble and broken pieces are lost on reload unless the save format says what is kept (section 9 #8, #15).
 5. **Climbing, ledges and the chain's catch points on things that break.** Ledge anchors and climbable groups move with their piece, or are removed when it falls (ticket 20).
-6. **The valley is huge.** Only buildings near the player are live structures. Far ones stay as their single mesh (today's MultiMesh draws), and turn into a structure when you get close.
+6. **The valley is huge.** Only buildings near the player are live structures. Far ones are drawn as one merged mesh of their pieces, and turn into a live structure when you get close.
 7. **Feel doesn't arrive.** Prove one pillar against a reference clip from Small Magic before converting anything else.
 
 ---
@@ -356,7 +356,7 @@ This plan is one part of the larger 2.0 plan. This section says what it needs fr
 
 **Needs from other systems**
 - **World clock** (overhaul ticket 15): destruction debris and rubble must slow with the world's pace, not with the camera.
-- **Budget and feedback** (overhaul tickets 24 and 17): one master budget and its caps. Step 2a is the stub this plan needs.
+- **Budget and feedback** (overhaul tickets 24 and 17): one master budget and its caps. Step 0b is the stub this plan needs.
 - **Combat and spells** (overhaul ticket 21, world verbs): the blast, fling, heave, cleave and hang calls. This plan's step 5 builds them.
 - **Navigation** (enemy pathing): a way to rebuild walk data after dig and rubble settle. Not yet owned by any plan.
 - **Save** (2.0 save system): to be decided. This plan assumes destroyed things reset with their area (section 9 #15).
@@ -373,7 +373,7 @@ This plan is one part of the larger 2.0 plan. This section says what it needs fr
 **Its gate and milestones**
 - **Gate:** Council XI applies. Research and prototypes in the Test arena can go ahead. Converting real levels waits for three recorded runs to death.
 - **Milestone A (core, steps 1–5):** bench, budget, one pillar and one wall in code, the sketch tool for walls and openings, world verbs. Every spell breaks a structure.
-- **Milestone B (kit and pit, steps 6–8):** the first four-piece kit, sand digging, and the Colosseum podium rebuilt. Playable in the arena.
+- **Milestone B (kit and pit, steps 6–8):** the first kit (stone, brick, timber, tile), sand digging, and the Colosseum podium rebuilt. Playable in the arena.
 - **Milestone C (maps and field battles, steps 9–10):** the map tool, then the field battle maps at 400 soldiers.
 - **Milestone D (valley, step 11):** determinism test first, then diggable tiles.
 - **Step 12 (polish)** is not on the 2.0 critical path.
