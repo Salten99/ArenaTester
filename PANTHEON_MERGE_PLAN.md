@@ -1,46 +1,25 @@
-# Plan: bring the arena work back into Pantheon Valley
+# Plan: Pantheon Valley as a mode of the Arena Game
 
-Status: draft, waiting for your approval. Nothing has changed in either game yet.
+Decided by the user, 2026-12-18:
+- **The Arena Game is the whole game.** Its latest mechanics, characters, assets and data win everywhere.
+- **Pantheon Valley becomes one mode** on the start screen (exploring the valley, encounters, runs, saves),
+  next to Endless, Tutorial, Field Battle, Test and Jail.
+- Kept from the valley (user, earlier): Mount (X), Spyglass (Z), homing knife (V), bow/staff sidearm switch (C, wheel).
+  Race active skills dropped.
+- The earlier attempt (Pantheon Valley's `arena-merge` branch) went the other way; it stays there as a reference.
+  Its player.gd (arena player + valley features) is reused here.
 
-## What the comparison found (2026-12-18)
-- Arena Game: ~300 commits since the copy (Pantheon Valley `ed3b96e`).
-- Pantheon Valley: only 8 commits since then, but they touch the same files:
-  animation picks (`character_model.gd` +147, `player.gd` +153), shrines and healing, potions/food, a dps balance number.
-- The arena **deleted** valley-only code that Pantheon Valley still needs: mounts, godly gifts, homing knife,
-  race actives, war chest, save system, meta, retro look, bestiary, and most of the data JSON.
-  So we can never copy whole folders over: that would break the valley.
+Work happens on the `valley-mode` branch of ArenaGame.
 
-## Approach
-Work in a new branch `arena-merge` in Pantheon Valley. One system per step, `tools\run_tests.bat` after each, one commit per step.
-
-For each file: **new in the arena → copy it**. **Changed in both → take the arena version, then re-apply
-Pantheon Valley's own additions** (animation pools, shrine/potion hooks, mount/gift/race calls the arena removed).
-
-## Steps (your four choices)
-1. **Combat & movement**
-   - Copy new: `god_moves.gd`, `spells.gd`, `cage_hold.gd`, `breakable.gd`, `element_reactions.gd`, `fire_dragon.gd`, `witch_circle.gd`.
-   - Merge: `player.gd` (biggest: +1388/-?, plus PV's animation and potion changes), `ability_runner.gd`, `chain.gd`,
-     `grabber.gd`, `camera_rig.gd`, `player_input.gd`, `player_intent.gd`, `weapon_moveset.gd`, `projectile.gd`,
-     `throwable.gd`, `status_effects.gd`, `player_stats.gd`, `damage_info.gd`, `health_component.gd`,
-     autoloads `combat.gd`, `controls.gd`, `hit_stop.gd`.
-   - `combat_tuning.gd` + `combat_tuning.tres`: add the arena's new numbers, keep PV's battle balance numbers.
-   - Data: `god_abilities.json`, `weapons.json` merged entry by entry (keep PV-only entries).
-   - Keep PV's mount, godly gifts, homing knife and race actives wired in.
-2. **Enemies & monsters**
-   - Merge `enemy.gd` (+1301, plus PV's animation picks), `crowd_director.gd`; copy `far_crowd.gd`.
-   - Merge `barbarians_beasts.json`, `army_units.json` (PV keeps its full unit list; take only arena's changed/new entries).
-   - Copy new monster models from `models/gen` and `models/free`; `model_registry.gd`, `beast_model.gd`, `anim_retarget.gd`.
-3. **Effects & sound**
-   - Copy `sfx.gd` and `game/sounds/`; merge `vfx.gd`, `element_fx.gd`, `ultimate_fx.gd`, `ui_style.gd`.
-4. **Weapons & props**
-   - Copy the rebuilt and Polyfork weapon/prop models and their registry entries; check licence notes come along.
-5. **Tests**: bring over the arena tests for each system above into PV's `test_runner.gd`; keep all of PV's 1460 checks passing.
-6. Play the valley once per step to check nothing valley-side broke; merge `arena-merge` into PV main only after you approve.
-
-## Not included (ask if you want them)
-- The arena modes themselves (endless, field battle, tutorial, museum, test arena, start menu).
-- Arena HUD rework (`hud.gd` lost valley parts in the arena, so it stays PV's, with arena pieces added only if a step needs them).
-
-## Open questions for you
-- When both games changed the same number (e.g. a tuning value), which wins? Default in this plan: the arena's feel numbers, PV's balance numbers.
-- Should PV's animation picks (53 clips) also come back into the Arena Game afterwards?
+## Steps
+1. Copy the valley's own files (38 scripts and scenes: valley/, world/, flow/, run/, meta, save, mount, gifts,
+   level system, bestiary, homing knife) and the valley-only data tables and assets.
+2. Hook them into the arena's code, adding only what the valley needs:
+   - Player: the `arena-merge` player (mount, sidearm, spyglass, knife, gifts, swimming, gliding).
+   - Enemies: the arena enemy, plus friendly and hostile teams for the valley's warriors.
+   - Arena: the valley's encounter fights on top of the arena's Arena.
+   - Run, Flow, HUD: the valley's run, save and offers alongside the arena's modes.
+3. Data: arena rows win; valley-only tables, rows and columns are added.
+4. Start screen: a Pantheon Valley button opens the valley's own start (race, god, run).
+5. Tests: the valley's tests run beside the arena's; all must pass.
+6. Commit on `valley-mode`; merge into main only with the user's approval.
