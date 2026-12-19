@@ -1271,13 +1271,13 @@ func test_main_weapon_and_sidearm() -> void:
 	var shared: Array = []
 	for r in GameData.rows("races"):
 		for w in GameData.rows("weapons"):
-			if w.weapon_id == GameData.FISTS:  # bare hands: no model to own
+			if w.weapon_id in [GameData.FISTS, "twin_khopesh"]:  # bare hands: no model to own; every race carries the one new khopesh (Sculta review, 2026-12-18)
 				continue
 			if not ModelRegistry.weapon_model(w.weapon_id, r.race_id).contains("/%s/" % r.race_id):
 				shared.append("%s %s" % [r.race_id, w.weapon_id])
 	check(shared == ["macaque naginata"], "every race has its own version of every weapon; only the macaques' polearm is your naginata (%s)" % [shared])
 	check(ModelRegistry.weapon_model("staff", "nobody") == ModelRegistry.weapon_model("staff"), "and the normal weapon where there is no race version")
-	check(ModelRegistry.own("dwarf/gear_knife.glb") != "", "the dwarves throw axes instead of knives")
+	check(ModelRegistry.own("dwarf/gear_knife.glb") == "", "the dwarves' own throwing axe is gone: the new seax is everyone's (Sculta review, 2026-12-18)")
 	# Each race has the same classes, each with its own look (user, 2026-11-17): own/<race>/<class>/.
 	check(ModelRegistry.weapon_model("greatsword", "dwarf") == ModelRegistry.OWN + "dwarf/guardian/weapon.glb"
 		and ModelRegistry.weapon_model("warhammer", "dwarf") == ModelRegistry.OWN + "dwarf/barbarian/weapon.glb"
