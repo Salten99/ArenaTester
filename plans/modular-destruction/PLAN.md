@@ -87,19 +87,21 @@ This is the part that changes how you work in Blender, so it's the first thing t
 
 Instead of one house mesh, you make a **kit** of reusable pieces per style, then assemble buildings from them:
 
+- **The physics piece is a 0.5 m block (user, 2026-12-19).** Real bricks would be about 6,000 per small house, far too many bodies. So a brick block is 0.5 m and its model shows 4 to 8 bricks (bevelled, painted); when it breaks, brick-sized chips fly as particles, which cost almost nothing. Half blocks (0.25 m) fill gaps and offsets. Beams and planks are longer (1 to 2 m) but just as thin; roof tiles are about 0.5 m.
 - **Per material, a few block sizes on a shared grid.** For example stone: `block_1x0.5x0.5`, `block_0.5x0.5x0.5`, `quoin` (corner stone), `band` (a course-line stone). Timber: `beam_2m`, `post`, `plank`. Roof: `tile`, `ridge`.
-- **One grid unit for all kits** (suggested 0.25 m), so pieces line up and the support finder can see which faces touch.
+- **One grid unit for all kits** (0.25 m, half a block), so pieces line up and the support finder can see which faces touch.
 - **Pieces may be bevelled and painted**, but each piece's collision is one box. That's what keeps hundreds of pieces cheap.
 - Wall patterns that look built, not stacked: every other course shifted half a block, quoins at corners, a band every few courses. Small Magic does exactly this; it's the biggest single reason its walls look real.
 
 ### 4.2 Assembling a building
 
-Two ways, and the plan supports both:
+Three ways, all making the same file:
 
 1. **In Blender (for set pieces you care about).** You place kit pieces as **linked duplicates** (Alt+D) and export one `.glb`. Each object's name says its material, like `stone.block.012` or `timber.beam.003`. Optional custom properties: `anchor=1` (bolted to the ground, never falls) and `living=1` (never breaks, for example a gate's iron frame).
-2. **In code (for repeated, generated things).** A builder that lays courses, like Small Magic's wall builder: `wall(material, from, to, height, openings)`, `roof(...)`, `floor(...)`. It fits the Colosseum rings, the field battle walls and the valley's generated villages, where nothing is hand-placed today.
+2. **Sketched in the editor (most buildings).** The sketch tool (section 4.6) lays out a building from a drawn outline using the builder below.
+3. **In code (for repeated, generated things).** A builder that lays courses, like Small Magic's wall builder: `wall(material, from, to, height, openings)`, `roof(...)`, `floor(...)`. It fits the Colosseum rings, the field battle walls and the valley's generated villages, where nothing is hand-placed today.
 
-Both produce the same thing: a **structure file** (`game/data/structures/<name>.json` or a `.tres`; ticket 18 picks one) listing each piece: kit mesh, transform, material, flags.
+All three produce the same thing: a **structure file** (`game/data/structures/<name>.json` or a `.tres`; ticket 18 picks one) listing each piece: kit mesh, transform, material, flags.
 
 ### 4.3 The import step
 
@@ -132,6 +134,37 @@ Small Magic's numbers are in the research file as a starting point; ours get tun
 - **Standing collision:** one `StaticBody3D` per structure with one box per piece. A box shape is the cheapest Jolt has.
 - **Loose pieces:** a real `RigidBody3D` (a physics object that falls and tumbles) only while moving. The piece's copy in the MultiMesh is hidden, and a body is taken from a **pool** (made in advance, so no frame stalls making nodes; the bench ticket showed node creation is today's main hitch).
 - **Settled rubble:** frozen back into a static "rubble" MultiMesh and a static box. It still stops you and enemies but costs no physics.
+
+### 4.6 The sketch tool
+
+A Godot editor plugin (scripts that run inside the editor), so you draw buildings where you already work, and the builder fills them with kit pieces.
+
+**What you do:**
+1. Add a **Structure Sketch** node to a scene and click out the **floor outline** on the 0.25 m grid. Corners can be any angle; curved walls are a row of short straight ones.
+2. Set the **wall height** (in courses) and the **floors** (each floor adds joists and a plank floor at that height).
+3. Click a wall to add a **door, window or arch**: drag its width and height.
+4. Pick a **roof**: flat, gable (two slopes) or hip (four slopes), its pitch and overhang. Or none, for a ruin or a wall.
+5. Pick a **material per part**: walls (stone, brick, plaster on timber frame), corners, frame, floor, roof.
+6. Optional extras on the outline: **pillars** at points, **buttresses**, a **parapet** on top, **stairs** between two points.
+
+**What the tool does:**
+- **Live preview:** the building rebuilds from kit pieces each time you change something, with the piece count shown (red when over the budget for one structure).
+- **Builder rules**, the way a builder would lay it:
+  - courses offset by half a block every other row, corner stones (quoins) interlocking at corners, a band course every few rows;
+  - a lintel beam or an arch over every opening, so the wall above has something to rest on;
+  - timber frames: posts at corners and beside openings, a sill and a top plate, braces;
+  - floors: joists resting on the walls, planks on the joists;
+  - roofs: rafters from wall plate to ridge, battens across, tiles in overlapping rows, a ridge row on top.
+- **Checks:** warns about anything that wouldn't stand (an opening wider than its lintel, a floor with nothing under it).
+- **Smash button:** plays the Test arena with this building and a blast where you click.
+- **Saves** the structure file (pieces, materials, support graph, anchors). The game never runs the builder; it only loads files, so load time stays short.
+
+**Reuse:**
+- The same builder is called from code for generated buildings (the Colosseum rings, field battle walls, valley villages), so there's one set of rules.
+- A saved sketch can be reopened and changed; the structure file is rebuilt from it. The sketch itself (outline, openings, choices) is stored next to it as a small file.
+- A sketch can be turned 90°, mirrored, and given a different material set, so one house sketch serves several races.
+
+**Effort, roughly:** wall and opening rules first (the core, needed anyway), floors, then roofs (the fiddliest: angles and overlapping tiles), then the drawing handles and preview.
 
 ---
 
@@ -236,15 +269,16 @@ Each step ends with something you can try in the Test arena, a test in `tools\ru
 | 1 | **The bench** | A test scene that drops N pieces with 8 enemies fighting and reports worst frame and 95th-percentile frame. The budget numbers. | 17 |
 | 2 | **Materials file + debris layer + budget** | One place that counts everything. `Breakable`, `Cleave` and chunks moved onto it. Debris can hit enemies. No visible change yet, except debris now bonks enemies. | 19, 21 |
 | 3 | **Structure, built in code** | A Structure node: pieces in MultiMeshes, one static body, the support graph, the release queue, pooled bodies, settled rubble. Proven on **one pillar** and **one wall stretch** in the Test arena. | 18, 20 |
-| 4 | **World verbs** | `blast`, `fling`, `heave`, `cleave`, `hang` called by swings, spells, Cleave and thrown enemies. Every existing spell now breaks structures. | 21 |
-| 5 | **Your first kit** | You model a small stone + timber kit in Blender. The import step turns one assembled house into a structure file. It stands and breaks in the Test arena. | new: kit import |
-| 6 | **Diggable sand** | The pit's height grid, the floor shader, craters and trenches. Walls on dug sand lose support. | 28 |
-| 7 | **The Colosseum** | The podium wall and the four columns rebuilt as structures with the code builder. Rebuilt in the wave gap. Outer stands stay solid (overhaul rule). | 20 |
-| 8 | **Field battles** | The fort, towers and village houses as structures; tiled diggable ground. Checked with 400 soldiers. | new |
-| 9 | **The valley** | Hand-made kit buildings replace the generated ones race by race. The current slicer stays as the fallback. Dig patches around fights. | new |
-| 10 | **Polish** | Weight overload, the scripted tree fall, rubble sound per structure, dust and chips per material. | 19, 30 |
+| 4 | **The sketch tool** | The editor plugin: draw an outline, add openings, pick roof and materials, live preview, smash button, save. Walls and openings first, then floors, then roofs. Uses plain placeholder blocks until your kit exists (step 6). The step 3 pillar and wall are re-made with it. | new: sketch tool |
+| 5 | **World verbs** | `blast`, `fling`, `heave`, `cleave`, `hang` called by swings, spells, Cleave and thrown enemies. Every existing spell now breaks structures. | 21 |
+| 6 | **Your first kit** | You model a small stone, brick, timber and tile kit of 0.5 m blocks in Blender. A sketched house is built from it, and the import step turns one hand-assembled house into a structure file too. It stands and breaks in the Test arena. | new: kit import |
+| 7 | **Diggable sand** | The pit's height grid, the floor shader, craters and trenches. Walls on dug sand lose support. | 28 |
+| 8 | **The Colosseum** | The podium wall and the four columns rebuilt as structures with the code builder. Rebuilt in the wave gap. Outer stands stay solid (overhaul rule). | 20 |
+| 9 | **Field battles** | The fort, towers and village houses as structures; tiled diggable ground. Checked with 400 soldiers. | new |
+| 10 | **The valley** | Hand-made kit buildings replace the generated ones race by race. The current slicer stays as the fallback. Dig patches around fights. | new |
+| 11 | **Polish** | Weight overload, the scripted tree fall, rubble sound per structure, dust and chips per material. | 19, 30 |
 
-Steps 1–4 are the core. If the bench (step 1) says 60 fps can't hold at a small size, the plan shrinks (fewer, bigger pieces; fewer structures awake at once), not the frame budget.
+Steps 1–5 are the core. If the bench (step 1) says 60 fps can't hold at a small size, the plan shrinks (fewer, bigger pieces; fewer structures awake at once), not the frame budget.
 
 ---
 
@@ -263,7 +297,7 @@ These change how the game plays, so they're left open. Each has a suggested star
 | 7 | Which structures go in the pit (shrine, watchtower, barricades) and what are they for? | Ticket 20 |
 | 8 | Does the valley stay wrecked when you come back to a place? | No for now: wrecks reset when the area unloads (saving every piece is a big job) |
 | 9 | Do craters slow movement? | A little on the rim, not in the bowl |
-| 10 | Grid unit for the kits | 0.25 m |
+| 10 | ~~Piece size~~ | **Decided (user, 2026-12-19):** 0.5 m blocks showing bricks, 0.25 m grid |
 | 11 | Structure files as JSON (like the rest of the game data) or Godot resources | JSON, to match `game/data` |
 
 ---
