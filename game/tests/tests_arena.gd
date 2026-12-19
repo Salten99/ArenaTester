@@ -71,6 +71,31 @@ func test_models_and_animations() -> void:
 	if p.visual != null:
 		check(p.visual.anim.has_animation("Running_A") and p.visual.anim.has_animation("Melee_1H_Attack_Jump_Chop"), "shared animation library loaded")
 		check(not p.visual.find_children("*", "BoneAttachment3D", true, false).is_empty(), "weapon attached to the hand")
+	# The weapons the user picked in the Sculta review (mockups/sculta/review.md) load from gen/ and
+	# are held at the grip: the hand (origin) sits inside or at the edge of each model, which points up.
+	var picked := ["gear_sword", "gear_saber", "gear_knife", "gear_katana", "gear_flame_sword", "weapon_twin_khopesh",
+		"weapon_spear", "gear_javelin", "gear_lance", "weapon_trident", "weapon_guandao", "gear_pitchfork", "weapon_staff",
+		"gear_club", "weapon_mace", "gear_hammer", "weapon_battle_axe", "gear_cane", "gear_candle_staff", "gear_skull_staff",
+		"gear_yumi", "weapon_crossbow", "gear_blowgun", "gear_chakram", "weapon_claws", "gear_hooks", "gear_net", "gear_wand",
+		"gear_bell", "gear_bomb", "gear_drum", "gear_fan", "gear_flute", "gear_lamp", "gear_ofuda", "gear_scroll", "gear_spindle"]
+	var off := []
+	for w: String in picked:
+		var path := ModelRegistry.own(w + ".glb")
+		var box := AABB()
+		if path.begins_with(ModelRegistry.GEN):
+			var n: Node3D = load(path).instantiate()
+			for m: MeshInstance3D in n.find_children("*", "MeshInstance3D", true, false):
+				var t := Transform3D.IDENTITY
+				var at: Node = m
+				while at != n:  # the scene is not in the tree, so build its transform by hand
+					t = (at as Node3D).transform * t
+					at = at.get_parent()
+				var mb: AABB = t * m.get_aabb()
+				box = box.merge(mb) if box.size != Vector3.ZERO else mb
+			n.free()
+		if not (box.position.y <= 0.01 and box.end.y > 0.05):
+			off.append(w)
+	check(off.is_empty(), "every picked weapon loads from gen/ and is held at its grip (off: %s)" % [off])
 	var e: Enemy = _cluster(1, 3.0)[0]
 	check(e.model != null, "raider uses the skeleton model")
 	var s := _scripted()
