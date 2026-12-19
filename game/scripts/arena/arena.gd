@@ -64,6 +64,7 @@ func _ready() -> void:
 	add_child(player)
 	player.global_position = player_start
 	player.died.connect(_on_player_died)
+	Run.player = player  # food and saves find the fighter through Run
 	player.apply_run_state(Run.state)
 	camera_rig.target = player
 	camera_rig.snap_to_target()
@@ -80,6 +81,9 @@ func _ready() -> void:
 	hud.waves = waves
 	hud.director = director
 	add_child(hud)
+	hud.godly_gift_chosen.connect(_on_godly_gift_chosen)
+	hud.level_up_chosen.connect(_on_level_up_chosen)
+	hud.choice_made.connect(func(_kind, _id): _offer_level_up.call_deferred())  # a level-up that waited behind another menu
 
 	var debug := DebugTools.new()  # only P (god mode) works in a release .exe
 	debug.arena = self

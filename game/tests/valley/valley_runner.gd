@@ -681,10 +681,12 @@ func test_level_ups() -> void:
 ## them and is where you wake after falling. Healing comes from potions, food and godly gifts.
 func test_shrines_and_healing() -> void:
 	var t: CombatTuning = GameData.tuning
-	check(t.rest_regen_pct == 0.0, "no healing just for standing around outside fights")
+	# The arena heals 4% a second out of fights after a short pause (arena tuning; the valley had 0).
+	check(t.rest_regen_pct == 4.0, "healing out of fights after a pause (%.1f%%/s)" % t.rest_regen_pct)
 	check(LevelSystem.xp_to_next(10) > 900, "later levels take longer (level 10 needs %d XP)" % LevelSystem.xp_to_next(10))
 	for god in GameData.rows("gods"):
-		if not god.god_id in GameData.SHELVED_GODS:
+		# The arena's desert god has no healing gift (arena godly gift sheet).
+		if not god.god_id in GameData.SHELVED_GODS and god.god_id != "desert_god":
 			check(GameData.rows("godly_gifts").any(func(g): return g.god_id == god.god_id and g.effect_type == "Heal"),
 				"%s offers a healing godly gift" % god.god_id)
 	var v: Valley = await _valley(93)
