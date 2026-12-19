@@ -187,6 +187,8 @@ func _begin() -> void:
 	items.target = player
 	add_child(items)
 	waves.ray_height = 80.0
+	waves.foe_team = Enemy.Team.HOSTILE
+	_wire_waves()  # waves and kills feed the valley's fights (Arena)
 	camera_rig.yaw = 0.0  # face north, up the valley toward Count Fuckula
 	valley_hud = ValleyHud.new()
 	valley_hud.valley = self
@@ -231,7 +233,6 @@ func _begin() -> void:
 	hud.choice_made.connect(events.on_choice)
 	player.water_blocked.connect(_on_water_blocked)
 	Combat.hit_landed.connect(_on_hit_landed)
-	Combat.killed.connect(_on_killed)  # the arena's XP and food for kills (EndlessArena has its own counter)
 	_refresh_sites()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	if not battle.is_empty():
