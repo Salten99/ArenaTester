@@ -49,6 +49,7 @@ var _alive_check := 0.0
 func start() -> void:
 	running = true
 	wave = -1
+	_boss_spawned = false
 	next_wave()
 
 
@@ -62,7 +63,7 @@ func next_wave() -> void:
 		running = false
 		return
 	for id in plan_waves[wave]:
-		spawn(id)
+		spawn(id, Vector3.INF, -1, false, army_mult)
 	wave_started.emit(wave, total())
 
 
@@ -75,8 +76,8 @@ func spawn(token: String, near: Vector3 = Vector3.INF, team := -1, mini_boss := 
 	e.setup(token, player, director, team)
 	if mini_boss:
 		e.make_mini_boss()
+	e.peaceful = false  # called into a fight, it fights
 	if team >= 0:
-		e.peaceful = false  # called into a fight, it fights
 		e.corrupted = corrupted and team == Enemy.Team.HOSTILE
 	if team <= Enemy.Team.HOSTILE:
 		e.health_mult = health_mult * army
@@ -134,11 +135,26 @@ func _physics_process(delta: float) -> void:
 	if _alive_check > 0.0:
 		return
 	_alive_check = 0.25
+	if is_instance_valid(_boss_node):
+		_boss_at = _boss_node.global_position
+	var last := wave >= total() - 1
 	var left := alive()
 	for i in mini(REINFORCE_PER_CHECK, mini(reserve.size(), (battle_size if battle_size > 0 else GameData.tuning.battle_size) - left)):
 		spawn(reserve.pop_front())
 		left += 1
-	if left + reserve.size() <= 0:  # the fight isn't over while reinforcements are still coming
+	left += reserve.size()  # the fight isn't over while reinforcements are still coming
+	# The mini boss comes in while the battle still rages, at boss_when_left (valley).
+	if last and boss != "" and not _boss_spawned and left <= (GameData.tuning.boss_when_left if not plan_waves.is_empty() else 0):
+		_boss_spawned = true
+		_boss_node = spawn(boss, Vector3.INF, Enemy.Team.HOSTILE, not boss.begins_with("champ_") and second_boss == "")
+		boss_started.emit(_boss_node)
+		return
+	if left <= 0:
+		if last and second_boss != "":
+			var next := spawn(second_boss, _boss_at)
+			second_boss = ""
+			boss_started.emit(next)
+			return
 		running = false
 		wave_cleared.emit(wave)
 
