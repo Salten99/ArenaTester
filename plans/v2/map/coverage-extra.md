@@ -62,3 +62,6 @@ Read by `coverage.py`. One line per item the text search misses: `- group | item
 - Decisions ledger | D155 Tickets about build order plan the order only; nothing is built before | 18-25, 33-10, 23-01 | 2c ruling, written into those tickets
 - Decisions ledger | D156 Jail, Practice and Custom battle have no screens or music in 2.0; what | 26-01, 26-02, 03-02 | 2c ruling, written into those tickets
 - Decisions ledger | D157 Whether shelved gods' data stays parked on disk is a code question for | 11-02, 29-07 | 2c ruling, written into those tickets
+- Decisions ledger | D158 The user plays one run of each mode now (Lane P part 2), input only, a | 06-02, 07-04, 08-06 | council ruling
+- Decisions ledger | D160 Fewer sessions: batch the 34 earlier-decisions tickets, offer "keep as | stage 4 fold-in | council ruling
+- Decisions ledger | D161 Fold every map fix the council listed into the map (Stage 4). / "Yes, | stage 4 fold-in | council ruling
