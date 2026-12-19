@@ -49,6 +49,7 @@ var _alive_check := 0.0
 func start() -> void:
 	running = true
 	wave = -1
+	_boss_spawned = false
 	next_wave()
 
 
@@ -77,8 +78,8 @@ func spawn(token: String, near: Vector3 = Vector3.INF, team := -1, mini_boss := 
 	e.setup(token, player, director, team)
 	if mini_boss:
 		e.make_mini_boss()
+	e.peaceful = false  # called into a fight, it fights
 	if team >= 0:
-		e.peaceful = false  # called into a fight, it fights
 		e.corrupted = corrupted and team == Enemy.Team.HOSTILE
 	if team <= Enemy.Team.HOSTILE:
 		e.health_mult = health_mult * army

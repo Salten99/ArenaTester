@@ -1211,6 +1211,8 @@ func _pick_target() -> Node3D:
 		if m.staying:
 			return null
 	if team >= 0:
+		if peaceful and not _aggroed:
+			return null  # a Neutral wild (valley) leaves you alone until you hit it
 		if in_crowd and target is Enemy and is_instance_valid(target) and not target.is_dead() and global_position.distance_squared_to(target.global_position) < KEEP_FOE * KEEP_FOE:
 			return target  # already at close quarters: no new search
 		return _nearest_foe()
@@ -1319,6 +1321,7 @@ func take_hit(info: DamageInfo) -> float:
 			_kick_lean(away.normalized(), info.knockback)
 	if state == State.DEAD or thrown or held_by != null:  # on the chain it keeps hanging as it is
 		return dealt
+	_aggroed = true  # a peaceful one (valley) fights back once hit
 	if tactics:
 		add_poise(POISE_BY_KIND.get(info.kind, 0.0))
 		if is_broken():
