@@ -455,6 +455,8 @@ func _think(delta: float) -> void:
 				pass
 			elif target == null:
 				state = State.CHASE  # you're down: it stands
+				# shortcut: only a mount walking beside you paces (valley, from GodsGame); arena units still stand
+				desired = _idle_move(speed) if not companion_look.is_empty() else Vector3.ZERO
 			elif tactics and _kites() and dist < GameData.tuning.kite_near:
 				state = State.CHASE
 				desired = -to_target.normalized() * speed  # a shooter backs off to shoot again
@@ -1202,6 +1204,12 @@ func aim_height() -> float:
 func _pick_target() -> Node3D:
 	if fleeing:
 		return null
+	if not companion_look.is_empty() and player is Player:  # your mount's orders (Mount.order)
+		var m: Mount = (player as Player).mount
+		if m.has_mark():
+			return m.mark
+		if m.staying:
+			return null
 	if team >= 0:
 		if in_crowd and target is Enemy and is_instance_valid(target) and not target.is_dead() and global_position.distance_squared_to(target.global_position) < KEEP_FOE * KEEP_FOE:
 			return target  # already at close quarters: no new search
@@ -1250,6 +1258,13 @@ func _strike(reach: float, to_target: Vector3, dist: float) -> void:
 		return
 	if is_ranged():
 		_shoot(info, damage_type)
+		for k in range(1, BURSTS.get(unit_id, 1)):  # a minigun: the rest of the burst (valley, from GodsGame)
+			get_tree().create_timer(k * BURST_GAP, false).timeout.connect(func():
+				if is_instance_valid(target) and not is_dead():
+					var shot := DamageInfo.make(info.amount, damage_type, DamageInfo.Kind.ENEMY, self)
+					shot.knockback = 1.0
+					shot.knockback_dir = info.knockback_dir
+					_shoot(shot, damage_type))
 		return
 	Combat.deal(target, info)
 
@@ -1262,8 +1277,16 @@ func _shoot(info: DamageInfo, damage_type: String) -> void:
 	var at := _aim_at if _aim_at != Vector3.INF else target.global_position + Vector3.UP
 	var magic := GameData.text(unit, "role") == "Magic"
 	var speed := t.enemy_spell_speed if magic else t.enemy_shot_speed
+	var gun := unit_id in GUNS  # gnomes shoot rifles, the demon its minigun: fast, bright bullets (valley, from GodsGame)
+	if gun:
+		speed *= 2.2
+	if BURSTS.has(unit_id):
+		at += Vector3(RunRng.randf_range(-1.0, 1.0), RunRng.randf_range(-0.5, 0.8), RunRng.randf_range(-1.0, 1.0)) * BURST_SPREAD * from.distance_to(at)
+		_spin_barrels()
 	var color := ElementFx.color(damage_type) if magic or damage_type != "Physical" else Color(0.85, 0.8, 0.7)
-	var p := Projectile.fire(from, at - from, speed, info, color)
+	var p := Projectile.fire(from, at - from, speed, info, Color(1.0, 0.85, 0.35) if gun else color)
+	if gun and p != null:
+		Vfx.burst(from, 0.4, Color(1.0, 0.8, 0.4, 0.9), 0.08)  # the muzzle flash
 	if p == null:
 		Combat.deal(target, info)  # no effects layer: hit as before
 		return
@@ -1576,7 +1599,8 @@ func _update_model_look() -> void:
 		model.play("Running_A")
 	elif state in [State.CHASE, State.WAIT]:
 		var moving := Vector2(velocity.x, velocity.z).length()
-		model.play("Running_A" if moving > 3.3 or flying else ("Walking_A" if moving > 0.3 else "Idle_A"))  # wings never rest
+		var run_at := GameData.tuning.move_speed * 1.6 if not companion_look.is_empty() else 3.3  # a mount on foot paces you: it runs when you sprint
+		model.play("Running_A" if moving > run_at or flying else ("Walking_A" if moving > 0.3 else "Idle_A"))  # wings never rest
 
 
 ## The state and status color laid over the enemy; alpha is how strongly.
