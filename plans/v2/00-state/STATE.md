@@ -1,5 +1,7 @@
 # Stage 0: where the game stands (2026-12-19)
 
+**Confirmed by the user, 2026-12-19:** "Yes, it's right." Lane P part 2 (the user plays) is still to do.
+
 Checked on `valley-mode` at commit 8fdcb77. Nine read-only agents wrote the lane reports in this folder; Claude spot-checked the riskiest claims (marked **spot-checked**). Every line below points to its lane report, where each fact has its source. Nothing in here is a decision: questions are collected at the end for Stage 1 and the map, and **none has been asked yet.**
 
 | Lane | Report |
