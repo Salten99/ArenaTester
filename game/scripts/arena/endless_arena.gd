@@ -419,6 +419,9 @@ func _scenery(model_name: String, at: Vector3, yaw: float, size := 1.0) -> Node3
 	m.scale = Vector3.ONE * size
 	CharacterModel.use_vertex_colors(m)
 	Breakable.attach(m, model_name)
+	if model_name.begins_with("Tree_") or model_name.begins_with("rock_"):
+		m.add_to_group("cleavable")  # Cleave cuts it; the stump stays
+		m.set_meta("rooted", true)
 	return m
 
 

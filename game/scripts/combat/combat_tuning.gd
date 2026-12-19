@@ -166,6 +166,21 @@ extends Resource
 @export_range(0.0, 100.0, 1.0) var heavy_charge_stamina := 30.0
 ## A full charge also knocks back this much harder (1 = double).
 @export_range(0.0, 3.0, 0.05) var heavy_charge_knockback := 1.0
+## Cleave (Small Magic overhaul): a fully charged blade, twin or axe heavy, still held, aims a cut.
+## The world runs at cleave_aim_scale while you aim; mouse up/down tilts the line; let go to cut.
+@export_range(0.0, 1.0, 0.01) var cleave_aim_scale := 0.05
+## Real seconds the world stops when the cut lands.
+@export_range(0.0, 0.5, 0.01) var cleave_freeze := 0.1
+## How far ahead the cut reaches (m), and how close to the line an enemy must stand (m).
+@export_range(1.0, 30.0, 0.5) var cleave_reach := 9.0
+@export_range(0.2, 4.0, 0.1) var cleave_width := 1.2
+## Cleave damage = weapon damage x heavy multiplier x this.
+@export_range(0.5, 10.0, 0.1) var cleave_damage_mult := 2.5
+## Degrees the line tilts per pixel of mouse movement.
+@export_range(0.01, 2.0, 0.01) var cleave_tilt_per_px := 0.25
+## Seconds the cut halves lie before they shrink away; and the glow on the cut faces.
+@export_range(1.0, 60.0, 0.5) var cleave_half_life := 8.0
+@export var cleave_glow := Color(1.0, 0.55, 0.15)
 ## Holding jump (user, 2026-11-05): a tap jumps 100%, held it rises to jump_charge_max after jump_charge_time seconds.
 @export_range(0.0, 5.0, 0.1) var jump_charge_time := 2.0
 @export_range(1.0, 2.0, 0.05) var jump_charge_max := 1.3

@@ -25,6 +25,7 @@ static func attach(model: Node3D, prop: String, explosive := false) -> void:
 	b.explosive = explosive
 	b._model = model
 	model.add_child(b)
+	model.add_to_group("cleavable")  # a Cleave splits it instead (Cleave.split)
 
 
 ## The props' models (barrels, crates, rocks) and their broken versions.

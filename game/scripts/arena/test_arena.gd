@@ -7,6 +7,9 @@ extends EndlessArena
 const SCENE := "res://scenes/test_arena.tscn"
 ## The props to smash (Breakable kinds), on a ring this far from the middle.
 const TARGETS := ["barrel", "crate", "hay", "cart", "market_stand", "barrel", "crate", "hay", "amphora"]
+## Trees and rocks for Cleave (a full-charged blade or axe heavy, held), on an outer ring.
+const CLEAVE_TARGETS := ["Tree_Oak_A", "Tree_Dead_A", "rock_a", "Tree_Saguaro_A", "Tree_Ancient_A", "rock_c"]
+const CLEAVE_RING := 9.0
 const TARGET_RING := 5.5  # inside every layout's open middle (castle houses stand at 11 m)
 ## Seconds before a smashed prop stands again.
 const TARGET_BACK := 3.0
@@ -52,7 +55,7 @@ func _start_fight() -> void:
 
 func start_test() -> void:
 	player.god_mode = true
-	for i in TARGETS.size():
+	for i in TARGETS.size() + CLEAVE_TARGETS.size():
 		_place_target(i)
 	var names: Array = ArenaMenu.elements().map(func(g): return GameData.text(GameData.god(g), "element", g))
 	var keys := ""
@@ -93,6 +96,13 @@ func _physics_process(_delta: float) -> void:
 
 
 func _place_target(i: int) -> void:
+	if i >= TARGETS.size():
+		var j := i - TARGETS.size()
+		var b := TAU * j / CLEAVE_TARGETS.size()
+		var spot := Vector3(cos(b), 0.0, sin(b)) * CLEAVE_RING
+		spot.y = waves.ground_y(spot.x, spot.z)
+		_targets[i] = _scenery(CLEAVE_TARGETS[j], spot, b, 1.6)
+		return
 	var kind: String = TARGETS[i]
 	var a := TAU * (i + 0.5) / TARGETS.size()
 	var at := Vector3(cos(a), 0.0, sin(a)) * TARGET_RING

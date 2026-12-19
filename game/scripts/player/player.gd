@@ -95,6 +95,7 @@ func _ready() -> void:
 	shape.position.y = 0.9
 	add_child(shape)
 	_build_visuals()
+	add_child(cleave)
 	god_moves.player = self
 	for c in [health, statuses, abilities, god_moves]:
 		add_child(c)
@@ -313,12 +314,16 @@ func _update_state(delta: float, intent: PlayerIntent) -> void:
 					_start_light(intent.aim_yaw)
 		State.HEAVY:
 			var windup := _heavy_windup()
-			if not _hit_done and _state_time >= windup:
+			if cleave.aiming:
+				pass  # Cleave lets go of the swing itself (cleave_released)
+			elif not _hit_done and _state_time >= windup:
 				# Held past the windup: charge (stamina) until released, full or out.
 				var charging := intent.heavy_held and stamina > 0.0 and heavy_charge < 1.0 and t.heavy_charge_time > 0.0
 				if charging:
 					heavy_charge = minf(1.0, heavy_charge + delta / t.heavy_charge_time)
 					spend_stamina(t.heavy_charge_stamina * delta)
+				elif intent.heavy_held and heavy_charge >= 1.0 and cleave.usable():
+					cleave.start()  # full and still held with a blade or axe: aim a Cleave
 				else:
 					_hit_done = true
 					_heavy_hit_at = _state_time
@@ -768,6 +773,7 @@ func _heavy_recovery() -> float:
 
 var grabber := Grabber.new(self)
 var chain := Chain.new(self)
+var cleave := Cleave.new(self)  ## the blades' charged heavy (Small Magic overhaul)
 
 
 ## Where `e` should be while you hold it (in your hand or on the chain), or INF if you don't.
@@ -890,6 +896,15 @@ func _do_heavy_hit() -> void:
 ## Whether you're sprinting and moving this frame (Storm Caller's Static Charge builds on it).
 func is_sprinting() -> bool:
 	return _sprinting
+
+
+## Cleave let go: the swing plays out and recovers like a heavy, but the cut (Cleave.release) is the hit.
+func cleave_released() -> void:
+	_hit_done = true
+	_heavy_hit_at = _state_time
+	if visual != null:
+		visual.release_strike()
+	Sfx.play("swing_heavy", global_position + Vector3.UP)
 
 
 ## Heavy damage multiplier, with the charge.

@@ -19,6 +19,7 @@ A ticket map to build from that brings Small Magic's best ideas into the itch.io
 The ideas are written fresh in GDScript; no code or art is copied.
 
 ## Gate
+- **Lifted for Cleave (user, 2026-12-18):** a first Cleave is built before the three runs: full-charged blade, twin or axe heavy, held, slows the world to 5%; mouse up/down tilts the line; release freezes the world a beat, hits enemies on the line and splits trees, rocks and props (clip shader, at most 6 live halves, stumps stay). Test arena has a ring of trees and rocks for it. Buildings (support graph) still to come.
 - Grilling, research and prototype tickets can go ahead now.
 - **Build work waits** until the playtest log shows **three recorded runs to death** (Council XI).
 - Phase 2 waits on the ticket [Phase 2: go or stop](../../docs/wayfinder/tickets/36-phase-two-go.md).

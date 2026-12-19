@@ -719,7 +719,7 @@ func test_test_arena_and_start_menu() -> void:
 	var b: Breakable = get_tree().get_nodes_in_group("breakables")[0]
 	b.smash(p.global_position)
 	await _frames(2)
-	check(a._targets.size() == TestArena.TARGETS.size() - 1, "a smashed prop is gone")
+	check(a._targets.size() == TestArena.TARGETS.size() + TestArena.CLEAVE_TARGETS.size() - 1, "a smashed prop is gone")
 
 ## The jail (user, 2026-11-26): a barred cell per enemy Play sends; only the ones you defeated stand inside.
 func test_museum() -> void:

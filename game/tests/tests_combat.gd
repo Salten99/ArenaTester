@@ -1522,3 +1522,34 @@ func test_impact_sounds() -> void:
 	var kills: int = Sfx.counts.get("kill", 0)
 	blow.call(DamageInfo.Kind.LIGHT)
 	check(int(Sfx.counts.get("kill", 0)) == kills + 1, "a killing blow crunches")
+
+## Cleave (Small Magic overhaul, 2026-12-18): a full-charged blade heavy, held, slows the world; let go
+## and an enemy on the line is hit and a tree on it splits in two, its stump staying put.
+func test_cleave() -> void:
+	var p: Player = _arena.player
+	p.setup(p.race_id, "forge_god", "greatsword")
+	check(p.cleave.usable(), "a sword can Cleave")
+	var e: Enemy = _cluster(1, 3.0)[0]
+	e.global_position = p.global_position + p.facing * 3.0
+	var hp := e.health.hp
+	var tree: Node3D = (load(Breakable.PROPS + "Tree_Oak_A.glb") as PackedScene).instantiate()
+	_arena.add_child(tree)
+	tree.global_position = p.global_position + p.facing * 5.0
+	tree.add_to_group("cleavable")
+	tree.set_meta("rooted", true)
+	Combat.camera_rig.yaw = p.rotation.y
+	p._set_state(Player.State.HEAVY)
+	p.heavy_charge = 1.0
+	p.cleave.start()
+	check(is_equal_approx(Engine.time_scale, GameData.tuning.cleave_aim_scale), "aiming slows the world")
+	var bodies := _arena.get_children().filter(func(c): return c is RigidBody3D).size()
+	p.cleave.release()
+	await _frames(2)
+	check(e.health.hp < hp, "an enemy on the line is cut")
+	var halves := _arena.get_children().filter(func(c): return c is RigidBody3D and not c.is_queued_for_deletion())
+	check(not is_instance_valid(tree) and halves.size() - bodies == 2, "the tree splits in two (%d)" % (halves.size() - bodies))
+	check(halves.filter(func(h): return h.freeze).size() == 1, "its stump stays put")
+	HitStop.clear()
+	check(is_equal_approx(Engine.time_scale, 1.0), "and the world runs again")
+	for h in halves:
+		h.queue_free()
