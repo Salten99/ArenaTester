@@ -410,7 +410,8 @@ func _wire_waves() -> void:
 	waves.wave_started.connect(_on_wave_started)
 	waves.wave_cleared.connect(_on_wave_cleared)
 	waves.boss_started.connect(_on_boss_started)
-	Combat.killed.connect(_on_killed)
+	if not Combat.killed.is_connected(_on_killed):
+		Combat.killed.connect(_on_killed)
 
 
 ## The plan's waves as one big battle of battle_size enemies (user, 2026-11-09). Their health
