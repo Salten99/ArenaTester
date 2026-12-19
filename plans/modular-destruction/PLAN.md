@@ -4,6 +4,8 @@ Made 2026-12-19. This widens the destruction part of the [Small Magic overhaul](
 
 It doesn't replace tickets 17–21 and 28 in `docs/wayfinder/tickets`. It gives them one shared shape, so each ticket builds a piece of the same system.
 
+**Council (2026-12-19):** the record is [01-council.md](01-council.md). It found the valley ground is not a pure formula and is already tiled; it also found navigation and save state missing, and proposed splitting the map tool out. The fixes are in sections 2, 6.2, 8, 9 and 10, and the [For the 2.0 plan](#for-the-20-plan) section is new.
+
 ## End goal (user, 2026-12-19)
 
 **Whole maps built from modular pieces**, so the environment and the terrain break and dig like Small Magic's. That means:
@@ -44,7 +46,7 @@ The one thing we copy differently: Small Magic uses a GPU physics engine with br
 | Colosseum walls and seats | Don't break. Each ring is one body and one mesh, built in code | `endless_arena.gd` `_ring_wall` |
 | Field battle fort, towers, village houses | Don't break. Plain boxes built in code | `field_battle.gd` `_build_fort`, `_build_village` |
 | Field battle ground | Doesn't change. A height grid (`HeightMapShape3D`, 1 m cells) | `field_battle.gd` `_build_ground` |
-| Valley ground | Doesn't change. A big mesh with exact collision, in 250 m chunks | `scripts/valley/valley_world.gd` |
+| Valley ground | Doesn't change. Already split into tiles, each with concave (exact) collision (`valley_world.gd`, tiles of cells). Its height comes from `ValleyTerrain.height()`, which reads per-run flats and lakes, so it is not a pure formula (council, 2026-12-19). The 250 m chunk is the plant chunk (`PLANT_CHUNK`), not the ground's | `scripts/valley/valley_world.gd`, `valley_terrain.gd` |
 
 What's good to keep:
 - The pre-broken models for **small solid props** already look right. Small Magic doesn't do these better.
@@ -212,7 +214,7 @@ The existing maps (Colosseum, the field battle's river and beach) are the first 
 - When a piece is removed, we walk outward from its neighbours: **can each one still reach an anchor through standing pieces?** Any group that can't, falls.
 - This runs **only when something is removed**, never every frame (council rule). It's a simple search over a few hundred pieces: well under a millisecond.
 - Released pieces go into a **queue**, 10–20 woken per physics tick, so a whole wall coming down spreads over a few frames instead of one big stall.
-- **Hold-then-rearm** (from Small Magic): after a break, pieces within two steps of it are held firm for about 3–4 s, then their strength returns. A heavy blow takes a chunk; it doesn't drop the whole house in one frame. Whether a full collapse should ever happen from one hit is a gameplay decision (section 9).
+- **Hold-then-rearm** (from Small Magic): after a break, pieces within two steps of it are held firm for a short time, then their strength returns. The time is a feel number and goes in `game/tuning/combat_tuning.tres` (council, 2026-12-19; starting value in section 9 #16). A heavy blow takes a chunk; it doesn't drop the whole house in one frame. Whether a full collapse should ever happen from one hit is a gameplay decision (section 9).
 - **Weight overload (optional, later):** a piece carrying more than its material's `holds` breaks too. That makes a damaged pillar give after a delay. Start without it; add it if collapses feel too stable.
 
 ### 5.3 What knocks a piece loose
@@ -263,7 +265,7 @@ Ticket 28 covers the Colosseum sand; here it's widened to every floor.
 | Colosseum pit | Flat sand | One 0.5 m grid over the pit (about 121 × 121 cells). The first target. |
 | Field battles | Already a 1 m height grid | Cut into tiles, add a 0.5 m grid near the fight, and the shader |
 | Map-tool maps | The map's own height grid | Diggable everywhere: 0.5 m cells, 32 m tiles. A 256 m map (Small Magic's size) is 512 × 512 cells, about 1 MB: fine to keep whole. |
-| Valley | 4 km, its height comes from a formula (`ValleyTerrain.height`) | Diggable everywhere too, but stored as **edits only**. The valley's shape is still worked out from its formula; a dig saves just the cells it changed, per 32 m tile. Collision and drawing tiles exist only near you and are made from formula + edits. A whole 0.5 m grid of the valley would be about 165 MB, so storing only edits is what makes it possible. Needs the valley's ground redrawn as tiles (today it's one big mesh), the biggest job in this plan. |
+| Valley | About 2 × 4 km. Its height comes from `ValleyTerrain.height()`, which also reads per-run flats and lakes (not a pure formula) | Diggable everywhere too, but stored as **edits only**. This works only if the generated flats and lakes are **deterministic from the run's seed and saved with it**; a test regenerates one area twice and compares heights before any edit code. A dig saves just the cells it changed, per 32 m tile. Ground tiles already exist (`valley_world.gd`), so the job is to rebuild touched tiles from formula + edits. A whole 0.5 m grid of the valley would be about 165 MB, so storing only edits is what makes it possible. Whether a valley dig changes real collision or only looks right is open (section 9 #13). |
 
 ### 6.3 What the ground affects
 
@@ -291,15 +293,16 @@ Each step ends with something you can try in the Test arena, a test in `tools\ru
 | 0 | **Settle the open decisions** (section 9), as a grilling session | A clear spec | 18, 19 |
 | 1 | **The bench** | A test scene that drops N pieces with 8 enemies fighting and reports worst frame and 95th-percentile frame. The budget numbers. | 17 |
 | 2 | **Materials file + debris layer + budget** | One place that counts everything. `Breakable`, `Cleave` and chunks moved onto it. Debris can hit enemies. No visible change yet, except debris now bonks enemies. | 19, 21 |
+| 2a | **Budget stub (council)** | Step 1's bench needs the caps, so a stub budget with named caps (no rules yet) lands before the bench. | 17 |
 | 3 | **Structure, built in code** | A Structure node: pieces in MultiMeshes, one static body, the support graph, the release queue, pooled bodies, settled rubble. Proven on **one pillar** and **one wall stretch** in the Test arena. | 18, 20 |
 | 4 | **The sketch tool** | The editor plugin: draw an outline, add openings, pick roof and materials, live preview, smash button, save. Walls and openings first, then floors, then roofs. Uses plain placeholder blocks until your kit exists (step 6). The step 3 pillar and wall are re-made with it. | new: sketch tool |
 | 5 | **World verbs** | `blast`, `fling`, `heave`, `cleave`, `hang` called by swings, spells, Cleave and thrown enemies. Every existing spell now breaks structures. | 21 |
 | 6 | **Your first kit** | You model a small stone, brick, timber and tile kit of 0.5 m blocks in Blender. A sketched house is built from it, and the import step turns one hand-assembled house into a structure file too. It stands and breaks in the Test arena. | new: kit import |
 | 7 | **Diggable sand** | The pit's height grid, the floor shader, craters and trenches. Walls on dug sand lose support. | 28 |
 | 8 | **The Colosseum** | The podium wall and the four columns rebuilt as structures with the code builder. Rebuilt in the wave gap. Outer stands stay solid (overhaul rule). | 20 |
-| 9 | **The map tool** | Terrain sculpting and painting, placing sketches, linked walls and bridges, scatter, water, one map file. The Colosseum is re-made in it. | new: map tool |
+| 9 | **The map tool** | Terrain sculpting and painting, placing sketches, linked walls and bridges, scatter, water, one map file. The Colosseum is re-made in it. Council: make this its own plan, gated on steps 1–8 (section 9 #12). | new: map tool |
 | 10 | **Field battles** | The river and beach maps re-made in the map tool: fort, towers, village and bridge as structures, diggable everywhere. Checked with 400 soldiers. | new |
-| 11 | **The valley** | Ground redrawn as tiles from formula + saved edits, diggable everywhere. Kit and sketched buildings replace the generated ones race by race; the current slicer stays as the fallback. | new |
+| 11 | **The valley** | Determinism test first (same seed, same ground). Then tiles rebuilt from formula + saved edits, diggable everywhere. Kit and sketched buildings replace the generated ones race by race; the current slicer stays as the fallback. | new |
 | 12 | **Polish** | Weight overload, the scripted tree fall, rubble sound per structure, dust and chips per material. | 19, 30 |
 
 Steps 1–5 are the core. If the bench (step 1) says 60 fps can't hold at a small size, the plan shrinks (fewer, bigger pieces; fewer structures awake at once), not the frame budget.
@@ -314,7 +317,7 @@ These change how the game plays, so they're left open. Each has a suggested star
 |---|---|---|
 | 1 | Can one hit ever bring a whole building down, or always in steps? | Steps: hold-then-rearm; a big spell can take a lot, but not all at once |
 | 2 | What does falling debris do to enemies: damage, knockdown, crush kill? | Damage and knockdown by mass × speed; heavy blocks can kill |
-| 3 | Does debris ever hurt you? | No (council) |
+| 3 | Does debris ever hurt you? | Suggested: no (earlier council's rule that debris you can't see shouldn't hurt you) |
 | 4 | Do arena structures rebuild between waves, or does the arena stay wrecked for the run? | Rebuild in the 5 s wave gap (council) |
 | 5 | Can your swings break stone, or only spells and heavy weapons? | Swings chip timber and tiles; stone needs heavy weapons, spells or thrown enemies |
 | 6 | Do enemies path around rubble, climb it, or smash through? | Walk around; large enemies push through timber |
@@ -323,7 +326,12 @@ These change how the game plays, so they're left open. Each has a suggested star
 | 9 | Do craters slow movement? | A little on the rim, not in the bowl |
 | 10 | ~~Piece size~~ | **Decided (user, 2026-12-19):** 0.5 m blocks showing bricks, 0.25 m grid |
 | 11 | Structure files as JSON (like the rest of the game data) or Godot resources | JSON, to match `game/data` |
-| 12 | Which map is the first one built fully from pieces? | The Colosseum (small, already the main game), then a field battle map |
+| 12 | Which map is the first one built fully from pieces? Is the map tool its own plan? | The Colosseum (small, already the main game), then a field battle map. Council: yes, the map tool is its own plan, gated on steps 1–8 |
+| 13 | Does a valley dig change real collision, or only look right? | Cosmetic first in the valley; real collision only in the arena and field battles (council) |
+| 14 | Do enemies re-path around fresh rubble and dug ground? When? | Re-path after the rubble settles, not on each piece (council). How navigation data is rebuilt is still open |
+| 15 | Are destroyed structures and craters kept across a reload? | Not in the first version: reset with the area (council) |
+| 16 | How long is hold-then-rearm? | 3 s to start, in `combat_tuning.tres` (council; the earlier 3–4 s was a guess) |
+| 17 | What is the first playable moment for each part of the plan? | The Colosseum pillar (smallest, already the main game), named in the 2.0 section |
 
 ---
 
@@ -332,12 +340,44 @@ These change how the game plays, so they're left open. Each has a suggested star
 1. **Too many bodies at once.** Mitigated by sleeping structures, the release queue, pooled bodies, frozen rubble and one budget. The bench decides the caps before any level is converted.
 2. **Making nodes mid-fight causes hitches** (already measured: up to 67 ms). Everything that appears in a fight comes from a pool.
 3. **Kits are a lot of modelling.** Start with one small kit (stone, timber, tile) and the code builder; hand-made buildings come later and replace generated ones gradually. The slicer keeps every old building breakable meanwhile.
-4. **Rubble blocks paths and the crowd system.** Settled rubble is static collision, so enemy steering sees it. Big piles in a gate are tested with the field battle's 400 soldiers (step 8).
+4. **Rubble blocks paths and the crowd system.** Settled rubble is static collision, so enemy steering sees it. Big piles in a gate are tested with the field battle's 400 soldiers (step 10).
+4a. **Navigation goes stale.** Dug ground and new rubble change where enemies can walk, and this plan does not yet say how navigation data is rebuilt (section 9 #14, step 3 and step 7).
+4b. **Save state.** Craters, rubble and broken pieces are lost on reload unless the save format says what is kept (section 9 #8, #15).
 5. **Climbing, ledges and the chain's catch points on things that break.** Ledge anchors and climbable groups move with their piece, or are removed when it falls (ticket 20).
 6. **The valley is huge.** Only buildings near the player are live structures. Far ones stay as their single mesh (today's MultiMesh draws), and turn into a structure when you get close.
 7. **Feel doesn't arrive.** Prove one pillar against a reference clip from Small Magic before converting anything else.
 
 ---
+
+## For the 2.0 plan
+
+This plan is one part of the larger 2.0 plan. This section says what it needs from other systems, what it gives them, and its own gate and milestones.
+
+**Needs from other systems**
+- **World clock** (overhaul ticket 15): destruction debris and rubble must slow with the world's pace, not with the camera.
+- **Budget and feedback** (overhaul tickets 24 and 17): one master budget and its caps. Step 2a is the stub this plan needs.
+- **Combat and spells** (overhaul ticket 21, world verbs): the blast, fling, heave, cleave and hang calls. This plan's step 5 builds them.
+- **Navigation** (enemy pathing): a way to rebuild walk data after dig and rubble settle. Not yet owned by any plan.
+- **Save** (2.0 save system): to be decided. This plan assumes destroyed things reset with their area (section 9 #15).
+- **The user's modelling time:** the kit (step 6) is the critical path for real buildings.
+
+**Gives other systems**
+- A destructible structure format (JSON, `game/data/structures/`) and the import step.
+- A support graph that runs on events, with a release queue.
+- The materials file (`game/data/materials.json`).
+- A debris layer that can hit enemies.
+- One map tool, once it's its own plan (step 9).
+- Diggable ground: the arena pit first, then field battles, then the valley.
+
+**Its gate and milestones**
+- **Gate:** Council XI applies. Research and prototypes in the Test arena can go ahead. Converting real levels waits for three recorded runs to death.
+- **Milestone A (core, steps 1–5):** bench, budget, one pillar and one wall in code, the sketch tool for walls and openings, world verbs. Every spell breaks a structure.
+- **Milestone B (kit and pit, steps 6–8):** the first four-piece kit, sand digging, and the Colosseum podium rebuilt. Playable in the arena.
+- **Milestone C (maps and field battles, steps 9–10):** the map tool as its own plan, then the field battle maps at 400 soldiers.
+- **Milestone D (valley, step 11):** determinism test first, then diggable tiles.
+- **Step 12 (polish)** is not on the 2.0 critical path.
+
+**Its first playable moment:** the Colosseum pillar in the Test arena (section 9 #17).
 
 ## Sources
 
