@@ -3,11 +3,12 @@ Type: grilling
 Branch: 23 Visual effects
 Status: open
 Blocked by: none
-Needs from other branches: 20-03 Look prototype: the same scene in 2-3 looks + 20-04 Style guide: what it must fix (the chosen look (20-03) and the style guide (20-04))
+Needs from other branches: 20-03 Look prototype: the same scene in 2-3 looks + 20-04 Style guide: what it must fix (the chosen look (20-03) and the style guide (20-04)); 20: Style guide: what it must fix (20-04)
 Sources: old ticket 11 (effects look, closed, taken over by the Small Magic overhaul); lane H section 5; plans/small-magic-overhaul/PLAN.md
 
 ## Question
 Effects are placeholders built from simple meshes (`game/scripts/combat/vfx.gd`). Should the 2.0 effects follow the style guide (flat, chunky or realistic, as 20 decides), or a separate effects style? Choose:
+- Keep as built: effects as built today, simple placeholder meshes in vfx.gd, with no style rule
 - A: Follow the style guide exactly.
 - B: Follow it with its own rules for glow and particles (named by the user).
 - C: Something else.

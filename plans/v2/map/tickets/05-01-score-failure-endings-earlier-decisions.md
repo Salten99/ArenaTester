@@ -7,6 +7,8 @@ Needs from other branches: none
 Sources: 02-breadth.md (branch 5: "Rework. Every mode gets a clear end, a recap, and a record of how you did."); ledger rows below; 00-state/D-modes.md sections 3-4
 
 ## Question
+Keep as built (first option): each ledger row stays as it is today.
+
 Re-confirm, keep, change or drop each earlier decision about how runs end.
 
 Ledger rows:

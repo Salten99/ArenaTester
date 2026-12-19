@@ -7,6 +7,8 @@ Needs from other branches: 08-12 Throwing your weapon (G): keep, rework or drop 
 Sources: E1-player.md 2.10; ledger D2 (kept), D3 (key overtaken by the merge)
 
 ## Question
+Keep as built (first option): the homing knife stays on V, with its cone and range as built.
+
 Does the homing knife stay, and on which key? Parts: the throw (V), the sure-target cone and range (sure_target 1871, sure_range 1863), the homing flight (homing_knife.gd 220 lines), and whether it works in the arena and the valley.
 
 ## Facts it rests on

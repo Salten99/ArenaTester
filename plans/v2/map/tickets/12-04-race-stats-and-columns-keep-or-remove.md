@@ -7,6 +7,8 @@ Needs from other branches: 29-07 Code architecture and health: unread data colum
 Sources: plans/v2/00-state/C-data.md (races stat columns, section 3 items 2 and 5; race active columns); plans/v2/00-decisions-ledger.md D4, D106
 
 ## Question
+Keep as built (first option): all stat and active-skill columns stay as they are today.
+
 The race rows carry stat columns and active-skill columns that the code shows but does not apply. Decide for each group:
 - Stat columns (hp, melee, missile, magic damage, attack speed, move speed, stamina): remove, or keep for display only, or keep and apply.
 - Active-skill columns (active_name, active_description, active_bonus_damage, active_cooldown_s): remove, since race actives are dropped (D4), or keep.

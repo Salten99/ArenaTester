@@ -7,7 +7,7 @@ Needs from other branches: none
 Sources: 12-07 The other three elemental skins: colours and bodies
 
 ## Question
-Does each god have its own body model (the body_<god>.glb slot), or do the gods share one body? The user picks one.
+Keep as built: the gods share one body model, as today. . Does each god have its own body model (the body_<god>.glb slot), or do the gods share one body? The user picks one.
 
 ## Facts it rests on
 - Raised as an unlinked need in 12-07 (body_<god>.glb slot)

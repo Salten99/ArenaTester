@@ -9,21 +9,21 @@ Items marked **GAP** are covered nowhere yet: each becomes a ticket, fog, or an 
 
 | Item | Covered by |
 |---|---|
-| scripts/arena/ | 04-01, 04-04, 04-05, 13-02, 13-03, 13-06, 14-02, 14-05 (+9) |
-| scripts/autoload/ | 08-06, 10-06, 12-02, 12-08, 20-02, 22-02, 27-01, 27-02 (+4) |
+| scripts/arena/ | 04-01, 04-04, 04-05, 13-02, 13-03, 13-06, 14-02, 14-05 (+10) |
+| scripts/autoload/ | 08-06, 10-06, 12-02, 12-08, 20-02, 22-02, 27-01, 27-02 (+5) |
 | scripts/combat/ | 06-02, 10-04, 11-01, 13-08, 15-02, 18-06, 19-02, 23-02 (+5) |
 | scripts/enemies/ | 13-03, 13-04, 13-07, 15-10 |
 | scripts/flow/ | 05-07, 12-01, 12-04 |
 | scripts/player/ | 06-02, 09-02, 10-02, 11-05, 21-10 |
 | scripts/progression/ | 04-01, 29-02 (progression code belongs to branch 4; its file sizes to 29) |
 | scripts/run/ | 03-01, 04-02, 29-02 (run flow and saving) |
-| scripts/ui/ | 03-01, 25-02, 26-01, 26-03, 26-07, 27-05, 27-06 |
+| scripts/ui/ | 03-01, 25-02, 26-01, 26-03, 26-07, 26-11, 27-05, 27-06 (+1) |
 | scripts/valley/ | 02-02, 15-03, 15-10, 17-01, 17-02, 17-06, 17-13, 22-03 (+2) |
 | scripts/visual/ | 20-05, 21-04, 21-06, 21-09 |
 | scripts/world/ | 12-02, 15-03, 15-09, 17-02, 17-08, 28-01, 28-11 |
-| arena/arena.gd (554 lines) | 01-01, 01-02, 03-01, 03-02, 03-04, 04-01, 04-02, 04-03 (+105) |
-| arena/endless_arena.gd (772 lines) | 05-04, 05-08, 06-08, 06-10, 13-02, 13-03, 14-02, 14-03 (+11) |
-| arena/field_battle.gd (516 lines) | 05-05, 06-10, 13-02, 15-01, 15-02, 15-03, 15-04, 15-05 (+4) |
+| arena/arena.gd (554 lines) | 01-01, 01-02, 03-01, 03-02, 03-04, 04-01, 04-02, 04-03 (+107) |
+| arena/endless_arena.gd (772 lines) | 05-04, 05-08, 06-08, 06-10, 13-02, 13-03, 14-02, 14-03 (+12) |
+| arena/field_battle.gd (516 lines) | 05-05, 06-10, 13-02, 15-01, 15-02, 15-03, 15-04, 15-05 (+5) |
 | combat/breakable.gd (340 lines) | 18-08, 18-18, 18-19, 29-03 |
 | combat/combat_tuning.gd (1251 lines) | 06-02, 06-03, 06-04, 06-05, 06-06, 06-07, 06-08, 06-09 (+44) |
 | combat/element_fx.gd (621 lines) | 23-02, 23-03, 23-11, 29-06 |
@@ -31,17 +31,17 @@ Items marked **GAP** are covered nowhere yet: each becomes a ticket, fog, or an 
 | combat/ultimate_fx.gd (414 lines) | 23-03, 23-11 |
 | combat/vfx.gd (384 lines) | 23-02, 23-03, 23-07, 23-08, 23-11, 29-06, 31-05, 31-06 |
 | combat/weapon_moveset.gd (320 lines) | 08-03, 08-04, 09-04, 09-05, 21-04, 24-04 |
-| enemies/enemy.gd (2052 lines) | 03-01, 05-05, 07-06, 08-01, 08-09, 08-11, 08-13, 08-15 (+50) |
+| enemies/enemy.gd (2052 lines) | 03-01, 05-05, 07-06, 08-01, 08-09, 08-11, 08-13, 08-15 (+52) |
 | flow/run_director.gd (672 lines) | 03-01, 03-04, 04-07, 05-07, 12-01, 12-04, fog/26 |
 | player/ability_runner.gd (477 lines) | 10-09, 29-02 (runs the god abilities) |
 | player/chain.gd (769 lines) | 06-10, 07-06, 08-03, 08-11, 08-13, 08-18, 09-06, 10-04 (+5) |
 | player/god_moves.gd (475 lines) | 06-04, 10-09, 19-12 |
 | player/mount.gd (417 lines) | 06-01, 06-11, 06-13, 07-01, 07-08, 08-15, 15-07, 24-04 (+6) |
-| player/player.gd (2171 lines) | 02-02, 03-03, 03-04, 04-04, 05-03, 05-04, 05-05, 05-09 (+78) |
+| player/player.gd (2171 lines) | 02-02, 03-03, 03-04, 03-05, 04-04, 05-03, 05-04, 05-05 (+80) |
 | player/spells.gd (1393 lines) | 07-01, 07-05, 07-06, 08-05, 10-02, 10-03, 10-04, 10-05 (+30) |
-| ui/hud.gd (587 lines) | 26-05, 26-06, 26-07, 27-06, 29-03, fog/26 |
+| ui/hud.gd (587 lines) | 26-05, 26-06, 26-07, 26-10, 26-11, 27-06, 29-03, fog/26 |
 | valley/loot_spots.gd (419 lines) | 17-02 (part of the valley generation audit) |
-| valley/valley.gd (1116 lines) | 01-01, 02-01, 02-02, 03-01, 03-02, 04-01, 04-02, 04-03 (+112) |
+| valley/valley.gd (1116 lines) | 01-01, 02-01, 02-02, 03-01, 03-02, 04-01, 04-02, 04-03 (+114) |
 | valley/valley_terrain.gd (1149 lines) | 17-01, 17-02, 17-12 |
 | valley/valley_world.gd (1268 lines) | 17-01, 17-02, 18-24, 19-02, 22-03, 22-04 |
 | valley/world_events.gd (688 lines) | 15-03, 17-01, 17-02 |
@@ -52,16 +52,16 @@ Items marked **GAP** are covered nowhere yet: each becomes a ticket, fog, or an 
 
 | Item | Covered by |
 |---|---|
-| scenes/endless_arena.tscn | 05-04, 05-08, 06-08, 06-10, 13-02, 13-03, 14-02, 14-03 (+11) |
-| scenes/field_battle.tscn | 05-05, 06-10, 13-02, 15-01, 15-02, 15-03, 15-04, 15-05 (+4) |
+| scenes/endless_arena.tscn | 05-04, 05-08, 06-08, 06-10, 13-02, 13-03, 14-02, 14-03 (+12) |
+| scenes/field_battle.tscn | 05-05, 06-10, 13-02, 15-01, 15-02, 15-03, 15-04, 15-05 (+5) |
 | scenes/gladiator_arena.tscn | 22-03, 22-06 |
-| scenes/main.tscn | 01-01, 01-02, 03-02, 12-08, 15-02, 16-02, 16-04, 18-26 (+10) |
+| scenes/main.tscn | 01-01, 01-02, 03-02, 11-06, 12-08, 15-02, 16-02, 16-04 (+11) |
 | scenes/museum_arena.tscn | 03-02 |
 | scenes/run_director.tscn | 03-01, 03-04, 04-07, 05-07, 12-01, 12-04, fog/26 |
-| scenes/start_menu.tscn | 03-01, 03-03, 25-02, 26-01, 26-06 |
-| scenes/test_arena.tscn | 03-03, 07-04, 14-09 |
+| scenes/start_menu.tscn | 03-01, 03-03, 03-05, 25-02, 26-01, 26-06, 34-07 |
+| scenes/test_arena.tscn | 03-03, 03-05, 07-04, 14-09 |
 | scenes/tutorial_arena.tscn | 26-07, fog/26 |
-| scenes/valley.tscn | 01-01, 02-01, 02-02, 03-01, 03-02, 04-01, 04-02, 04-03 (+124) |
+| scenes/valley.tscn | 01-01, 02-01, 02-02, 03-01, 03-02, 04-01, 04-02, 04-03 (+126) |
 
 ## Data tables (20 items, 0 gaps)
 
@@ -79,7 +79,7 @@ Items marked **GAP** are covered nowhere yet: each becomes a ticket, fog, or an 
 | data/gods.json | 01-03, 02-01, 02-03, 04-03, 04-05, 04-06, 06-14, 10-01 (+27) |
 | data/home_base_buildings.json | 17-03, 17-06 |
 | data/level_up_options.json | 04-04 |
-| data/lists.json | 04-06, 04-08, 06-03, 06-12, 07-06, 08-02, 08-18, 09-03 (+22) |
+| data/lists.json | 04-06, 04-08, 06-03, 06-12, 07-06, 08-02, 08-15, 08-18 (+25) |
 | data/mounts.json | 06-01, 06-13, 17-03, 20-08, 28-06, fog/17 |
 | data/races.json | 02-02, 04-01, 04-03, 04-06, 04-08, 06-12, 09-01, 09-03 (+12) |
 | data/starting_options.json | 04-07, 17-03 |
@@ -92,16 +92,16 @@ Items marked **GAP** are covered nowhere yet: each becomes a ticket, fog, or an 
 
 | Item | Covered by |
 |---|---|
-| models/ | 14-09, 19-01, 20-01, 20-03, 20-05, 20-06, 20-07, 20-08 (+18) |
-| models/free/ | 20-03, 20-04, 20-05, 25-04, 28-01, 28-06, 28-11 |
+| models/ | 14-09, 19-01, 20-01, 20-03, 20-05, 20-06, 20-07, 20-08 (+19) |
+| models/free/ | 20-03, 20-04, 20-05, 20-12, 25-04, 28-01, 28-06, 28-11 |
 | models/fx/ | 19-01, 23-01, 28-01, 28-08, 28-11, 32-01 |
 | models/gen/ | 14-09, 20-03, 20-06, 20-09, 21-07, 21-08, 28-01, 28-02 (+3) |
 | models/human/ | 21-03, 28-12, 32-08 |
 | models/kaykit/ | 28-01, 28-11 |
 | models/own/ | 19-01, 20-01, 20-04, 20-06, 20-08, 21-01, 23-01, 24-06 (+6) |
 | models/quaternius/ | 21-02, 21-03 |
-| sounds/ | 24-05, 24-06, 28-07, 28-08 |
-| sounds/kenney/ | 24-05, 28-07, 28-08 |
+| sounds/ | 24-05, 24-06, 24-13, 28-07, 28-08 |
+| sounds/kenney/ | 24-05, 24-13, 28-07, 28-08 |
 | textures/ | 22-08, 28-02 (textures follow the chosen look and the asset list) |
 | textures/photo/ | 22-02, 22-08, 28-06 (photo ground textures: look, shaders, licence check) |
 | materials/ | 22-08 (materials follow the chosen look) |
@@ -114,8 +114,8 @@ Items marked **GAP** are covered nowhere yet: each becomes a ticket, fog, or an 
 | shaders/blood_overlay.gdshader | 22-08 |
 | shaders/cleave_half.gdshader | 22-08 |
 | shaders/element_skin.gdshader | 12-06, 22-07, 22-08 |
-| shaders/far_crowd.gdshader | 13-05, 22-08, 24-12 |
-| shaders/ground.gdshader | 01-01, 01-02, 01-03, 06-03, 06-04, 06-05, 08-16, 09-04 (+29) |
+| shaders/far_crowd.gdshader | 13-05, 22-08, 24-04, 24-12 |
+| shaders/ground.gdshader | 01-01, 01-02, 01-03, 06-03, 06-04, 06-05, 08-16, 09-04 (+31) |
 | shaders/ice_snake_skin.gdshader | 22-08 |
 | shaders/laid.gdshaderinc | 18-14, 22-08 |
 | shaders/quicksand.gdshader | 06-05, 10-06, 13-09, 19-03, 19-12, 22-08, fog/10 |
@@ -199,14 +199,14 @@ Items marked **GAP** are covered nowhere yet: each becomes a ticket, fog, or an 
 | demo map 10-magic-redesign | 10-01, 10-02, 10-03, 10-04, 10-05, 10-07, 10-08, 10-09 |
 | demo map 11-effects-style | 20-03, 20-04, 23-01, 23-02, 23-05 |
 | demo map 12-animation-sources | 20-05, 21-02, 21-06 |
-| demo map 13-player-attack-animations | 21-04 |
+| demo map 13-player-attack-animations | 13-10, 21-04 |
 | demo map 14-enemy-reaction-animations | 13-07, 21-05 |
 | demo map 15-pace-time-control | 08-19 (added by this check) |
-| demo map 16-jolt-destruction-facts | 18-01, 18-14, 18-15, 18-21, 19-04 |
+| demo map 16-jolt-destruction-facts | 16-07, 18-01, 18-14, 18-15, 18-21, 19-04 |
 | demo map 17-destruction-bench | 18-15, 18-21, 23-07, 33-10, fog/31 |
-| demo map 18-structure-format | 18-12, 18-13, 18-14, 18-15 |
+| demo map 18-structure-format | 13-10, 18-12, 18-13, 18-14, 18-15 |
 | demo map 19-breaking-rules | 18-03, 18-05, 18-16, 18-17, 18-18, 18-19, 19-11 |
-| demo map 20-colosseum-breakables | 18-08 |
+| demo map 20-colosseum-breakables | 18-08, 20-11 |
 | demo map 21-world-verbs | 18-20 |
 | demo map 22-cleave | 08-10 (Cleave) |
 | demo map 23-cutting-enemies | 13-08 |
@@ -287,7 +287,7 @@ Items marked **GAP** are covered nowhere yet: each becomes a ticket, fog, or an 
 | D58 Movesets keys: Q signature, E special, Space twice (double jump), mous | 06-01, 06-04 |
 | D59 Dash is the dodge; it replaces the ember/frost/bolt dashes and Stone P | 06-01, 06-05 |
 | D60 Double jump fires once per airtime, with no cooldown. / Movesets MAP " | 06-01, 06-04 |
-| D61 Ride ultimates are steered with WASD; attacks locked while riding. / M | 06-01, 06-14 |
+| D61 Ride ultimates are steered with WASD; attacks locked while riding. / M | 06-01, 06-14, 10-07 |
 | D62 Sand is the Desert god (`desert_god`), built now. / Movesets MAP "Sand | 07-01, 10-01, 10-06 |
 | D70 Gods go by titles; the user's three are Lord of the Forge (Fire), Moth | 02-01, 02-03, 10-01, 10-06 |
 | D71 Eight gods kept, and races reduced to 10 starting races with 6 as trib | 10-01, 12-03 |
@@ -311,7 +311,7 @@ Items marked **GAP** are covered nowhere yet: each becomes a ticket, fog, or an 
 | D89 Fights are 3 waves, each 1.5 times the one before, then a mini boss. / | 14-01, 14-07, 14-11 |
 | D90 Big battles: 500 troops at once; far units think less often in big cro | 15-01 |
 | D91 Field battle: 400 enemy soldiers with archers, mages and large units; | 03-01, 15-01, 15-04, 16-01, 16-05 |
-| D92 Field battle should feel like a big army battle, played as one soldier | 01-01, 01-02, 01-03, 15-01, 16-01, 25-03 |
+| D92 Field battle should feel like a big army battle, played as one soldier | 01-01, 01-02, 01-03, 15-01, 16-01, 25-02, 25-03 |
 | D93 Custom battle from the start screen: pitched battle, battle at a river | 03-01, 15-01 |
 | D94 War chest: supplies buy siege engines, a god's intervention, a giant c | 14-12 |
 | D95 Towers are climbs (no stairs; a lever and a plank). / "Towers are clim | 06-01, 06-08, 17-01, 17-09 |
@@ -356,7 +356,7 @@ Items marked **GAP** are covered nowhere yet: each becomes a ticket, fog, or an 
 | D156 Jail, Practice and Custom battle have no screens or music in 2.0; what | 26-01, 26-02, 03-02 (2c ruling, written into those tickets) |
 | D157 Whether shelved gods' data stays parked on disk is a code question for | 11-02, 29-07 (2c ruling, written into those tickets) |
 | D158 The user plays one run of each mode now (Lane P part 2), input only, a | 06-02, 07-04, 08-06 (council ruling) |
-| D159 Build as we go: plan everything in depth, and build and playtest each | 33-09 |
+| D159 Build as we go: plan everything in depth, and build and playtest each | 01-04, 18-25, 18-26, 23-01, 29-05, 33-02, 33-04, 33-09 (+1) |
 | D160 Fewer sessions: batch the 34 earlier-decisions tickets, offer "keep as | stage 4 fold-in (council ruling) |
 | D161 Fold every map fix the council listed into the map (Stage 4). / "Yes, | stage 4 fold-in (council ruling) |
 
@@ -443,20 +443,20 @@ Items marked **GAP** are covered nowhere yet: each becomes a ticket, fog, or an 
 | Item | Covered by |
 |---|---|
 | No lock-on | 07-06 (lock-on) |
-| no settings screen | 23-08, 24-02, 26-02, 26-04 |
+| no settings screen | 23-08, 24-02, 24-08, 26-02, 26-04 |
 | no gamepad | 10-09, 15-07, 26-01, 26-04, 26-08, 27-01, 27-02, 27-03 (+2) |
 | no accessibility | 26-01, 26-04, 26-05, fog/27 |
-| no music | 24-01, 24-02, 24-05, 24-06, 24-11, 25-01, 25-02, 25-03 (+8) |
-| no sound buses or volume | 24-02, 24-11, 25-06, 26-04 |
-| no UI sounds | 08-19, 19-03, 19-14, 23-07, 23-09, 24-01, 24-03, 24-04 (+13) |
+| no music | 24-01, 24-02, 24-05, 24-06, 24-08, 24-11, 25-01, 25-02 (+9) |
+| no sound buses or volume | 24-02, 24-08 |
+| no UI sounds | 08-19, 19-03, 19-14, 23-07, 23-09, 24-01, 24-03, 24-04 (+14) |
 | no best score | 05-01, 05-02, 05-03, 05-04, 05-05, 05-06, 05-07, 05-08 (+10) |
 | no stagger/knockdown/get-up clips | 08-09, 13-07, 21-03, 21-05 |
 | no Colossus model | 14-09, 14-10, 21-07, 21-08 |
 | no valley frame-time test or rendered frame numbers | 22-05, 22-06, 23-05, 31-03, fog/22, fog/23, fog/31 |
-| no licence files for part of `free/` | 20-01, 20-03, 20-05, 20-07, 20-09, 21-02, 21-03, 21-08 (+15) |
+| no licence files for part of `free/` | 20-01, 20-03, 20-05, 20-07, 20-09, 20-11, 21-02, 21-03 (+17) |
 | no generators for `gen/` | 20-06 |
 | no Sculta compiler | 09-10, 20-06, 20-07, 28-10, 32-02, 32-03 |
-| no UAL source packs | 21-02, 21-03, 24-05, 24-06, 28-06, 28-07 |
+| no UAL source packs | 21-02, 21-03, 24-05, 24-06, 25-04, 28-06, 28-07 |
 | no audit of valley generation | 17-01, 17-02 |
 | arena runs save nothing and log no deaths to the profile | 04-02 |
 | the data check covers 6 of 20 tables | 21-07 |

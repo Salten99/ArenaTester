@@ -7,6 +7,8 @@ Needs from other branches: 08-16 Damage, crit and the element share on hits (the
 Sources: E1-player.md 2.3 table (weapons.json); ledger D56
 
 ## Question
+Keep as built (first option): every weapon number stays as in weapons.json today.
+
 Which weapon numbers stay? For each weapon the user picks keep or change: base damage, attacks per second, reach (metres), and the heavy move. Parts to check: fists 8 dmg, 3.6/s, 1.6 m; warhammer 22, 1.2/s, 2.8 m, ground slam; greatsword 24, 1.1/s, 3.2 m, dash-slash; twin khopesh 10, 2.8/s, 2.2 m, flurry; naginata 19, 1.3/s, 3.8 m, sweep; bow 13, 2/s, 35 m, pinning arrow; staff 12, 1.8/s, 20 m, blast 8 m ahead.
 
 ## Facts it rests on

@@ -7,6 +7,8 @@ Needs from other branches: 11-05 Element damage numbers: weapon share and weakne
 Sources: E1-player.md 2.12; ledger D41 (blood and element colour); L-paper-trail (audit item 6 fixed)
 
 ## Question
+Keep as built (first option): crit, the damage multiplier and the element share stay with today's numbers.
+
 Which damage parts stay? Parts: base crit chance 5%, crit damage 150%, the weapon damage multiplier 1.3, the element share (30% of each hit in the god's element), and whether crit applies to burning ground the same way (audit item 6, fixed). The user picks keep or change per number.
 
 ## Facts it rests on

@@ -8,6 +8,7 @@ Sources: ticket 30 "From the council" (pool players, count only sounds that play
 
 ## Question
 When many sounds start at once, which ones play, and which are dropped?
+Keep as built: at most six new sounds start per frame, and the extras are dropped without a count.
 Decide:
 1. The voice budget: how many sounds each cue class may have playing at once (classes to be set in tickets 24-04 and 24-08).
 2. The priority order when the budget is full (for example, a kill or a parry before footsteps). Which class wins?

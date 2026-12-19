@@ -7,7 +7,7 @@ Needs from other branches: 23-04 Three screen effects: shockwave, cut line, flas
 Sources: 00-state/K-ui-controls.md section 5 (no accessibility options found) and section 10 question 6; 01-brief.md ("settings and accessibility basics"); 02-breadth.md branch 26; the old plan's list "text size, colour-blind modes, screen shake toggle" (00-plan-for-the-plan.md Part 5.1, branch 26)
 
 ## Question
-Which accessibility options does 2.0 have? For each, yes or no:
+Which accessibility options does 2.0 have? Cap: five items. Choose at most five from this list, yes or no for each:
 - Subtitles or captions for sound cues.
 - Colour-blind mode (health, stamina and XP are shown as text and bars; no alternative pattern exists).
 - Text size.

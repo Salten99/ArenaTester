@@ -7,6 +7,8 @@ Needs from other branches: 09-03 Which classes stay in 2.0 and what each one is 
 Sources: L-paper-trail ticket 22 (Cleave, OPEN, gate lifted D86); ticket 15 (pace, OPEN, D85 gate); small-magic 03-council (Cleave collides with the rebuilt heavy); E1-player.md 2.4
 
 ## Question
+Keep as built (first option): the Cleave stays as built, with its ring and values as the code has them today.
+
 First a prototype: a cleave in the test arena with the current values (aim scale 0.05, freeze 0.1 s, reach 9, width 1.2, damage 2.5x, tilt, half life 8, glow), and the same with the ring removed. The user says which feels right. Then the grilling decides: keep the world freeze and the clip-plane split (council 2026-12-18), drop the ring (council), and decide whether the Cleave is the charged blade heavy only.
 
 ## Facts it rests on

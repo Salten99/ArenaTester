@@ -7,6 +7,8 @@ Needs from other branches: 18-20 World verbs spells call (the world verbs); 23-1
 Sources: docs/wayfinder/tickets/34-storm-spells.md (Phase 2); docs/wayfinder/tickets/10-magic-redesign.md candidate list and "Built"; docs/wayfinder/movesets/tickets/04-dash-specs.md, 06-special-specs.md; plans/v2/00-state/E1-player.md 4.2
 
 ## Question
+Keep as built (first option): each of the five slots keeps the spell it has in the game today (the names are listed below).
+
 For Storm Caller, decide each of its five slots: keep, rework or replace, using the Forge template's choices. The slots, with the name each one has today:
 - Signature (Q): Lightning Strike in the data; Thunder Crash in the 2026-11-25 build (cooldown 7 to 5 s).
 - Double Jump: Storm Double Jump.

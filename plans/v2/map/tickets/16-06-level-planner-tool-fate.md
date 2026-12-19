@@ -8,6 +8,7 @@ Sources: 00-state/M-branches-tools.md line 84 and docs/level_planner.html (tool,
 
 ## Question
 docs/level_planner.html is a browser sheet with one set of labelled fields per arena level. The map tool (modular-destruction PLAN.md section 4.7) places terrain, structures, scatter and water and saves one map file. Which of these is true for 2.0?
+- Keep as built: the level planner stays as it is today, a sheet with one set of fields per arena level, next to the map tool.
 - The level planner stays as the place where level settings are written down, next to the map tool.
 - The level planner's fields move into the map file, and the planner is retired.
 - The level planner stays unchanged and the map tool reads only the terrain.

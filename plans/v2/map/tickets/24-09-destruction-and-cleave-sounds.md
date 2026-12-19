@@ -7,6 +7,7 @@ Needs from other branches: 18-16 Breaking rules per piece and material (the dest
 Sources: ticket 30 Question bullet 3 ("which new sounds destruction and Cleave need: stone crack, rubble, slide, glint"); 00-state/J-audio.md section 5 (destruction row); plans/small-magic-overhaul/03-council.md (debris matrix, audio buses)
 
 ## Question
+Keep as built: destruction stays silent, as it is today.
 Which of these new sounds does 2.0 get, and for which event: stone crack, rubble, slide, glint, and any others the destruction branch lists? For each one: yes or no, and the sound source (from ticket 24-06).
 
 ## Facts it rests on

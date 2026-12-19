@@ -7,7 +7,7 @@ Needs from other branches: 27-03 Gamepad action map (the input map for any order
 Sources: memory field-battle-vision.md ("avoid RTS-style top-down control unless asked"); 00-decisions-ledger.md D54, D2; 00-state/E2-world.md section 3
 
 ## Question
-In a 2.0 field battle, does the player only fight and carry a banner, or can the player also give orders to the army? The choices are: fight and banner only; orders through the banner; orders through the mount and spyglass (as the valley does for the mount); or other.
+In a 2.0 field battle, does the player only fight and carry a banner, or can the player also give orders to the army? The choices are: Keep as built: fight and banner only, as the field battle plays today (not checked); fight and banner only; orders through the banner; orders through the mount and spyglass (as the valley does for the mount); or other.
 
 ## Facts it rests on
 - The memory from 2026-11-28 says to favour formations and readable fronts seen from inside the melee, and to avoid top-down control unless asked (field-battle-vision.md).

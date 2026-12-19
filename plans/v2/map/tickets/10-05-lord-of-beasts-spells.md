@@ -7,6 +7,8 @@ Needs from other branches: 18-20 World verbs spells call (the world verbs, incl.
 Sources: docs/wayfinder/tickets/35-beasts-spells.md (Phase 2); docs/wayfinder/tickets/10-magic-redesign.md candidate list and "Built"; docs/wayfinder/movesets/tickets/05-double-jump-specs.md, 06-special-specs.md; plans/v2/00-state/E1-player.md 4.4
 
 ## Question
+Keep as built (first option): each of the five slots keeps the spell it has in the game today (the names are listed below).
+
 For Lord of Beasts, decide each of its five slots: keep, rework or replace, using the Forge template's choices. The slots, with the name each one has today:
 - Signature (Q): Stone Special in the data and the build (cooldown 8 to 5.5 s, damage 35 to 44).
 - Double Jump: Stone Pillar.

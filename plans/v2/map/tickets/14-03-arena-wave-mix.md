@@ -7,7 +7,7 @@ Needs from other branches: 13-03 Enemy roles in a fight (the enemy roles that fi
 Sources: 02-breadth.md (14: retune the mix); 00-state/E2-world.md section 2; 00-state/N-bugs.md row B1
 
 ## Question
-Which parts of the arena wave mix does 2.0 change, and to what? The user's breadth answer asks for a retune. B1 kept today's mix on 2026-12-18, so this ticket asks for the new numbers, not a yes or no to the old ones. The parts the user can choose from are: the count formula; the slot rules (shooter, caster, tough, brute, darter, shield, basic); how often a Large unit comes (every 4th wave today); and how often a boss comes (every 5th wave today).
+Which parts of the arena wave mix does 2.0 change, and to what? The user's breadth answer asks for a retune. B1 kept today's mix on 2026-12-18, so this ticket asks for the new numbers, not a yes or no to the old ones. The parts the user can choose from are: Keep as built: the arena wave mix as the code runs it today; the count formula; the slot rules (shooter, caster, tough, brute, darter, shield, basic); how often a Large unit comes (every 4th wave today); and how often a boss comes (every 5th wave today).
 
 ## Facts it rests on
 - Count: `ceil((START_SIZE + GROWTH x index) x wave_count_mult)` with `START_SIZE := 4`, `GROWTH := 1`, `wave_count_mult := 3.3` (E2 section 2; `endless_arena.gd:9-53`, `combat_tuning.gd:837`).

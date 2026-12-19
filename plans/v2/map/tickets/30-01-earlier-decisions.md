@@ -12,6 +12,7 @@ Go through each earlier decision about testing. Keep, change or drop each:
 - D11: gameplay decisions are not made during code-fix work.
 - The two suites stay: arena (`tests/test_main.tscn`) and valley (`tests/valley/valley_main.tscn`), run by `tools\run_tests.bat`.
 - Hand-run scenes: all nine are kept (the user's answer to lean item LEAN-4).
+Keep as built: both suites and the nine hand-run scenes stay as they are.
 
 ## Facts it rests on
 - D14 and D11 in 00-decisions-ledger.md (rows and sources listed there).

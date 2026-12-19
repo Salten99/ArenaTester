@@ -8,6 +8,8 @@ Informs: 18-10 Destroyed things across save and reload (the save system can be d
 Sources: plans/modular-destruction/PLAN.md ("Save state (2.0 save system) to be decided", open, branch 4); plans/modular-destruction/01-council.md (save-state finding, open); L-paper-trail.md section 1.1 and 1.4; 00-state/D-modes.md section 6 and Q6; 00-state/E2-world.md section 4
 
 ## Question
+Keep as built (first option): the valley saves at checkpoints, the arena modes never save, and Quit works as it does today.
+
 1. Which modes save? Today: the valley saves at checkpoints; the arena modes never save. Choose for 2.0: (a) the same as today; (b) every mode saves; (c) only the valley saves, and arena modes say so.
 2. What does Quit do? Today the start-menu Quit and the director's Quit do not save; closing the window in a valley run saves a checkpoint. Choose: Quit saves the valley run too; Quit does not save; or the choice is asked each time.
 3. The 2.0 save system's shape: one save file, or one per mode; what is saved (run state, profile, options, jail, bestiary). Choose the shape.

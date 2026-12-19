@@ -7,7 +7,7 @@ Needs from other branches: none
 Sources: 00-decisions-ledger.md D89, D115; 00-state/E2-world.md section 2
 
 ## Question
-Which enemies are mini bosses in 2.0, and what makes one? The choices are: giant animals only (as the valley does today, about one pack in six); the end of a valley fight only (D89); both; or other.
+Which enemies are mini bosses in 2.0, and what makes one? The choices are: Keep as built: giant animals as mini bosses in the valley, about one pack in six (D115); giant animals only (as the valley does today, about one pack in six); the end of a valley fight only (D89); both; or other.
 
 ## Facts it rests on
 - D115 (valley, holds): giant animals are mini bosses, about one pack in six (GodsGame DECISIONS line 349, ledger D115).

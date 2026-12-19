@@ -2,7 +2,7 @@
 Type: grilling
 Branch: 16 Levels and maps
 Status: open
-Blocked by: Which maps 2.0 ships
+Blocked by: Which maps 2.0 ships; Levels and maps: what makes a map done
 Needs from other branches: none
 Informs: 14-08 Bosses per arena setting and valley (what each map is for can be decided before its bosses)
 Informs: 14-03 Arena wave mix and count (what each map is for can be decided before its wave mix)

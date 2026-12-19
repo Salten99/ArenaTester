@@ -8,6 +8,7 @@ Sources: 00-state/A-build-tests.md "Git churn from Godot runs" and "Questions fo
 
 ## Question
 Every Godot run that opens the project rewrites tracked `.import` files (about 76 to 78 files) and sometimes a `.gd` file's trailing blank lines. Choices: keep the `.import` files out of git, commit them as they are, or commit them only when the import changes on purpose. The user chooses; the git setting is a separate step.
+Keep as built: the `.import` files stay tracked in git, as they are today.
 
 ## Facts it rests on
 - About 76 `.import` files were rewritten after the screenshot runs, and `player.gd` lost trailing blank lines once (00-state/A-build-tests.md "Git churn from Godot runs").

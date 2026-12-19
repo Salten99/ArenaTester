@@ -8,6 +8,7 @@ Sources: 01-stage1-answers.md R2-9; plans/v2/00-state/L-paper-trail.md X5 (the l
 
 ## Question
 The user decided the look is picked from a prototype: the same scene in 2-3 looks built from real free and Polyfork models (R2-9). Which 2-3 looks does the prototype (20-03) build? Earlier statements to choose from or set aside:
+- Keep as built: the look the game has today (the crisp pixel look, A below)
 - A: Crisp pixel graphics, 270 lines, square pixels, 48 shades, dot pattern (D35, 2026-11-09).
 - B: More realistic, like an Elder Scrolls game, PS1 era (D37, undated, GodsGame HANDOFF).
 - C: Stylized low-poly, like the KayKit and Polyfork models (offered in R2-9).

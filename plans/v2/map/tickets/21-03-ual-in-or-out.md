@@ -8,6 +8,7 @@ Sources: lane G sections 3, 10, 12 (question 2); ticket 12 (animation sources); 
 
 ## Question
 The UAL library is baked as `game/models/quaternius/ual_rig_medium.res` but only tests load it. Which should happen for 2.0?
+- Keep as built: the UAL library stays baked, and only the tests load it
 - A: Wire the UAL clips into the game for combos and kicks.
 - B: Drop the UAL library; use KayKit clips and the throws library only.
 - C: Use another source for missing clips (Mixamo is the ticket 12 last fallback; it needs a free Adobe account and a bone map).

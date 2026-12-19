@@ -7,7 +7,7 @@ Needs from other branches: none
 Sources: 02-breadth.md (13: "a clear role and real reactions per enemy"); 00-state/E2-world.md sections 1 and 2; 00-state/C-data.md section 3
 
 ## Question
-For each enemy type kept in the roster, what is its role in a fight, and which roles does 2.0 have? Today the arena picks each slot by a rule in the wave formula (for example, every third enemy shoots). The unit rows also carry a `role` column. The choice is: keep the wave-slot roles as they are; rename or regroup them; or give each row a role that the code reads.
+For each enemy type kept in the roster, what is its role in a fight, and which roles does 2.0 have? Today the arena picks each slot by a rule in the wave formula (for example, every third enemy shoots). The unit rows also carry a `role` column. The choice is: Keep as built: the wave-slot roles the arena picks today (every third enemy shoots); keep the wave-slot roles as they are; rename or regroup them; or give each row a role that the code reads.
 
 ## Facts it rests on
 - Unit rows have hp, damage, damage_type, attacks_per_sec, move_speed, attack_range_m, role, behavior, group_size_min and group_size_max (E2 section 1).

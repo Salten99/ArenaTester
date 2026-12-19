@@ -7,6 +7,8 @@ Needs from other branches: none
 Sources: 01-stage1-answers.md R2-5 (modes in 2.0); 02-breadth.md (branch 3); 00-state/D-modes.md sections 2, 4, 9 (Q1, Q3, Q5); 00-state/E2-world.md section 3 (Jail saves to user://jail.cfg)
 
 ## Question
+Keep as built (first option): the three cut modes stay in the code as they are today (option c below).
+
 The modes in 2.0 are set: Pantheon Valley, Play (with Tutorial), Field Battle, and Test as a developer-only tool. For the three cut modes, choose for each: (a) delete its code and scenes now; (b) keep the code, hidden from the release menu; (c) keep as it is.
 - Jail (scene museum_arena, button Jail). Its saved data is user://jail.cfg; it unlocks from Play kills only. Question: what happens to the saved file?
 - Practice (scene main.tscn, reached from the director). Its weapon chips are ignored; the arena always starts with fists. If Practice is cut, the question about the weapon goes away with it. Confirm.

@@ -7,6 +7,8 @@ Needs from other branches: 09-11 Class signature moves: one per class (which cla
 Sources: E1-player.md 2.5 (audit B6 fixed); ticket 05 gap 3 (lunge into hits); ledger D74 (Lancer lunge)
 
 ## Question
+Keep as built (first option): the light lunge stays at 1.6 m distance, 1.3 m stop short and 0.15 s tween.
+
 Does a light swing still carry the player toward the target? Parts: distance (1.6 m), stop short (1.3 m), tween time (0.15 s), and the Lancer signature lunge (D74). The user picks keep, rework or drop for each.
 
 ## Facts it rests on

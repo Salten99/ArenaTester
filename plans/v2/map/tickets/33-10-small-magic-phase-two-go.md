@@ -12,8 +12,8 @@ Informs: 10-02 Lord of the Forge's spells on the new systems (the phase two go o
 Sources: 00-state/L-paper-trail.md section 2 row 36 ("phase two go", open, branch 33; gate for Small Magic phase 2, waits on ticket 17); 00-state/L-paper-trail.md section 1.1 (PLAN "Scope by phase", branch 33); 01-brief.md "Consequence" (the Council XI gate is gone)
 
 ## Question
-(Order only: no building starts until every ticket on the map is closed; this ticket plans the order building follows after that — 2c conflict ruling, the user, 2026-12-19.)
-Where does Small Magic phase two sit in the 2.0 build order? The old gate (old ticket 36) waits for the destruction bench (old ticket 17). The brief drops the Council XI gate. Choices, for the build order after planning ends: phase one first and phase two after the destruction bench, or fold phase two into the 2.0 build order like any other branch.
+(Order only: this ticket plans the order the pieces are built in, under D159; a piece is built once its own tickets are closed. 2c conflict ruling, the user, 2026-12-19.)
+Where does Small Magic phase two sit in the 2.0 build order? The old gate (old ticket 36) waits for the destruction bench (old ticket 17). The brief drops the Council XI gate. Choices, for the build order: phase one first and phase two after the destruction bench, or fold phase two into the 2.0 build order like any other branch.
 
 ## Facts it rests on
 - Old ticket 36 is open and waits on ticket 17 (00-state/L-paper-trail.md section 2).

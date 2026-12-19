@@ -7,6 +7,8 @@ Needs from other branches: none
 Sources: 02-breadth.md (branch 2: "Light: text only"); 00-decisions-ledger.md rows below; 00-state/C-data.md sections 4 and 7; 00-state/E2-world.md section 2 (valley world)
 
 ## Question
+Keep as built (first option): the names, gods and places stay as they are in the data and the ledger today.
+
 Re-confirm, keep, change or drop each earlier decision about the world's names, gods, people and places. The user answers each row.
 
 Ledger rows:

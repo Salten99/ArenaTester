@@ -8,6 +8,7 @@ Sources: 00-state/M-branches-tools.md section 4 (`tools/build_monster.py`, `tool
 
 ## Question
 Which generator tools are retired, and when? The breadth answer says retire them. The lane lists them: `build_monster.py`, `build_model.py`, `make_arena_monster.py`, about 9 files in `arena_monsters/`, about 20 files in `arena_props/`. Under D24 the scripts stay until the models they made are replaced. Choices: move them to an archive folder when their models are replaced, delete them at once, or keep them until 2.0 ends. The user chooses per group.
+Keep as built: the tools stay where they are until the models they made are replaced (D24).
 
 ## Facts it rests on
 - Generator scripts in this repo: `tools/blender/arena_monsters/` (9 or 10 files) and `tools/blender/arena_props/` (about 20) (00-state/M-branches-tools.md section 4; 00-state/F-art.md section 6).

@@ -8,6 +8,7 @@ Sources: old ticket 11 (look); lane F sections 1, 7, 8, 11 (unchecked items 7 an
 
 ## Question
 Which rules does the style guide fix, for every asset that follows it? Each rule needs a value the user picks:
+- Keep as built: the rules as STYLE.md states them today, each item below as it stands
 - Proportions and scale: height of a person in metres; the gen set is about 2.7 m tall, the own barbarian about 2.9 m (lane F section 7). Which target?
 - Palette: a fixed colour list (as in STYLE.md) or free choice per asset?
 - Face or triangle budget per kind: STYLE.md says most weapons 60-400 faces; median stand-in people about 1,350 triangles; median `own/` about 2,900 (lane F section 2). Which budget per kind?

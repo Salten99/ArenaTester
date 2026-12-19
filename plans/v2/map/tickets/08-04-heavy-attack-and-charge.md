@@ -7,6 +7,8 @@ Needs from other branches: 09-05 Weapon moves per class (weapon_moveset.gd): kee
 Sources: E1-player.md 2.2; ledger D41, D55; ticket 05 ("heavies root you" changed 2026-11-25)
 
 ## Question
+Keep as built (first option): the heavy attack and charge stay with today's numbers.
+
 Which heavy parts stay, change or go? Parts: windup 0.42 s and recovery 0.35 s, the damage multiplier, the charge (time 1.0 s, bonus, stamina 30), movement during a heavy (0.35 factor, down from root), and the knockback on a full charge.
 
 ## Facts it rests on

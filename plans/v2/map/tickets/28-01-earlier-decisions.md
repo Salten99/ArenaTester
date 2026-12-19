@@ -8,6 +8,7 @@ Sources: 00-decisions-ledger.md section 2 (D20, D22-D25, D28, D31, D32) and sect
 
 ## Question
 Go through each earlier decision that touches assets. For each one, keep, change or drop it:
+Keep as built: D20 to D32 stand as recorded, and the 1,092 stand-ins in `gen/` stay until each is replaced.
 - D20: 2.0 maps are built from modular pieces, with terrain destructible.
 - D22: the map tool stays in the 2.0 plan.
 - D23: no script-generated models in the finished game; the user makes modular pieces by hand; tools only place them.

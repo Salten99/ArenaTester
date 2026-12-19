@@ -7,6 +7,8 @@ Needs from other branches: 18-20 World verbs spells call (the world verbs every 
 Sources: docs/wayfinder/tickets/32-forge-spells.md (the template ticket); docs/wayfinder/tickets/10-magic-redesign.md candidate list and "Built"; docs/wayfinder/movesets/tickets/05-double-jump-specs.md, 06-special-specs.md; plans/small-magic-overhaul/02-map.md
 
 ## Question
+Keep as built (first option): each of the five slots keeps the spell it has in the game today (the names are listed below).
+
 For Lord of the Forge, decide each of its five slots: keep, rework or replace. The slots, with the name each one has today:
 - Signature (Q): Fireball in the data; Magma Ball in the 2026-11-25 build.
 - Double Jump: Rocket Jump.

@@ -7,6 +7,8 @@ Needs from other branches: none
 Sources: 02-breadth.md (branch 3: "Rework. Cut modes leave; the 3 modes get one clear front door"); ledger rows below; 00-state/D-modes.md sections 1 and 3; 01-stage1-answers.md R2-5
 
 ## Question
+Keep as built (first option): each ledger row stays as it is today.
+
 Re-confirm, keep, change or drop each earlier decision about modes and how a run starts.
 
 Ledger rows:

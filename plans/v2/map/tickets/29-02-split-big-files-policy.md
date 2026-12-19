@@ -8,6 +8,7 @@ Sources: 00-state/B-code.md summary items 4 and 5 and "The 15 biggest files" sec
 
 ## Question
 The breadth answer says big files are split as each system is touched. Is that the rule for 2.0, or does the user want a first pass that splits the largest files before any system work starts? Ten files are over 1,000 lines. The two biggest are `player.gd` (2,172 lines) and `enemy.gd` (2,052 lines). Choices: (a) split only when a system is touched, (b) a first pass on named files before other work, (c) a mix, with the named list.
+Keep as built: the big files stay whole until a system is touched.
 
 ## Facts it rests on
 - Ten files over 1,000 lines; `player.gd` 2,172, `enemy.gd` 2,052 (00-state/B-code.md summary item 4).

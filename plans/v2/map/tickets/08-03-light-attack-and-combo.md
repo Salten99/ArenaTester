@@ -2,11 +2,13 @@
 Type: grilling
 Branch: 8 Core combat
 Status: open
-Blocked by: 08-02 Check which combat feel gaps are built, and whether the Cleave ring is gone
+Blocked by: 08-02 Check which combat feel gaps are built, and whether the Cleave ring is gone; 08-21 Core combat: the feel target (council fix: a feel target comes before 08-03)
 Needs from other branches: 09-05 Weapon moves per class (weapon_moveset.gd): keep, rework or rebuild (combo length per weapon class)
 Sources: E1-player.md 2.1; ledger D41 (25% faster light attacks per class); ticket 05
 
 ## Question
+Keep as built (first option): the light attack and combo stay as built today.
+
 Which light attack parts stay, change or go? Parts: the combo chain (length per weapon), the queued tap during a swing, the combo window, the arc, the reach bonus, light speed, move factor while swinging, the 0.3 s windup.
 
 ## Facts it rests on

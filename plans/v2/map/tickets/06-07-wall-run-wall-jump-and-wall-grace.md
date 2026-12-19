@@ -7,6 +7,8 @@ Needs from other branches: 16-03 What each 2.0 map is for, and its size and layo
 Sources: E1-player.md 1.8
 
 ## Question
+Keep as built (first option): wall run, wall jump and wall grace stay with today's numbers.
+
 Keep, rework or rebuild wall run, wall jump and wall grace? Parts: wall run (speed, time, lift, gravity), wall jump (cooldown, up and push), wall grace (0.15 s).
 
 ## Facts it rests on

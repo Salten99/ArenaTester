@@ -7,6 +7,8 @@ Needs from other branches: none
 Sources: ledger D76, D77; 00-state/D-modes.md section 3 (Defeat); 00-state/E2-world.md section 4; L-paper-trail.md 1.1 (AUDIT_2026-12-19b items 8 and 9, branch 5)
 
 ## Question
+Keep as built (first option): a death always wakes you at a shrine (option a, as today).
+
 In the valley, does a death ever end the run in 2.0? Choose one:
 - (a) no: a death always wakes you at a shrine (today, D76/D77);
 - (b) yes: a death ends the run and the profile counts it as a loss;

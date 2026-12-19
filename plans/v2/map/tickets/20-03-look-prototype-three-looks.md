@@ -2,8 +2,8 @@
 Type: prototype
 Branch: 20 Art direction and style guide
 Status: open
-Blocked by: 20-02 The target look: crisp pixel graphics or realistic PS1 era
-Needs from other branches: none
+Blocked by: 20-02 Which looks the look prototype builds
+Needs from other branches: 28: Asset production plan: licence check for models already on disk (28-06); Asset production plan: licence check for Polyfork picks and new sources (28-07)
 Sources: 2026-12-19 brief ("the look is picked from a prototype"); lane F sections 7 and 8; lane H; old ticket 11 (effects look, closed, taken over); plans/v2/01-brief.md
 
 ## Question

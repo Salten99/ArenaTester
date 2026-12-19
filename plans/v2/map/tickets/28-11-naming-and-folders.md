@@ -7,7 +7,8 @@ Needs from other branches: 20-04 Style guide: what it must fix (the style guide'
 Sources: 00-plan-for-the-plan.md section 5.1 branch 28 ("naming"); 00-state/F-art.md sections 2 and 6 (folders `gen/`, `free/`, `own/`, `kaykit/`, `fx/`, `world/`); 00-state/F-art.md section 11
 
 ## Question
-What is the naming rule and folder layout for assets in 2.0? Today there are source folders (gen, free, own, kaykit, fx, world). Question: keep them as they are, or group by kind, or group by the branch that uses them? Name files by kind, by source, or by the god or race they belong to? The style guide (branch 20) sets the rest.
+What is the naming rule and folder layout for assets in 2.0?
+Keep as built: the folders `gen/`, `free/`, `own/`, `kaykit/`, `fx/` and `world/` stay as they are today. Today there are source folders (gen, free, own, kaykit, fx, world). Question: keep them as they are, or group by kind, or group by the branch that uses them? Name files by kind, by source, or by the god or race they belong to? The style guide (branch 20) sets the rest.
 
 ## Facts it rests on
 - Today's folders: `gen/`, `free/`, `own/`, `kaykit/`, `fx/`, `world/` (00-state/F-art.md section 2).

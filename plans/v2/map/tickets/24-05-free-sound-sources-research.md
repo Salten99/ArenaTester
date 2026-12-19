@@ -50,3 +50,8 @@ Checked on 2026-12-19. "Opened" = official page read with WebFetch. "Search" = s
 **Unconfirmed**
 - Kenney Interface Sounds and lentikula pack: licence and file list from search results, not opened.
 - Pixabay per-category counts and whether its Content ID claims apply to sound effects: not checked.
+
+## Resolution
+Resolution options (for the user to pick; not an answer):
+- A. Close on "none found" for any gap in the list above, with silence as the fallback.
+- B. Close on "none found" for any gap, with the Kenney packs as the fallback.

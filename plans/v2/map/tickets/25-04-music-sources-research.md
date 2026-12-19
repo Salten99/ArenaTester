@@ -8,8 +8,8 @@ Sources: docs/wayfinder/tickets/30-audio-buses-cues.md (Question bullet 4: ACE-S
 
 ## Question
 Where can 2.0's music come from, and can each source be used in a released game? Report for each option: licence, whether output may be used commercially in a release, cost, and whether it runs on the user's PC.
+Free and CC0 libraries only (D154). Generated music, ACE-Step included, is out; its findings below stay as record only.
 Options to check:
-- ACE-Step 1.5 (github.com/ACE-Music/ACE-Step-1.5, named as MIT and as running on the user's own PC in ticket 30). Check the licence of the code and the terms for the output. Mark as unchecked until read.
 - Free or CC0 music libraries (name the library and its licence).
 - Paid libraries (report only; paid choices are not chosen here).
 
@@ -59,4 +59,6 @@ Checked on 2026-12-19. "Opened" = official page read with WebFetch. "Search" = s
 - Track-level licence of every OpenGameArt entry listed above: search listings only.
 
 ## Resolution
-(empty until closed)
+Resolution options (for the user to pick; not an answer):
+- A. Close on "none found" for any gap in the list above, with silence as the fallback.
+- B. Close on "none found" for any gap, with the Kenney packs as the fallback.

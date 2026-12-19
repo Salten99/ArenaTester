@@ -7,6 +7,8 @@ Needs from other branches: 17-14 Valley mode content: shrines in 2.0, valley onl
 Sources: ledger D77, D78, D79; 00-state/C-data.md section 2 (level_up_options read by arena/arena.gd:500); 00-state/D-modes.md section 4 (arena modes end with Try again)
 
 ## Question
+Keep as built (first option): level-ups wait for a shrine in the valley, and each mode heals as it does today.
+
 Where does a player level up and heal in each mode?
 1. Level-ups: wait for a shrine (D78, valley); or happen at once in every mode; or happen at a set point in each mode. Choose one per mode.
 2. Healing: potions (3, refilled at shrines), food drops, godly gifts (D79). Which of these apply in Play and Field Battle? Choose per mode.

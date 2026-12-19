@@ -7,6 +7,8 @@ Needs from other branches: 04-06 Progression and meta: unlocks between runs (sid
 Sources: E1-player.md 3.2; ledger D2 (kept), D99 (revolver, UNCLEAR for 2.0), D100 (overtaken), D132 (guns out of the demo)
 
 ## Question
+Keep as built (first option): the sidearm switch stays on C and the wheel, with bow and staff as built.
+
 Does the sidearm switch stay (C, mouse wheel)? Which sidearms: bow (13 damage, 2 per second, 35 m, arrows that pin to walls) and staff (12 damage, 1.8 per second, 20 m, blast 8 m ahead in the god's element)? Does the class set the sidearm (D100, overtaken), or does the player choose? Is there a third sidearm class, Gun, with the revolver (the user's model) as in the valley (D99), or are guns left out as in the old demo map (D132)?
 
 ## Facts it rests on

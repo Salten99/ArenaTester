@@ -7,7 +7,7 @@ Needs from other branches: 11-02 Statuses of the shelved gods: drop or park (sta
 Sources: 00-state/N-bugs.md "The open pure bugs" (summary) and the table rows SCALE-1, SCALE-2, SCALE-3, SCALE-5, SCALE-6, SCALE-8, TEST-1, TEST-2, TEST-3, BL-1, RISK-1, RISK-4, B11, B14b; 00-state/L-paper-trail.md section 3
 
 ## Question
-Which open bugs are fixed as code work before 2.0 building, and which wait for the system they sit in? The open pure bugs are listed in 00-state/N-bugs.md. The question states the choice per bug: fix now, or fix with its branch. Bugs on the design side (for example SCALE-1 and SCALE-2 caps) are not in this ticket; they go to branch 23.
+Which open bugs are fixed as code work before a piece is built (D159), and which wait for the system they sit in? The open pure bugs are listed in 00-state/N-bugs.md. The question states the choice per bug: fix now, or fix with its branch. Bugs on the design side (for example SCALE-1 and SCALE-2 caps) are not in this ticket; they go to branch 23.
 
 ## Facts it rests on
 - Open pure bugs: SCALE-1, SCALE-2, SCALE-3, SCALE-5, SCALE-6, SCALE-8, TEST-1, TEST-2, TEST-3, BL-1, plus latent RISK-1, RISK-4, B11, B14b (00-state/N-bugs.md summary).

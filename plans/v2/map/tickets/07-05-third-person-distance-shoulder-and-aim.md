@@ -2,11 +2,13 @@
 Type: grilling
 Branch: 7 Camera
 Status: open
-Blocked by: 07-04 Record the camera in first and third person, then react
+Blocked by: 07-04 Record the camera in first and third person, then react; 07-06 Lock-on: wanted in 2.0 or not (council fix: 07-06 comes before 07-05)
 Needs from other branches: none
 Sources: E1-player.md 1.13; ledger D50, D51
 
 ## Question
+Keep as built (first option): the spring arm, shoulder, side, aim field of view and pitch stay with today's numbers.
+
 Which third-person parts stay, change or go? Parts: spring arm distance, aim shoulder offset (over the right shoulder for bow, crossbow and spell weapon), side offset, aim field of view, the pitch range (D50: nearly straight up and down), and the slide camera offset.
 The user picks keep, rework or rebuild for each.
 

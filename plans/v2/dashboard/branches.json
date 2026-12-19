@@ -7,7 +7,7 @@
    "breadth": "Grill pillars first",
    "asked": 1,
    "tickets_closed": 0,
-   "tickets_total": 3
+   "tickets_total": 4
   },
   {
    "branch": 2,
@@ -25,7 +25,7 @@
    "breadth": "Rework",
    "asked": 1,
    "tickets_closed": 0,
-   "tickets_total": 4
+   "tickets_total": 5
   },
   {
    "branch": 4,
@@ -51,7 +51,7 @@
    "group": "The player",
    "breadth": "Decide in its tickets",
    "asked": 1,
-   "tickets_closed": 0,
+   "tickets_closed": 1,
    "tickets_total": 14
   },
   {
@@ -70,7 +70,7 @@
    "breadth": "Decide in its tickets",
    "asked": 1,
    "tickets_closed": 0,
-   "tickets_total": 20
+   "tickets_total": 21
   },
   {
    "branch": 9,
@@ -96,7 +96,7 @@
    "group": "The player",
    "breadth": "Rework",
    "asked": 1,
-   "tickets_closed": 0,
+   "tickets_closed": 1,
    "tickets_total": 6
   },
   {
@@ -115,7 +115,7 @@
    "breadth": "Rework",
    "asked": 1,
    "tickets_closed": 0,
-   "tickets_total": 9
+   "tickets_total": 10
   },
   {
    "branch": 14,
@@ -142,7 +142,7 @@
    "breadth": "Rebuild",
    "asked": 1,
    "tickets_closed": 0,
-   "tickets_total": 6
+   "tickets_total": 7
   },
   {
    "branch": 17,
@@ -178,7 +178,7 @@
    "breadth": "Rebuild",
    "asked": 1,
    "tickets_closed": 0,
-   "tickets_total": 10
+   "tickets_total": 12
   },
   {
    "branch": 21,
@@ -213,8 +213,8 @@
    "group": "Look and sound",
    "breadth": "Rebuild",
    "asked": 1,
-   "tickets_closed": 0,
-   "tickets_total": 12
+   "tickets_closed": 2,
+   "tickets_total": 13
   },
   {
    "branch": 25,
@@ -222,7 +222,7 @@
    "group": "Look and sound",
    "breadth": "Yes, music",
    "asked": 1,
-   "tickets_closed": 0,
+   "tickets_closed": 1,
    "tickets_total": 6
   },
   {
@@ -232,7 +232,7 @@
    "breadth": "Rebuild",
    "asked": 1,
    "tickets_closed": 0,
-   "tickets_total": 9
+   "tickets_total": 12
   },
   {
    "branch": 27,
@@ -259,7 +259,7 @@
    "breadth": "Rework",
    "asked": 1,
    "tickets_closed": 0,
-   "tickets_total": 10
+   "tickets_total": 11
   },
   {
    "branch": 30,
@@ -276,7 +276,7 @@
    "group": "Making it",
    "breadth": "Rework",
    "asked": 1,
-   "tickets_closed": 2,
+   "tickets_closed": 3,
    "tickets_total": 11
   },
   {
@@ -295,7 +295,7 @@
    "breadth": "Rework",
    "asked": 1,
    "tickets_closed": 0,
-   "tickets_total": 10
+   "tickets_total": 11
   },
   {
    "branch": 34,
@@ -304,7 +304,7 @@
    "breadth": "Rework",
    "asked": 1,
    "tickets_closed": 0,
-   "tickets_total": 6
+   "tickets_total": 8
   }
  ]
 }

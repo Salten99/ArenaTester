@@ -7,6 +7,8 @@ Needs from other branches: none
 Sources: E1-player.md section 1.1; L-paper-trail ticket 31; 00-decisions-ledger D15 (feel numbers in the tuning file)
 
 ## Question
+Keep as built (first option): walk, sprint and stamina numbers stay as they are in combat_tuning today.
+
 Which part of ground movement stays as it is, is reworked, or is rebuilt?
 Parts: walk speed, sprint speed (Shift), acceleration and friction, momentum decay, crouch speed, sprint stamina cost, sprint stamina recovery.
 For each part the user picks keep, rework or rebuild.

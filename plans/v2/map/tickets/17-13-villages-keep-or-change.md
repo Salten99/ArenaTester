@@ -7,7 +7,7 @@ Needs from other branches: 19-02 Terrain and plants: what stays (the village gro
 Sources: ledger D112 (villages double size, race-built walls, three roads; 2026-11-01 and 2026-11-03); 00-state/E2-world.md lines 97, 163 (village.gd)
 
 ## Question
-Do valley villages keep the D112 layout (double size, walls built by each race, three roads), or change? Choose per point: size, walls, roads.
+Keep as built: the D112 layout as it is today. . Do valley villages keep the D112 layout (double size, walls built by each race, three roads), or change? Choose per point: size, walls, roads.
 
 ## Facts it rests on
 - D112 (ledger, GodsGame DECISIONS.md lines 354-355).

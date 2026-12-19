@@ -7,6 +7,8 @@ Needs from other branches: 13-07 Enemy reactions to hits (which enemies can be g
 Sources: E1-player.md 2.8; audit B5 (held minion takes unscaled blows, UNVERIFIED: audit line 15, 82); council hard-coded list (audit-swarm.md:103)
 
 ## Question
+Keep as built (first option): grab, squeeze, slam, crush, hurl and drop stay as they are today.
+
 Which grab parts stay? Parts: the grab (hold Mouse left 0.3 s), squeeze, slam, crush, hurl, drop, the shields, the finisher on a broken enemy. Also: does a held enemy's blows get scaled (audit B5, not yet verified)?
 
 ## Facts it rests on

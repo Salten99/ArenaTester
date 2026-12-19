@@ -7,6 +7,8 @@ Needs from other branches: 16-03 What each 2.0 map is for, and its size and layo
 Sources: E1-player.md 3.3 and 3.4 (potion unchecked, dead key until verified)
 
 ## Question
+Keep as built (first option): weapon pickups, racks (F) and the potion key H stay as they are today.
+
 (a) Do weapon pickups (6 per map, weapon_pickups 6) and weapon racks (throwing spears, F to interact) stay in 2.0? (b) The potion key H exists in controls.gd but nothing in player code uses it. Build a potion, or remove the key? The user picks.
 
 ## Facts it rests on

@@ -8,6 +8,7 @@ Sources: 00-state/M-branches-tools.md section 4 (`tools/sculta/`, `mockups/scult
 
 ## Question
 What happens to the Sculta source scripts (about 68 `.sculta` files), `render_glbs.py`, `review2.py`, `review3.py`, and `fit_polyfork.py` (which fits the Polyfork picks to the game's weapon convention)? Choices: keep all, keep only `fit_polyfork.py`, retire the rest, or retire all. D24 means no deletion unless asked.
+Keep as built: every script stays where it is.
 
 ## Facts it rests on
 - `fit_polyfork.py` reads as working and writes to `game/models/gen/` (00-state/M-branches-tools.md section 4).

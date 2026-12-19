@@ -2,7 +2,7 @@
 Type: grilling
 Branch: 33 Production and workflow
 Status: open
-Blocked by: Production and workflow: 2.0 milestones
+Blocked by: none
 Needs from other branches: none
 Sources: 01-brief.md "Limits" (5-10 hours a week, no deadline); 02-breadth.md row 33 ("a weekly rhythm sized to 5-10 hours"); 00-plan-for-the-plan.md (risk table, "Time")
 

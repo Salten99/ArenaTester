@@ -8,6 +8,8 @@ Informs: 24-10 Does a sound change with size, charge and phase? (the world pace 
 Sources: docs/wayfinder/tickets/15-pace-time-control.md (OPEN, council notes 2026-12-18); plans/small-magic-overhaul/03-council.md; L-paper-trail line 33 (tickets 15-36 open); found missing by the Stage 2b coverage check
 
 ## Question
+Keep as built (first option): hit-stop and the Cleave aim slow-down stay as they are today, with no shared world pace.
+
 Hit-stop, Cleave's aim and big blasts all slow or freeze the world while the player keeps moving. Does 2.0 have one shared "world pace" that every system follows, and if so, how does it work? Prototype first: Cleave's aim slow (the world to about 5% in 0.22 s) in the Test arena, then react to it. Then decide:
 - Which slow-downs exist (hit-stop, Cleave aim, Cleave strike, big blasts) and how they combine.
 - What keeps real time (the camera, aim, UI, the player's own sounds) and what follows the world (enemies, debris, timers, ambience).

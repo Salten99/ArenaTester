@@ -8,7 +8,7 @@ Informs: 05-07 Score, failure and endings: what the run recap shows (whether dun
 Sources: ledger D98 (every cave and castle is a dungeon, 2026-11-06); 00-state/E2-world.md line 131 (dungeons cleared counted, not shown); 00-state/L-paper-trail.md (AUDIT 19b item 9)
 
 ## Question
-Does 2.0 keep dungeons: each cave and castle in the valley is one? Choose: keep as in D98, keep fewer (which), or cut. If kept, what does a dungeon give you?
+Does 2.0 keep dungeons: each cave and castle in the valley is one? Choose: Keep as built: every cave and castle is a dungeon, as D98 says; ; keep as in D98, keep fewer (which), or cut. If kept, what does a dungeon give you?
 
 ## Facts it rests on
 - D98 holds for the valley, section-level in the ledger (2026-11-06).

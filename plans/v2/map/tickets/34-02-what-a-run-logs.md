@@ -8,6 +8,7 @@ Sources: 02-breadth.md row 34 ("every run logged with a result"); 00-state/N-bug
 
 ## Question
 What does each logged run record? Today the log records run starts and ends in `user://playtest_log.txt`. Choose the fields: mode, seed, start and end time, result (for example died, won, quit, left), the level or area reached, the kills, and the cause of an end. Choose which of these are required for every run.
+Keep as built: the log writes run starts and ends to `user://playtest_log.txt`, as it does today.
 
 ## Facts it rests on
 - The playtest log is written to `user://playtest_log.txt` by `autoload/playtest.gd` (00-state/B-code.md autoloads table).

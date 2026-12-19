@@ -7,7 +7,7 @@ Needs from other branches: 21-05 Enemy hit, stagger, knockdown and get-up clips 
 Sources: 00-state/G-animation.md sections 1, 9 and 10 ("Gaps"); 00-state/E2-world.md section 1; 00-decisions-ledger.md D55, D118; L-paper-trail.md section 2.1 (old ticket 14, open)
 
 ## Question
-For each enemy type kept in the roster, what does a hit do to it: no reaction, a flinch, a stagger, a knockback, a knockdown, or a launch? Bosses and champions are a separate question (D55: they stand firm). The choices per type are the list above; the user picks for each type.
+For each enemy type kept in the roster, what does a hit do to it: no reaction, a flinch, a stagger, a knockback, a knockdown, or a launch? Bosses and champions are a separate question (D55: they stand firm). Options per type: Keep as built (the reaction each enemy type gets in the code today); or one of no reaction, a flinch, a stagger, a knockback, a knockdown or a launch, picked by the user for each type.
 
 ## Facts it rests on
 - Enemy reactions in the game are only `Hit_A`, `Hit_B`, `Death_A` and `Death_B` for people (G section 9).

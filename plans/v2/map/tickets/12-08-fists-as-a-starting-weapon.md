@@ -7,6 +7,8 @@ Needs from other branches: 09-06 Fists and the starting kit (the starting weapon
 Sources: plans/v2/00-state/L-paper-trail.md row 40 (HANDOFF.md open question: fists in the valley starting pick); plans/v2/00-state/C-data.md (weapons table, fists row)
 
 ## Question
+Keep as built (first option): the starting pick stays as the code does it today (09-06 checks it).
+
 Should fists be one of the choices in the starting weapon pick? Choose:
 - yes, fists stay in the starting pick;
 - no, fists leave the starting pick (the row stays in the data, or is removed).

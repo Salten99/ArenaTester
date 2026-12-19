@@ -7,6 +7,8 @@ Needs from other branches: 04-03 Progression and meta: what counts across modes 
 Sources: E1-player.md 6.5 and audit item 16 (play kills do not fill the bestiary); ledger D2, D54, D97
 
 ## Question
+Keep as built (first option): the spyglass stays with its zoom (12 degrees) and its 450 m identify range.
+
 Does the spyglass stay? Parts: the narrow view (hold Z), its zoom (12 degrees), the identify range (450 m), the bestiary link, and the mount orders through it. Also: should arena kills and sightings fill the bestiary (audit item 16, left to the user)?
 
 ## Facts it rests on

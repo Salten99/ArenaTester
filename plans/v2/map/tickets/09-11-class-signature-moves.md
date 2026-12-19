@@ -8,6 +8,8 @@ Informs: 08-08 Lunge: keep, rework or drop (the class signature moves can be dec
 Sources: ledger D74 (one signature move per class); E1-player.md 1.6 and 2.5
 
 ## Question
+Keep as built (first option): each class keeps its signature move as built today.
+
 Each class has one signature move (D74): Barbarian shoulder charge, Rogue roll into stealth, Guardian parry on dodge, Lancer lunge. Which of these are kept in 2.0, and does each need the class to exist? The user picks keep, change or drop per class.
 
 ## Facts it rests on

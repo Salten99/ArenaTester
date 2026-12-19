@@ -8,6 +8,8 @@ Informs: 17-09 Height of the tower climb gap (the climbing rules can be decided 
 Sources: E1-player.md 1.9; ledger D95; HANDOFF.md (ArenaGame) lines 19-20 (tower climb gap); L-paper-trail HANDOFF row (branch 6, climb gap)
 
 ## Question
+Keep as built (first option): climbing stays as built, and the tower gap stays at 4.3 m (the value in code today).
+
 (The tower gap height itself, 3.6 m vs 4.3 m, is settled in 17-09 Height of the tower climb gap; this ticket is about how climbing works.)
 Which climb rules stay? (a) Climb walls in group climbable at the climb speed, pop up at the top. (b) The tower climb gap: it changed from 3.6 m to 4.3 m with no user decision recorded. The user picks 3.6, 4.3, or another value.
 

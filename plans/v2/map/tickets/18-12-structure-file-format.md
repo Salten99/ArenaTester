@@ -3,7 +3,7 @@ Type: grilling
 Branch: 18 Destruction and modular building
 Status: open
 Blocked by: Destruction and modular building: earlier decisions
-Needs from other branches: none
+Needs from other branches: 29: Code architecture and health: data formats for 2.0 (29-10)
 Sources: modular-destruction PLAN.md section 9 #11 and section 4.3; docs/wayfinder/tickets/18-structure-format.md (old ticket 18, data or code builders); 00-state/L-paper-trail.md (ticket 18 open)
 
 ## Question

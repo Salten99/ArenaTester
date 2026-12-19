@@ -7,6 +7,8 @@ Needs from other branches: none
 Sources: brief (re-confirmed in each branch); ledger D41, D55, D74, D86, D101, D105, D106, D88; L-paper-trail ticket 05 and 22
 
 ## Question
+Keep as built (first option): each combat decision stays as the ledger says today.
+
 For each earlier decision that touches core combat, keep, change or drop it:
 - D41: blood, round stains (20 s), steel swing trail tinged by the god's element, 25% faster light attacks per class, charge bar, metal sparks (from the combat feel plan).
 - D55: heavy attacks and magic launch enemies; bosses and champions stand firm.

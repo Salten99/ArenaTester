@@ -7,6 +7,8 @@ Needs from other branches: 20-04 Style guide: what it must fix (the style guide'
 Sources: docs/wayfinder/tickets/08-elemental-avatars.md ("The user should play the Forge god and react"); plans/v2/00-state/E1-player.md section 9
 
 ## Question
+Keep as built (first option): the Fire skin stays as built (a dark crust with pulsing cracks).
+
 The Fire skin was built as a prototype and has not been looked at in play. Play the Lord of the Forge with the magma skin and react. Decide: keep the skin as it is, change its look, or drop the skin and use the plain body.
 
 The skin: a dark crust with glowing cracks that slowly pulse (game/shaders/element_skin.gdshader), set by CharacterModel.set_element_skin, called from Player.setup.

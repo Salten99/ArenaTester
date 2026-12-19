@@ -7,7 +7,7 @@ Needs from other branches: 05-02 Score, failure and endings: does a death end a 
 Sources: 00-state/E2-world.md section 2; 00-decisions-ledger.md D75, D80, D94
 
 ## Question
-Does a valley run end in a final battle in 2.0, and if so, how big is it? The choices are: a final battle of the size in code (500 on the field); a smaller one; no final battle (the run ends another way, which branch 5 decides); or other.
+Does a valley run end in a final battle in 2.0, and if so, how big is it? The choices are: Keep as built: a final battle of the size in code (500 on the field); a final battle of the size in code (500 on the field); a smaller one; no final battle (the run ends another way, which branch 5 decides); or other.
 
 ## Facts it rests on
 - `final_battle_on_field := 500` (`combat_tuning.gd:1120`) (E2 section 2).

@@ -4,7 +4,7 @@ Branch: 26 UI, HUD and menus
 Status: open
 Blocked by: Which screens 2.0 has
 Needs from other branches: 27-04 Keep the input map and rebinding (rebinding keys); 22-02 The retro screen filter: default on or off, and kept or not (retro look on/off)
-Informs: 24-02 Sound buses and ducking (the settings screen can be decided before the sound bus layout)
+Informs: 24-08 When sound comes in (X14) (the settings screen can be decided before the sound bus layout)
 Informs: 23-08 Damage numbers and blood: cap, pool, setting, or none (the settings screen can be decided before the damage number and blood rules)
 Sources: 00-state/K-ui-controls.md section 5 and section 10 question 5; 02-breadth.md branch 26 ("settings")
 

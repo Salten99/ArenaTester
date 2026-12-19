@@ -7,6 +7,8 @@ Needs from other branches: 29-04 Code architecture and health: feel numbers into
 Sources: E1-player.md section 5.3 and the coverage summary; ledger D15 (feel numbers go in combat_tuning.tres); CLAUDE.md "Feel numbers belong in combat_tuning.tres"; docs/council/audit-swarm-2026-12-18.md:61
 
 ## Question
+Keep as built (first option): the numbers stay where they are in code today.
+
 The rule says every feel number goes in the tuning file, but some are typed in code: the element reaction constants (3.0, 3.5, 3.0 at element_reactions.gd:14-16) and damage multipliers (1.5, 0.9, 0.5, 0.4 at :31-72), plus numbers in grabber, chain, player and camera_rig. Does 2.0 move all of them now, or only the combat ones? The user decides the rule's scope.
 
 ## Facts it rests on

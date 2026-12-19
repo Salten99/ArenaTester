@@ -7,6 +7,8 @@ Needs from other branches: none
 Sources: plans/v2/00-state/E1-player.md 5.3 (reactions); plans/v2/02-breadth.md row 11 ("keep the 5 elements and reactions"); plans/v2/00-state/N-bugs.md B2 question 2
 
 ## Question
+Keep as built (first option): Water and Poison stay as the statuses that Freeze, Arc and Ignite use today.
+
 Three of the five reactions name an element that is not one of the five kept elements:
 - Freeze: Ice on a Water enemy (2 s frozen).
 - Ignite: Fire on a Poison enemy (the poison explodes, 1.5x damage).

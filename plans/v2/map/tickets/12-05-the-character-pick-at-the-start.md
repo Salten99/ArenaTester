@@ -7,6 +7,8 @@ Needs from other branches: 26-02 Which screens 2.0 has (the start screen and men
 Sources: docs/wayfinder/tickets/08-elemental-avatars.md ("how the avatar replaces race selection in the menu and the code"); plans/v2/00-decisions-ledger.md D73, D83, D102; plans/v2/00-state/E1-player.md section 4.1 ("the player already picks a god")
 
 ## Question
+Keep as built (first option): the god only, with the element and a shared body, as the arena does today.
+
 What does the player pick before a run in 2.0? Choose one:
 - The god only (the arena today: a god and the element, the body is shared).
 - The god and a class (four classes, the same for every race: D102).

@@ -8,10 +8,10 @@ Sources: 01-brief.md ("Sound and music: not the user's. Where they come from is 
 
 ## Question
 Where do 2.0's sounds come from?
+Keep as built: the Kenney packs stay the sound source.
 Choices to pick from (any mix):
 - Kenney packs only (CC0), plus any new pack that the research found.
 - Other free packs with a licence the research checked.
-- The user's own sounds in `sounds/own/` (the override folder; the user does not make sound per the brief, so this is for later or not at all: the user decides).
 
 Decide also: whether a sound file must be on the credits list (CREDITS.md), and who records it.
 

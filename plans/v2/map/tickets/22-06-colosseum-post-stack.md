@@ -7,7 +7,7 @@ Needs from other branches: 31-03 Performance budgets: a frame budget for each mo
 Sources: lane H section 3 (cost notes); lane I (frame times, headless only); ticket 25 and 26
 
 ## Question
-In the Colosseum, SSAO, glow, fog, colour adjustment and the shadowed sun are all on at once. Which stay in 2.0? For each: keep, lower, or drop.
+In the Colosseum, SSAO, glow, fog, colour adjustment and the shadowed sun are all on at once. Which stay in 2.0? For each: Keep as built: all four on at once, as today; ; keep, lower, or drop.
 
 ## Facts it rests on
 - SSAO radius 1.5, intensity 1.6; glow 0.7 with bloom 0.06; fog density 0.0012; adjustments contrast 1.1, saturation 1.05 (`gladiator_arena.tscn`, lane H section 3).

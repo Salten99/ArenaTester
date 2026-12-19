@@ -7,6 +7,8 @@ Needs from other branches: 23-10 Feedback kit: hit-stop, squash, shake and jolt 
 Sources: E1-player.md 2.6; L-paper-trail ticket 24 (feedback kit)
 
 ## Question
+Keep as built (first option): hit-stop stays as built today, with the freeze values now in code.
+
 Which hit-stop parts stay? Parts: light freeze, heavy freeze, time scale during the freeze, the finisher slow, the cleave freeze, and whether hit-stop applies to the player only or to enemies too.
 
 ## Facts it rests on

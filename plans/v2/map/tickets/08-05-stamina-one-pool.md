@@ -7,6 +7,8 @@ Needs from other branches: 06-03 Walk, run, sprint and acceleration: keep, rewor
 Sources: E1-player.md 1.11
 
 ## Question
+Keep as built (first option): one stamina pool stays, with today's costs and regeneration.
+
 Does one stamina pool stay for dodge, sprint, swim sprint, spells, parry and heavy charge? Which costs and regeneration numbers stay? The user picks keep, rework or rebuild for the pool, and for each cost.
 
 ## Facts it rests on

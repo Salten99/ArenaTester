@@ -7,7 +7,7 @@ Needs from other branches: 07-09 Camera: crowd readability, how close enemies re
 Sources: 00-state/E2-world.md section 1; 00-state/N-bugs.md rows B13 and SCALE-4; 02-breadth.md (13: keep the crowd system)
 
 ## Question
-How many enemies may be touching the player at once in 2.0, and do shooters count against that number? The choices are: keep a total limit of 6 for all enemies; set a limit per enemy type; keep the limit but let shooters stand outside it (as the B13 decision implies); or other.
+How many enemies may be touching the player at once in 2.0, and do shooters count against that number? The choices are: Keep as built: one total limit of 6 touching, counting melee enemies only (full() today); keep a total limit of 6 for all enemies; set a limit per enemy type; keep the limit but let shooters stand outside it (as the B13 decision implies); or other.
 
 ## Facts it rests on
 - `MAX_TOUCHING := 6` (`crowd_director.gd:87`); whether it is per token or total is answered by the check ticket (E2 section 1).

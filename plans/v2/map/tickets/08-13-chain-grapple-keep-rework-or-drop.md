@@ -7,6 +7,8 @@ Needs from other branches: 21-13 Characters, creatures and animation: grab, carr
 Sources: E1-player.md 2.11; audit B8 (wheel carries over on respawn, UNVERIFIED); ledger D2 (kept from valley? chain not named)
 
 ## Question
+Keep as built (first option): the chain stays with all its parts as built today.
+
 Which chain parts stay? Parts: the fire (light hold with no enemy in reach), target cone and range, reel in (wheel), the pull and yank, the swing, the fling, the wall slam, the kick. Also: does a wheel scroll while dead reel the chain on respawn (audit B8, not verified)?
 
 ## Facts it rests on

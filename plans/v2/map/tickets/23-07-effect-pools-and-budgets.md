@@ -7,7 +7,7 @@ Needs from other branches: 18-21 Destruction bench: measured budget + 31-05 Perf
 Sources: old ticket 27 (particle pools and a soft cap, open); old ticket 17 (bench evidence: 24-67 ms frames when things are made mid-fight, from the plan's text, unchecked here); lane H section 5 (SCALE items); lane N SCALE-1, SCALE-3, SCALE-6
 
 ## Question
-How are effects made during a fight from now on? Choose the rule for each kind:
+How are effects made during a fight from now on? Keep as built: each kind made new per call, as today. . Choose the rule for each kind:
 - Particles: GPUParticles3D or a MultiMesh pool (council: MultiMesh), with a soft cap that thins spawns above the budget.
 - Damage numbers: a pool of Label3D, or one MultiMesh of digit quads.
 - 3D sound voices: a fixed set that sounds borrow and return; when all are busy, steal the quietest or skip (sound plan is branch 24; the rule is decided here).

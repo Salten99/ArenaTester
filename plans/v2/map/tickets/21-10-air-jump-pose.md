@@ -8,6 +8,7 @@ Sources: `docs/AUDIT_2026-12-19b.md` item 6; lane N (2026-12-19b item 6); lane G
 
 ## Question
 In the air the player always shows `Jump_Idle`. The `_air_clip()` pick still runs but its result is not used since the merge (commit 383bdfc). Which pose should show in the air, and does it change while rising and falling?
+- Keep as built: one pose for the whole air time (Jump_Idle), as today
 - A: One pose for the whole air time (today's `Jump_Idle`).
 - B: Rising and falling poses (`Jump_Start` on the way up, `Jump_Idle` at the top, `Jump_Land` on landing; choose).
 - C: Something else, named by the user.

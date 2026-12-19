@@ -3,11 +3,12 @@ Type: grilling
 Branch: 22 Materials, shaders, lighting and atmosphere
 Status: open
 Blocked by: none
-Needs from other branches: 27-04 Keep the input map and rebinding (the control keys (the O toggle is in the controls))
+Needs from other branches: 27-04 Keep the input map and rebinding (the control keys (the O toggle is in the controls)); 20: Look prototype: the same scene in 2-3 looks (20-03)
 Sources: L-paper-trail X10 (Not resolved, needs the user, D39); ArenaGame `HANDOFF.md` lines 25-27; GodsGame `HANDOFF.md` lines 33-35; lane H section 4 and 8 (contradiction 1); lane N
 
 ## Question
 The arena HANDOFF says the retro filter is off; the code says on. Which should the 2.0 default be, and is the filter kept at all?
+- Keep as built: on, as the code sets it today (the HANDOFF says off)
 - A: On by default; the player can switch it off.
 - B: Off by default; the player can switch it on.
 - C: Removed from the game.

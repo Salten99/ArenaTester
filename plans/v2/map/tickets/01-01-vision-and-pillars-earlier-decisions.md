@@ -7,6 +7,8 @@ Needs from other branches: none
 Sources: 02-breadth.md (branch 1 answer); 00-decisions-ledger.md rows listed below; 01-stage1-answers.md (Round 1 to 3); L-paper-trail.md sections 1.1, 1.4 and 4 (X12, X13)
 
 ## Question
+Keep as built (first option): each ledger row stays as the ledger says today; this ticket changes no row.
+
 Re-confirm, keep, change or drop each earlier decision that shapes what 2.0 is. The user answers each row. Nothing here is reopened by Claude.
 
 Ledger rows (status from the ledger):

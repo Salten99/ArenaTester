@@ -1,7 +1,7 @@
 # Move the element and reaction numbers into tuning
 Type: task
 Branch: 11 Elements and status effects
-Status: open
+Status: closed (duplicate)
 Blocked by: Stacking, removal and chaining rules; Reactions that need Water or Poison
 Needs from other branches: 29-04 Code architecture and health: feel numbers into the tuning file (the numbers-in-tuning rule)
 Sources: plans/v2/00-state/E1-player.md 5.3 and section 6 ("hard-coded feel numbers outside T"); plans/v2/00-decisions-ledger.md D15; plans/v2/02-breadth.md row 11 ("numbers into tuning")
@@ -18,4 +18,4 @@ Work for after the decisions: the reaction constants and damage multipliers that
 - The task is AFK once the decisions are closed; a test is needed for each system touched (CLAUDE.md "add a test").
 
 ## Resolution
-(empty until closed)
+Duplicate of 29-04 Code architecture and health: feel numbers into the tuning file (holder). 29-04 covers all remaining feel numbers in the tuning file; this ticket's list (reaction radii, reaction multipliers, and what the element and status decisions leave in code) is part of it. The question lines move into 29-04 (listed for the main session, not edited here).

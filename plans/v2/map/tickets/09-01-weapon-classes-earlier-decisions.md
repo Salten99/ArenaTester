@@ -7,6 +7,8 @@ Needs from other branches: none
 Sources: brief (re-confirmed in each branch); ledger D2, D3, D23, D27, D29, D56, D74, D100, D102, D106, D110; movesets MAP and tickets 03-08
 
 ## Question
+Keep as built (first option): each weapon decision stays as the ledger says today.
+
 For each earlier decision that touches weapon classes and movesets, keep, change or drop it:
 - D2: sidearms kept from the valley (bow and staff on C and the wheel).
 - D3: homing knife key (overtaken by the 2026-12-18 merge: knife on V, G throws the weapon).

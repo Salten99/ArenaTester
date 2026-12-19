@@ -7,7 +7,7 @@ Needs from other branches: 17-05 What barbarian camps are for in 2.0 + 17-06 Is 
 Sources: 00-state/E2-world.md section 6 (diplomacy); 00-state/C-data.md sections 1, 3 and 7 item 5; 00-decisions-ledger.md D81, D103
 
 ## Question
-What is a faction for in 2.0, and does your reputation with it change anything? The choices are: factions join through events only (D81), with reputation deciding which events open; reputation does nothing; factions are fights only; or other. The faction list itself is a question for branch 17 and the user's naming rules.
+What is a faction for in 2.0, and does your reputation with it change anything? The choices are: Keep as built: factions join through events only (D81), as today; factions join through events only (D81), with reputation deciding which events open; reputation does nothing; factions are fights only; or other. The faction list itself is a question for branch 17 and the user's naming rules.
 
 ## Facts it rests on
 - D81 (holds): tribes are never conquered; they join through events (raid, siege, evil camp, champion challenge). It replaces the earlier "turn on the tribe" and "three ways" ideas (D103 overtaken).

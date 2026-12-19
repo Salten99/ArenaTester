@@ -8,7 +8,7 @@ Informs: 08-07 Hit-stop: keep, change or drop (the feedback kit can be decided b
 Sources: old ticket 24 (feedback kit, open; branches 23 and 8); Small Magic brief (separate shake and jolt channels); `docs/COMBAT_FEEL_PLAN.md` (GodsGame, draft 2026-11-18, reels)
 
 ## Question
-Which feedback effects does every hit, spell and kill use, and what does each one do? Decide per effect: hit-stop (how long), squash and stretch (how much), screen shake and jolt (two separate channels, as the Small Magic brief says), and the knockback amount. Choose which to build in 2.0.
+Which feedback effects does every hit, spell and kill use, and what does each one do? Keep as built: each effect as the code has it today. . Decide per effect: hit-stop (how long), squash and stretch (how much), screen shake and jolt (two separate channels, as the Small Magic brief says), and the knockback amount. Choose which to build in 2.0.
 
 ## Facts it rests on
 - Separate shake and jolt channels: Small Magic brief (`plans/small-magic-overhaul/01-brief.md`).

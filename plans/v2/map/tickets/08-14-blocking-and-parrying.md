@@ -7,6 +7,8 @@ Needs from other branches: 09-03 Which classes stay in 2.0 and what each one is 
 Sources: E1-player.md 1.6 (parry_for_all flag unchecked); ledger D74, D101; brief item "blocking and parrying (if any)" (plan 5.1 branch 8)
 
 ## Question
+Keep as built (first option): only the Guardian can parry, as built.
+
 Who can parry, and does blocking exist at all? The user picks one: only the Guardian (as built), everyone (the parry_for_all flag), or the Guardian plus another class. Also: is there a block separate from the parry? Code found none in the parry notes (unchecked).
 
 ## Facts it rests on

@@ -7,7 +7,7 @@ Needs from other branches: none
 Sources: 18-07 Enemy paths around rubble; 18-23 Navigation rebuild after digging and rubble; 19-12 Dug sand and quicksand
 
 ## Question
-How do enemies choose a route to the player, and how do they move around rubble, dug ground and soft ground? Which system owns navigation? Choices: keep the current navigation, rebuild it, or other.
+How do enemies choose a route to the player, and how do they move around rubble, dug ground and soft ground? Which system owns navigation? Choices: Keep as built: the current navigation as it runs today; keep the current navigation, rebuild it, or other.
 
 ## Facts it rests on
 - Navigation owner is not in any plan (18-23-navigation-rebuild.md)

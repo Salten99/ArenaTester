@@ -7,7 +7,7 @@ Needs from other branches: 04-03 Progression and meta: what counts across modes 
 Sources: 00-state/C-data.md lines 30, 76, 100 (home_base_buildings.json: 9 rows, no reader; "home base is a term of the old valley design"); 00-state/E2-world.md lines 111, 159 (starting options that build base buildings); 02-breadth.md (17: "decide what the home base is for")
 
 ## Question
-Does 2.0 have a home base? If yes, what is it for, and which of the 9 buildings (shrine, forge, healers_hut, war_camp, stable, watchtower, market, training_grounds, race_hall) stay? If no, the table home_base_buildings.json and the starting options that build base buildings (so_watchtower, so_market, so_training_grounds, so_stable) are cut.
+Keep as built: the home base and its 9 buildings in home_base_buildings.json, as the data has them today. . Does 2.0 have a home base? If yes, what is it for, and which of the 9 buildings (shrine, forge, healers_hut, war_camp, stable, watchtower, market, training_grounds, race_hall) stay? If no, the table home_base_buildings.json and the starting options that build base buildings (so_watchtower, so_market, so_training_grounds, so_stable) are cut.
 
 ## Facts it rests on
 - home_base_buildings.json: 9 rows, 7 columns, no code reader (C-data.md line 30, 100).

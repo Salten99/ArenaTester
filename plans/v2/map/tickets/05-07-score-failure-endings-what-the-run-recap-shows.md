@@ -7,6 +7,8 @@ Needs from other branches: 17-05 What barbarian camps are for in 2.0 (whether du
 Sources: docs/AUDIT_2026-12-19b.md item 9 (recap numbers counted but not shown, open, branch 5); 00-state/E2-world.md question 8 and item 10; 00-state/D-modes.md section 2 (run_director.gd)
 
 ## Question
+Keep as built (first option): the valley recap shows the numbers it shows today.
+
 After a valley run ends (win or loss), which numbers does the recap show? Choose any: deaths; dungeons cleared; camps taken; time played; kills; level reached; encounters won; none.
 
 ## Facts it rests on

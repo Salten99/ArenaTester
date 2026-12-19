@@ -7,6 +7,8 @@ Needs from other branches: 19-10 Water and craters (where deep water goes in 2.0
 Sources: E1-player.md 6.2; L-paper-trail (valley water monsters, audit item 4)
 
 ## Question
+Keep as built (first option): swimming stays with all its parts as they are today.
+
 Does swimming stay in 2.0, and if so, which parts: swim speed, swim sprint (Shift), mount wading, the stamina cost, and the arena's use of water? The user picks keep, rework or drop per part.
 
 ## Facts it rests on

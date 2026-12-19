@@ -3,11 +3,11 @@ Type: grilling
 Branch: 26 UI, HUD and menus
 Status: open
 Blocked by: Which screens 2.0 has
-Needs from other branches: 27-06 Help screen rewrite (help screen keys); 23-10 Feedback kit: hit-stop, squash, shake and jolt (effect and hit feedback); 31-10 Performance budgets: a windowed frame-time test (also the HUD update cost; unchecked, no ticket checks it)
+Needs from other branches: 27-06 Help screen rewrite (help screen keys); 23-10 Feedback kit: hit-stop, squash, shake and jolt (effect and hit feedback); 31-10 Performance budgets: a windowed frame-time test (valley only; the HUD update cost is still unchecked)
 Sources: 00-state/K-ui-controls.md section 2 (HUD table) and section 9 (unchecked); 02-breadth.md branch 26
 
 ## Question
-Which HUD elements stay in 2.0? Each row, keep, move, or cut:
+Which HUD elements stay in 2.0? Keep as built: every row stays where it is in the HUD today. Each row, keep, move, or cut:
 - God name and HP.
 - Abilities (signature, special, ultimate).
 - Wave and enemy count.

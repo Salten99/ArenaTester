@@ -7,6 +7,8 @@ Needs from other branches: 23-10 Feedback kit: hit-stop, squash, shake and jolt 
 Sources: docs/wayfinder/tickets/10-magic-redesign.md candidate list ("a charge meter that fills as you land hits and unlocks the ultimate") and "Not built" ("the charge meter: it would change the ultimates"); docs/wayfinder/tickets/32-forge-spells.md ("whether a hit-charged meter feeds the ultimate"); plans/small-magic-overhaul/01-brief.md ("charge as one value")
 
 ## Question
+Keep as built (first option): no meter; the ultimate keeps its cooldown, as built.
+
 Should landing hits fill a meter that unlocks the ultimate, instead of the ultimate using its cooldown? Choices:
 - No meter: the ultimate keeps its cooldown (as built).
 - Yes: hits fill the meter, and the ultimate needs it full. Say whether the cooldown stays too.

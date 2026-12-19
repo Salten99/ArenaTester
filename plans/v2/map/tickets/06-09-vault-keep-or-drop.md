@@ -7,6 +7,8 @@ Needs from other branches: none
 Sources: E1-player.md 1.10
 
 ## Question
+Keep as built (first option): the vault stays as the code has it today.
+
 Keep, rework, or drop the vault (sprint into a low obstacle and go over it)? If kept, does it need its own test?
 
 ## Facts it rests on

@@ -8,6 +8,7 @@ Sources: 00-state/C-data.md lines 10, 94, 131 (barbarian_camps has no reader); l
 
 ## Question
 What is a barbarian camp for in 2.0? The four camp types today are raider outpost, war camp, beast den and stronghold. Choose what a camp does:
+- Keep as built: a fight that a run must clear, as the encounter rows say,
 - a fight that a run must clear (as the encounter rows say),
 - a place you respawn at (as D77 says, with a shrine beside every camp),
 - a source of loot, followers or a region's progress,

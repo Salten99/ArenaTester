@@ -7,7 +7,7 @@ Needs from other branches: none
 Sources: 00-state/N-bugs.md row SCALE-8 (UNCHECKED); 00-state/E2-world.md section 2
 
 ## Question
-While a wave stalls (its enemies are not reaching the player), what should the timed reinforcements do? The choices are: keep adding one reserve token every 12 s; stop adding while the wave is stalled; cap the reserve; or other.
+While a wave stalls (its enemies are not reaching the player), what should the timed reinforcements do? The choices are: Keep as built: one reserve token every 12 s, as the code adds it today; keep adding one reserve token every 12 s; stop adding while the wave is stalled; cap the reserve; or other.
 
 ## Facts it rests on
 - Every `wave_ramp_every` (12.0 s) of one wave, one basic or basic_alt joins the reserve, with a 50% chance (`endless_arena.gd:587-591`, `RunRng.chance(50)`) (E2 section 2).

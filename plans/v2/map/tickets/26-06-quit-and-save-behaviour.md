@@ -13,6 +13,7 @@ When the player quits, should the game save? Today:
 - Save & quit in the valley HUD saves a checkpoint and returns to the director.
 - Abandon deletes the save.
 Choose for each exit: save, do not save, or ask first.
+Keep as built: each exit does what it does today (listed above).
 
 ## Facts it rests on
 - `start_menu.gd:37`: Quit calls `get_tree().quit` with no save step (D-modes section 6).

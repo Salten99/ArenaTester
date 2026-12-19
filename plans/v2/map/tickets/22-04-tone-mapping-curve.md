@@ -8,6 +8,7 @@ Sources: lane H section 3 and section 8 (contradiction 3); ticket 26 council (cu
 
 ## Question
 Which tone curve does 2.0 use? The Colosseum scene uses tone mode 4 with white 6.0; the valley and the arena use linear ("plain colours"). The valley comment says linear fits only if the retro filter is on. Choose:
+- Keep as built: the Colosseum's curve in its scene, and linear in the valley and arena, as today
 - A: The Colosseum's curve for all modes.
 - B: Linear for all modes.
 - C: A custom tone-curve pass (ticket 26 fallback), named by the user.

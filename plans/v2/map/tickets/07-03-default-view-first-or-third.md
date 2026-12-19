@@ -7,6 +7,8 @@ Needs from other branches: 16-03 What each 2.0 map is for, and its size and layo
 Sources: L-paper-trail (Council XI left the camera open); ledger D51; E1-player.md 1.13
 
 ## Question
+Keep as built (first option): the view the code starts in today (the answer to 07-02) stays, and the T key stays.
+
 Which view does a new run start in: first person, third person, or the user chooses at start? Also: is the first-person toggle (T) kept in 2.0?
 
 ## Facts it rests on

@@ -8,6 +8,7 @@ Sources: lane H section 5 and section 10 (question 3); lane N SCALE-1 (CONFIRMED
 
 ## Question
 Damage numbers have no cap (one Label3D and one tween per hit). Blood has no per-frame budget. Which should happen?
+- Keep as built: no cap and no setting, the effects stay as they are today
 - A: A cap on the number of damage numbers and blood effects on screen at once, set in tuning.
 - B: A player setting for blood and damage numbers (gore level, number on or off).
 - C: Both A and B.

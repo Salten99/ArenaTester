@@ -7,7 +7,7 @@ Needs from other branches: 08-10 Cleave: keep the freeze and clip-plane split, r
 Sources: L-paper-trail.md section 2.1 (old ticket 23 "cutting enemies", open, blocked by 22); 00-state/E2-world.md section 5 (`cleave.gd` header lines 3-8); 00-decisions-ledger.md D55
 
 ## Question
-When Cleave's line passes through an enemy, what happens to that enemy? The choices are: the enemy is cut in two (as props, trees and rocks are); the enemy is hit like any other hit; the enemy is launched; or other.
+When Cleave's line passes through an enemy, what happens to that enemy? The choices are: Keep as built: what Cleave does to an enemy in the code today (not checked here); the enemy is cut in two (as props, trees and rocks are); the enemy is hit like any other hit; the enemy is launched; or other.
 
 ## Facts it rests on
 - `scripts/combat/cleave.gd` (235 lines) cuts props, trees and rocks in two along a line. Its header says it also hits enemies on the line (E2 section 5, header lines 3-8).

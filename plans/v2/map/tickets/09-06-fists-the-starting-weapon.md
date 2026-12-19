@@ -7,6 +7,8 @@ Needs from other branches: 12-05 The character pick at the start (the valley sta
 Sources: E1-player.md 3.1 (FISTS default, game_data.gd:40-41); ticket 05 ("you start with only your fists and the chain"); HANDOFF.md open question (fists in the valley starting pick)
 
 ## Question
+Keep as built (first option): the starting pick stays as it is today (fists and the chain only, ticket 05).
+
 What does the player start with? Options: fists and the chain only (ticket 05), or a starting weapon. Does fist combat stay as a class of its own (fist kick heavy, 3 combo hits, 3.6 attacks per second)? The user picks.
 
 ## Facts it rests on

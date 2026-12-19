@@ -15,4 +15,4 @@ The two field-battle frame tests run 40 to 60 percent slower than the 2026-12-18
 - The valley merge adds `Run.active` checks to shared scripts (00-state/I-performance.md "Unchecked", citing HANDOFF.md).
 
 ## Resolution
-Answered in Stage 0 (main session review, 2026-12-19): re-run with nothing else on the machine, 40 enemies took 2.4-2.5 ms and 498 soldiers 6.2-6.5 ms, matching the baseline. The slowdown came from the other Stage 0 agents loading the PC (00-state/STATE.md section 1).
+Answered in Stage 0 (main session review, 2026-12-19): re-run with nothing else on the machine and `--fixed-fps 60`, 40 enemies took 2.41-2.50 ms and 498 soldiers took 6.19-6.45 ms, matching the baseline. The slowdown came from the other Stage 0 agents loading the PC (00-state/STATE.md section 1).

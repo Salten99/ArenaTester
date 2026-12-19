@@ -7,6 +7,8 @@ Needs from other branches: 03-02 Modes and flow: which modes stay and what happe
 Sources: E1-player.md 6.4; ledger D2, D54, D104, D116; HANDOFF (kept from valley)
 
 ## Question
+Keep as built (first option): the mount keeps every part it has today.
+
 What parts of the mount stay in 2.0? Parts: riding (speeds, double jump, jump speed), attack force, absorb, headbutt, trample, companion, send away and come back (X), the mark, and the road speed bonus (D116). For each part: keep, rework or drop. Also: is the mount in the arena at all?
 
 ## Facts it rests on

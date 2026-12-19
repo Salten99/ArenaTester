@@ -12,6 +12,7 @@ Read-only check (no Godot run, no edits). Answer these four questions from the c
 2. Does `full()` count only melee enemies? (N row B13 says yes.)
 3. When a shooter is in range and no token is free, does it enter the WAIT state and stay at range? Read the ranged branch of `scripts/enemies/enemy.gd` near lines 481-484.
 4. Is any test written that proves 3? (N row B13 says none is written.) Grep `game/tests` for the relevant names and list what you find.
+5. Confirm or change B13 ("hold at range"): keep it as built, or change it.
 
 ## Facts it rests on
 - `MAX_TOUCHING := 6` at most 6 touching the player at once (E2 section 1, `crowd_director.gd:87`).

@@ -3,7 +3,7 @@ Type: task
 Branch: 18 Destruction and modular building
 Status: open
 Blocked by: none
-Needs from other branches: none
+Needs from other branches: 31: Performance budgets: the target machine (31-02); Performance budgets: a frame budget for each mode (31-03)
 Sources: docs/wayfinder/tickets/17-destruction-bench.md (old ticket 17, open); 00-state/L-paper-trail.md (ticket 17, branches 31 and 18); docs/wayfinder/tickets/16-jolt-destruction-facts.md (no published numbers)
 
 ## Question

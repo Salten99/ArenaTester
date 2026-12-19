@@ -9,6 +9,7 @@ Sources: 00-plan-for-the-plan.md section 5.1 branch 28 ("the Blender-to-Godot ro
 
 ## Question
 For the models the user makes: which program does the user model in, which export format and settings go into Godot, and which of the Blender helper scripts (`make_player_body.py`, `make_rigged_player_body.py`, `render_turnaround.py`) are part of that route? Options are each route the user has used; the user names them.
+Keep as built: the route as it stands today (Blender 5.2 with the helper scripts in `tools/blender/`).
 
 ## Facts it rests on
 - Blender 5.2 is installed at `C:\Program Files\Blender Foundation\Blender 5.2` (00-state/M-branches-tools.md section 4).

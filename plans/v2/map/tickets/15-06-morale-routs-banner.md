@@ -7,7 +7,7 @@ Needs from other branches: none
 Sources: 00-state/E2-world.md section 3; 02-breadth.md (15: battle system)
 
 ## Question
-How do morale, routs and the rally banner work in a 2.0 field battle? The choices are: keep the rules as they are today; change when an army routs; change how fast a banner strengthens allies; or other.
+How do morale, routs and the rally banner work in a 2.0 field battle? The choices are: Keep as built: the morale, rout and banner rules as they are today; keep the rules as they are today; change when an army routs; change how fast a banner strengthens allies; or other.
 
 ## Facts it rests on
 - Routing: `ROUT_AT := 0.8` (the army routs when 80% have fallen, `field_battle.gd:42`); `FLEE_TIME := 6.0` (`field_battle.gd:44`) (E2 section 3).

@@ -7,6 +7,8 @@ Needs from other branches: none
 Sources: C-data.md section 7 item 1 and question Q2; E2-world.md question 10 (evil tribe name); ledger D16, D17, D70, D114; ledger "Not counted" list (titles other than the user's three)
 
 ## Question
+Keep as built (first option): the three god titles, the dark god's name and the evil_tribe table stay as they are today.
+
 1. The three gods' titles Warden of Winter, Storm Caller and Lord of Beasts are Claude's suggestions, not user decisions. Keep each as it is, change it (user's words), or drop the god (branch 10 decides which gods are in). Each title is asked once.
 2. The dark god's name is typed in 62 code lines across 24 scripts. Choose: (a) keep the name as it is and leave the typed copies; (b) keep the name and read it from one place (its data row) in code; (c) change the name (the user's words only).
 3. The evil_tribe.json table name and its setting text: keep the table, rename it, or move its text into the data rows that the code reads.

@@ -8,6 +8,7 @@ Sources: ArenaGame `HANDOFF.md` line 32 (picks removed); lane N HO-3 (LEFT, play
 
 ## Question
 The valley's own animation picks (POOLS in `character_model.gd`, from `models/picked`) were removed when the arena's clips took over. Swim and emote clips may now show as a plain pose. Which should happen?
+- Keep as built: the arena clips everywhere, as today (swim and emote show a plain pose)
 - A: Restore the valley picks for valley mode only.
 - B: Drop them; use the arena clips everywhere (swim and emote get a plain pose).
 - C: Something else, named by the user.

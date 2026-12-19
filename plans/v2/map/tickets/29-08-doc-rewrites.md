@@ -8,6 +8,7 @@ Sources: 00-decisions-ledger.md D8 (CLAUDE.md is rewritten after Stage 0, not be
 
 ## Question
 Which docs are rewritten as part of 2.0 code health, and in what order? Stage 0 is done, so H2 (CLAUDE.md) is due now. Candidates named in the lane reports: `CLAUDE.md` (says the valley code was removed on 2026-11-19), `HANDOFF.md` (69 valley tests, and a test-run line now out of date), `CODE_MAP.md` (player.gd about 1,500 lines), `ARCHITECTURE.md` (lists `DataCheck` and `RetroLook` as autoload files; they are not autoloads). Question: rewrite each now in one pass, or each when its system changes? Does CLAUDE.md get rewritten now or after the 2.0 plan ends?
+Keep as built: each doc stays as it is until its system changes.
 
 ## Facts it rests on
 - H2: CLAUDE.md rewritten after Stage 0, in one go (00-plan-for-the-plan.md Part 2).

@@ -7,7 +7,7 @@ Needs from other branches: none
 Sources: modular-destruction PLAN.md section 7 (trees), section 6 (terrain), section 4.7 (scatter, water); 00-state/E2-world.md lines 138-140 (props, Cleave, trees and rocks), 292 (destruction facts)
 
 ## Question
-Which of today's terrain and plants stay in 2.0, and which change? Go through each item: keep, change or drop.
+Which of today's terrain and plants stay in 2.0, and which change? Keep as built: each item below as it is in the game today. . Go through each item: keep, change or drop.
 - Valley ground: tiles of concave collision (valley_world.gd).
 - Valley plants: MultiMesh copies by chunk (trees and bushes).
 - Trees and rocks cut by Cleave (scripts/combat/cleave.gd).

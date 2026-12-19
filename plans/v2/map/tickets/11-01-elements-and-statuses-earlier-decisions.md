@@ -7,6 +7,8 @@ Needs from other branches: none
 Sources: plans/v2/00-decisions-ledger.md D15, D41, D118; plans/v2/02-breadth.md row 11; plans/v2/00-state/N-bugs.md B2, B3, B4; plans/v2/00-state/E1-player.md 5.1-5.3 and 2.12; plans/v2/00-state/L-paper-trail.md
 
 ## Question
+Keep as built (first option): each decision stays as the ledger says today.
+
 Each earlier decision that touches elements and statuses is listed below with its source. Keep, change or drop each one. The breadth answer keeps the five elements and their reactions, and moves numbers into tuning.
 
 Decisions to re-confirm:

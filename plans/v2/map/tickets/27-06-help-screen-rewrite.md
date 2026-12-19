@@ -7,7 +7,8 @@ Needs from other branches: 26-02 Which screens 2.0 has (where help lives)
 Sources: 02-breadth.md branch 27 ("fix the help"); 00-state/K-ui-controls.md section 6, section 8 items 2 and 4, section 10 questions 2 and 3
 
 ## Question
-What does the help show, and does a release player get help? Decide:
+What does the help show, and does a release player get help? Keep as built: the help text in `scripts/ui/hud.gd:28-37` stays as it is, and F1 works in debug builds only.
+Decide:
 1. The list of keys: every bound action is listed (today it is incomplete), with keyboard keys and gamepad buttons (after the gamepad map).
 2. The row "V race skill": keep, or remove. (No race-skill action exists; V is throw_knife.)
 3. Whether a release player sees help at all. (Today F1 is blocked in a release build, so a release player has no help screen.)

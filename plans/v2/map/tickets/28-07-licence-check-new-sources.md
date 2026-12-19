@@ -3,7 +3,8 @@ Type: research
 Branch: 28 Asset production plan
 Status: findings ready
 Blocked by: none
-Needs from other branches: 09-10 Weapon look: size, god-colour glow and which models stay (which Polyfork picks the weapon classes need)
+Needs from other branches: none
+Informs: 09-10 Weapon look: size, god-colour glow and which models stay (which Polyfork picks the weapon classes need; the licence check covers every candidate, so it does not wait)
 Sources: 00-state/F-art.md section 5 (Polyfork row) and section 8; 00-state/L-paper-trail.md section 1.1 (Polyfork and Sculta rows); 00-decisions-ledger.md D25
 
 ## Question

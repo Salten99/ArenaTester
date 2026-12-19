@@ -8,6 +8,7 @@ Sources: docs/wayfinder/tickets/30-audio-buses-cues.md (Question bullet 2, "the 
 
 ## Question
 Should a sound get extra information from the hit or spell that causes it (charge, size, phase), so a bigger cut sounds bigger? Choices:
+- Keep as built: each event plays one fixed sound with random pitch jitter, as today.
 - A. No: each event plays one fixed sound.
 - B. Volume and pitch change with the payload only.
 - C. Different sound files for small, medium and large.

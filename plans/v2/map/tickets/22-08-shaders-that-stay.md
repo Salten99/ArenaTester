@@ -7,7 +7,7 @@ Needs from other branches: 20-03 Look prototype: the same scene in 2-3 looks (th
 Sources: lane H section 2 (ten shaders, two materials); lane H section 6
 
 ## Question
-Ten shaders and two materials exist. For each, keep, change or drop under the chosen look:
+Ten shaders and two materials exist. For each, Keep as built: each shader as it is today; ; keep, change or drop under the chosen look:
 - `arena_ground.gdshader` (arena ground with grass and stone pictures, uses `laid.gdshaderinc`)
 - `ground.gdshader` (valley ground)
 - `blood_overlay.gdshader` (blood patches, one extra draw per overlaid model)

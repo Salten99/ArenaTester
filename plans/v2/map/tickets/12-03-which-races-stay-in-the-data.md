@@ -7,6 +7,8 @@ Needs from other branches: 17-05 What barbarian camps are for in 2.0 (which camp
 Sources: plans/v2/00-state/C-data.md (START_HIDDEN_RACES, SHELVED_RACES); plans/v2/00-decisions-ledger.md D110, D71, D72
 
 ## Question
+Keep as built (first option): the 20 race rows stay in the data as they are today, in their current groups.
+
 Of the 20 race rows, which stay for 2.0? Choose per race: keep, park (row kept, not shown), or remove. The groups:
 - Shelved in code, four: owl, elephant, dragon, fennec (D110 said set aside).
 - Hidden from the start screen, six: gnome, gnoll, centaur, treekin, ratfolk, cat (valley).

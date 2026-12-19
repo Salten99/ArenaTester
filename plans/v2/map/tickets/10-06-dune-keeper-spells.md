@@ -7,6 +7,8 @@ Needs from other branches: 19-04 The arena pit as a height grid (the sand floor 
 Sources: no Small Magic ticket exists for this god (the breadth answer asks for one ticket per god); docs/wayfinder/movesets/MAP.md (Sand); docs/wayfinder/movesets/tickets/01-infrastructure-inventory.md and 04, 05, 06, 08; plans/v2/00-state/E1-player.md items 3 and 8 in section 9; plans/v2/00-state/L-paper-trail.md (D62 contradicted by D70)
 
 ## Question
+Keep as built (first option): each of the five slots keeps the spell it has in the game today (the names are listed below).
+
 For Dune Keeper, decide each of its five slots: keep, rework or replace, following the Forge template's choices. The slots, with the names in the data:
 - Signature (Q): Sand Fists.
 - Double Jump: Sand Double Jump (a sand blast).

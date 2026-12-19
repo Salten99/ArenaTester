@@ -1,7 +1,7 @@
 # How often the crowd swells
 Type: grilling
 Branch: 24 Sound effects
-Status: open
+Status: closed (duplicate)
 Blocked by: Which events get a sound in 2.0
 Needs from other branches: 14-02 Wave tuning: check the readers and the stall path (what counts as a wave)
 Sources: docs/wayfinder/tickets/30-audio-buses-cues.md ("From the council": "rate-limit crowd swells to one a wave"); 00-state/J-audio.md section 5 (Crowd row: no crowd sound today)
@@ -17,4 +17,4 @@ The council proposes one crowd swell per wave, at most. Is that the rule for 2.0
 - The rule "one swell per wave" is a council recommendation, not a user decision (ticket 30 "From the council").
 
 ## Resolution
-(empty until closed)
+Duplicate of "Which events get a sound in 2.0" (holder, 24-04). The crowd-swell question moved into that ticket (03-council.md, merge of 24-12 with 24-04).

@@ -7,6 +7,8 @@ Needs from other branches: none
 Sources: 02-breadth.md (branch 5: "a record of how you did"); 00-state/D-modes.md Q4 and section 5 (Play shows wave and kills, no best score, no high-score logic found, unchecked); plans/v2/00-plan-for-the-plan.md 5.1 branch 5 (score, high scores, achievements)
 
 ## Question
+Keep as built (first option): Play shows wave and kills, nothing else scores, and no best score is kept, as today.
+
 1. What is the score in each mode? Today Play shows wave and kills, and nothing else scores. Choose what counts for each mode (the user's words).
 2. What record is kept for each mode? Choose any: best score; last result; count of runs; best wave; best time. Each record is kept per mode or in one list.
 3. Where is the record kept? In the profile, in its own file, or not kept.

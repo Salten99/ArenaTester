@@ -8,6 +8,7 @@ Sources: lane G section 12 (question 4); lane G section 10; `game/scripts/arena/
 
 ## Question
 The Colossus has no model under its code name. Which should happen?
+- Keep as built: no model under the Colossus code name, as the game has it today
 - A: Use the existing stand-in `gen/unit_angel_marble_colossus.glb` under the same name, until a model is made.
 - B: The user makes a Colossus model by hand (see 20-08).
 - C: Use a free or Polyfork model (licence checked, see 20-05).

@@ -7,7 +7,7 @@ Needs from other branches: none
 Sources: 15-08 Allies in valley fights and in Play
 
 ## Question
-Which valley events bring people into a fight in the valley? The user picks the list of events.
+Which valley events bring people into a fight in the valley? Keep as built: the valley events that bring people into a fight, as the code runs them today. . The user picks the list of events.
 
 ## Facts it rests on
 - Raised as an unlinked need in 15-08 ("which valley events bring people to a fight")

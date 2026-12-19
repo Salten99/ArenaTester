@@ -7,6 +7,8 @@ Needs from other branches: 17-07 What tribes do in 2.0 (whether tribes are of a 
 Sources: plans/v2/00-state/L-paper-trail.md (races OPEN for branch 12: docs/RACE_UPGRADES_PLAN.md, docs/RACE_REFERENCES.md, docs/EXPANSION_PROPOSAL.md); plans/v2/00-state/C-data.md; plans/v2/00-state/E1-player.md (gliding, section 9 "angel or bird")
 
 ## Question
+Keep as built (first option): a race sets the body model only; its stats show but do not apply (D106), as built.
+
 Pick what a race is in 2.0:
 - No races: the player is a god's avatar and the look comes from the god and the element.
 - A look only: a race sets the body model and nothing else.

@@ -7,6 +7,8 @@ Needs from other branches: 20-04 Style guide: what it must fix (the style guide 
 Sources: L-paper-trail (weapon review picks, Round 3 blocked, mockups/sculta/review.md); ledger D23, D27, D29, D56; docs/RACE_WEAPONS.md and docs/WEAPON_PROMPTS.md (stale by D23)
 
 ## Question
+Keep as built (first option): weapon looks, the 30% size and the god-colour glow stay as they are today.
+
 Which weapon looks stay? The user picked some in mockups/sculta/review.md ("keep current", "approve", "change"); the open changes wait on the Sculta compiler, which is missing on this PC. Also: is the 30% size rule (D56) and the god-colour glow kept in the arena? The user says yes or no for each.
 
 ## Facts it rests on

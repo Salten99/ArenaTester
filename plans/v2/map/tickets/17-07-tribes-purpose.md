@@ -8,6 +8,7 @@ Sources: ledger D81 (tribes never conquered; they join through events), D112 (vi
 
 ## Question
 What does a tribe give you in 2.0? Choose one or more:
+- Keep as built: members who join your side, as valley tribes do today,
 - members who join your side (and fight in your army),
 - a place that trades or gives supplies,
 - a reputation that changes the events around you,

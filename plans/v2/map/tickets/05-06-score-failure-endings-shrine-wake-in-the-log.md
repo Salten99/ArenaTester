@@ -7,6 +7,8 @@ Needs from other branches: 34-02 Playtesting and logging: what each run writes t
 Sources: docs/AUDIT_2026-12-19b.md item 8 (open, branch 5 per L-paper-trail.md 1.1); 00-state/E2-world.md question 7 and section 10
 
 ## Question
+Keep as built (first option): a shrine wake is logged as a death (option a, as today).
+
 A shrine wake is logged as a death today. Choose one:
 - (a) keep it logged as a death;
 - (b) log it as "fell, woke at the shrine" with the run still open;

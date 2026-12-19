@@ -8,6 +8,8 @@ Informs: 27-03 Gamepad action map (the abilities per god can be decided before t
 Sources: docs/wayfinder/tickets/10-magic-redesign.md ("whether there should be more than 3", "cooldowns and how often you cast"); docs/wayfinder/movesets/tickets/02-slot-data-model.md; plans/v2/00-state/E1-player.md 4.3 (cast timing, cooldown scale)
 
 ## Question
+Keep as built (first option): five abilities per god, with their cooldowns and one press per cast, as built.
+
 Each god has up to five abilities today (Signature Q, Special E, Double Jump, Dash, Ultimate R). Decide:
 - How many abilities a god has in 2.0: the five slots as built, or fewer.
 - How often a god can cast in a fight: the cooldown rule for each slot.

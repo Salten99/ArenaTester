@@ -7,6 +7,8 @@ Needs from other branches: 21-05 Enemy hit, stagger, knockdown and get-up clips 
 Sources: E1-player.md 2.7; ledger D55 (launches and ragdolls); branch 21 answer (no stagger, knockdown or get-up)
 
 ## Question
+Keep as built (first option): the knockback values stay as they are today.
+
 Which knockback parts stay? Parts: light knockback (5.5), heavy knockback (14.5), explosion knockback (7), knockback friction (9), knockdown time (1.0 s), enemy launch speed, lift and fall gravity, and whether bosses and champions stand firm (D55).
 
 ## Facts it rests on

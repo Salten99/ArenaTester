@@ -7,7 +7,7 @@ Needs from other branches: 13-03 Enemy roles in a fight (the enemy roles, which 
 Sources: old ticket 14 (enemy reaction animations, open, blocked by 12); lane G sections 7, 9, 12 (question 1)
 
 ## Question
-Which clips do enemies use when hit, staggered, knocked down, launched and getting up? How do they mix with the hit-lean spring and with ragdolls? Also: is `Spawn_Ground` kept as the get-up (it is used as a stand-in today), or is a real get-up clip chosen?
+Keep as built: the reaction clips the enemies use today. . Which clips do enemies use when hit, staggered, knocked down, launched and getting up? How do they mix with the hit-lean spring and with ragdolls? Also: is `Spawn_Ground` kept as the get-up (it is used as a stand-in today), or is a real get-up clip chosen?
 
 ## Facts it rests on
 - Enemy reaction clips today: `Hit_A`, `Hit_B`, `Death_A`, `Death_B` (lane G section 9).

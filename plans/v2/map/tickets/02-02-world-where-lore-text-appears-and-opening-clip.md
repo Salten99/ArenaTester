@@ -7,6 +7,8 @@ Needs from other branches: none
 Sources: 02-breadth.md (branch 2: "Light: text only. Lore in menus, descriptions and short in-game text; no cutscenes."); 00-state/E2-world.md section 2 (opening_clip.gd); 00-state/C-data.md section 4 (free text with no reader)
 
 ## Question
+Keep as built (first option): lore text appears where it does today, and the valley's opening clip stays as built (an 18-second walk with no fight).
+
 1. Which places carry lore text in 2.0? Choose any: start menu, god and race pick screens, item and weapon descriptions, loading screen, short lines in the world, a one-time text card at the start of a run.
 2. The valley's opening clip: an 18-second walk with no fight, the village burning. Keep it as it is, keep it as a text card with no camera move, or remove it? (The breadth answer says "no cutscenes".)
 3. Which text is shown in game and which stays in data only (for example the notes fields that no code reads)?

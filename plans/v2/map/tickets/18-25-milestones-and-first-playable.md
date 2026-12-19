@@ -7,7 +7,7 @@ Needs from other branches: 08-04 Heavy attack and heavy charge (the charged Clea
 Sources: modular-destruction PLAN.md 'For the 2.0 plan' (milestones A-D; first playable moment: the Colosseum pillar in the Test arena, section 9 #17); section 8 (build order)
 
 ## Question
-(Order only: no building starts until every ticket on the map is closed; this ticket plans the order building follows after that — 2c conflict ruling, the user, 2026-12-19.)
+(Order only: each piece is built and playtested once its own tickets and the tickets it needs are closed (D159); this ticket plans the order building follows — 2c conflict ruling, the user, 2026-12-19.)
 Does the user accept the milestone order: A core (steps 1-5), B kit and pit (steps 6-8), C maps and field battles (steps 9-10), D valley (step 11), with step 12 polish off the critical path? And is the first playable moment the Colosseum pillar in the Test arena?
 
 ## Facts it rests on

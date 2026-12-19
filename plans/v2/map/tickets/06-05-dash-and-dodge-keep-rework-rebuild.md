@@ -7,6 +7,8 @@ Needs from other branches: 10-09 Abilities per god and how often you cast (which
 Sources: E1-player.md 1.4, 1.5; ledger D59 (dash is the dodge); movesets MAP and ticket 04 (dash specs); docs/council (Ember Dash trail bug, ticket 01)
 
 ## Question
+Keep as built (first option): dash stays on the side button with dodge i-frames and the perfect dodge window as built, and the god dash row effects as built today.
+
 Which dash and dodge parts stay, change or go?
 Parts: (a) dash on the side button (tap) or Ctrl, (b) dodge i-frames, (c) perfect dodge window and damage buff, (d) the god dash row effects (burning ground, ice slide, teleport, spikes, quicksand), (e) the dash slow on enemies and projectiles, (f) the dash ghost trail.
 The user decides whether the god dash row effects stay in 2.0 at all, and which key does dash.

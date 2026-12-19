@@ -7,7 +7,8 @@ Needs from other branches: 32-02 the Sculta compiler (the Sculta decision); 09-0
 Sources: 00-state/L-paper-trail.md section 1.1 ("Round 3 weapon rebuild blocked", branches 9, 28, 32); 00-state/M-branches-tools.md section 4 (9 weapons that do not match their references, `mockups/sculta/review.md`)
 
 ## Question
-The Round 3 weapon rebuild is blocked by the missing Sculta compiler. Once branch 32 decides on the compiler, does the user want the rebuild done, dropped, or done with the Polyfork picks instead? The question states the three choices only.
+The Round 3 weapon rebuild is blocked by the missing Sculta compiler.
+Keep as built: the nine weapons that do not match their references stay as they are, and the rebuild does not start. Once branch 32 decides on the compiler, does the user want the rebuild done, dropped, or done with the Polyfork picks instead? The question states the three choices only.
 
 ## Facts it rests on
 - There is no `.sculta` to `.glb` compiler in this repo; 68 `.glb` outputs already exist in `mockups/sculta/new_glb/` (00-state/F-art.md section 1 and 8).

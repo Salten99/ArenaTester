@@ -2,12 +2,13 @@
 Type: grilling
 Branch: 24 Sound effects
 Status: open
-Blocked by: How many sounds play at once; Sound buses and ducking
-Needs from other branches: 19-13 Fire in the arena (fire sources); 19-14 Nature and environment: wind sources in the world (wind sources in the world); 25-02 Where music plays (music loops)
+Blocked by: How many sounds play at once; When sound comes in (X14)
+Needs from other branches: 19-13 Fire in the arena (fire sources); 19-14 Nature and environment: wind sources in the world (wind sources in the world); 25-02 Music for four places (music loops)
 Sources: docs/wayfinder/tickets/30-audio-buses-cues.md (Question bullet 3; council "Phase 1 ... loops and distance delay are Phase 2"); 00-state/J-audio.md section 7 and section 8 (loop flag unchecked)
 
 ## Question
 Which sounds loop in 2.0, and does distance change how a sound is heard (delay and muffling)?
+Keep as built: no sound loops, and distance changes volume only, as today.
 Decide:
 1. Which loops: fire, wind, crowd, others the world branch lists.
 2. Whether distance adds delay and muffling, or only volume (today: volume only).

@@ -9,7 +9,7 @@ Informs: 17-05 What barbarian camps are for in 2.0 (the encounter families can b
 Sources: 02-breadth.md (14: clear encounters per mode); 00-state/E2-world.md section 6; 00-state/C-data.md section 4
 
 ## Question
-Which encounter families does 2.0 keep, and in which mode does each one run: Pantheon Valley only, Play as well, or neither? The choices per family are: keep in the valley; keep in Play as well; drop; or other.
+Which encounter families does 2.0 keep, and in which mode does each one run: Pantheon Valley only, Play as well, or neither? The choices per family are: Keep as built: each family in the mode it runs in today; keep in the valley; keep in Play as well; drop; or other.
 
 ## Facts it rests on
 - Families and row counts: raid defense, clear camp, escort caravan, hunt beast, border defense; champion duel; apostle in peril, war party, camp purge, shrine trial; raid home, first raid. 14 rows in total (E2 section 6).

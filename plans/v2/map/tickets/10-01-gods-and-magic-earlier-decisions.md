@@ -7,6 +7,8 @@ Needs from other branches: none
 Sources: plans/v2/00-decisions-ledger.md rows D4, D16, D50, D55, D56, D62, D70, D71, D85, D86, D134, D140; plans/v2/02-breadth.md row 10; docs/wayfinder/tickets/10-magic-redesign.md "Built" and "Resolution"; plans/v2/00-state/E1-player.md section 4; plans/v2/00-state/L-paper-trail.md (open items for branches 10 and 11)
 
 ## Question
+Keep as built (first option): each decision stays as the ledger says today, and the five gods are the only gods in 2.0.
+
 Each earlier decision that touches gods and magic is listed below with its source. For each one: keep it, change it, or drop it. Re-confirm the roster: the five gods kept in the data (Lord of the Forge, Warden of Winter, Storm Caller, Lord of Beasts, Dune Keeper) are the only gods in 2.0, and the ten shelved gods stay out.
 
 Decisions to re-confirm:

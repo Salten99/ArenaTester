@@ -7,6 +7,8 @@ Needs from other branches: none
 Sources: 00-state/E2-world.md section 4 and question 2; 00-state/D-modes.md section 9 Q7; 00-state/E2-world.md item 11 (kills do not count for bestiary or jail on valley runs); 00-state/C-data.md section 7 item 8 (shelved rows still get unlock flags)
 
 ## Question
+Keep as built (first option): each result counts where it counts today.
+
 Which results count toward the profile, the codex, the bestiary and unlocks, in each mode? Choose for each result type: counts in every mode; counts only in the valley; counts only in the arena; counts nowhere.
 - A run win (today: the valley's victory only).
 - A run death (today: a valley custom battle loss counts; arena deaths do not, because the arena never ends its run on death).

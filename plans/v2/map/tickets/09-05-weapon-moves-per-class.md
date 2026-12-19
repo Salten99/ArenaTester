@@ -10,6 +10,8 @@ Informs: 08-04 Heavy attack and heavy charge (the per-class weapon moves can be 
 Sources: E1-player.md 2.3; movesets MAP and tickets 04-08 (dash specs, double jump, special, signature, ultimate)
 
 ## Question
+Keep as built (first option): each class keeps the moves the code gives it today.
+
 Which per-class moves stay? The code has light_hit, heavy_hit, _swing, _smash_ahead, _smash_around and _base, and a match on weapon_class. The user says, per class, whether the light, heavy and special moves stay, change or go.
 
 ## Facts it rests on

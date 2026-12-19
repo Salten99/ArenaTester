@@ -8,6 +8,7 @@ Sources: ticket rule 1; 02-breadth.md branch 27 answer (Rework); 01-brief.md ("W
 
 ## Question
 Go through each earlier decision about controls and keep, change or drop it:
+Keep as built: the key map, rebinding through the Controls menu, and O for the retro look stay as they are today.
 - Platform: Windows, keyboard and mouse, and full gamepad (Stage 1 round 2 answer R2-11; brief).
 - The current key map (the 22 actions in `scripts/autoload/controls.gd`) stays; breadth answer says keep the input map.
 - Rebinding through the Controls menu (saved to `user://controls.cfg`).

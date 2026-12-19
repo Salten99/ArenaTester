@@ -7,7 +7,7 @@ Needs from other branches: none
 Sources: 00-state/E2-world.md lines 15, 186 (evil_tribe.json name mismatch, open item 10); 00-state/L-paper-trail.md line 265 (C3)
 
 ## Question
-data/evil_tribe.json holds the dark god's settings table (21 rows) and no tribe units. Keep the file name, or rename the file to match its contents? If renamed, the new name is the user's to give (names are not invented by Claude).
+data/evil_tribe.json holds the dark god's settings table (21 rows) and no tribe units. Keep as built: the file keeps its current name, data/evil_tribe.json. . Keep the file name, or rename the file to match its contents? If renamed, the new name is the user's to give (names are not invented by Claude).
 
 ## Facts it rests on
 - The file has 21 settings rows, all with setting_id, and no unit rows (E2-world.md line 15).

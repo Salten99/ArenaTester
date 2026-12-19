@@ -7,6 +7,8 @@ Needs from other branches: none
 Sources: plans/v2/00-decisions-ledger.md D4, D29, D30, D37, D72, D73, D83, D102, D106, D110; plans/v2/00-state/E1-player.md section 9 (elemental avatar); docs/wayfinder/tickets/08-elemental-avatars.md; plans/v2/00-state/C-data.md (races); plans/v2/02-breadth.md row 12
 
 ## Question
+Keep as built (first option): each decision stays as the ledger says today.
+
 Each earlier decision about races and the look of the player is listed below with its source. Keep, change or drop each one.
 
 Decisions to re-confirm:

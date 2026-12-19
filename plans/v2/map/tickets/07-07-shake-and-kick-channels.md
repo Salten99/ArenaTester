@@ -7,6 +7,8 @@ Needs from other branches: 23-10 Feedback kit: hit-stop, squash, shake and jolt 
 Sources: E1-player.md 1.13; L-paper-trail ticket 24 (feedback kit, branches 23 and 8); small-magic-overhaul brief (separate shake and jolt channels)
 
 ## Question
+Keep as built (first option): shake and kick stay with today's values.
+
 Which shake parts stay, change or go? Parts: light, heavy, explosion, player-hit shake; decay rate; maximum offset; camera kick. Also: do shake and jolt use separate channels? That is the feedback kit question owned by branch 23; this ticket only decides the camera side.
 
 ## Facts it rests on

@@ -7,7 +7,8 @@ Needs from other branches: 27-07 Debug keys in release builds (which debug keys 
 Sources: 00-state/STATE.md section 1 and the Stage 1 answer on "done" (done = no major bugs and smooth, correct play); 02-breadth.md row 30 ("define major bug"); 00-state/N-bugs.md (bug kinds BUG and DESIGN)
 
 ## Question
-What counts as a major bug for 2.0? "Done" means no major bugs. The user has not defined "major". Write the definition as a list of kinds, with a rule for each. Choices to decide: which kinds count (for example crash, soft-lock, lost save or score, wrong result in a mode, broken input, performance below budget). Each kind is yes or no for "major".
+What counts as a major bug for 2.0? "Done" means no major bugs. The user has not defined "major". Write the definition as a list of kinds, with a rule for each.
+Council addition (03-council.md, additions to existing tickets): a soft-lock screen with no way out counts as a major bug. Yes or no. Choices to decide: which kinds count (for example crash, soft-lock, lost save or score, wrong result in a mode, broken input, performance below budget). Each kind is yes or no for "major".
 
 ## Facts it rests on
 - The Stage 1 answer: "done" means no major bugs, smooth and correct play (00-plan-for-the-plan.md Part 4 answers; 01-brief.md Destination).

@@ -9,6 +9,8 @@ Informs: 10-02 Lord of the Forge's spells on the new systems (the stacking rules
 Sources: plans/v2/00-state/L-paper-trail.md (the open "rules for stacking" in plans/v2/01-brief.md scope, branch 11); docs/wayfinder/tickets/29-arena-fire.md (frost and sand put fire out); plans/v2/00-state/N-bugs.md B4
 
 ## Question
+Keep as built (first option): the stack limits, the removal rules and the no-chaining rule stay as built today.
+
 Decide the rules for how statuses stack, how they are removed by other elements, and whether a reaction can set off another reaction. Each of these is a choice:
 - Stacks: the max stacks per status (Fire 5, Ice 3, Blood 10, Poison 3, Void 5, the rest 1). Keep the numbers, or change them.
 - Removal: Fire is removed by Ice or Water (the data's combo note). Decide which kept elements remove which statuses, including whether frost and sand put out fire in the arena.

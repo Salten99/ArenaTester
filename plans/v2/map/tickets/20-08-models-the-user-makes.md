@@ -9,6 +9,7 @@ Sources: plans/v2/01-brief.md ("some models (which ones is a ticket)"); ledger D
 ## Question
 The user makes the modular building pieces (fixed), levels, lore and some models. Which models does the user make by hand for 2.0? Candidates, from the repo, for the user to mark: the player body (`own/player_body`), the barbarian (`own/barb_berserker`), the mounts (`own/mount_war_ram`), the horde slime (`own/horde_slime`), the weapons, the people races, the creatures. The user picks; Claude does not choose.
 
+Cap the list by hours: the user states how many hours a week go to hand-made models, and the list must fit within them (5 to 10 hours a week, brief Limits).
 ## Facts it rests on
 - 1,208 models in total; the user's own folder `game/models/own/` has 30 files (lane F section 2).
 - D31: the user replaces free assets with their own models in `own/` (2026-10-26).

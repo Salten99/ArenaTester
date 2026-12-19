@@ -8,6 +8,7 @@ Sources: 02-breadth.md branch 27 ("debug keys out of release"); 00-state/K-ui-co
 
 ## Question
 Which debug keys and switches leave a release build, and which stay? For each: remove from release, hide, or keep.
+Keep as built: P stays in a release build, F11 has no build check, `--perf` unlocks the F-keys, and the cheat keys stay debug-only.
 - P (god mode): works in a release build today (`arena/debug_tools.gd:15`).
 - F11 (playtest overlay): not gated at all (`autoload/playtest.gd:47`); it writes the playtest log.
 - The `--perf` command-line switch: re-enables every F-key in a release build (`debug_tools.gd:15`). Keep it, or remove it?

@@ -2,7 +2,7 @@
 Type: grilling
 Branch: 33 Production and workflow
 Status: open
-Blocked by: Production and workflow: 2.0 milestones
+Blocked by: none
 Needs from other branches: 01-02 the pillars (the pillars the scope is checked against)
 Sources: 01-brief.md "Biggest worry" ("It never gets finished"); 01-brief.md "How the plan is worked" (review after every 10 closed tickets); 00-state/STATE.md section 6
 
@@ -12,7 +12,7 @@ How does the scope check work, so the user can see early if 2.0 will not finish?
 ## Facts it rests on
 - The user's biggest worry is that it never gets finished (01-brief.md "Biggest worry").
 - The brief sets a review after every 10 closed tickets (01-brief.md "How the plan is worked").
-- The stop rule: every ticket closed before building starts (01-brief.md "Limits").
+- The old stop rule (every ticket closed before building starts, 01-brief.md "Limits") is replaced by D159: each piece is built once its tickets close.
 
 ## Resolution
 (empty until closed)

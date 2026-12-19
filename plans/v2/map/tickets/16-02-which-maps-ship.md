@@ -7,7 +7,7 @@ Needs from other branches: 03-02 Modes and flow: which modes stay and what happe
 Sources: 00-state/E2-world.md lines 55-66 (arena settings, field battle map); 00-state/L-paper-trail.md (16 Levels and maps, plan item 16 "which maps exist"); 00-plan-for-the-plan.md Part 5.1 item 16
 
 ## Question
-Which maps exist in 2.0? Choose from the maps that exist today, then say yes or no to each:
+Which maps exist in 2.0? Keep as built: every map that exists today stays. . Choose from the maps that exist today, then say yes or no to each:
 - Colosseum (arena setting, boss human_hired_ogre)
 - Western Town (arena setting)
 - Fantasy Forest (arena setting)

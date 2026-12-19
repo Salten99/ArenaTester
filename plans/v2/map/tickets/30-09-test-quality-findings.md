@@ -12,6 +12,7 @@ Four test-quality problems are confirmed in the code. Which ones are fixed in 2.
 - TEST-2: a wall-clock wait (`OS.delay_msec`) in `tests_arena.gd`.
 - TEST-3: a timer wait in `tests_spells.gd`.
 - TEST-4: the arena runner keeps a hand list of test names; a forgotten name never runs. Keep the list, or find tests by name at run time?
+Keep as built: TEST-1 to TEST-4 stay as they are, and the hand lists stay.
 
 ## Facts it rests on
 - TEST-1 to TEST-3 are CONFIRMED, still there (00-state/N-bugs.md).

@@ -7,6 +7,8 @@ Needs from other branches: 10-01 Gods and magic: earlier decisions (the ten shel
 Sources: plans/v2/02-breadth.md row 11 ("drop or park the shelved gods' statuses"); plans/v2/00-state/N-bugs.md B2 and its question 2 (line 130: whether the shelved gods come back in 2.0); plans/v2/00-state/E1-player.md 5.2; plans/v2/01-brief.md (the ten shelved gods are out of scope)
 
 ## Question
+Keep as built (first option): the eleven status rows stay in the data as they are today.
+
 The status table has 16 rows. Five belong to the kept gods: Fire, Ice, Lightning, Stone, Sand. Eleven belong to shelved gods or to no kept god: Thorns, Blood, Poison, Death, Turn, Light, Dark, Drain, Water, Air, Void. For each of the eleven, choose:
 - drop: remove the row from the 2.0 data;
 - park: keep the row in the data, with no code and no tests, to come back later.

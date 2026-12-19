@@ -7,7 +7,8 @@ Needs from other branches: 15-01 earlier decisions (whether the battle work in c
 Sources: 00-plan-for-the-plan.md Part 2 H3 and D9; 00-state/M-branches-tools.md sections 1, 2 and 3; 00-state/L-paper-trail.md section 1.2
 
 ## Question
-Which of the old local branches and worktrees are deleted? Nothing is deleted until the user picks from the lane M list. Candidates: `claude/destruction-council-5ebeb3` (one split commit, overtaken), `claude/festive-meitner-b5a1be` (6 unique patches, paper fights and regiments not in valley-mode), and the ancestor branches with nothing unique. The user picks per branch: delete, keep, or merge the unique patches first.
+Which of the old local branches and worktrees are deleted? Nothing is deleted until the user picks from the lane M list.
+Keep as built: every old branch and worktree stays until the user picks it. Candidates: `claude/destruction-council-5ebeb3` (one split commit, overtaken), `claude/festive-meitner-b5a1be` (6 unique patches, paper fights and regiments not in valley-mode), and the ancestor branches with nothing unique. The user picks per branch: delete, keep, or merge the unique patches first.
 
 ## Facts it rests on
 - `claude/destruction-council-5ebeb3` has one commit not in valley-mode, d1220ee, overtaken by D22 (00-state/M-branches-tools.md section 1).

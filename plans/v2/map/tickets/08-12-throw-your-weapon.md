@@ -7,6 +7,8 @@ Needs from other branches: 09-03 Which classes stay in 2.0 and what each one is 
 Sources: E1-player.md 2.9; ledger D2 (G throws your weapon)
 
 ## Question
+Keep as built (first option): the thrown weapon stays with its charge time, speed and damage multiplier as in code.
+
 Does the thrown weapon stay? Parts: hold G to charge (0.6 s), speed (35 to 70), damage multiplier 3.0, drop, the launch speed for weapons, and the clip-plane throw. The user picks keep, rework or drop per part.
 
 ## Facts it rests on

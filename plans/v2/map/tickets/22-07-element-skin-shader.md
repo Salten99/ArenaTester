@@ -8,6 +8,7 @@ Sources: old ticket 08 (elemental avatars, closed 2026-11-24); lane H section 2;
 
 ## Question
 The Fire avatar's skin shader (`element_skin.gdshader`, the Lord of the Forge body) is marked "rough placeholder: Fire first". It runs a 27-cell 3D Voronoi per pixel. Which should happen?
+- Keep as built: the Fire skin shader as it runs today (27-cell 3D Voronoi per pixel)
 - A: Keep as it is, for Fire only.
 - B: Keep, with a cheaper pattern.
 - C: Drop, and show the avatar's element by the aura particles only.

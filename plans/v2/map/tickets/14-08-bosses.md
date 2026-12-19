@@ -7,7 +7,7 @@ Needs from other branches: 16-02 Which maps 2.0 ships + 16-03 What each 2.0 map 
 Sources: 02-breadth.md (14: settle the bosses); 00-state/E2-world.md section 2; 00-state/G-animation.md section 10
 
 ## Question
-Which boss does each arena setting use, does the valley have its own bosses, and does a boss still come every 5th wave? The choices per setting are: keep the boss listed today; change it to another row of the data; drop the boss.
+Which boss does each arena setting use, does the valley have its own bosses, and does a boss still come every 5th wave? The choices per setting are: Keep as built: the boss each arena setting lists today; keep the boss listed today; change it to another row of the data; drop the boss.
 
 ## Facts it rests on
 - Boss per arena setting (`endless_arena.gd:60-79`): Colosseum `human_hired_ogre`; Western Town `horde_minigun_demon` (large `horde_troll`); Fantasy Forest `monster_wendigo` (large `horde_troll`); Medieval Castle `monster_colossus` (E2 section 2).

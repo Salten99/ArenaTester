@@ -7,6 +7,8 @@ Needs from other branches: none
 Sources: 02-breadth.md (branch 4: "Rework. Keep levelling and gifts; decide what counts across modes; clear out or wire the unread tables"); ledger rows below; 00-state/C-data.md sections 2-4
 
 ## Question
+Keep as built (first option): each ledger row stays as it is today.
+
 Re-confirm, keep, change or drop each earlier decision about levelling, healing, gifts, and runs.
 
 Ledger rows:

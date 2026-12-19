@@ -7,6 +7,8 @@ Needs from other branches: none
 Sources: 00-state/C-data.md section 4 and question Q5 (starting_options has no reader); meta.gd:3 comment; 00-state/C-data.md section 7 (the Fists question in the valley pick is in branch 9, not here)
 
 ## Question
+Keep as built (first option): the starting_options table stays as it is today, with no code reader (option c is the delete).
+
 The table starting_options.json (11 rows, 5 columns) has no code reader, and meta.gd line 3 says Meta keeps starting options. Choose one:
 - (a) wire the table into the start screen as the source of starting options;
 - (b) rebuild the table for 2.0 and wire it (the user's words for what the options are);

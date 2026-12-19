@@ -7,12 +7,16 @@ Needs from other branches: 21-12 Clip names for each god's specials and casts (t
 Sources: docs/wayfinder/tickets/10-magic-redesign.md "Rules" (ultimates unchanged); plans/v2/00-state/E1-player.md 4.3 (ultimate tuning) and 4.2; docs/wayfinder/movesets/tickets/08-ride-ultimates.md; plans/v2/02-breadth.md row 10 ("reshape spells")
 
 ## Question
+Keep as built (first option): all five ultimates stay unchanged (the 2026-11-25 rule).
+
 The 2026-11-25 rule kept all five ultimates unchanged. The breadth answer says reshape the spells. Decide, for each ultimate, one of:
 - keep it unchanged for 2.0;
 - rework it (say what changes);
 - replace it.
 
 The five ultimates: Dragons of the Forge (Lord of the Forge), Call of the Frost Serpent (Warden of Winter, a ride), Kaminari (Storm Caller), Crushing Pillars (Lord of Beasts), Sand Demon (Dune Keeper, a ride).
+
+Also (moved from 06-14, closed as filing): do the ride ultimates keep WASD steering with attacks locked while riding (D61, D142)?
 
 ## Facts it rests on
 - The storm_tempest gift "ultimate lasts 30% longer" is in the data but never offered in play (Lane N A19-17, docs/AUDIT_2026-12-19.md). Keep it, offer it, or drop it goes with this ticket.

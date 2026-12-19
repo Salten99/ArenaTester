@@ -7,6 +7,8 @@ Needs from other branches: none
 Sources: E1-player.md 1.7 (contradiction 5); L-paper-trail (slide is movement, branch 6)
 
 ## Question
+Keep as built (first option): slide stays with slide_duration 0.6 (combat_tuning.gd:74).
+
 Slide stays, changes or goes? If it stays, which duration is used: slide_duration 0.6 (combat_tuning.gd:74) or slide_time 0.4 (combat_tuning.gd:454)? The user picks one.
 
 ## Facts it rests on

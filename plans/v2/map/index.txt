@@ -1,13 +1,15 @@
 01-01  Vision and pillars: earlier decisions
 01-02  Vision and pillars: the pillars
 01-03  Vision and pillars: pitch and comparisons
+01-04  Vision and pillars: the smallest 2.0
 02-01  World, setting and tone: earlier decisions
 02-02  World, setting and tone: where lore text appears and the opening clip
 02-03  World, setting and tone: names and titles
 03-01  Modes and flow: earlier decisions
 03-02  Modes and flow: which modes stay and what happens to the rest
-03-03  Modes and flow: the front door
+03-03  Modes and flow: what a first-time player sees
 03-04  Modes and flow: how long a run lasts in each mode
+03-05  Modes and flow: the button list
 04-01  Progression and meta: earlier decisions
 04-02  Progression and meta: save system and Quit
 04-03  Progression and meta: what counts across modes
@@ -68,6 +70,7 @@
 08-18  Where the combat numbers live: the tuning file or the code
 08-19  One pace for the world: time control
 08-20  Core combat: melee spacing, how close a fight gets
+08-21  Core combat: the feel target
 09-01  Weapon classes and movesets: earlier decisions
 09-02  List the weapon classes as the data has them
 09-03  Which classes stay in 2.0 and what each one is
@@ -111,6 +114,7 @@
 13-07  Enemy reactions to hits
 13-08  Cleave and enemies: can an enemy be cut
 13-09  Enemies and AI: enemy pathing and movement
+13-10  Enemies and AI: which branch owns enemy navigation
 14-01  Waves, encounters and bosses: earlier decisions
 14-02  Wave tuning: check the readers and the stall path
 14-03  Arena wave mix and count
@@ -140,6 +144,7 @@
 16-04  Which map is the first built fully from pieces
 16-05  Field battle map size for 2.0
 16-06  The level planner: keep it, replace it, or retire it
+16-07  Levels and maps: what makes a map done
 17-01  Valley mode content: earlier decisions
 17-02  Audit what the valley generator builds
 17-03  Which valley data rows are read at runtime
@@ -207,6 +212,8 @@
 20-08  Which models the user makes by hand
 20-09  Replacing the stand-in models: order and who
 20-10  Eighteen data names with no model file
+20-11  Import rules and checker for models
+20-12  Texture policy across sources
 21-01  Characters, creatures and animation: earlier decisions
 21-02  Where the UAL animation packs are, and their licence
 21-03  UAL clips: in the game, or dropped
@@ -253,8 +260,9 @@
 24-10  Does a sound change with size, charge and phase?
 24-11  Looping sounds and distance sound
 24-12  How often the crowd swells
+24-13  Sound file rules
 25-01  Music and voice: earlier decisions
-25-02  Where music plays
+25-02  Music for four places
 25-03  Music style for each place
 25-04  Music sources and licences
 25-05  Where the music comes from
@@ -268,6 +276,9 @@
 26-07  What the in-fight HUD shows
 26-08  Menus and HUD that work with a gamepad
 26-09  UI, HUD and menus: menu and HUD actions that get a sound
+26-10  Valley HUD: what it shows
+26-11  Field Battle HUD: what it shows
+26-12  Find the death and end screens
 27-01  Controls and input: earlier decisions
 27-02  Gamepad button support research
 27-03  Gamepad action map
@@ -298,6 +309,7 @@
 29-08  Code architecture and health: which docs are rewritten, and when
 29-09  Code architecture and health: check the whole game for functions with no caller
 29-10  Code architecture and health: data formats for 2.0
+29-11  Count the numbers typed in code
 30-01  Testing and quality: earlier decisions
 30-02  Testing and quality: define a major bug
 30-03  Testing and quality: a fast smoke set
@@ -337,9 +349,12 @@
 33-08  Production and workflow: Godot's import files in git
 33-09  Production and workflow: when valley-mode merges into main
 33-10  Production and workflow: Small Magic phase two, go or wait
+33-11  Size estimate for building
 34-01  Playtesting and logging: earlier decisions
 34-02  Playtesting and logging: what each run writes to the log
 34-03  Playtesting and logging: the result kinds for a run
 34-04  Playtesting and logging: arena deaths and the profile
 34-05  Playtesting and logging: how notes from play become tickets
 34-06  Playtesting and logging: who plays, how many runs, and when
+34-07  First 15 minutes with a friend
+34-08  Three-minute test death check

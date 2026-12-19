@@ -7,7 +7,7 @@ Needs from other branches: 09-03 Which classes stay in 2.0 and what each one is 
 Sources: old ticket 13 (player attack animations, open, blocked by 12); lane G sections 6, 9; movesets map (Ice double jump names none yet)
 
 ## Question
-Which clips does each moveset use for its combo, heavy attack and finisher? And what does code add on top: lean into the swing, overshoot, squash, follow-through? Clips exist today as follows, so the user chooses from these plus any added in 21-03:
+Which clips does each moveset use for its combo, heavy attack and finisher? And what does code add on top: lean into the swing, overshoot, squash, follow-through? Clips exist today as follows, Keep as built: each moveset plays the clips listed here, as it does today. . so the user chooses from these plus any added in 21-03:
 - Unarmed: one punch (`Melee_Unarmed_Attack_Punch_A`), one kick (`Melee_Unarmed_Attack_Kick`); no combo.
 - One-handed: chop, jump chop, slice diagonal, slice horizontal, stab.
 - Two-handed: chop, slice, spin, spinning, stab.

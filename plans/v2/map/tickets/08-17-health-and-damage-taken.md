@@ -7,6 +7,8 @@ Needs from other branches: 04-04 Progression and meta: level-ups and healing per
 Sources: E1-player.md 1.12; ledger D105 (health tripled to 600, valley, UNCLEAR for 2.0); audit B5
 
 ## Question
+Keep as built (first option): base health stays at 400 (combat_tuning.gd:153), and the damage rules stay as in code.
+
 What is the player's base health for 2.0: 400 (code, combat_tuning.gd:153) or 600 (the valley number in D105), or another value? Also: which damage-taken rules stay? Parts: humanoid health multiplier 1.5, enemy damage scale 0.7 (enemy_damage_scale), fall damage (fall_damage 6 at 12 m/s), and the held-minion rule (audit B5).
 
 ## Facts it rests on

@@ -1,7 +1,7 @@
 # Sound buses and ducking
 Type: grilling
 Branch: 24 Sound effects
-Status: open
+Status: closed (duplicate)
 Blocked by: Sound effects: earlier decisions
 Needs from other branches: 26-04 What the settings screen holds (one volume slider per bus)
 Sources: docs/wayfinder/tickets/30-audio-buses-cues.md (Question, bullet 1; "From the council" bullet 1); 00-state/L-paper-trail.md OPEN item 30 and council finding "audio buses" (plans/small-magic-overhaul/03-council.md); 00-state/J-audio.md section 9 question 1
@@ -20,4 +20,4 @@ Decide:
 - Phase 1 per the council is "the buses and these fixes"; loops and distance delay are Phase 2 (ticket 30).
 
 ## Resolution
-(empty until closed)
+Duplicate of "When sound comes in (X14)" (holder, 24-08). Its question lines (buses, reverb and echo sends, music ducking) moved into that ticket (03-council.md, merge of 24-08 with 24-02).
