@@ -37,7 +37,9 @@ func _ready() -> void:
 		await suite._setup()
 		var before := _failures.size()
 		await suite.call(t)
-		print(("PASS  " if _failures.size() == before else "FAIL  ") + t)
+		var done := tests.find(t) + 1
+		var bar := "#".repeat(done * 20 / tests.size()).rpad(20, "-")  # a progress bar: [#####---------------] 17/69
+		print(("PASS  " if _failures.size() == before else "FAIL  ") + "[%s] %d/%d  " % [bar, done, tests.size()] + t)
 		suite._teardown()
 	print("\n%d checks passed, %d failed" % [_passed, _failures.size()])
 	for f in _failures:

@@ -14,7 +14,7 @@ func test_data_loads() -> void:
 	check(not GameData.status("fire").is_empty(), "fire status exists")
 	check(GameData.abilities_for("forge_god").size() == 5, "forge has 5 abilities")
 	check(GameData.text(GameData.weapon("warhammer"), "weapon_class") == "Heavy", "the warhammer is a Heavy weapon")
-	check(GameData.pickup_weapons().size() == GameData.rows("weapons").size() - 1 and not GameData.FISTS in GameData.pickup_weapons(), "every weapon but your fists can be picked up")
+	check(GameData.pickup_weapons().size() == GameData.rows("weapons").size() - 1 - GameData.sidearms().size() and not GameData.FISTS in GameData.pickup_weapons(), "every weapon but your fists and the sidearms can be picked up")
 
 func test_rng_is_deterministic() -> void:
 	RunRng.start_run(42)

@@ -80,7 +80,7 @@ func _process(delta: float) -> void:
 		global_position = (global_position - _kick_shown).lerp(goal, clampf(follow_speed * delta, 0.0, 1.0)) + _kick
 		_kick_shown = _kick
 	_kick = _kick.lerp(Vector3.ZERO, clampf(18.0 * delta, 0.0, 1.0))
-	var k := clampf(look_smoothing * delta, 0.0, 1.0)
+	var k := clampf(look_smoothing * delta / maxf(Engine.time_scale, 0.01), 0.0, 1.0)  # real time: you can look round while the world is slowed (Cleave)
 	_view_yaw = lerp_angle(_view_yaw, yaw, k)
 	_view_pitch = lerpf(_view_pitch, pitch, k)
 	# Swung camera_side_deg round to your right (user, 2026-11-20), still looking at you: you stay in

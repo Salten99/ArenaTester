@@ -1251,7 +1251,7 @@ func _nearest_foe() -> Node3D:
 	for radius: float in [NEAR_FOE, NEAR_FOE * 3.0, NEAR_FOE * 9.0, INF]:
 		var pool: Array = director.enemies if radius == INF else director.near(global_position, radius)
 		for e: Node in pool:
-			if e is Enemy and is_instance_valid(e) and e.team >= 0 and e.team != team and not e.is_dead() and not (water_bound and not _in_water(e)):
+			if e is Enemy and is_instance_valid(e) and e.team >= 0 and e.team != team and e.team != Team.NEUTRAL and not e.is_dead() and not (water_bound and not _in_water(e)):
 				var d := global_position.distance_squared_to(e.global_position)
 				if d < best_d:
 					best = e

@@ -126,7 +126,9 @@ func _ready() -> void:
 		await _setup()
 		var before := _failures.size()
 		await call(t)
-		print(("PASS  " if _failures.size() == before else "FAIL  ") + t)
+		var done := tests.find(t) + 1
+		var bar := "#".repeat(done * 20 / tests.size()).rpad(20, "-")  # a progress bar: [#####---------------] 17/69
+		print(("PASS  " if _failures.size() == before else "FAIL  ") + "[%s] %d/%d  " % [bar, done, tests.size()] + t)
 		_teardown()
 	print("\n%d checks passed, %d failed" % [_passed, _failures.size()])
 	for f in _failures:
@@ -1309,19 +1311,9 @@ func test_main_weapon_and_sidearm() -> void:
 	check(GameData.text(GameData.weapon("warhammer"), "class_name") == "Barbarian" and GameData.text(GameData.weapon("twin_khopesh"), "class_name") == "Rogue",
 		"the warhammer is the Barbarian's, the twin blades the Rogue's")
 	var plain_hp: float = p.health.max_hp
-	var plain_move: float = p.stats.get_stat("move_speed_pct")
 	p.equip("warhammer", p.sidearm_id)
-	check(p.health.max_hp > plain_hp and p.stats.get_stat("magic_pct") < 0.0 and p.stats.get_stat("melee_pct") > 0.0,
-		"a Barbarian has more health and melee damage, less magic (%.0f -> %.0f hp)" % [plain_hp, p.health.max_hp])
-	p.equip("twin_khopesh", p.sidearm_id)
-	check(p.stats.get_stat("move_speed_pct") > plain_move and p.stats.get_stat("stealth_pct") > 0.0 and p.stats.get_stat("missile_pct") > 0.0,
-		"a Rogue is faster, harder to spot and better with bow and knives")
-	var foe: Enemy = _cluster(1, 30.0)[0]
-	foe.aggro_radius = 20.0  # arena units see the whole arena
-	var hidden := foe._notice_distance()
+	check(p.health.max_hp == plain_hp and p.stats.get_stat("melee_pct") == 0.0, "classes give no stats (arena rule, 2026-11-24)")
 	p.equip("greatsword", p.sidearm_id)
-	check(hidden < foe._notice_distance(), "enemies notice a Rogue closer (%.1f m vs %.1f m)" % [hidden, foe._notice_distance()])
-	foe.queue_free()
 	# The mouse wheel switches and stays switched (user, 2026-11-08).
 	check(Controls.binding_text("switch_weapon") == "Wheel Up / Wheel Down", "scrolling the wheel switches weapon (%s)" % Controls.binding_text("switch_weapon"))
 	input.press("switch_weapon")
@@ -2036,6 +2028,8 @@ func test_fog_of_war() -> void:
 
 func test_stealth() -> void:
 	var p: Player = _arena.player
+	var was_active := Run.active
+	Run.active = true  # noticing is the valley's rule: only in a valley run
 	# A wild valley side (HOSTILE): arena foes (team -1) don't notice you, they always chase.
 	var e: Enemy = _arena.waves.spawn("barb_raider", p.global_position + Vector3(0, 0, -15), Enemy.Team.HOSTILE)
 	e.global_position = p.global_position + Vector3(0, 0, -15)  # the spawn spot can be moved: place it
@@ -2051,6 +2045,7 @@ func test_stealth() -> void:
 	p.global_position = e.global_position + Vector3(0, 0, 5)
 	check(e._pick_target() == p, "sneak right up to it and it notices you")
 	p.is_crouching = false
+	Run.active = was_active
 	await _frames(1)
 
 
