@@ -9,6 +9,7 @@ It doesn't replace tickets 17–21 and 28 in `docs/wayfinder/tickets`. It gives 
 ## End goal (user, 2026-12-19)
 
 **Whole maps built from modular pieces**, so the environment and the terrain break and dig like Small Magic's. That means:
+- **no generated assets (user, 2026-12-19):** you make the individual modular pieces (blocks, beams, planks, tiles, trims) by hand. The tools only *place* them: the builder layers your pieces into structures, and the map tool places structures on maps. No generated buildings, props or whole models are shipped;
 - every building, wall, bridge, tower and set piece on a map is a structure of 0.5 m blocks, beams and tiles;
 - every patch of ground can be dug, cratered and trenched;
 - trees fell, props smash, rubble stays where it lands;
@@ -49,8 +50,8 @@ The one thing we copy differently: Small Magic uses a GPU physics engine with br
 | Valley ground | Doesn't change. Already split into tiles, each with concave (exact) collision (`valley_world.gd`, tiles of cells). Its height comes from `ValleyTerrain.height()`, which reads per-run flats and lakes, so it is not a pure formula (council, 2026-12-19). The 250 m chunk is the plant chunk (`PLANT_CHUNK`), not the ground's | `scripts/valley/valley_world.gd`, `valley_terrain.gd` |
 
 What's good to keep:
-- The pre-broken models for **small solid props** already look right. Small Magic doesn't do these better.
-- The building slicer means every valley building breaks today without new art. It stays as the fallback for buildings not yet rebuilt from a kit.
+- The **way** small solid props break (a swap for a pre-broken model) already works; Small Magic doesn't do it better. The props themselves and their broken versions are generated today (`models/gen/world`, made by Pantheon Valley's `make_props.py`), so under the no-generated-assets rule they get replaced by your own models.
+- The building slicer means every valley building breaks today. Those buildings are generated, so the slicer is only a stand-in: it goes away with the last generated building.
 
 What's missing:
 - **Nothing knows what holds what up.** A building loses the bits you hit, but the roof never falls when you knock out a wall.
@@ -77,7 +78,7 @@ Four parts, each usable on its own:
 | Kind | For | How it breaks |
 |---|---|---|
 | **Built** | Anything made of courses, beams or tiles: walls, houses, towers, gates, pillars, the Colosseum podium, the fort, barricades, watchtowers | A Structure: blocks + support graph (section 5) |
-| **Solid** | Things with no inner structure: barrels, crates, amphorae, statues, rocks, carts | A pre-broken model swap, as today (`Breakable.smash`), moved onto the debris budget and the debris layer |
+| **Solid** | Things with no inner structure: barrels, crates, amphorae, statues, rocks, carts | A pre-broken model swap, as today (`Breakable.smash`), moved onto the debris budget and the debris layer. Both the whole and the broken model are yours (no generated props) |
 
 Rule of thumb: if you'd build it in real life from many parts, it's **Built**. If you'd carve or cast it, it's **Solid**.
 
@@ -111,7 +112,7 @@ Three ways, all making the same file:
 
 1. **In Blender (for set pieces you care about).** You place kit pieces as **linked duplicates** (Alt+D) and export one `.glb`. Each object's name says its material, like `stone.block.012` or `timber.beam.003`. Optional custom properties: `anchor=1` (bolted to the ground, never falls) and `living=1` (never breaks, for example a gate's iron frame).
 2. **Sketched in the editor (most buildings).** The sketch tool (section 4.6) lays out a building from a drawn outline using the builder below.
-3. **In code (for repeated, generated things).** A builder that lays courses, like Small Magic's wall builder: `wall(material, from, to, height, openings)`, `roof(...)`, `floor(...)`. It fits the Colosseum rings, the field battle walls and the valley's generated villages, where nothing is hand-placed today.
+3. **In code (for repeated things).** A builder that lays courses, like Small Magic's wall builder: `wall(material, from, to, height, openings)`, `roof(...)`, `floor(...)`. It fits the Colosseum rings, the field battle walls and the valley's villages, where nothing is hand-placed today. Code decides only where pieces go; every piece is one of your kit models.
 
 All three produce the same thing: a **structure file** (`game/data/structures/<name>.json` or a `.tres`; ticket 18 picks one) listing each piece: kit mesh, transform, material, flags.
 
@@ -172,7 +173,7 @@ A Godot editor plugin (scripts that run inside the editor), so you draw building
 - **Saves** the structure file (pieces, materials, support graph, anchors). The game never runs the builder; it only loads files, so load time stays short.
 
 **Reuse:**
-- The same builder is called from code for generated buildings (the Colosseum rings, field battle walls, valley villages), so there's one set of rules.
+- The same builder is called from code for buildings laid out by code (the Colosseum rings, field battle walls, valley villages), so there's one set of rules. They're still made of your pieces.
 - A saved sketch can be reopened and changed; the structure file is rebuilt from it. The sketch itself (outline, openings, choices) is stored next to it as a small file.
 - A sketch can be turned 90°, mirrored, and given a different material set, so one house sketch serves several races.
 
@@ -295,14 +296,14 @@ Each step ends with something you can try in the Test arena, a test in `tools\ru
 | 2 | **Materials file + debris layer + budget** | One place that counts everything. `Breakable`, `Cleave` and chunks moved onto it. Debris can hit enemies. No visible change yet, except debris now bonks enemies. | 19, 21 |
 | 2a | **Budget stub (council)** | Step 1's bench needs the caps, so a stub budget with named caps (no rules yet) lands before the bench. | 17 |
 | 3 | **Structure, built in code** | A Structure node: pieces in MultiMeshes, one static body, the support graph, the release queue, pooled bodies, settled rubble. Proven on **one pillar** and **one wall stretch** in the Test arena. | 18, 20 |
-| 4 | **The sketch tool** | The editor plugin: draw an outline, add openings, pick roof and materials, live preview, smash button, save. Walls and openings first, then floors, then roofs. Uses plain placeholder blocks until your kit exists (step 6). The step 3 pillar and wall are re-made with it. | new: sketch tool |
+| 4 | **The sketch tool** | The editor plugin: draw an outline, add openings, pick roof and materials, live preview, smash button, save. Walls and openings first, then floors, then roofs. Until your kit exists (step 6) it uses plain grey test boxes, for tests and the bench only; they never ship. The step 3 pillar and wall are re-made with it. | new: sketch tool |
 | 5 | **World verbs** | `blast`, `fling`, `heave`, `cleave`, `hang` called by swings, spells, Cleave and thrown enemies. Every existing spell now breaks structures. | 21 |
 | 6 | **Your first kit** | You model a small stone, brick, timber and tile kit of 0.5 m blocks in Blender. A sketched house is built from it, and the import step turns one hand-assembled house into a structure file too. It stands and breaks in the Test arena. | new: kit import |
 | 7 | **Diggable sand** | The pit's height grid, the floor shader, craters and trenches. Walls on dug sand lose support. | 28 |
 | 8 | **The Colosseum** | The podium wall and the four columns rebuilt as structures with the code builder. Rebuilt in the wave gap. Outer stands stay solid (overhaul rule). | 20 |
 | 9 | **The map tool** | Terrain sculpting and painting, placing sketches, linked walls and bridges, scatter, water, one map file. The Colosseum is re-made in it. Stays in this plan (user, 2026-12-19), after steps 1–8. | new: map tool |
 | 10 | **Field battles** | The river and beach maps re-made in the map tool: fort, towers, village and bridge as structures, diggable everywhere. Checked with 400 soldiers. | new |
-| 11 | **The valley** | Determinism test first (same seed, same ground). Then tiles rebuilt from formula + saved edits, diggable everywhere. Kit and sketched buildings replace the generated ones race by race; the current slicer stays as the fallback. | new |
+| 11 | **The valley** | Determinism test first (same seed, same ground). Then tiles rebuilt from formula + saved edits, diggable everywhere. Buildings sketched from your kit replace today's generated ones race by race; the generated buildings and the slicer are removed once the last is replaced. | new |
 | 12 | **Polish** | Weight overload, the scripted tree fall, rubble sound per structure, dust and chips per material. | 19, 30 |
 
 Steps 1–5 are the core. If the bench (step 1) says 60 fps can't hold at a small size, the plan shrinks (fewer, bigger pieces; fewer structures awake at once), not the frame budget.
@@ -339,7 +340,7 @@ These change how the game plays, so they're left open. Each has a suggested star
 
 1. **Too many bodies at once.** Mitigated by sleeping structures, the release queue, pooled bodies, frozen rubble and one budget. The bench decides the caps before any level is converted.
 2. **Making nodes mid-fight causes hitches** (already measured: up to 67 ms). Everything that appears in a fight comes from a pool.
-3. **Kits are a lot of modelling.** Start with one small kit (stone, timber, tile) and the code builder; hand-made buildings come later and replace generated ones gradually. The slicer keeps every old building breakable meanwhile.
+3. **Kits are a lot of modelling, and with no generated stand-ins your pieces are on the critical path:** nothing ships as a structure until its pieces exist. Start with one small kit (stone, timber, tile) so steps 3–8 aren't waiting. Today's generated buildings and the slicer stay only until they're replaced.
 4. **Rubble blocks paths and the crowd system.** Settled rubble is static collision, so enemy steering sees it. Big piles in a gate are tested with the field battle's 400 soldiers (step 10).
 4a. **Navigation goes stale.** Dug ground and new rubble change where enemies can walk, and this plan does not yet say how navigation data is rebuilt (section 9 #14, step 3 and step 7).
 4b. **Save state.** Craters, rubble and broken pieces are lost on reload unless the save format says what is kept (section 9 #8, #15).
