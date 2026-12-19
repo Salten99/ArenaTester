@@ -1143,15 +1143,17 @@ func test_race_preview() -> void:
 	box.add_child(preview)
 	var mounts := 0
 	for r in GameData.rows("races"):
-		preview.show_choice(r.race_id, GameData.weapon_options(r.race_id)[0], GameData.text(r, "starting_gods").split(",")[0].strip_edges())
+		preview.show_choice(r.race_id, "warhammer", GameData.text(r, "starting_gods").split(",")[0].strip_edges())  # arena: the first option is fists, which has no model
 		check(preview.person != null and preview.person.model != null and preview.weapon != null, "the home screen shows the %s and a weapon" % r.race_id)
 		mounts += 1 if preview.mount != null else 0
 	check(mounts >= GameData.rows("mounts").size() - 1, "and their mounts (%d)" % mounts)
 	var count := func(m: Node) -> Dictionary:
 		var seen := {}
 		for mesh in m.find_children("*", "MeshInstance3D", true, false):
-			for c in (mesh.mesh as ArrayMesh).surface_get_arrays(0)[Mesh.ARRAY_COLOR]:
-				seen[c.to_html()] = true
+			for s in (mesh.mesh as ArrayMesh).get_surface_count():
+				var cols = (mesh.mesh as ArrayMesh).surface_get_arrays(s)[Mesh.ARRAY_COLOR]  # arena meshes may have no colors
+				for c in (cols if cols != null else []):
+					seen[c.to_html()] = true
 		return seen
 	preview.show_choice("dwarf", "warhammer", "forge_god")
 	var fire: Dictionary = count.call(preview.person)
@@ -1246,9 +1248,9 @@ func test_spyglass_bestiary_wings() -> void:
 
 func test_main_weapon_and_sidearm() -> void:
 	var mains := GameData.weapon_options("dwarf")
-	check(mains.size() == 4 and "naginata" in mains and not "guandao" in mains and not "mace" in mains, "four main weapons to start with (%s)" % ", ".join(mains))
+	check(mains.size() == 5 and GameData.FISTS in mains and "naginata" in mains and not "guandao" in mains and not "mace" in mains, "five main weapons to start with, fists included as the arena's start (%s)" % ", ".join(mains))
 	check(GameData.sidearms() == ["bow", "staff"], "and two sidearms: bow or spells")
-	check(GameData.rows("weapons").size() == 6, "only the six weapons in use are on the sheet")
+	check(GameData.rows("weapons").size() == 7, "only the seven weapons in use are on the sheet (arena: fists added)")
 	check(GameData.text(GameData.weapon("twin_khopesh"), "weapon_class") == "Twin" and WeaponMoveset.for_class("Twin") is WeaponMoveset.Twin, "twin blades are their own class")
 	check(ModelRegistry.weapon_model("naginata").ends_with("weapon_naginata.glb"), "the naginata has its own model")
 	check(ModelRegistry.weapon_model("staff", "macaque").ends_with("macaque/weapon_staff.glb") and ModelRegistry.weapon_model("bow", "dwarf").ends_with("dwarf/weapon_bow.glb"),
@@ -1260,6 +1262,8 @@ func test_main_weapon_and_sidearm() -> void:
 	var shared: Array = []
 	for r in GameData.rows("races"):
 		for w in GameData.rows("weapons"):
+			if w.weapon_id == GameData.FISTS:  # bare hands: no model to own
+				continue
 			if not ModelRegistry.weapon_model(w.weapon_id, r.race_id).contains("/%s/" % r.race_id):
 				shared.append("%s %s" % [r.race_id, w.weapon_id])
 	check(shared == ["macaque naginata"], "every race has its own version of every weapon; only the macaques' polearm is your naginata (%s)" % [shared])
@@ -1342,7 +1346,7 @@ func test_main_weapon_and_sidearm() -> void:
 	# The frogfolk's bow is a blowgun, held at the mouth, shooting darts (user, 2026-11-10).
 	p.setup("frog", "forge_god", "warhammer", "bow")
 	p._use_sidearm(true)
-	var slot: Array = p.visual.find_children("*", "BoneAttachment3D", true, false).filter(func(s): return s.get_child_count() > 0 and not s.is_queued_for_deletion())
+	var slot: Array = p.visual._skeleton.find_children("*", "BoneAttachment3D", false, false).filter(func(s): return s.get_child_count() > 0 and not s.is_queued_for_deletion())  # the hand and head slots (not the model's own HeadBall)
 	var dart := p.fire_projectile(p.facing, 45.0, 1.0, DamageInfo.Kind.LIGHT, 0, [])
 	check(p.moveset is WeaponMoveset.Blowgun and slot.size() == 1 and slot[0].bone_name == "head" and dart != null and (dart._mesh.mesh as BoxMesh).size.x < 0.1,
 		"the frogfolk hold a blowgun at the mouth and shoot darts")
@@ -1356,8 +1360,8 @@ func test_throwing_knife() -> void:
 	var p: Player = _arena.player
 	p.god_mode = true
 	var key := InputEventKey.new()
-	key.physical_keycode = KEY_G
-	check(InputMap.event_is_action(key, "throw_knife"), "G throws the knife")
+	key.physical_keycode = KEY_V  # arena: V is the knife, G throws your weapon (test updated to the arena's keys)
+	check(InputMap.event_is_action(key, "throw_knife"), "V throws the knife")
 	var god_key := InputEventKey.new()
 	god_key.physical_keycode = KEY_P
 	check(InputMap.event_is_action(god_key, "god_mode"), "P is god mode")
@@ -1377,6 +1381,7 @@ func test_throwing_knife() -> void:
 		for e in targets:
 			e.global_position = p.global_position + Vector3(0, 0, -22) + Vector3(randf_range(-1.0, 1.0), 0, randf_range(-1.0, 1.0))
 			e.set_physics_process(true)
+		await _frames(2)  # the crowd grid learns where they stand
 		var hp: Array = targets.map(func(e): return e.health.hp)
 		var seen := []
 		var listen := func(_t, info: DamageInfo, _d):
@@ -1405,7 +1410,7 @@ func test_throwing_knife() -> void:
 	check(not p.throw_knife(0.0), "and it has a cooldown")
 	p._knife_left = 0.0
 	# The aura around the weapon, in your god's color, through weapon swaps.
-	p.setup("human", "forge_god")
+	p.setup("human", "forge_god", "warhammer")  # fists have no weapon to glow (arena starts with fists)
 	await _frames(1)  # the last god's weapon goes away at the end of the frame
 	var halos := func() -> Array:
 		return p.visual.find_children("WeaponAuraShell", "", true, false).filter(func(h): return not h.is_queued_for_deletion())

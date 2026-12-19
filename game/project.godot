@@ -17,9 +17,9 @@ config/features=PackedStringArray("4.7")
 
 [autoload]
 
-Meta="*res://scripts/autoload/meta.gd"
 RetroLook="*res://scripts/autoload/retro_look.gd"
 GameData="*res://scripts/autoload/game_data.gd"
+Meta="*res://scripts/autoload/meta.gd"
 RunRng="*res://scripts/autoload/run_rng.gd"
 HitStop="*res://scripts/autoload/hit_stop.gd"
 Controls="*res://scripts/autoload/controls.gd"
