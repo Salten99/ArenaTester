@@ -7,7 +7,7 @@ Gathered 2026-12-19. Each source gets read in Stage 0 and sorted into **fixed** 
 - The Arena Game is the one game, Pantheon Valley 2.0; the valley is a mode; the arena's mechanics, assets and data win (PANTHEON_MERGE_PLAN.md, HANDOFF.md, 2026-12-18).
 - Kept from the valley: Mount (X), Spyglass (Z), homing knife (V; G throws your weapon), bow/staff sidearm (C, wheel). Race actives dropped.
 - Destruction end goal: whole maps built from modular pieces, environment and terrain destructible like Small Magic; 0.5 m blocks showing bricks on a 0.25 m grid; a sketch tool; a map tool that stays in this plan and in 2.0 (plans/modular-destruction/PLAN.md, 2026-12-19).
-- **No generated assets** in the finished game, for every kind of model (people, creatures, weapons, trees, buildings, props). Today's generated models stay as stand-ins for now. Polyfork and free online models are allowed. The user makes the modular pieces; tools only place them (commits fb17c83, a578056).
+- **No script-generated assets** in the finished game, for every kind of model (people, creatures, weapons, trees, buildings, props). Today's generated models stay until each one is replaced; their removal is not a step of its own. Models from Polyfork or free online sources are allowed once their licences are checked. The user makes the modular pieces; tools only place them (commits fb17c83, a578056; user: "Yes but for now keep them. Anything pulled from [Polyfork] or free online sources is viable.").
 - Gate from Council XI: no real build work on the Small Magic overhaul and no real-level conversion until the playtest log shows three recorded runs to death.
 
 ## Plans and maps in this repo (valley-mode)
