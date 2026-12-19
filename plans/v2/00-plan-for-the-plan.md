@@ -1,6 +1,6 @@
 # How we make the 2.0 plan
 
-Written 2026-12-19. Status: **draft, waiting for the user's yes.** Nothing in here is decided until the user says so.
+Written 2026-12-19. Status: **approved by the user 2026-12-19** ("Yes, start housekeeping"). Housekeeping answers are in Part 2.
 
 This is the plan for making the plan. The 2.0 overhaul touches everything, so before any 2.0 work starts we:
 1. find out exactly where the game is today (**Stage 0**),
@@ -98,6 +98,12 @@ These came up while drafting. Each one is a question, not a step Claude takes on
 | H2 | CLAUDE.md | Says the valley code was removed on 2026-11-19, which the merge made untrue. Every new session reads it. | Update CLAUDE.md to describe 2.0 as it stands? |
 | H3 | Old branches | About 10 leftover worktree branches, plus `claude/destruction-council-5ebeb3` (an outdated map-tool split) and `claude/festive-meitner-b5a1be` (7 field battle commits, maybe already merged under other hashes). | Clean up after Stage 0 checks what each one holds? |
 | H4 | Working branch | Planning happens on `valley-mode`. Whether it merges into `main` is a Stage 1 question. | Keep planning on `valley-mode` until then? |
+
+**Answers (user, 2026-12-19):**
+- H1: push it. Done: `valley-mode` is on GitHub (`origin/valley-mode`), tracking set; `main` untouched.
+- H2: rewrite CLAUDE.md **after Stage 0**, in one go, from the full picture. Until then it is known to be out of date on the valley.
+- H3: clean up **after Stage 0** lane M checks what each branch holds; the user picks from that list. Nothing is deleted before.
+- H4: planning stays on `valley-mode`.
 
 ---
 
@@ -383,7 +389,7 @@ Output: `03-council.md`: consensus, dissents (each side stated fairly, with Clau
 | Claude's suggestions become decisions by default | The user said "make no assumptions" | Suggestions are always labelled open; only the user's words close a ticket |
 | Planning never ends | Planning is easier than building | The stop rule, and the user can call building at any time |
 | The plan misses something | The user asked for everything | The coverage check (2b) is mechanical and rerun; the council adds a second view; the gaps list from Stage 0 is checked off |
-| Work is lost | `valley-mode` is not backed up | Housekeeping H1 |
+| Work is lost | `valley-mode` was not backed up | Housekeeping H1 (pushed 2026-12-19). Open: whether to push after every planning step |
 
 ---
 
