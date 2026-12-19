@@ -1,0 +1,288 @@
+# PLAN: modular, destructible assets and terrain
+
+Made 2026-12-19. This widens the destruction part of the [Small Magic overhaul](../small-magic-overhaul/PLAN.md) from "one Colosseum section" to **every building, prop and patch of ground** in the arena, the field battles and the valley. The ideas come from studying Small Magic ([research](../small-magic-overhaul/research/destruction.md)); the code is written fresh in GDScript, nothing is copied.
+
+It doesn't replace tickets 17–21 and 28 in `docs/wayfinder/tickets`. It gives them one shared shape, so each ticket builds a piece of the same system.
+
+**Gate:** Council XI still applies. Grilling, research and prototypes in the Test arena can start now. Converting the real levels waits for the three recorded runs to death.
+
+---
+
+## 1. What makes Small Magic's destruction feel good
+
+In plain terms:
+
+1. **Everything is built from blocks.** A cottage is a few hundred boxes: stone courses, timber beams, roof tiles. Nothing is one big mesh that breaks in a canned way.
+2. **Blocks know what holds them up.** Neighbouring blocks are joined, and the ground holds the bottom row. Knock out the bottom of a wall and what's above falls. Hit the top and only the top comes off.
+3. **Materials behave differently.** Stone is heavy and snaps; timber bends a bit and holds; tiles slide off. Each material has its own weight, strength, sound and dust colour.
+4. **Sleeping until touched.** A building costs nothing until a spell reaches it. Only the part that's hit "wakes up" and runs physics.
+5. **One hit doesn't level everything.** After a break, the blocks around it are held firm for a few seconds, then go back to normal strength. Collapses happen in steps you can see.
+6. **Spells speak one language.** Every spell calls the same few world actions (blast, fling, heave, cleave, twist, orbit, hang). That is why every new spell breaks things for free.
+7. **The ground digs too.** The floor is a height grid. Explosions leave craters with a raised lip, sword cuts leave trenches, and clods of earth fly.
+
+The one thing we copy differently: Small Magic uses a GPU physics engine with breakable joints. We use Jolt, and Jolt can't tell us how hard a joint is pulled. So we use a **support graph** instead (already chosen in the overhaul): our own code tracks what rests on what, and decides what falls. That's cheaper and easier to control than joints.
+
+---
+
+## 2. What we have today
+
+| Thing | How it breaks now | File |
+|---|---|---|
+| Barrels, crates, hay, carts, stands, amphorae | Swapped for a pre-broken model (`<name>_broken.glb`); the pieces fly off, lie 5 s, shrink away | `scripts/combat/breakable.gd` |
+| Valley buildings (all races' houses, towers, gates…) | At the first hit, the mesh is sliced into 2.4 m cubes by triangle. Big buildings lose the cubes you hit; small ones come down after a few hits. At most 10 fly, the rest shrink | `breakable.gd` (`attach_building`) |
+| Trees, rocks, props under Cleave | Split in two along the cut with a clip shader, at most 6 live halves | `scripts/combat/cleave.gd` |
+| Colosseum walls and seats | Don't break. Each ring is one body and one mesh, built in code | `endless_arena.gd` `_ring_wall` |
+| Field battle fort, towers, village houses | Don't break. Plain boxes built in code | `field_battle.gd` `_build_fort`, `_build_village` |
+| Field battle ground | Doesn't change. A height grid (`HeightMapShape3D`, 1 m cells) | `field_battle.gd` `_build_ground` |
+| Valley ground | Doesn't change. A big mesh with exact collision, in 250 m chunks | `scripts/valley/valley_world.gd` |
+
+What's good to keep:
+- The pre-broken models for **small solid props** already look right. Small Magic doesn't do these better.
+- The building slicer means every valley building breaks today without new art. It stays as the fallback for buildings not yet rebuilt from a kit.
+
+What's missing:
+- **Nothing knows what holds what up.** A building loses the bits you hit, but the roof never falls when you knock out a wall.
+- **Pieces can't hurt enemies.** Debris sits on the ragdoll layer and only collides with the ground (council finding).
+- **No budget.** Each system has its own cap (10 flying, 6 halves, 5 s). Nothing counts the total.
+- **The ground never changes.**
+
+---
+
+## 3. The shape of the system
+
+Four parts, each usable on its own:
+
+```
+ Blender kit ──► import step ──► Structure (pieces + support graph) ──┐
+                                                                     ├──► World verbs ◄── spells, swings, Cleave, thrown things
+ Height grid (diggable ground) ──────────────────────────────────────┘          │
+                                                                                 ▼
+                                                                   Debris budget (one place counts everything)
+```
+
+### 3.1 Two kinds of breakable things
+
+| Kind | For | How it breaks |
+|---|---|---|
+| **Built** | Anything made of courses, beams or tiles: walls, houses, towers, gates, pillars, the Colosseum podium, the fort, barricades, watchtowers | A Structure: blocks + support graph (section 5) |
+| **Solid** | Things with no inner structure: barrels, crates, amphorae, statues, rocks, carts | A pre-broken model swap, as today (`Breakable.smash`), moved onto the debris budget and the debris layer |
+
+Rule of thumb: if you'd build it in real life from many parts, it's **Built**. If you'd carve or cast it, it's **Solid**.
+
+### 3.2 Why not voxels (tiny cubes for everything)
+
+- The proper Godot voxel tool (Zylann's [godot_voxel](https://github.com/Zylann/godot_voxel)) needs a custom-built Godot. Its plug-in version still "has too many problems" by its own docs ([getting the module](https://voxel-tools.readthedocs.io/en/latest/getting_the_module/)). We'd lose the stock 4.7 editor and every engine update would mean a rebuild.
+- Voxels look blocky up close. Our camera is close third-person.
+- Small Magic doesn't use voxels either: blocks for buildings, a height grid for the ground.
+
+So: **blocks + height grid**. Tunnels and overhangs in the ground are out of scope.
+
+---
+
+## 4. The asset side: how you make modular models
+
+This is the part that changes how you work in Blender, so it's the first thing to settle (ticket 18).
+
+### 4.1 A kit, not a model
+
+Instead of one house mesh, you make a **kit** of reusable pieces per style, then assemble buildings from them:
+
+- **Per material, a few block sizes on a shared grid.** For example stone: `block_1x0.5x0.5`, `block_0.5x0.5x0.5`, `quoin` (corner stone), `band` (a course-line stone). Timber: `beam_2m`, `post`, `plank`. Roof: `tile`, `ridge`.
+- **One grid unit for all kits** (suggested 0.25 m), so pieces line up and the support finder can see which faces touch.
+- **Pieces may be bevelled and painted**, but each piece's collision is one box. That's what keeps hundreds of pieces cheap.
+- Wall patterns that look built, not stacked: every other course shifted half a block, quoins at corners, a band every few courses. Small Magic does exactly this; it's the biggest single reason its walls look real.
+
+### 4.2 Assembling a building
+
+Two ways, and the plan supports both:
+
+1. **In Blender (for set pieces you care about).** You place kit pieces as **linked duplicates** (Alt+D) and export one `.glb`. Each object's name says its material, like `stone.block.012` or `timber.beam.003`. Optional custom properties: `anchor=1` (bolted to the ground, never falls) and `living=1` (never breaks, for example a gate's iron frame).
+2. **In code (for repeated, generated things).** A builder that lays courses, like Small Magic's wall builder: `wall(material, from, to, height, openings)`, `roof(...)`, `floor(...)`. It fits the Colosseum rings, the field battle walls and the valley's generated villages, where nothing is hand-placed today.
+
+Both produce the same thing: a **structure file** (`game/data/structures/<name>.json` or a `.tres`; ticket 18 picks one) listing each piece: kit mesh, transform, material, flags.
+
+### 4.3 The import step
+
+A small tool reads a kit-assembled `.glb` and writes the structure file. It's run once per building, like the prop tools in Pantheon Valley. It:
+- reads each object's name → material and kit mesh;
+- snaps positions to the grid and warns about pieces that float or overlap;
+- finds touching faces → the support graph (section 5.2), saved in the file so the game doesn't compute it at load;
+- finds pieces touching the ground → anchors.
+
+A test checks every structure file: no floating pieces at the start, every piece reaches the ground, the piece count is within the budget.
+
+### 4.4 Materials table
+
+One data file, `game/data/materials.json` (tunable without code):
+
+| Field | Meaning | Example: stone / timber / tile |
+|---|---|---|
+| `density` | weight per m³, sets how hard it hits | 2.4 / 0.65 / 1.9 |
+| `toughness` | how much force breaks a piece loose | high / medium / low |
+| `holds` | how much weight a piece can carry before it gives | high / medium / none |
+| `sound` | which rubble sound set | stone / wood / tile |
+| `dust` | dust puff colour | grey / brown / red |
+| `chips` | chips a breaking piece throws (particles, not bodies) | 3 / 2 / 1 |
+
+Small Magic's numbers are in the research file as a starting point; ours get tuned in play.
+
+### 4.5 Drawing many pieces cheaply
+
+- **Standing pieces:** one `MultiMesh` per kit mesh per structure. A `MultiMesh` draws hundreds of copies of one mesh in a single call. A 400-piece house is maybe 10 draws, not 400.
+- **Standing collision:** one `StaticBody3D` per structure with one box per piece. A box shape is the cheapest Jolt has.
+- **Loose pieces:** a real `RigidBody3D` (a physics object that falls and tumbles) only while moving. The piece's copy in the MultiMesh is hidden, and a body is taken from a **pool** (made in advance, so no frame stalls making nodes; the bench ticket showed node creation is today's main hitch).
+- **Settled rubble:** frozen back into a static "rubble" MultiMesh and a static box. It still stops you and enemies but costs no physics.
+
+---
+
+## 5. The runtime side: how a structure breaks
+
+### 5.1 Piece states
+
+```
+ standing ──hit or lost support──► loose (RigidBody3D from the pool)
+                                      │
+                       slows down     ▼
+                                   settled rubble (static, can be climbed and shot through gaps)
+                                      │
+                 budget full / wave ends
+                                      ▼
+                       faded (small bits) or rebuilt (in the wave gap)
+```
+
+### 5.2 The support graph
+
+- Each piece lists the pieces it **rests on** (touching faces below or at its sides) and which pieces rest on it. Found by the import step, stored in the structure file.
+- Anchored pieces (touching the ground or marked `anchor`) hold everything above them.
+- When a piece is removed, we walk outward from its neighbours: **can each one still reach an anchor through standing pieces?** Any group that can't, falls.
+- This runs **only when something is removed**, never every frame (council rule). It's a simple search over a few hundred pieces: well under a millisecond.
+- Released pieces go into a **queue**, 10–20 woken per physics tick, so a whole wall coming down spreads over a few frames instead of one big stall.
+- **Hold-then-rearm** (from Small Magic): after a break, pieces within two steps of it are held firm for about 3–4 s, then their strength returns. A heavy blow takes a chunk; it doesn't drop the whole house in one frame. Whether a full collapse should ever happen from one hit is a gameplay decision (section 9).
+- **Weight overload (optional, later):** a piece carrying more than its material's `holds` breaks too. That makes a damaged pillar give after a delay. Start without it; add it if collapses feel too stable.
+
+### 5.3 What knocks a piece loose
+
+Every hit gets turned into **force at a point with a radius**:
+- swings: weapon force at the impact point, small radius;
+- spells: their own force and radius through the world verbs;
+- thrown things and debris: mass × speed when they land;
+- enemies thrown into walls (`Enemy.throw`, the chain): their speed on impact. Throwing a troll through a wall is exactly the kind of moment this is for.
+
+A piece breaks loose when the force at its distance passes its material's toughness. Small Magic has no hit points per piece, only force; we do the same.
+
+### 5.4 Debris that hurts
+
+- A new **DEBRIS physics layer**. It collides with the ground, structures and enemies, but **not you and not ragdolls** (council rule; debris you can't see shouldn't hurt you).
+- Heavy loose pieces report contacts (only 4–8 each, as the Jolt facts ticket advises). A hit counts when mass × speed passes a threshold; damage and knockdown scale with it.
+- What debris does to enemies (damage, stagger, crush) is a gameplay choice (section 9).
+
+### 5.5 One budget
+
+A single `Debris` place counts everything and enforces caps:
+- live loose pieces, settled rubble, Cleave halves, solid-prop shards, chips, ragdolls;
+- when a cap is full, the oldest small rubble fades first, then pieces crumble in place instead of flying (today's "at most 10 fly" rule, moved here).
+
+The numbers come from the bench (ticket 17): the worst case, everything at once, at 60 fps on your PC. `Breakable`, `Cleave` and `Vfx.chunk` all switch to asking this budget.
+
+### 5.6 Sound
+
+One rubble emitter per structure, louder with the energy of what's falling, never one sound per piece (council rule). Material sets the sound family.
+
+---
+
+## 6. Terrain: ground that digs
+
+Ticket 28 covers the Colosseum sand; here it's widened to every floor.
+
+### 6.1 How
+
+- The ground is a **height grid** we can change: a grid of numbers, one height per cell. The field battle already uses one for collision (`HeightMapShape3D`, 1 m cells); the arena sand and valley would get one too.
+- A **dig** lowers cells in a bowl with a raised lip and some noise (craters). A **gash** does the same along a line (trenches, Cleave scars). A **heave** throws up clods (pooled bodies) and turf chips (particles).
+- The look comes from a **floor shader** that reads a height image and a "bared" image. Dug cells show earth or wet sand instead of grass, with no new mesh per dig.
+- **Collision** is updated **at most once per frame**, batched, and only for the patch that changed. Jolt rebuilds the whole height shape on each update, so each diggable area is cut into tiles (say 32 × 32 m) and only touched tiles are rebuilt.
+
+### 6.2 Where
+
+| Place | Ground | Plan |
+|---|---|---|
+| Colosseum pit | Flat sand | One 0.5 m grid over the pit (about 121 × 121 cells). The first target. |
+| Field battles | Already a 1 m height grid | Cut into tiles, add a 0.5 m grid near the fight, and the shader |
+| Valley | 4 km of mesh with exact collision | Only a **dig patch** around fights and the player: a local height grid laid over the mesh, made when a dig happens there, dropped when you leave. Making the whole valley diggable is out. |
+
+### 6.3 What the ground affects
+
+- Enemies and you walk on the new shape; crater edges slow you a little (a gameplay choice).
+- **Structures standing on dug ground get their support checked again**: dig under a wall and it falls.
+- Water: on the river map, a crater next to the river could fill. Later, and only if wanted.
+- Smoothing back between waves in the arena. In the valley, craters stay until you leave the area.
+
+---
+
+## 7. Trees and plants
+
+- Cleave already splits trees. Add the **scripted fall** from Small Magic: a hit or a blast tips the tree over with an eased fall and a bounce, dust where it lands, then the trunk turns into one or two log bodies. That's much cheaper than simulating it from the start.
+- Trees in the valley are `MultiMesh` copies by chunk. A felled tree hides its copy and becomes a real node, like loose pieces do.
+- Burning trees and regrowth belong to the fire ticket (29), not this plan.
+
+---
+
+## 8. Build order
+
+Each step ends with something you can try in the Test arena, a test in `tools\run_tests.bat`, and a commit.
+
+| # | Step | What you get | Tickets |
+|---|---|---|---|
+| 0 | **Settle the open decisions** (section 9), as a grilling session | A clear spec | 18, 19 |
+| 1 | **The bench** | A test scene that drops N pieces with 8 enemies fighting and reports worst frame and 95th-percentile frame. The budget numbers. | 17 |
+| 2 | **Materials file + debris layer + budget** | One place that counts everything. `Breakable`, `Cleave` and chunks moved onto it. Debris can hit enemies. No visible change yet, except debris now bonks enemies. | 19, 21 |
+| 3 | **Structure, built in code** | A Structure node: pieces in MultiMeshes, one static body, the support graph, the release queue, pooled bodies, settled rubble. Proven on **one pillar** and **one wall stretch** in the Test arena. | 18, 20 |
+| 4 | **World verbs** | `blast`, `fling`, `heave`, `cleave`, `hang` called by swings, spells, Cleave and thrown enemies. Every existing spell now breaks structures. | 21 |
+| 5 | **Your first kit** | You model a small stone + timber kit in Blender. The import step turns one assembled house into a structure file. It stands and breaks in the Test arena. | new: kit import |
+| 6 | **Diggable sand** | The pit's height grid, the floor shader, craters and trenches. Walls on dug sand lose support. | 28 |
+| 7 | **The Colosseum** | The podium wall and the four columns rebuilt as structures with the code builder. Rebuilt in the wave gap. Outer stands stay solid (overhaul rule). | 20 |
+| 8 | **Field battles** | The fort, towers and village houses as structures; tiled diggable ground. Checked with 400 soldiers. | new |
+| 9 | **The valley** | Hand-made kit buildings replace the generated ones race by race. The current slicer stays as the fallback. Dig patches around fights. | new |
+| 10 | **Polish** | Weight overload, the scripted tree fall, rubble sound per structure, dust and chips per material. | 19, 30 |
+
+Steps 1–4 are the core. If the bench (step 1) says 60 fps can't hold at a small size, the plan shrinks (fewer, bigger pieces; fewer structures awake at once), not the frame budget.
+
+---
+
+## 9. Decisions that are yours (not made here)
+
+These change how the game plays, so they're left open. Each has a suggested starting point to argue with.
+
+| # | Question | Suggested start |
+|---|---|---|
+| 1 | Can one hit ever bring a whole building down, or always in steps? | Steps: hold-then-rearm; a big spell can take a lot, but not all at once |
+| 2 | What does falling debris do to enemies: damage, knockdown, crush kill? | Damage and knockdown by mass × speed; heavy blocks can kill |
+| 3 | Does debris ever hurt you? | No (council) |
+| 4 | Do arena structures rebuild between waves, or does the arena stay wrecked for the run? | Rebuild in the 5 s wave gap (council) |
+| 5 | Can your swings break stone, or only spells and heavy weapons? | Swings chip timber and tiles; stone needs heavy weapons, spells or thrown enemies |
+| 6 | Do enemies path around rubble, climb it, or smash through? | Walk around; large enemies push through timber |
+| 7 | Which structures go in the pit (shrine, watchtower, barricades) and what are they for? | Ticket 20 |
+| 8 | Does the valley stay wrecked when you come back to a place? | No for now: wrecks reset when the area unloads (saving every piece is a big job) |
+| 9 | Do craters slow movement? | A little on the rim, not in the bowl |
+| 10 | Grid unit for the kits | 0.25 m |
+| 11 | Structure files as JSON (like the rest of the game data) or Godot resources | JSON, to match `game/data` |
+
+---
+
+## 10. Risks
+
+1. **Too many bodies at once.** Mitigated by sleeping structures, the release queue, pooled bodies, frozen rubble and one budget. The bench decides the caps before any level is converted.
+2. **Making nodes mid-fight causes hitches** (already measured: up to 67 ms). Everything that appears in a fight comes from a pool.
+3. **Kits are a lot of modelling.** Start with one small kit (stone, timber, tile) and the code builder; hand-made buildings come later and replace generated ones gradually. The slicer keeps every old building breakable meanwhile.
+4. **Rubble blocks paths and the crowd system.** Settled rubble is static collision, so enemy steering sees it. Big piles in a gate are tested with the field battle's 400 soldiers (step 8).
+5. **Climbing, ledges and the chain's catch points on things that break.** Ledge anchors and climbable groups move with their piece, or are removed when it falls (ticket 20).
+6. **The valley is huge.** Only buildings near the player are live structures. Far ones stay as their single mesh (today's MultiMesh draws), and turn into a structure when you get close.
+7. **Feel doesn't arrive.** Prove one pillar against a reference clip from Small Magic before converting anything else.
+
+---
+
+## Sources
+
+- Small Magic analysis: [research/destruction.md](../small-magic-overhaul/research/destruction.md)
+- Jolt and Godot facts: [ticket 16](../../docs/wayfinder/tickets/16-jolt-destruction-facts.md)
+- Voxel tools status: [godot_voxel](https://github.com/Zylann/godot_voxel), [getting the module](https://voxel-tools.readthedocs.io/en/latest/getting_the_module/)
+- Pre-fractured props as an alternative for solid things (not needed; ours already work): [Godot Destruction plugin listing](https://godotassetlibrary.com/asset/a6MYmD/destruction), [ChunkOut](https://superhivemarket.com/products/chunkout/docs)

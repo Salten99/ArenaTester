@@ -9,6 +9,7 @@ The one-page entry point. Made with deep-plan on 2026-12-18.
 | Map | [02-map.md](02-map.md) (tickets 15–36 in [docs/wayfinder/tickets](../../docs/wayfinder/tickets/)) |
 | Council | [03-council.md](03-council.md) |
 | Raw research | [research/](research/) |
+| Destruction, widened to every asset and the ground | [../modular-destruction/PLAN.md](../modular-destruction/PLAN.md) |
 
 ## Destination
 A ticket map to build from that brings Small Magic's best ideas into the itch.io demo's Colosseum:
