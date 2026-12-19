@@ -4,10 +4,10 @@ Branch: 9 Weapon classes and movesets
 Status: open
 Blocked by: 09-02 List the weapon classes as the data has them
 Needs from other branches: 4: sidearm unlocks, if any
-Sources: E1-player.md 3.2; ledger D2 (kept), D100 (overtaken)
+Sources: E1-player.md 3.2; ledger D2 (kept), D99 (revolver, UNCLEAR for 2.0), D100 (overtaken), D132 (guns out of the demo)
 
 ## Question
-Does the sidearm switch stay (C, mouse wheel)? Which sidearms: bow (13 damage, 2 per second, 35 m, arrows that pin to walls) and staff (12 damage, 1.8 per second, 20 m, blast 8 m ahead in the god's element)? Does the class set the sidearm (D100, overtaken), or does the player choose?
+Does the sidearm switch stay (C, mouse wheel)? Which sidearms: bow (13 damage, 2 per second, 35 m, arrows that pin to walls) and staff (12 damage, 1.8 per second, 20 m, blast 8 m ahead in the god's element)? Does the class set the sidearm (D100, overtaken), or does the player choose? Is there a third sidearm class, Gun, with the revolver (the user's model) as in the valley (D99), or are guns left out as in the old demo map (D132)?
 
 ## Facts it rests on
 - _use_sidearm player.gd:1781. Controls: C, wheel (controls.gd:21-22).

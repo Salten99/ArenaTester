@@ -15,6 +15,7 @@ The 2026-11-25 rule kept all five ultimates unchanged. The breadth answer says r
 The five ultimates: Dragons of the Forge (Lord of the Forge), Call of the Frost Serpent (Warden of Winter, a ride), Kaminari (Storm Caller), Crushing Pillars (Lord of Beasts), Sand Demon (Dune Keeper, a ride).
 
 ## Facts it rests on
+- The storm_tempest gift "ultimate lasts 30% longer" is in the data but never offered in play (Lane N A19-17, docs/AUDIT_2026-12-19.md). Keep it, offer it, or drop it goes with this ticket.
 - The rule "ultimates unchanged" was the user's rule on 2026-11-25 (docs/wayfinder/tickets/10-magic-redesign.md "Built").
 - Ultimates are tuned in combat_tuning.tres under the ult_* values (E1-player.md 4.3).
 - The ride ultimates' steering is set in the Spells code; its steering in code is unchecked (E1-player.md 4.2).

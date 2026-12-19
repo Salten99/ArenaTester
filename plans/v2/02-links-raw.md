@@ -36,7 +36,7 @@ Each open ticket that needs a decision from another branch. Stage 2c turns these
 | 08-07 Hit-stop: keep, change or drop | 23: the feedback kit (hit feel as one kit); 13: horde size |
 | 08-08 Lunge: keep, rework or drop | 9: which classes lunge (Lancer's signature) |
 | 08-09 Knockback, knockdown and enemy launches | 21: knockdown, get-up and stagger clips (the branch 21 answer says none exist yet); 13: enemy weight rules |
-| 08-10 Cleave: keep the freeze and clip-plane split, rebuild the ring question | 8 (pace): the pace and time control decision (ticket 15); 9: which weapon can cleave (blade only?); 23: the cut effect |
+| 08-10 Cleave: keep the freeze and clip-plane split, rebuild the ring question | 9: which weapon can cleave (blade only?); 23: the cut effect |
 | 08-11 Grab, crush and hurl: keep, rework or rebuild | 13: the enemy weights (which enemies can be grabbed); 21: grab and carry animations |
 | 08-12 Throwing your weapon (G): keep, rework or drop | 9: which weapons can be thrown (weapon classes) |
 | 08-13 The chain (grapple hook): keep, rework or drop | 21: chain animations (none in the clip list, unchecked) |
@@ -45,6 +45,7 @@ Each open ticket that needs a decision from another branch. Stage 2c turns these
 | 08-16 Damage, crit and the element share on hits | 11: which elements exist and how they react; 10: the god's element rule |
 | 08-17 Health and damage taken: the base number and the held-minion rule | 4: health upgrades; 13: enemy damage per enemy type (enemy_damage_scale) |
 | 08-18 Where the combat numbers live: the tuning file or the code | 29: the code health rules (branch 29 decides the file layout) |
+| 08-19 One pace for the world: time control | 24 (which sounds follow the world's pace), 18 (how slowed debris behaves) |
 | 09-03 Which classes stay in 2.0 and what each one is | 12: whether races exist (classes are the same for every race, D102) |
 | 09-04 Weapon numbers: damage, attack speed, reach and heavy per weapon | 8: the damage and crit rules |
 | 09-05 Weapon moves per class (weapon_moveset.gd): keep, rework or rebuild | 21: the attack clips each move plays (branch 21 answer: one punch and one kick, 76 clips); 8: heavy and cleave rules |

@@ -13,6 +13,8 @@ The arena HANDOFF says the retro filter is off; the code says on. Which should t
 - C: Removed from the game.
 - D: Something else, named by the user.
 
+Also: the valley ground still uses grit textures made for the filter (HANDOFF open question 4, Lane N HO-4). Do they stay, change with the filter, or go?
+
 ## Facts it rests on
 - `game/scripts/autoload/retro_look.gd` line 57: `visible = Meta.data.get("retro_look", true)`, so on when the profile has no key.
 - Toggle key O (`controls.gd:11`), stored in the profile (line 68).

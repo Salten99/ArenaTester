@@ -2,8 +2,8 @@
 Type: prototype
 Branch: 8 Core combat
 Status: open
-Blocked by: 08-02 Check which combat feel gaps are built, and whether the Cleave ring is gone; 08-07 Hit-stop: keep, change or drop
-Needs from other branches: 8 (pace): the pace and time control decision (ticket 15); 9: which weapon can cleave (blade only?); 23: the cut effect
+Blocked by: 08-19 One pace for the world: time control, 08-02 Check which combat feel gaps are built, and whether the Cleave ring is gone; 08-07 Hit-stop: keep, change or drop
+Needs from other branches: 9: which weapon can cleave (blade only?); 23: the cut effect
 Sources: L-paper-trail ticket 22 (Cleave, OPEN, gate lifted D86); ticket 15 (pace, OPEN, D85 gate); small-magic 03-council (Cleave collides with the rebuilt heavy); E1-player.md 2.4
 
 ## Question

@@ -1,0 +1,60 @@
+# Coverage check: items pinned by hand
+
+Read by `coverage.py`. One line per item the text search misses: `- group | item (exactly as in 02-coverage.md) | where | reason`.
+
+- Scripts | scripts/progression/ | 04-01, 29-02 | progression code belongs to branch 4; its file sizes to 29
+- Scripts | scripts/run/ | 03-01, 04-02, 29-02 | run flow and saving
+- Scripts | player/ability_runner.gd (477 lines) | 10-09, 29-02 | runs the god abilities
+- Scripts | valley/loot_spots.gd (419 lines) | 17-02 | part of the valley generation audit
+- Asset folders | textures/ | 22-08, 28-02 | textures follow the chosen look and the asset list
+- Asset folders | textures/photo/ | 22-02, 22-08, 28-06 | photo ground textures: look, shaders, licence check
+- Asset folders | materials/ | 22-08 | materials follow the chosen look
+- Input actions | action move_forward | 27-04, 27-03 | the whole input map is kept or changed in 27-04, gamepad in 27-03
+- Input actions | action move_back | 27-04, 27-03 | as above
+- Input actions | action move_left | 27-04, 27-03 | as above
+- Input actions | action move_right | 27-04, 27-03 | as above
+- Input actions | action ability_signature | 27-04, 10-09 | ability keys
+- Input actions | action ability_special | 27-04, 10-09 | ability keys
+- Input actions | action ability_ultimate | 27-04, 10-07 | ability keys
+- Input actions | action drink_potion | 09-09 | potion key H, no handler
+- Input actions | action god_mode | 27-07 | debug key in release builds
+- Input actions | action choose_1 | 26-08, 27-04 | level-up choices; menus with a gamepad
+- Input actions | action choose_2 | 26-08, 27-04 | as above
+- Input actions | action choose_3 | 26-08, 27-04 | as above
+- Input actions | action debug_help | 27-06, 27-07 | debug keys in release builds
+- Input actions | action debug_spawn | 27-07 | debug keys in release builds
+- Input actions | action debug_spawn_large | 27-07 | as above
+- Input actions | action debug_god_mode | 27-07 | as above
+- Input actions | action debug_kill_all | 27-07 | as above
+- Input actions | action debug_next_wave | 27-07 | as above
+- Input actions | action debug_restart | 27-07 | as above
+- Input actions | action debug_teleport | 27-07, 29-05 | F10 dead (audit must-fix)
+- Input actions | action debug_final_battle | 27-07, 29-05 | F12 dead (audit must-fix)
+- 00-sources.md rows | game/ARCHITECTURE.md, docs/CODE_MAP.md | 29-08 | doc rewrites
+- Old tickets | demo map 03-clear-junk | 29-06 | dead code and duplicates
+- Old tickets | demo map 07-itch-export | 27-08 | out of scope as publishing (brief); the export check stays in 27-08
+- Old tickets | demo map 09-race-enemies | 13-02, 12-02 | enemy roster and races
+- Old tickets | demo map 15-pace-time-control | 08-19 | added by this check
+- Old tickets | demo map 22-cleave | 08-10 | Cleave
+- Old tickets | demo map 41-physics-interpolation | 31-08 | physics interpolation prototype
+- Old tickets | moveset map 03-input-plumbing | 27-03, 10-09 | resolved 2026-12-05 without grilling: re-confirmed in 10-01
+- Old tickets | moveset map 06-special-specs | 10-02, 10-03, 10-04, 10-05, 10-06 | one ticket per god
+- Old tickets | moveset map 07-signature-ultimate-adjustments | 10-07 | ultimates
+- Decisions ledger | D6 Keep planning on `valley-mode` until Stage 1 decides about merging int | settled | housekeeping H4 and Stage 1 R2-7 (merge when planning ends)
+- Decisions ledger | D99 The Revolver is a third sidearm class, Gun (valley). / "the revolver ( | 09-07 | added by this check
+- Decisions ledger | D132 Guns (Revolver, Rifle) are out of the demo. / "Guns (Revolver, Rifle) | 09-07 | added by this check
+- Decisions ledger | D141 Existing moves that work are adjusted, not rebuilt. / `docs/wayfinder/ | 10-01 | added by this check
+- Decisions ledger | D142 Ride ultimates use WASD; attacks locked while riding. / `docs/wayfinde | 06-14 | added by this check
+- Decisions ledger | D151 Start Stage 0 (after housekeeping). / Coordinator message (the user): | settled | a planning step, done
+- Lane N bugs | A19-17 storm_tempest "ultimate lasts 30% longer" never offered | 10-07 | added by this check
+- Lane N bugs | HO-1 Fists in the valley's starting-weapon pick (5 choices) | 09-06 | fists and the starting kit
+- Lane N bugs | HO-2 Tower climb gap raised 3.6 to 4.3 m | 17-09 | tower climb gap height
+- Lane N bugs | HO-4 Retro screen filter off; valley ground still uses grit textu | 22-02 | added by this check
+- Lane N bugs | NOTE-1 GDScript count changed; BL said 23,418 lines in game/**/*.gd | out of scope | a count note, not a bug (Lane B has today's count)
+- Stage 0 gaps | No lock-on | 07-06 | lock-on
+- Pantheon Valley planning docs | GodsGame/GETTING_STARTED.md | out of scope | setup notes for the old project; GodsGame is a read-only reference (R2-8)
+- Pantheon Valley planning docs | GodsGame/docs/CLAUDE_SETUP.md | out of scope | tool setup notes, not game design
+- Pantheon Valley planning docs | GodsGame/docs/ART_SWAP.md | 20-09, 28-05 | replacing stand-in models
+- Pantheon Valley planning docs | GodsGame/docs/MAGIC_EFFECTS.md | 23-03, 23-05 | spell effects
+- Pantheon Valley planning docs | GodsGame/docs/PLAYTEST.md | 34-01 | playtesting
+- Pantheon Valley planning docs | GodsGame/docs/TEXTURES.md | 22-08, 28-02 | textures

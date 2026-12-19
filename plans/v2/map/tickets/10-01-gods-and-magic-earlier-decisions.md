@@ -19,6 +19,7 @@ Decisions to re-confirm:
 - Small Magic spell feel is part of the 2.0 demo (D134). Its build waits for playtest runs (D85), except the first Cleave (D86, not a magic ticket).
 
 ## Facts it rests on
+- D141: existing moves that work are adjusted, not rebuilt (docs/wayfinder/movesets/MAP.md). Keep or change for 2.0.
 - Data has 15 gods; 10 are shelved in code and 5 load (plans/v2/00-state/E1-player.md section 4.1; game/data/gods.json).
 - The 2026-11-25 build rules and the built changes (docs/wayfinder/tickets/10-magic-redesign.md "Built").
 - The "Sand" status for the Dune Keeper is the old one: slow 15% and 40% of attacks missing, 4 s (E1-player.md 5.2).
