@@ -4,6 +4,16 @@ Made 2026-12-19. This widens the destruction part of the [Small Magic overhaul](
 
 It doesn't replace tickets 17–21 and 28 in `docs/wayfinder/tickets`. It gives them one shared shape, so each ticket builds a piece of the same system.
 
+## End goal (user, 2026-12-19)
+
+**Whole maps built from modular pieces**, so the environment and the terrain break and dig like Small Magic's. That means:
+- every building, wall, bridge, tower and set piece on a map is a structure of 0.5 m blocks, beams and tiles;
+- every patch of ground can be dug, cratered and trenched;
+- trees fell, props smash, rubble stays where it lands;
+- the map is made with tools: the sketch tool for structures, the map tool (section 4.7) for terrain and placing everything.
+
+Single buildings and the Colosseum (steps 1–8) are the way there, not the goal. Every step below is judged by whether it moves a whole map closer.
+
 **Gate:** Council XI still applies. Grilling, research and prototypes in the Test arena can start now. Converting the real levels waits for the three recorded runs to death.
 
 ---
@@ -166,6 +176,18 @@ A Godot editor plugin (scripts that run inside the editor), so you draw building
 
 **Effort, roughly:** wall and opening rules first (the core, needed anyway), floors, then roofs (the fiddliest: angles and overlapping tiles), then the drawing handles and preview.
 
+### 4.7 From buildings to maps: the map tool
+
+The sketch tool grows into a map tool, also inside the Godot editor:
+- **Terrain:** sculpt the height grid with brushes (raise, lower, flatten, smooth, noise) and paint ground types (grass, sand, earth, stone, road). Ground type sets how it digs and what flies up.
+- **Structures:** drop saved sketches onto the map, or sketch them in place. Each sits on the ground and gets anchors where it touches.
+- **Linked structures:** walls between towers, bridges between banks, a town wall around a village: sketched as one line, built as connected structures that hold each other up.
+- **Scatter:** trees, rocks, bushes and props painted with a brush, as today's MultiMesh plants are.
+- **Water:** a water level per area (river, lake, sea).
+- **Saves** one map file: the height grid, ground types, the structures, the scatter. The game loads it like the field battle builds its maps today.
+
+The existing maps (Colosseum, the field battle's river and beach) are the first to be re-made in it; code-built maps like the valley use the same pieces through code.
+
 ---
 
 ## 5. The runtime side: how a structure breaks
@@ -240,14 +262,15 @@ Ticket 28 covers the Colosseum sand; here it's widened to every floor.
 |---|---|---|
 | Colosseum pit | Flat sand | One 0.5 m grid over the pit (about 121 × 121 cells). The first target. |
 | Field battles | Already a 1 m height grid | Cut into tiles, add a 0.5 m grid near the fight, and the shader |
-| Valley | 4 km of mesh with exact collision | Only a **dig patch** around fights and the player: a local height grid laid over the mesh, made when a dig happens there, dropped when you leave. Making the whole valley diggable is out. |
+| Map-tool maps | The map's own height grid | Diggable everywhere: 0.5 m cells, 32 m tiles. A 256 m map (Small Magic's size) is 512 × 512 cells, about 1 MB: fine to keep whole. |
+| Valley | 4 km, its height comes from a formula (`ValleyTerrain.height`) | Diggable everywhere too, but stored as **edits only**. The valley's shape is still worked out from its formula; a dig saves just the cells it changed, per 32 m tile. Collision and drawing tiles exist only near you and are made from formula + edits. A whole 0.5 m grid of the valley would be about 165 MB, so storing only edits is what makes it possible. Needs the valley's ground redrawn as tiles (today it's one big mesh), the biggest job in this plan. |
 
 ### 6.3 What the ground affects
 
 - Enemies and you walk on the new shape; crater edges slow you a little (a gameplay choice).
 - **Structures standing on dug ground get their support checked again**: dig under a wall and it falls.
 - Water: on the river map, a crater next to the river could fill. Later, and only if wanted.
-- Smoothing back between waves in the arena. In the valley, craters stay until you leave the area.
+- Smoothing back between waves in the arena. On maps and in the valley, whether craters last (for the run, for good, or fade) is a gameplay choice; storing edits makes any of them possible.
 
 ---
 
@@ -274,9 +297,10 @@ Each step ends with something you can try in the Test arena, a test in `tools\ru
 | 6 | **Your first kit** | You model a small stone, brick, timber and tile kit of 0.5 m blocks in Blender. A sketched house is built from it, and the import step turns one hand-assembled house into a structure file too. It stands and breaks in the Test arena. | new: kit import |
 | 7 | **Diggable sand** | The pit's height grid, the floor shader, craters and trenches. Walls on dug sand lose support. | 28 |
 | 8 | **The Colosseum** | The podium wall and the four columns rebuilt as structures with the code builder. Rebuilt in the wave gap. Outer stands stay solid (overhaul rule). | 20 |
-| 9 | **Field battles** | The fort, towers and village houses as structures; tiled diggable ground. Checked with 400 soldiers. | new |
-| 10 | **The valley** | Hand-made kit buildings replace the generated ones race by race. The current slicer stays as the fallback. Dig patches around fights. | new |
-| 11 | **Polish** | Weight overload, the scripted tree fall, rubble sound per structure, dust and chips per material. | 19, 30 |
+| 9 | **The map tool** | Terrain sculpting and painting, placing sketches, linked walls and bridges, scatter, water, one map file. The Colosseum is re-made in it. | new: map tool |
+| 10 | **Field battles** | The river and beach maps re-made in the map tool: fort, towers, village and bridge as structures, diggable everywhere. Checked with 400 soldiers. | new |
+| 11 | **The valley** | Ground redrawn as tiles from formula + saved edits, diggable everywhere. Kit and sketched buildings replace the generated ones race by race; the current slicer stays as the fallback. | new |
+| 12 | **Polish** | Weight overload, the scripted tree fall, rubble sound per structure, dust and chips per material. | 19, 30 |
 
 Steps 1–5 are the core. If the bench (step 1) says 60 fps can't hold at a small size, the plan shrinks (fewer, bigger pieces; fewer structures awake at once), not the frame budget.
 
@@ -295,10 +319,11 @@ These change how the game plays, so they're left open. Each has a suggested star
 | 5 | Can your swings break stone, or only spells and heavy weapons? | Swings chip timber and tiles; stone needs heavy weapons, spells or thrown enemies |
 | 6 | Do enemies path around rubble, climb it, or smash through? | Walk around; large enemies push through timber |
 | 7 | Which structures go in the pit (shrine, watchtower, barricades) and what are they for? | Ticket 20 |
-| 8 | Does the valley stay wrecked when you come back to a place? | No for now: wrecks reset when the area unloads (saving every piece is a big job) |
+| 8 | Does a map or the valley stay wrecked when you come back? | Craters: yes, they're cheap to store. Broken buildings: reset when the area unloads, for now (saving every piece is a big job) |
 | 9 | Do craters slow movement? | A little on the rim, not in the bowl |
 | 10 | ~~Piece size~~ | **Decided (user, 2026-12-19):** 0.5 m blocks showing bricks, 0.25 m grid |
 | 11 | Structure files as JSON (like the rest of the game data) or Godot resources | JSON, to match `game/data` |
+| 12 | Which map is the first one built fully from pieces? | The Colosseum (small, already the main game), then a field battle map |
 
 ---
 
