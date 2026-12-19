@@ -4,23 +4,23 @@ stages = [
  {"order":1,"stage":"Housekeeping","done":4,"total":4,"note":"Backup pushed; CLAUDE.md and branch cleanup after Stage 0"},
  {"order":2,"stage":"Stage 0: where we are","done":15,"total":16,"note":"Lane P part 2 (you play) waits until the plan is done"},
  {"order":3,"stage":"Stage 1: what 2.0 is","done":1,"total":1,"note":"Brief approved"},
- {"order":4,"stage":"Stage 2: the map","done":0,"total":5,"note":"Breadth round, map, tickets, blocking links, research"},
+ {"order":4,"stage":"Stage 2: the map","done":1,"total":5,"note":"Breadth round, map, tickets, blocking links, research"},
  {"order":5,"stage":"Stage 2b/2c: coverage and links","done":0,"total":2,"note":""},
  {"order":6,"stage":"Stage 3: council","done":0,"total":1,"note":""},
  {"order":7,"stage":"Stage 4: fold back, PLAN.md","done":0,"total":1,"note":""},
  {"order":8,"stage":"Stage 5: work the tickets","done":0,"total":1,"note":"Ticket count known after Stage 2"},
 ]
 B = [
- (1,"Vision and pillars","Direction",None),(2,"World, setting and tone","Direction","Light: text only"),
+ (1,"Vision and pillars","Direction","Grill pillars first"),(2,"World, setting and tone","Direction","Light: text only"),
  (3,"Modes and flow","Structure","Rework"),(4,"Progression and meta","Structure","Rework"),(5,"Score, failure and endings","Structure","Rework"),
  (6,"Movement and traversal","The player","Decide in its tickets"),(7,"Camera","The player","Decide in its tickets"),(8,"Core combat","The player","Decide in its tickets"),
- (9,"Weapon classes and movesets","The player","Decide in its tickets"),(10,"Gods and magic","The player",None),(11,"Elements and status effects","The player",None),(12,"Races and the player's look","The player",None),
- (13,"Enemies and AI","Opposition and allies",None),(14,"Waves, encounters and bosses","Opposition and allies",None),(15,"Allies, factions and armies","Opposition and allies",None),
- (16,"Levels and maps","The world",None),(17,"Valley mode content","The world",None),(18,"Destruction and modular building","The world",None),(19,"Nature and environment","The world",None),
- (20,"Art direction and style guide","Look and sound",None),(21,"Characters, creatures and animation","Look and sound",None),(22,"Materials, shaders, lighting","Look and sound",None),(23,"Visual effects","Look and sound",None),
- (24,"Sound effects","Look and sound",None),(25,"Music and voice","Look and sound",None),(26,"UI, HUD and menus","Look and sound",None),(27,"Controls and input","Look and sound",None),
- (28,"Asset production plan","Making it",None),(29,"Code architecture and health","Making it",None),(30,"Testing and quality","Making it",None),(31,"Performance budgets","Making it",None),
- (32,"Tools","Making it",None),(33,"Production and workflow","Making it",None),(34,"Playtesting and logging","Making it",None),
+ (9,"Weapon classes and movesets","The player","Decide in its tickets"),(10,"Gods and magic","The player","Rework"),(11,"Elements and status effects","The player","Rework"),(12,"Races and the player's look","The player","Decide in its tickets"),
+ (13,"Enemies and AI","Opposition and allies","Rework"),(14,"Waves, encounters and bosses","Opposition and allies","Rework"),(15,"Allies, factions and armies","Opposition and allies","Rework"),
+ (16,"Levels and maps","The world","Rebuild"),(17,"Valley mode content","The world","Rework"),(18,"Destruction and modular building","The world","Keep the plan"),(19,"Nature and environment","The world","Rework"),
+ (20,"Art direction and style guide","Look and sound","Rebuild"),(21,"Characters, creatures and animation","Look and sound","Rework"),(22,"Materials, shaders, lighting","Look and sound","Rework"),(23,"Visual effects","Look and sound","Rework"),
+ (24,"Sound effects","Look and sound","Rebuild"),(25,"Music and voice","Look and sound","Yes, music"),(26,"UI, HUD and menus","Look and sound","Rebuild"),(27,"Controls and input","Look and sound","Rework"),
+ (28,"Asset production plan","Making it","Built from other branches"),(29,"Code architecture and health","Making it","Rework"),(30,"Testing and quality","Making it","Rework"),(31,"Performance budgets","Making it","Rework"),
+ (32,"Tools","Making it","Rework"),(33,"Production and workflow","Making it","Rework"),(34,"Playtesting and logging","Making it","Rework"),
 ]
 branches = [{"branch":n,"name":nm,"group":g,"breadth":a or "Not asked yet","asked":1 if a else 0,"tickets_closed":0,"tickets_total":0} for n,nm,g,a in B]
 json.dump({"rows":stages},open("stages.json","w",encoding="utf-8"),indent=1)

@@ -24,7 +24,7 @@
   {
    "order": 4,
    "stage": "Stage 2: the map",
-   "done": 0,
+   "done": 1,
    "total": 5,
    "note": "Breadth round, map, tickets, blocking links, research"
   },
