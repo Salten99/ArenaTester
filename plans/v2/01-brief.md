@@ -40,8 +40,8 @@ Publishing is a separate step after 2.0, planned then.
 
 ## Limits
 - **Time:** 5-10 hours a week from the user. No deadline.
-- **Planning:** no time limit. **Stop rule:** every ticket on the map is closed before 2.0 building starts.
-- **Branches:** planning stays on `valley-mode`, which merges into `main` when planning ends, right before building. The Pantheon Valley repo (GodsGame) is kept as a read-only reference.
+- **Planning:** no time limit. **Build as we go** (D159, council round, the user, 2026-12-19; replaces the old stop rule R3-1 and D155): plan everything in depth, and build and playtest each piece as soon as its tickets and the tickets it needs are closed. What a playtest teaches can reopen or change open tickets.
+- **Branches:** planning stays on `valley-mode`; R2-7 said it merges into `main` when planning ends, right before building. Building now starts piece by piece, so when to merge is reopened in 33-09. The Pantheon Valley repo (GodsGame) is kept as a read-only reference.
 - **Engine and tools:** Godot 4.7, as today. Not asked; it's a fact, not a decision.
 
 ## Who does what
@@ -58,7 +58,7 @@ Publishing is a separate step after 2.0, planned then.
 - **Earlier decisions:** each branch's first ticket lists that branch's decisions from the [ledger](00-decisions-ledger.md), and the user keeps, changes or drops each one.
 - **The look** is settled by a prototype ticket in the art branch: the same scene in 2-3 looks built from real free and Polyfork models, and the user picks from screenshots.
 - **Review:** a quick check of the whole map after every 10 closed tickets.
-- **Lane P part 2** (the user plays each mode) waits until the plan is done ("before i play anything i want to create the plan").
+- **Lane P part 2** (the user plays each mode) happens now, as input only, with the three feel recordings (06-02, 07-04, 08-06) in the same sitting (D158, council round, the user, 2026-12-19). This replaces "before i play anything i want to create the plan".
 
 ## Settled contradictions
 - X5 the look: goes to the art prototype.

@@ -12,7 +12,7 @@
    "stage": "Stage 0: where we are",
    "done": 15,
    "total": 16,
-   "note": "Lane P part 2 (you play) waits until the plan is done"
+   "note": "Lane P part 2: you play each mode now (D158)"
   },
   {
    "order": 3,
@@ -38,9 +38,9 @@
   {
    "order": 6,
    "stage": "Stage 3: council",
-   "done": 0,
+   "done": 1,
    "total": 1,
-   "note": ""
+   "note": "9 seats; play now, build as we go, fewer sessions, fixes approved"
   },
   {
    "order": 7,

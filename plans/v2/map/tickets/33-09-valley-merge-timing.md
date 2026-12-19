@@ -1,7 +1,7 @@
 # Production and workflow: when valley-mode merges into main
 Type: grilling
 Branch: 33 Production and workflow
-Status: closed
+Status: open
 Blocked by: Production and workflow: 2.0 milestones
 Needs from other branches: none
 Sources: 01-brief.md "Limits" (planning stays on `valley-mode`, which merges into `main` when planning ends, right before building); 00-plan-for-the-plan.md Part 2 H4; 00-decisions-ledger.md D1
@@ -14,4 +14,6 @@ When does `valley-mode` merge into `main`: when planning ends (the brief's rule)
 - `main` is 18 commits behind `valley-mode` and has nothing unique (00-state/M-branches-tools.md section 1).
 
 ## Resolution
-Decided by the user in Stage 1 (R2-7, 01-stage1-answers.md): valley-mode merges into main when planning ends, right before 2.0 building starts. (main session review, 2026-12-19)
+Reopened 2026-12-19: R2-7 tied the merge to "when planning ends, right before building", but building now starts piece by piece (D159). When does valley-mode merge into main?
+
+Earlier note: Decided by the user in Stage 1 (R2-7, 01-stage1-answers.md): valley-mode merges into main when planning ends, right before 2.0 building starts. (main session review, 2026-12-19)
