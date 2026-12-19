@@ -231,6 +231,7 @@ func _begin() -> void:
 	hud.choice_made.connect(events.on_choice)
 	player.water_blocked.connect(_on_water_blocked)
 	Combat.hit_landed.connect(_on_hit_landed)
+	Combat.killed.connect(_on_killed)  # the arena's XP and food for kills (EndlessArena has its own counter)
 	_refresh_sites()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	if not battle.is_empty():

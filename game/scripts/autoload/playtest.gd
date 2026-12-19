@@ -25,6 +25,7 @@ func _ready() -> void:
 	session_start = Time.get_ticks_msec()
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	Combat.killed.connect(_on_killed)
+	Run.run_started.connect(_on_run_started)
 	_layer = CanvasLayer.new()
 	_layer.layer = 60
 	_layer.visible = false
@@ -47,14 +48,34 @@ func _unhandled_input(event: InputEvent) -> void:
 		_layer.visible = not _layer.visible
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	if _fight_id != "" and not get_tree().paused:
+		_fight_secs += delta  # menus pause the fight: a level-up screen isn't fight time
+		_frames += 1
+		_frame_sum += delta
+		if delta > _frame_worst:
+			_frame_worst = delta
+			_worst_at = _fight_secs
+		_script_sum += Performance.get_monitor(Performance.TIME_PROCESS)
+		_physics_sum += Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS)
+		if _frames % 15 == 1:  # counting walks every unit: a few times a second is enough
+			_peak_foes = maxi(_peak_foes, awake("enemies"))
+			_peak_friends = maxi(_peak_friends, awake("allies"))
+		_peak_draws = maxi(_peak_draws, int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)))
 	if _layer.visible:
 		_label.text = summary()
 
 
 ## The overlay text.
 func summary() -> String:
-	var lines := ["PLAYTEST  (F11 hides)", "Session %s" % _clock((Time.get_ticks_msec() - session_start) / 1000.0)]
+	var now := Time.get_ticks_msec()
+	var lines := ["PLAYTEST  (F11 hides)", "Session %s%s" % [_clock((now - session_start) / 1000.0),
+		"   ·   run %s" % _clock((now - run_start) / 1000.0) if run_start >= 0 else ""]]
+	lines.append("First fight after %s" % _clock(first_fight_after) if first_fight_after >= 0.0 else "No fight yet this run")
+	if _fight_id != "":
+		lines.append("Fighting: %s" % _clock(_fight_secs))
+	for f in fights.slice(maxi(0, fights.size() - SHOWN_FIGHTS)):
+		lines.append("%s  %s / target %s%s" % [f.name, _clock(f.seconds), _clock(f.target), "" if f.won else "  (lost)"])
 	lines.append("Deaths %d   ·   kills %d   ·   %d fps" % [deaths, kills, Engine.get_frames_per_second()])
 	# Where a frame's time goes: scripts (_process), physics ticks (scripts + Jolt), and what is drawn.
 	lines.append("Frame %.1f ms   ·   scripts %.1f   ·   physics %.1f   ·   draw calls %d   ·   units %d" % [

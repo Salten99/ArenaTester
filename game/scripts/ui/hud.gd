@@ -259,6 +259,7 @@ func toggle_help() -> void:
 ## A big button in the middle of the screen (e.g. "Try again").
 func show_action(text: String, action: Callable) -> void:
 	var b := Button.new()
+	_action = b
 	b.text = text
 	b.add_theme_font_size_override("font_size", 20)
 	b.process_mode = Node.PROCESS_MODE_ALWAYS
