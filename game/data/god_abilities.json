@@ -988,23 +988,5 @@
   "animation_name": "Ranged_Magic_Summon",
   "shape": "Pillar",
   "vfx_sfx_notes": null
- },
- {
-  "ability_id": "animal_hunters_sprint",
-  "god_id": "animal_god",
-  "slot": "Movement",
-  "display_name": "Stone Movement",
-  "description": "Sprint at +60% speed for 3 s; your next hit deals double damage.",
-  "damage_type": "Physical",
-  "base_damage": null,
-  "cooldown_s": 7,
-  "radius_m": null,
-  "range_m": null,
-  "hits_or_projectiles": null,
-  "status_effect": null,
-  "status_chance_pct": null,
-  "animation_name": "animal_movement",
-  "shape": null,
-  "vfx_sfx_notes": null
  }
 ]

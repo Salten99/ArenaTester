@@ -118,13 +118,6 @@ func setup(p_race: String, p_god: String, p_weapon := "", p_sidearm := "") -> vo
 	god_id = p_god
 	_race = GameData.race(race_id)
 	_god = GameData.god(god_id)
-	var n := GameData.num
-	stats.set_source("race", {
-		"max_hp_pct": n.call(_race, "hp_mod_pct"), "melee_pct": n.call(_race, "melee_damage_mod_pct"),
-		"missile_pct": n.call(_race, "missile_damage_mod_pct"), "magic_pct": n.call(_race, "magic_damage_mod_pct"),
-		"attack_speed_pct": n.call(_race, "attack_speed_mod_pct"), "move_speed_pct": n.call(_race, "move_speed_mod_pct"),
-		"stamina_pct": n.call(_race, "stamina_mod_pct"),
-	})
 	var t: CombatTuning = GameData.tuning
 	health.setup(t.base_health * stats.mult("max_hp_pct"))
 	max_stamina = t.base_stamina * stats.mult("stamina_pct")
@@ -175,14 +168,6 @@ func equip(id: String, side := "") -> void:
 		sidearm_id = side
 	_main = GameData.weapon(id)
 	_side = GameData.weapon(sidearm_id)
-	# Your class is your melee weapon (Pantheon Valley, user 2026-11-09): its row carries the class's stats.
-	var n := GameData.num
-	stats.set_source("class", {
-		"max_hp_pct": n.call(_main, "hp_mod_pct"), "melee_pct": n.call(_main, "melee_damage_mod_pct"),
-		"missile_pct": n.call(_main, "missile_damage_mod_pct"), "magic_pct": n.call(_main, "magic_damage_mod_pct"),
-		"attack_speed_pct": n.call(_main, "attack_speed_mod_pct"), "move_speed_pct": n.call(_main, "move_speed_mod_pct"),
-		"stamina_pct": n.call(_main, "stamina_mod_pct"), "armor_pct": n.call(_main, "armor_pct"), "stealth_pct": n.call(_main, "stealth_pct"),
-	})
 	_main_moveset = WeaponMoveset.for_class(GameData.text(_main, "weapon_class", "Fists"))
 	_side_moveset = WeaponMoveset.for_class(GameData.text(_side, "weapon_class", "Ranged"), race_id)
 	_weapon = _side if using_sidearm and not _side.is_empty() else _main
@@ -234,7 +219,7 @@ func _physics_process(delta: float) -> void:
 		_update_thrown(delta)
 		return
 	var intent: PlayerIntent = input_source.read() if input_source != null else PlayerIntent.new()
-	aiming = aims_with_body() and (using_sidearm or intent.light_held or intent.heavy_held)
+	aiming = throw_charge >= 0.0 or (aims_with_body() and (using_sidearm or intent.light_held or intent.heavy_held))  # the arena's throw, or the valley's bow/staff
 	_bull_rush(delta)
 	_state_time += delta
 	if _thrown:
@@ -1639,7 +1624,7 @@ func _update_animation() -> void:
 		State.DEAD:
 			visual.play("Death_A")
 		State.DODGE:
-			visual.play(_dodge_clip, GameData.tuning.dodge_duration)
+			visual.play("Dodge_Forward", GameData.tuning.dodge_duration)
 		State.CAST:
 			visual.play(_cast_clip, GameData.tuning.cast_clip_time * _cast_slow)
 		State.PARRY:
@@ -1673,15 +1658,15 @@ func _update_animation() -> void:
 			elif throw_charge >= 0.0:
 				pass  # drawn back on the throw clip (_update_throw)
 			elif _jump_charging and is_on_floor():
-				visual.play("Crouch_Idle")
+				visual.play("Crouching")
 			elif is_crouching:
-				visual.play("Sneaking" if speed > 0.3 else "Crouch_Idle")
+				visual.play("Sneaking" if speed > 0.3 else "Crouching")
 			elif is_sliding:
-				visual.play("UAL2_Slide_Start" if _slide_time < _clip_length("UAL2_Slide_Start") else "UAL2_Slide_Loop")
+				visual.play("Dodge_Forward", 0.6)
 			elif wall_running:
 				visual.play("Running_B")
 			elif not is_on_floor():
-				visual.play(_air_clip())
+				visual.play("Jump_Idle")
 			elif _emote_left > 0.0 and speed < GameData.tuning.move_speed * 0.6:
 				visual.play(_emote)
 			elif speed > GameData.tuning.move_speed * 1.6:

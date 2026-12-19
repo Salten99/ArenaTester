@@ -1,3 +1,4 @@
+class_name RetroLook
 extends CanvasLayer
 ## Retro look, crisp pixels (user, 2026-11-09; PS2 style before): lays shaders/retro_screen.gdshader over the 3D world. Layer -1
 ## is drawn after the 3D world but before every HUD and menu, so text stays sharp.

@@ -168,8 +168,7 @@ func _begin() -> void:
 
 func spawn_soldier(team: int, unit_id: String, at: Vector3) -> Enemy:
 	var e := Enemy.new()
-	e.team = team
-	e.setup(unit_id, player, director)
+	e.setup(unit_id, player, director, team)
 	add_child(e)
 	at.y = height(at.x, at.z) + 0.1
 	e.global_position = at

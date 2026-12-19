@@ -100,7 +100,6 @@ func _ready() -> void:
 		"test_roads_and_caravans",
 		"test_fog_of_war",
 		"test_stealth",
-		"test_retro_look",
 		"test_giants",
 		"test_menus_wait_their_turn",
 		"test_saves_survive",
@@ -2054,27 +2053,6 @@ func test_stealth() -> void:
 	p.is_crouching = false
 	await _frames(1)
 
-
-func test_retro_look() -> void:
-	var mat: ShaderMaterial = RetroLook.get_child(0).material
-	check(mat.shader.code.contains("hint_screen_texture"), "the retro look redraws the screen")
-	check(RetroLook.layer < 1, "the retro look is drawn under the HUD (layer %d)" % RetroLook.layer)
-	var was := RetroLook.visible
-	RetroLook.toggle()
-	check(RetroLook.visible != was and Meta.data.retro_look == RetroLook.visible, "O turns the retro look off and on, and the profile keeps it")
-	RetroLook.toggle()
-	check(InputMap.has_action("retro_look"), "the retro look has a key")
-	var plain := StandardMaterial3D.new()
-	RetroLook.paint(plain)
-	var own_tex := StandardMaterial3D.new()
-	own_tex.albedo_texture = PlaceholderTexture2D.new()
-	RetroLook.paint(own_tex)
-	check(plain.albedo_texture == RetroLook.grit() and plain.uv1_triplanar and own_tex.albedo_texture is PlaceholderTexture2D
-		and own_tex.texture_filter == BaseMaterial3D.TEXTURE_FILTER_NEAREST_WITH_MIPMAPS, "a plain model gets pixel grit; a textured one keeps its picture, with sharp pixels")
-	var blobs: Array = _arena.player.find_children("*", "Decal", true, false)
-	var feet: float = _arena.player.global_position.y
-	check(blobs.size() == 1 and absf((blobs[0] as Decal).global_position.y + (blobs[0] as Decal).size.y * 0.5 - 0.15 - feet) < 0.3,
-		"the player has a dark disc under the feet instead of a sun shadow")
 
 
 func test_giants() -> void:

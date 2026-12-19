@@ -129,10 +129,10 @@ func setup(p_unit_id: String, p_player: Node3D, p_director: CrowdDirector, p_tea
 
 func _ready() -> void:
 	collision_mask = 0b001   # world only; crowding is handled by separation
-	if team >= 0:
+	if team >= 0 and Run.active:
 		set_team(team)  # the valley's sides: groups and collision layer
 	else:
-		add_to_group("enemies")  # your swings only search "enemies"
+		add_to_group("allies" if team == 1 else "enemies")  # your swings only search "enemies"; a field battle's side 1 is yours
 		collision_layer = 0b100  # layer 3: enemies
 	var shape := CollisionShape3D.new()
 	var capsule := CapsuleShape3D.new()
@@ -468,7 +468,7 @@ func _think(delta: float) -> void:
 				pass
 			elif target == null:
 				state = State.CHASE  # you're down: it stands
-				desired = _idle_move(speed) if team >= 0 else Vector3.ZERO  # valley sides (your mount too) wander, flee or go home; arena foes stand
+				desired = _idle_move(speed) if team >= 0 and (Run.active or not companion_look.is_empty()) else Vector3.ZERO  # valley sides (your mount too) wander, flee or go home; arena foes stand
 			elif tactics and _kites() and dist < GameData.tuning.kite_near:
 				state = State.CHASE
 				desired = -to_target.normalized() * speed  # a shooter backs off to shoot again
@@ -1223,7 +1223,7 @@ func _pick_target() -> Node3D:
 			return m.mark
 		if m.staying:
 			return null
-	if team == Team.HOSTILE:  # valley wild sides notice you first (arena foes are team -1)
+	if team == Team.HOSTILE and Run.active:  # valley wild sides notice you first (arena foes are -1; a field battle's side 0 is not the valley)
 		return _pick_wild_target()
 	if team >= 0:
 		if civilian or team == Team.NEUTRAL or (peaceful and not _aggroed):  # from Pantheon Valley: animals run, villagers and neutrals don't fight
@@ -1790,7 +1790,7 @@ func set_team(t: int) -> void:
 	for g in GROUPS.values():
 		if is_in_group(g):
 			remove_from_group(g)
-	if t == Team.FRIENDLY and team != Team.FRIENDLY and is_inside_tree() and not _boosted:
+	if t == Team.FRIENDLY and team != Team.FRIENDLY and is_inside_tree() and not _boosted and Run.active:  # the valley's allies only
 		# A village's guards joining you get the same toughness as your own warriors.
 		_boosted = true
 		health.max_hp *= GameData.tuning.ally_health_mult

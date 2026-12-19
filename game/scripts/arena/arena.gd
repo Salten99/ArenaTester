@@ -174,7 +174,7 @@ func scatter_weapons() -> void:
 	var kinds := GameData.pickup_weapons()
 	if kinds.is_empty():
 		return  # weapons.json lost its rows (GameData printed why): fists only
-	var lying := get_tree().get_nodes_in_group("weapon_pickups").filter(func(w): return not w.is_queued_for_deletion()).size()
+	var lying := get_tree().get_nodes_in_group("weapon_pickups").filter(func(w): return not w.is_queued_for_deletion() and is_ancestor_of(w)).size()  # not a freed arena's
 	for i in maxi(0, GameData.tuning.weapon_pickups - lying):
 		spawn_weapon(kinds[(lying + i) % kinds.size()])
 

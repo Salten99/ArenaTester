@@ -294,7 +294,7 @@ func test_stone_status() -> void:
 func test_weapons_and_classes() -> void:
 	var found := GameData.pickup_weapons()
 	check(found.size() == 4 and "naginata" in found and not "revolver" in found and not "bow" in found, "four weapons to find, no guns, no bow (%s)" % ", ".join(found))
-	check(GameData.rows("weapons").size() == 5 and GameData.text(GameData.weapon(GameData.FISTS), "weapon_class") == "Fists", "and your fists, five on the sheet")
+	check(GameData.rows("weapons").size() == 7 and GameData.text(GameData.weapon(GameData.FISTS), "weapon_class") == "Fists", "and your fists, seven on the sheet with the valley's bow and staff sidearms (user, 2026-12-18)")
 	check(GameData.text(GameData.weapon("twin_khopesh"), "weapon_class") == "Twin" and WeaponMoveset.for_class("Twin") is WeaponMoveset.Twin, "twin blades are their own class")
 	check(ModelRegistry.weapon_model("naginata").ends_with("weapon_naginata.glb"), "the naginata has its own model")
 	check(ModelRegistry.weapon_model("naginata", "macaque") == ModelRegistry.OWN + "weapon_naginata.glb"
@@ -341,7 +341,7 @@ func test_weapons_and_classes() -> void:
 	for w in GameData.pickup_weapons():
 		p.equip(w)
 		check(p.health.max_hp == plain_hp and stats.all(func(s): return p.stats.get_stat(s) == plain[s]), "holding the %s changes none of your stats" % w)
-	check(not InputMap.has_action("sidearm") and not InputMap.has_action("switch_weapon"), "no bow to switch to any more (user, 2026-11-20)")
+	check(InputMap.has_action("switch_weapon"), "C and the wheel switch to the valley's bow or staff (kept, user 2026-12-18)")
 
 func test_paired_claws() -> void:
 	var m := CharacterModel.new()

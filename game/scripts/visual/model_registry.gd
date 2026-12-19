@@ -35,7 +35,6 @@ const ANIMATION_FILES := [
 	"res://models/kaykit/animations/Rig_Medium_MovementAdvanced.glb",
 	"res://models/kaykit/animations/Rig_Medium_CombatMelee.glb",
 	"res://models/kaykit/animations/Rig_Medium_CombatRanged.glb",
-	"res://models/picked/picked_clips.res",  ## your picks from the animation library (tools/bake_picked_anims.bat)
 ]
 
 const DEFAULT_RACE := GEN + "race_human.glb"
@@ -196,10 +195,20 @@ static func for_beast(unit_id: String) -> Dictionary:
 	return {"model": mine, "scale": 1.0} if mine != "" else {}
 
 
+## The look of a living tribe's unit, champion or villager.
+static func for_tribe(unit_id: String) -> Dictionary:
+	var mine := own_unit(unit_id)  # once: it can roll a random barbarian
+	if not mine.is_empty():
+		return mine
+	return for_unit(unit_id)
+
+
+# ---------------------------------------------------------------- from Pantheon Valley (2026-12-18)
 ## Seat height (meters) by rig type, for mounts without their own. Generated mounts
 ## list theirs in models/gen/mounts.json, your converted ones in models/own/mounts.json
 ## (tools/blender/make_mount_from_blend.py), free ones in models/free/mounts.json.
 const MOUNT_SADDLE := {"Horse-type": 1.7, "Canine": 1.45, "Two-legged runner": 1.65, "Quadruped heavy": 2.9, "Hopper": 1.35, "Feline": 1.4}
+
 
 static var _seats: Dictionary = {}  ## folder -> {file name: seat height}
 
@@ -224,11 +233,3 @@ static func for_mount(row: Dictionary) -> Dictionary:
 	if seat < 0.0:
 		seat = float(MOUNT_SADDLE.get(row.get("rig_type", ""), 1.7))
 	return {"model": mine, "scale": 1.0, "saddle": seat}
-
-
-## The look of a living tribe's unit, champion or villager.
-static func for_tribe(unit_id: String) -> Dictionary:
-	var mine := own_unit(unit_id)  # once: it can roll a random barbarian
-	if not mine.is_empty():
-		return mine
-	return for_unit(unit_id)

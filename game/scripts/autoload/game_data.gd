@@ -116,7 +116,7 @@ func weapon(id: String) -> Dictionary:
 
 ## The weapons lying about the arena to pick up and throw: every weapon but your fists.
 func pickup_weapons() -> Array:
-	return rows("weapons").map(func(r): return r.weapon_id).filter(func(w): return w != FISTS)
+	return rows("weapons").map(func(r): return r.weapon_id).filter(func(w): return w != FISTS and not is_sidearm(w))  # a bow or staff is the valley's sidearm, not a pickup
 
 
 func status(id: String) -> Dictionary:
