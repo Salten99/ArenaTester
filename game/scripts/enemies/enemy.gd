@@ -169,6 +169,19 @@ func _ready() -> void:
 		model.fall_gravity_mult = GameData.tuning.enemy_fall_gravity_mult
 		if flying:
 			model.flapping = true  # winged flyers (the harpy) beat their wings all the time
+	if model != null and giant:  # from Pantheon Valley: a giant is scaled up and named over its head
+		_visual.scale = Vector3.ONE * size_scale
+		var tag := Label3D.new()
+		tag.text = GameData.text(unit, "display_name")
+		tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		tag.font_size = 56
+		tag.outline_size = 14
+		tag.pixel_size = 0.02
+		tag.modulate = Color(1.0, 0.72, 0.3)
+		tag.visibility_range_end = 70.0
+		tag.position.y = 2.6 * size_scale
+		add_child(tag)
+		health.died.connect(tag.queue_free)
 	_update_marker()
 	add_child(health)
 	add_child(statuses)
@@ -455,6 +468,8 @@ func _think(delta: float) -> void:
 				pass
 			elif target == null:
 				state = State.CHASE  # you're down: it stands
+				if team >= 0:  # from Pantheon Valley: valley sides wander, flee or go home (arena foes stand)
+					desired = _idle_move(speed)
 			elif tactics and _kites() and dist < GameData.tuning.kite_near:
 				state = State.CHASE
 				desired = -to_target.normalized() * speed  # a shooter backs off to shoot again
@@ -569,7 +584,7 @@ func _think(delta: float) -> void:
 
 
 func launch_from_hit(info: DamageInfo) -> void:
-	if GameData.text(unit, "role") == "Boss":
+	if GameData.text(unit, "role") == "Boss" or giant:  # giants (Pantheon Valley) stand their ground
 		return
 	var t: CombatTuning = GameData.tuning
 	var dir := Vector3(info.knockback_dir.x, 0.0, info.knockback_dir.z)
@@ -1151,6 +1166,7 @@ func _impact(speed: float) -> void:
 
 
 func _get_up(at: Vector3) -> void:
+	_rehome()  # from Pantheon Valley: knocked off an island, it stays where it fell
 	var tied := bound
 	bound = 0.0
 	thrown = false
@@ -1203,15 +1219,24 @@ func _pick_target() -> Node3D:
 	if fleeing:
 		return null
 	if team >= 0:
+		if civilian or team == Team.NEUTRAL or (peaceful and not _aggroed):  # from Pantheon Valley: animals run, villagers and neutrals don't fight
+			return null
 		if in_crowd and target is Enemy and is_instance_valid(target) and not target.is_dead() and global_position.distance_squared_to(target.global_position) < KEEP_FOE * KEEP_FOE:
 			return target  # already at close quarters: no new search
+		if water_bound or faction != "":  # from Pantheon Valley: rival wild sides, and prey knocked into the water
+			var other := director.best_near(self, Team.HOSTILE, maxf(aggro_radius, 25.0) * 2.0, func(u: Enemy, d: float) -> float:
+				var rival := faction != "" and u.faction != "" and u.faction != faction
+				var prey := water_bound and not u.water_bound and not u.flying and _in_water(u)
+				return _target_score(u, d) if not u.is_dead() and (rival or prey) else INF)
+			if other != null:
+				return other
 		return _nearest_foe()
 	return player if director != null and is_instance_valid(player) and not player.is_dead() else null
 
 
 ## The closest living unit of the other army (the enemy army counts you too): nearby first, then anyone.
 func _nearest_foe() -> Node3D:
-	var best: Node3D = player if team == 0 and is_instance_valid(player) and not player.is_dead() else null
+	var best: Node3D = player if team == 0 and is_instance_valid(player) and not player.is_dead() and not (water_bound and not _in_water(player)) else null  # water monsters: on land you're safe
 	var best_d := global_position.distance_squared_to(best.global_position) if best != null else INF
 	if director == null:
 		return best
@@ -1219,7 +1244,7 @@ func _nearest_foe() -> Node3D:
 	for radius: float in [NEAR_FOE, NEAR_FOE * 3.0, NEAR_FOE * 9.0, INF]:
 		var pool: Array = director.enemies if radius == INF else director.near(global_position, radius)
 		for e: Node in pool:
-			if e is Enemy and is_instance_valid(e) and e.team >= 0 and e.team != team and not e.is_dead():
+			if e is Enemy and is_instance_valid(e) and e.team >= 0 and e.team != team and not e.is_dead() and not (water_bound and not _in_water(e)):
 				var d := global_position.distance_squared_to(e.global_position)
 				if d < best_d:
 					best = e
@@ -1296,6 +1321,10 @@ func take_hit(info: DamageInfo) -> float:
 			_kick_lean(away.normalized(), info.knockback)
 	if state == State.DEAD or thrown or held_by != null:  # on the chain it keeps hanging as it is
 		return dealt
+	if civilian and is_instance_valid(info.source) and info.source is Node3D:  # from Pantheon Valley: an animal runs from whoever hurt it
+		flee_from = info.source.global_position
+		_calm_left = 8.0
+	_aggroed = true
 	if tactics:
 		add_poise(POISE_BY_KIND.get(info.kind, 0.0))
 		if is_broken():

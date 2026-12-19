@@ -173,6 +173,8 @@ func _show_elder_page() -> void:
 
 func _begin() -> void:
 	hud.idle_text = ""
+	if not Combat.killed.is_connected(_on_killed):  # kill XP (EndlessArena connects it in its own _begin)
+		Combat.killed.connect(_on_killed)
 	fog = FogOfWar.new(Run.state.flags.get("seen", ""))
 	_reveal()
 	if ValleyWorld.BLADES:

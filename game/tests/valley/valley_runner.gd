@@ -1733,8 +1733,9 @@ func test_wild_sides() -> void:
 		if hs.max() - hs.min() < 1.0 and v.terrain.water_surface(c.x, c.z) == -INF:
 			at = Vector3(c.x, v.terrain.height(c.x, c.z) + 1.0, c.z)
 			break
-	var beast: Enemy = v.waves.spawn("beast_dire_wolf", at)
-	var barb: Enemy = v.waves.spawn("barb_raider", at + Vector3(3, 0, 0))
+	# Arena version: waves.spawn defaults to an arena foe (team -1); valley wild sides are HOSTILE.
+	var beast: Enemy = v.waves.spawn("beast_dire_wolf", at, Enemy.Team.HOSTILE)
+	var barb: Enemy = v.waves.spawn("barb_raider", at + Vector3(3, 0, 0), Enemy.Team.HOSTILE)
 	beast.faction = "beast_dire_wolf"
 	barb.faction = "barbarians"
 	beast.aggro_radius = 22.0
@@ -2297,7 +2298,8 @@ func test_native_animals() -> void:
 	check(Wilds.MONSTERS.size() == GameData.rows("valley_regions").size(), "every region has its monster")
 	for biome in Wilds.MONSTERS:
 		var row := GameData.unit(Wilds.MONSTERS[biome])
-		check(GameData.num(row, "hp") >= 400.0 and GameData.text(row, "role") == "Large", "the %s is far stronger" % row.display_name)
+		# Arena version: the region monsters are role Boss in the arena's sheet (not Large).
+		check(GameData.num(row, "hp") >= 400.0 and GameData.text(row, "role") in ["Large", "Boss"], "the %s is far stronger" % row.display_name)
 		var models: Dictionary = ModelRegistry.for_beast(Wilds.MONSTERS[biome]) if str(Wilds.MONSTERS[biome]).begins_with("beast_") else ModelRegistry.for_unit(Wilds.MONSTERS[biome])
 		check(models.has("model") and str(row.model_file).get_basename() in str(models.model), "and has its own model")
 	var mixed := 0
@@ -2329,7 +2331,7 @@ func test_glide() -> void:
 		var s := _scripted()
 		var floor_y := p.global_position.y
 		s.press("jump")
-		var top := floor_y
+		var top: float = floor_y
 		var fastest := 0.0
 		for i in 300:
 			await _frames(1)
