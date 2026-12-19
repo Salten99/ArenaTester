@@ -60,9 +60,11 @@ func next_wave() -> void:
 	wave += 1
 	if wave >= total():
 		running = false
+		all_waves_cleared.emit()
 		return
 	for id in plan_waves[wave]:
-		spawn(id)
+		spawn(id, Vector3.INF, foe_team, false, army_mult)
+	_wave_size = alive()
 	wave_started.emit(wave, total())
 
 
@@ -134,11 +136,28 @@ func _physics_process(delta: float) -> void:
 	if _alive_check > 0.0:
 		return
 	_alive_check = 0.25
+	if is_instance_valid(_boss_node):
+		_boss_at = _boss_node.global_position
+	var last := wave >= total() - 1
 	var left := alive()
 	for i in mini(REINFORCE_PER_CHECK, mini(reserve.size(), (battle_size if battle_size > 0 else GameData.tuning.battle_size) - left)):
-		spawn(reserve.pop_front())
+		spawn(reserve.pop_front(), reserve_at, foe_team)
 		left += 1
-	if left + reserve.size() <= 0:  # the fight isn't over while reinforcements are still coming
+	left += reserve.size()  # the fight isn't nearly over while reinforcements are still coming
+	# The mini boss comes in while the battle still rages, at boss_when_left (user, 2026-11-09).
+	var boss_due := last and boss != "" and not _boss_spawned and left <= (GameData.tuning.boss_when_left if not plan_waves.is_empty() else 0)
+	if boss_due or left <= (0 if last else floori(_wave_size * overlap)):
+		if last and boss != "" and not _boss_spawned:
+			_boss_spawned = true
+			var b := spawn(boss, Vector3.INF, foe_team, not boss.begins_with("champ_") and second_boss == "")
+			_boss_node = b
+			boss_started.emit(b)
+			return
+		if last and second_boss != "":
+			var next := spawn(second_boss, _boss_at, foe_team)
+			second_boss = ""
+			boss_started.emit(next)
+			return
 		running = false
 		wave_cleared.emit(wave)
 
@@ -193,6 +212,8 @@ var overlap := 0.0
 
 ## Where reinforcements come from (Vector3.INF = the ring around the center).
 var reserve_at := Vector3.INF
+## The team of the planned and reserve foes: -1 the arena's own, the valley's encounters use HOSTILE.
+var foe_team := -1
 
 
 var _wave_size := 0

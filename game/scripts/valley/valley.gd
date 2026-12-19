@@ -917,6 +917,8 @@ func _start_custom_battle() -> void:
 	waves.center = field.center
 	waves.spawn_radius = 30.0
 	waves.health_mult = 1.0
+	waves.foe_team = Enemy.Team.HOSTILE
+	_wire_waves()
 	waves.plan_waves = [army_of(battle.get("theirs", {}))]
 	helpers = []
 	for id in army_of(battle.get("ours", {})):
