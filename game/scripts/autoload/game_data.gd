@@ -134,3 +134,59 @@ func unit(id: String) -> Dictionary:
 		if not r.is_empty():
 			return r
 	return {}
+
+
+# ---------------------------------------------------------------- from Pantheon Valley (2026-12-18)
+var lists := {}   # dropdown lists from the Lists sheet
+
+
+## Milestone 1's roster (user, 2026-11-09, Council VIII: "less options for the characters").
+## Races you can't start as any more; they still live in the valley as tribes.
+const START_HIDDEN_RACES := ["gnome", "gnoll", "centaur", "treekin", "ratfolk", "cat"]
+
+
+## The races you can start as for now (user, 2026-11-16: the dwarf only, the rest built once it's done).
+## The start screen's ring shows the other start races blacked out and locked. Add a race_id to open it.
+const PLAYABLE_RACES := ["dwarf"]
+
+
+## Sidearm classes: held on their own key beside your main (melee) weapon.
+const SIDEARM_CLASSES := ["Ranged", "Caster"]
+
+
+## The main (melee) weapons a race may pick at run start (Races: weapon_options; blank = all).
+func weapon_options(race_id: String) -> Array:
+	var out: Array = []
+	for w in text(race(race_id), "weapon_options").split(",", false):
+		w = w.strip_edges()
+		if rows("weapons").any(func(r): return r.weapon_id == w) and not is_sidearm(w):
+			out.append(w)
+	if out.is_empty():
+		out = rows("weapons").filter(func(r): return not is_sidearm(r.weapon_id)).map(func(r): return r.weapon_id)
+	return out
+
+
+## Bows and spell foci: carried beside your main weapon.
+func is_sidearm(weapon_id: String) -> bool:
+	return text(weapon(weapon_id), "weapon_class") in SIDEARM_CLASSES
+
+
+func sidearms() -> Array:
+	return rows("weapons").filter(func(r): return is_sidearm(r.weapon_id)).map(func(r): return r.weapon_id)
+
+
+## The sidearm each class starts with (user, 2026-11-16): Barbarian and Guardian the staff, Rogue and
+## Lancer the bow. Chests offer the other one.
+# shortcut: kept in code, not on the Weapons sheet; add a sheet column if you want to edit it there.
+
+
+const CLASS_SIDEARM := {"Heavy": "staff", "Blade": "staff", "Twin": "bow", "Polearm": "bow"}
+
+
+func sidearm_for(weapon_id: String) -> String:
+	var w: String = CLASS_SIDEARM.get(text(weapon(weapon_id), "weapon_class"), "")
+	return w if w in sidearms() else sidearms()[0]
+
+
+func godly_gifts_for(god_id: String) -> Array:
+	return where("godly_gifts", "god_id", god_id)

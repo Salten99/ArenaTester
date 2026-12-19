@@ -108,24 +108,32 @@ static func is_colossus(u: Dictionary) -> bool:
 
 
 ## Call before adding to the tree.
-func setup(p_unit_id: String, p_player: Node3D, p_director: CrowdDirector) -> void:
+## p_team: -1 an arena foe; a Team (the valley, a field battle's side) otherwise.
+func setup(p_unit_id: String, p_player: Node3D, p_director: CrowdDirector, p_team := -1) -> void:
 	unit_id = p_unit_id
 	unit = GameData.unit(unit_id)
 	player = p_player
 	director = p_director
+	team = p_team
+	civilian = unit.has("archetype") or GameData.text(unit, "faction") == "Animal"
+	peaceful = GameData.text(unit, "faction") == "Neutral"
 	var role := GameData.text(unit, "role", "Melee")
-	is_large = role in ["Large", "Miniboss", "Boss"]
-	size_scale = GameData.tuning.colossus_scale if is_colossus(unit) else (1.7 if is_large else 1.0)
+	is_large = role in ["Large", "Miniboss", "Boss"] or unit_id.begins_with("champ_")
+	size_scale = GameData.tuning.colossus_scale if is_colossus(unit) else (2.0 if unit_id.begins_with("champ_") else (1.7 if is_large else 1.0))
 	flying = GameData.text(unit, "rig_type").begins_with("Flying")
-	if GameData.text(unit, "rig_type").begins_with("Water") or GameData.text(unit, "rig_type").contains("real size"):
+	water_bound = GameData.text(unit, "rig_type").begins_with("Water")
+	if water_bound or GameData.text(unit, "rig_type").contains("real size"):
 		size_scale = 1.0  # built at their real size
 	_base_color = Color(0.6, 0.25, 0.25) if is_large else Color(0.55, 0.5, 0.45)
 
 
 func _ready() -> void:
 	collision_mask = 0b001   # world only; crowding is handled by separation
-	add_to_group("allies" if team == 1 else "enemies")  # your swings only search "enemies"
-	collision_layer = 0b100  # layer 3: enemies
+	if team >= 0:
+		set_team(team)  # the valley's sides: groups and collision layer
+	else:
+		add_to_group("enemies")  # your swings only search "enemies"
+		collision_layer = 0b100  # layer 3: enemies
 	var shape := CollisionShape3D.new()
 	var capsule := CapsuleShape3D.new()
 	capsule.radius = 0.4 * size_scale
@@ -1593,3 +1601,376 @@ func _tint() -> Color:
 # ---------------------------------------------------------------- status auras
 
 ## A looping effect while a status lasts (burning, frozen, poisoned...).
+
+
+# ---------------------------------------------------------------- from Pantheon Valley (2026-12-18)
+enum Team { HOSTILE, FRIENDLY, NEUTRAL }
+
+
+const GROUPS := {Team.HOSTILE: "enemies", Team.FRIENDLY: "allies", Team.NEUTRAL: "villagers"}
+
+
+## Friendly units look for enemies this far away; otherwise they follow you.
+const ALLY_SIGHT := 70.0
+
+
+var _hit_clip := "Hit_A"  ## the stagger to play: an arrow to the chest or head has its own (user, 2026-11-19)
+
+
+var _cheer_until := 0  ## Time.get_ticks_msec() until it cheers (villagers when you win a fight)
+
+
+## A bandit of another race: barbarian stats, that race's look (EncounterSystem bandit parties).
+## A wild animal many times its size: make_giant().
+var giant := false
+
+
+## The fight's mini boss: tougher (mini_boss_hp_mult) and bigger.
+var mini_boss := false
+
+
+## Your mount walking beside you (Mount): its look, from ModelRegistry.for_mount.
+var companion_look := {}
+
+
+## Part of Count Fuckula's corrupted tribe (Void attacks, cleared by Light/Stone).
+var corrupted := false
+
+
+## Water monsters (rig_type "Water monster..."): they float at the surface, never
+## leave deep water, and only go after someone swimming (user, 2026-10-29).
+var water_bound := false
+
+
+## Leaves you alone until you hit it (faction "Neutral").
+var peaceful := false
+
+
+## x its health on top of everything else (a fight with your allies: WaveDirector.health_mult).
+var health_mult := 1.0
+
+
+## Villagers never fight: they wander near their post and run from battles.
+## Animals (faction "Animal") neither: hurt, they run from whoever hit them.
+var civilian := false
+
+
+var _calm_left := 0.0  ## an animal stops running this long after its last hurt
+
+
+## Where a guard or villager stands; they return to it when idle. INF = none.
+var post := Vector3.INF
+
+
+## Wild units each belong to a side (user, 2026-11-05): barbarians, or a beast's own kind. Units of
+## different sides that notice each other fight (a manticore and a band of barbarians). "" = none.
+var faction := ""
+
+
+## A hostile unit with an aggro radius waits at its post until someone comes this close.
+var aggro_radius := 0.0
+
+
+## Wild groups wander this far around their post (0 = stand guard). Villagers wander 10 m.
+var roam_radius := 0.0
+
+
+## Villagers run away from this point (a battle in their village). INF = calm.
+var flee_from := Vector3.INF
+
+
+## Fleeing villagers run into this house and hide there (hidden) until the fight ends.
+var hide_at := Vector3.INF
+
+
+var _aggroed := false
+
+
+var _boosted := false
+
+
+var _wander_to := Vector3.INF
+
+
+var _wander_wait := 0.0
+
+
+## Your mount as a friendly fighter: a unit built from its Mounts row (its
+## health, speed and half its charge damage per butt). Call before adding to the tree.
+func setup_companion(row: Dictionary, look: Dictionary, p_player: Node3D, p_director: CrowdDirector) -> void:
+	setup("", p_player, p_director, Team.FRIENDLY)
+	unit_id = "mount_" + str(row.get("mount_id", ""))
+	unit = {"unit_id": unit_id, "display_name": row.get("display_name", "Mount"), "role": "Melee",
+		"hp": GameData.num(row, "hp", 150.0), "damage": GameData.num(row, "charge_damage", 25.0) * 0.5,
+		"damage_type": "Physical", "move_speed": GameData.num(row, "sprint_mps", 12.0), "attack_range_m": 2.2,
+		"charge_damage": GameData.num(row, "charge_damage", 25.0), "attack_force": GameData.num(row, "attack_force", 14.0)}
+	companion_look = look
+	is_large = false
+	size_scale = 1.0
+
+
+## Call after setup, before adding to the tree.
+## A wild animal grown to a monstrous size, a mini boss (user, 2026-11-03). After setup, before adding to the tree.
+func make_giant() -> void:
+	var t: CombatTuning = GameData.tuning
+	make_mini_boss()
+	giant = true
+	civilian = false  # even a giant deer fights
+	peaceful = false
+	size_scale = t.giant_scale
+	unit = unit.duplicate()
+	unit["display_name"] = "Giant " + GameData.text(unit, "display_name")
+	unit["hp"] = GameData.num(unit, "hp", 25.0) * t.giant_health_mult
+	unit["damage"] = maxf(GameData.num(unit, "damage", 0.0) * t.giant_damage_mult, t.giant_min_damage)
+	unit["xp_reward"] = GameData.num(unit, "xp_reward", 2.0) * t.giant_xp_mult
+	unit["attack_range_m"] = GameData.num(unit, "attack_range_m", 2.0) * 1.6
+
+
+func make_mini_boss() -> void:
+	mini_boss = true
+	is_large = true
+	size_scale = 2.0
+	_base_color = Color(0.6, 0.25, 0.25)
+
+
+## Switches side (a village's guards join you, or turn on you).
+func set_team(t: int) -> void:
+	for g in GROUPS.values():
+		if is_in_group(g):
+			remove_from_group(g)
+	if t == Team.FRIENDLY and team != Team.FRIENDLY and is_inside_tree() and not _boosted:
+		# A village's guards joining you get the same toughness as your own warriors.
+		_boosted = true
+		health.max_hp *= GameData.tuning.ally_health_mult
+		health.hp *= GameData.tuning.ally_health_mult
+	team = t
+	if state != State.DEAD:
+		add_to_group(GROUPS[t])
+		collision_layer = 0b100 if t == Team.HOSTILE else 0b1000  # layer 3 enemies, layer 4 everyone else
+	target = null
+	_retarget = 0.0
+	if is_inside_tree():
+		_update_marker()
+
+
+## Far-away villagers pause (no physics, hidden) to keep the big valley fast.
+## Everything stops: movement, status ticks and the model's animation (hundreds of
+## far-away units otherwise cost several ms a frame).
+## Sleeping units also leave the crowd director, whose push-apart check walks its
+## whole list for every awake unit, every frame.
+func set_dormant(on: bool) -> void:
+	if on == (process_mode == Node.PROCESS_MODE_DISABLED):
+		return  # already so (events and camps ask every half second; a woken villager in hiding stays hidden)
+	process_mode = Node.PROCESS_MODE_DISABLED if on else Node.PROCESS_MODE_INHERIT
+	visible = not on
+	if director != null and not is_dead():
+		if on:
+			director.unregister(self)
+		elif not self in director.enemies:
+			director.register(self)
+
+
+## This tick is a far unit's turn in a big crowd: it walks without collisions (_think).
+var _far_turn := false
+
+
+const ITEM_THROW_WINDUP := 0.2
+
+
+## Knocked off a floating island (user, 2026-11-07): far below its post it stays down there, no
+## walking back to a spot it can't reach.
+func _rehome() -> void:
+	if post != Vector3.INF and global_position.y < post.y - 8.0:
+		post = global_position
+
+
+## Water deep enough to swim in (for water monsters).
+static func _deep_water(p: Vector3) -> bool:
+	return Combat.water != null and Combat.water.water_surface(p.x, p.z) - Combat.water.height(p.x, p.z) > 1.5
+
+
+## The water level under this unit (-INF on dry land), re-measured only after it moves
+## a metre: measuring every tick cost 10 ms for 500 units in the valley.
+var _surface := -INF
+
+
+var _surface_at := Vector2.INF
+
+
+func _surface_here() -> float:
+	var at := Vector2(global_position.x, global_position.z)
+	if at.distance_squared_to(_surface_at) > 1.0:
+		_surface = Combat.water_surface(global_position)
+		_surface_at = at
+	return _surface
+
+
+## True for someone in the water (a water monster's prey).
+static func _in_water(n: Node3D) -> bool:
+	return Combat.water_surface(n.global_position) - n.global_position.y > 0.8
+
+
+## Who to fight: hostile units go for you or your warriors (the nearest, you a
+## little more often); friendly units go for the nearest enemy.
+## How close the player must come before this unit notices them: its aggro radius, or less
+## while the player sneaks (crouched), and less again from behind.
+func _notice_distance() -> float:
+	var hidden: float = player.stats.get_stat("stealth_pct") / 100.0 if player.get("stats") != null else 0.0  # the Rogue
+	var plain := aggro_radius * clampf(1.0 - hidden, 0.2, 1.0)
+	if not player.get("is_crouching"):
+		return plain
+	var t: CombatTuning = GameData.tuning
+	var r := plain * t.stealth_notice_scale
+	var to_player := player.global_position - global_position
+	if Vector2(to_player.x, to_player.z).normalized().dot(Vector2(-global_basis.z.x, -global_basis.z.z).normalized()) < 0.0:
+		r *= t.stealth_behind_scale
+	return r
+
+
+## How good a target `u` is, `d` metres away: lower is better. Must stay >= d
+## (CrowdDirector.best_near stops searching early on that promise).
+func _target_score(u: Node3D, d: float) -> float:
+	# Foes straight ahead count at their distance, foes behind up to twice it: battle lines clash
+	# instead of crossing.
+	var to := Vector3(u.global_position.x - global_position.x, 0.0, u.global_position.z - global_position.z)
+	if to.length() < 0.01:
+		return d
+	var ahead := Vector3(-sin(rotation.y), 0.0, -cos(rotation.y)).dot(to / to.length())
+	return d * (1.0 + 0.5 * (1.0 - ahead))
+
+
+## Moving with nothing to fight: villagers flee battles or wander, guards keep
+## their post, your warriors stay near you.
+func _idle_move(speed: float) -> Vector3:
+	var here := global_position
+	if _calm_left > 0.0:
+		_calm_left -= get_physics_process_delta_time()
+		if _calm_left <= 0.0:
+			flee_from = Vector3.INF
+	if civilian and flee_from != Vector3.INF:
+		if hide_at != Vector3.INF:
+			var to_house := hide_at - here
+			to_house.y = 0.0
+			if to_house.length() < 6.0:  # at the wall: in through the door
+				visible = false  # inside, hiding
+				return Vector3.ZERO
+			return to_house.normalized() * speed
+		var away := here - flee_from
+		away.y = 0.0
+		return away.normalized() * speed if away.length() < 45.0 else Vector3.ZERO
+	if team == Team.FRIENDLY and post == Vector3.INF and is_instance_valid(player):
+		var to_p: Vector3 = player.global_position - here
+		to_p.y = 0.0
+		if not companion_look.is_empty():
+			return _pace_with_player(to_p, speed)
+		return to_p.normalized() * speed if to_p.length() > 7.0 else Vector3.ZERO
+	if post == Vector3.INF:
+		return Vector3.ZERO
+	if civilian or roam_radius > 0.0:
+		var r := roam_radius if roam_radius > 0.0 else 10.0
+		_wander_wait -= get_physics_process_delta_time()
+		if _wander_to == Vector3.INF or Vector2(_wander_to.x - here.x, _wander_to.z - here.z).length() < 0.8:
+			if _wander_wait <= 0.0:
+				_wander_to = post + Vector3(RunRng.randf_range(-r, r), 0.0, RunRng.randf_range(-r, r))
+				_wander_wait = RunRng.randf_range(2.0, 6.0)
+			else:
+				return Vector3.ZERO
+		var to_w := _wander_to - here
+		to_w.y = 0.0
+		return to_w.normalized() * speed * 0.35
+	var to_post := post - here
+	to_post.y = 0.0
+	return to_post.normalized() * speed * 0.6 if to_post.length() > 1.5 else Vector3.ZERO
+
+
+## Your mount fights from the far side of its target, away from the camera, so it isn't in
+## your view (user, 2026-11-08, after Far Cry Primal). Everyone else goes straight in.
+func _away_from_camera(to_target: Vector3) -> Vector3:
+	var cam := get_viewport().get_camera_3d()
+	if companion_look.is_empty() or cam == null:
+		return Vector3.ZERO
+	var away := global_position + to_target - cam.global_position
+	away.y = 0.0
+	return away.normalized()
+
+
+## True once your mount is beside or behind its target (seen from the camera); always for others.
+func _flanked(to_target: Vector3) -> bool:
+	var away := _away_from_camera(to_target)
+	return away == Vector3.ZERO or (-to_target.normalized()).dot(away) > -0.3
+
+
+## The way to go: straight at the target, or for your mount round it to the far side.
+func _flank_move(to_target: Vector3, reach: float) -> Vector3:
+	var away := _away_from_camera(to_target)
+	if away == Vector3.ZERO:
+		return to_target.normalized()
+	var to_spot := to_target + away * reach * 0.8
+	if _flanked(to_target) or to_target.length() > reach * 3.0:
+		return to_spot.normalized()
+	var side := Vector3(-to_target.z, 0.0, to_target.x).normalized()  # near side: circle round, not through
+	if side.dot(to_spot) < 0.0:
+		side = -side
+	return (side + to_target.normalized() * 0.3).normalized()
+
+
+## Your mount on foot keeps your pace (user, 2026-11-01): it walks when you walk and gallops
+## when you sprint. It keeps to your side, out from between you and the camera.
+func _pace_with_player(to_p: Vector3, speed: float) -> Vector3:
+	var m: Mount = (player as Player).mount
+	if m.staying:  # told to wait somewhere: it goes there first
+		var to_spot := m.spot - global_position if m.spot != Vector3.INF else Vector3.ZERO
+		to_spot.y = 0.0
+		return to_spot.normalized() * speed if to_spot.length() > 1.5 else Vector3.ZERO
+	var pace: Vector3 = (player as CharacterBody3D).velocity
+	pace.y = 0.0
+	var t: CombatTuning = GameData.tuning
+	var to_spot: Vector3 = to_p + (player as Player).mount.beside_you()
+	var gap := to_spot.length() - 1.0
+	if gap <= 0.0:
+		return pace.limit_length(speed)
+	return to_spot.normalized() * minf(speed, maxf(pace.length(), t.move_speed) + gap * 0.5)
+
+
+## Who shoots guns, and who fires bursts (shots per attack) instead of one shot.
+const GUNS := ["gnome_spore_slinger", "horde_minigun_demon"]
+
+
+const BURSTS := {"horde_minigun_demon": 8}
+
+
+const BURST_GAP := 0.07  ## seconds between a burst's shots
+
+
+const BURST_SPREAD := 0.05  ## how far a burst's shots stray, per meter of range
+
+
+var _barrels: Node3D
+
+
+## The minigun's barrels turn with every shot (the user's model has them as their own part).
+func _spin_barrels() -> void:
+	if _barrels == null and model != null:
+		_barrels = model.find_child("barrels", true, false) as Node3D
+		if _barrels == null:
+			_barrels = Node3D.new()  # a model without barrels: look only once
+	if _barrels.is_inside_tree() and _barrels.get_parent() != null:
+		_barrels.rotate_object_local(_barrel_axis(), 0.9)
+
+
+func _barrel_axis() -> Vector3:
+	var mesh := _barrels as MeshInstance3D
+	if mesh == null or mesh.mesh == null:
+		return Vector3.UP
+	var size := mesh.mesh.get_aabb().size
+	return Vector3.RIGHT if size.x >= size.y and size.x >= size.z else (Vector3.UP if size.y >= size.z else Vector3.BACK)
+
+
+## Bosses, mini bosses and champions: they keep their feet and fight with the boss moves.
+func is_boss() -> bool:
+	return mini_boss or unit_id.begins_with("champ_") or GameData.text(unit, "role") == "Boss"
+
+
+## Cheers, waves or folds its arms for `seconds` while it stands (villagers when you win a fight).
+func cheer(seconds: float) -> void:
+	_cheer_until = Time.get_ticks_msec() + int(seconds * 1000.0)

@@ -122,3 +122,125 @@ func _log(text: String) -> void:
 static func _clock(seconds: float) -> String:
 	var s := int(maxf(seconds, 0.0))
 	return "%d:%02d" % [s / 60, s % 60]
+
+
+# ---------------------------------------------------------------- from Pantheon Valley (2026-12-18)
+## Fights kept for the on-screen list.
+const SHOWN_FIGHTS := 4
+
+
+var run_start := -1
+
+
+var first_fight_after := -1.0  ## seconds from the run's start to its first fight (-1 = none yet)
+
+
+var fights: Array = []         ## [{id, name, seconds, target, won}], newest last
+
+
+var _fight_id := ""
+
+
+var _fight_start := 0
+
+
+## Frame times during the current fight (PERFORMANCE_PLAN Phase 0): logged when it ends.
+var _frames := 0
+
+
+var _frame_sum := 0.0
+
+
+var _frame_worst := 0.0
+
+
+var _fight_secs := 0.0  ## this fight's play time, menus left out
+
+
+var _worst_at := 0.0  ## seconds into the fight
+
+
+var _script_sum := 0.0
+
+
+var _physics_sum := 0.0
+
+
+var _peak_foes := 0
+
+
+var _peak_friends := 0
+
+
+var _peak_draws := 0
+
+
+## Units of a group that are awake (far villages sleep, Enemy.set_dormant, and cost nothing).
+func awake(group: String) -> int:
+	var n := 0
+	for u in get_tree().get_nodes_in_group(group):
+		if u.can_process():
+			n += 1
+	return n
+
+
+# ---------------------------------------------------------------- events (called by the game)
+
+
+func fight_started(encounter_id: String) -> void:
+	_fight_id = encounter_id
+	_fight_start = Time.get_ticks_msec()
+	_fight_secs = 0.0
+	_frames = 0
+	_frame_sum = 0.0
+	_frame_worst = 0.0
+	_worst_at = 0.0
+	_script_sum = 0.0
+	_physics_sum = 0.0
+	_peak_foes = 0
+	_peak_friends = 0
+	_peak_draws = 0
+	if first_fight_after < 0.0 and run_start >= 0:
+		first_fight_after = (_fight_start - run_start) / 1000.0
+	_log("fight started: %s" % _encounter_name(encounter_id))
+
+
+func fight_ended(encounter_id: String, won: bool) -> void:
+	if _fight_id == "":
+		return
+	var def := _encounter_def(encounter_id)
+	var f := {"id": encounter_id, "name": _encounter_name(encounter_id), "seconds": _fight_secs,
+		"target": GameData.num(def, "target_minutes", 0.0) * 60.0, "won": won}
+	fights.append(f)
+	_fight_id = ""
+	_log("fight %s: %s in %.0f s (target %.0f s)" % ["won" if won else "lost", f.name, f.seconds, f.target])
+	if _frames > 0:
+		_log("  frames: average %.1f ms (%.0f fps; scripts %.1f, physics %.1f), worst %.0f ms at %s, up to %d enemies and %d allies awake, %d draw calls (%s build)" % [
+			_frame_sum / _frames * 1000.0, _frames / maxf(_frame_sum, 0.001), _script_sum / _frames * 1000.0, _physics_sum / _frames * 1000.0,
+			_frame_worst * 1000.0, _clock(_worst_at), _peak_foes, _peak_friends, _peak_draws, "debug" if OS.is_debug_build() else "release"])
+
+
+func region_entered(region_name: String) -> void:
+	_log("entered %s" % region_name)
+
+
+func _on_run_started() -> void:
+	run_start = Time.get_ticks_msec()
+	first_fight_after = -1.0
+	var s: RunState = Run.state
+	_log("run started: %s, %s, %s (seed %d)" % [s.race_id, s.weapon_id, s.god_id, s.seed])
+
+
+func _encounter_def(encounter_id: String) -> Dictionary:
+	if Run.state == null:
+		return {}
+	return GameData.row("encounters", Run.state.encounters.get(encounter_id, {}).get("def", ""))
+
+
+func _encounter_name(encounter_id: String) -> String:
+	return GameData.text(_encounter_def(encounter_id), "display_name", encounter_id)
+
+
+## A line in the playtest log from anywhere in the game (e.g. why you came off your mount).
+func note_event(text: String) -> void:
+	_log(text)

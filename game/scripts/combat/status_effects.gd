@@ -3,9 +3,13 @@ extends Node
 ## Active status effects on one character. Durations, stacks, ticks and slows come
 ## from the Status Effects sheet; a few statuses also have code hooks (see _on_applied).
 
+signal applied(status_id: String, stacks: int)
+signal expired(status_id: String)
 
 ## Lightning "shock" damage when the status is applied, if the sheet has no tick damage.
 const DEFAULT_SHOCK_DAMAGE := 10.0
+## How long a full Void mark switches the player's godly gifts off.
+const VOID_SUPPRESS_SECONDS := 3.0
 
 var active := {}  # status_id -> {stacks, time_left, tick_left, source}
 var auras := {}  ## status id -> its looping effect on the character
@@ -29,6 +33,7 @@ func apply(status_id: String, stacks := 1, source: Node = null, duration_bonus :
 		get_parent().add_child(aura)
 		aura.emitting = true
 		auras[status_id] = aura
+	applied.emit(status_id, entry.stacks)  # before the hook: a full Void mark removes itself there, aura included
 	_on_applied(status_id, source)
 
 
@@ -54,6 +59,7 @@ func remove(status_id: String) -> void:
 		if auras.has(status_id):
 			ElementFx.stop_aura(auras[status_id])
 			auras.erase(status_id)
+		expired.emit(status_id)
 
 
 func clear() -> void:
@@ -103,8 +109,10 @@ func _on_applied(id: String, source: Node) -> void:
 			info.can_chain = false  # the shock itself doesn't jump again, or one hit chains forever
 			Combat.deal.call_deferred(get_parent(), info)
 		"void":
-			# Count Fuckula's mark (Council II 13): a full mark resets.
-			if stacks("void") >= int(GameData.num(GameData.status("void"), "max_stacks", 5)):
+			# Count Fuckula's mark (Council II 13): a full mark switches the player's godly gifts off.
+			var owner_node := get_parent()
+			if stacks("void") >= int(GameData.num(GameData.status("void"), "max_stacks", 5)) and owner_node.get("godly_gifts") != null:
+				owner_node.godly_gifts.suppress(VOID_SUPPRESS_SECONDS)
 				remove("void")
 		"stone":
 			# A stone blow (user, 2026-11-06): knocked down when it lands; the slow is the sheet's slow_pct.

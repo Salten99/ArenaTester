@@ -682,7 +682,7 @@ func test_test_arena_and_start_menu() -> void:
 	# Test mode (user, 2026-11-20): no enemies, switch element at will, no cooldowns, props to smash.
 	var menu: StartMenu = load(StartMenu.SCENE).instantiate()
 	add_child(menu)
-	check(menu.find_children("*", "Button", true, false).size() == 7 + FieldBattle.MAPS.size() + 1, "the start menu has Tutorial, Play, Field Battle, Test, Jail, Controls and Quit, and the map list with Back")
+	check(menu.find_children("*", "Button", true, false).size() == 8 + FieldBattle.MAPS.size() + 1, "the start menu has Pantheon Valley, Tutorial, Play, Field Battle, Test, Jail, Controls and Quit, and the map list with Back")
 	var first := ControlsMenu.open(menu)
 	check(ControlsMenu.open(menu) == first and menu.get_children().filter(func(c): return c is ControlsMenu).size() == 1, "opening Controls twice shows one screen")
 	first._start_waiting("jump")

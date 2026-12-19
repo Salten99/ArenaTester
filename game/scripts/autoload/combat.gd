@@ -3,7 +3,12 @@ extends Node
 ## Combat.deal(), which also handles statuses, lightning chains, feedback
 ## (hit-stop, shake, damage numbers) and the kill signal.
 
+signal hit_landed(target: Node, info: DamageInfo, dealt: float)
 signal killed(target: Node, info: DamageInfo)
+## A status was applied by `source` (used for the on_status_applied trigger).
+signal status_applied(target: Node, status_id: String, source: Node)
+## Non-physical damage from `source` hit a target (used by element combos like the Fire + Lightning duo godly gift).
+signal element_hit(target: Node, element: String, source: Node)
 
 const CHAIN_RADIUS := 4.0
 const CHAIN_BASE_COUNT := 2
@@ -17,6 +22,14 @@ var crowd: CrowdDirector = null
 ## Game time in seconds. Timed buffs and spells use this (not the wall clock), so they
 ## pause with the game and run correctly in fast tests.
 var time := 0.0
+## The valley's water (its ValleyTerrain: rivers, lakes, rapids); null = no water
+## (the arena). Anyone deeper than about chest height swims (Player, Enemy).
+var water: Object = null
+
+
+## Water surface height above `p`, or -INF where there's no water.
+func water_surface(p: Vector3) -> float:
+	return water.water_surface(p.x, p.z) if water != null else -INF
 
 
 func _physics_process(delta: float) -> void:
@@ -33,6 +46,8 @@ func deal(target: Node, info: DamageInfo) -> float:
 	if target.is_dead():
 		return 0.0
 	var dealt: float = target.take_hit(info)
+	if dealt > 0.0 and _is_player(info.source):
+		Run.note("damage_dealt", dealt)
 	# Only the hit that killed it reports the kill: a reaction below can finish the target
 	# with its own deal(), which reports it, and this one must not report it again.
 	var died_here: bool = target.is_dead()
@@ -45,6 +60,9 @@ func deal(target: Node, info: DamageInfo) -> float:
 		for s in info.statuses:
 			apply_status(target, s.id, s.stacks, info.source, s.duration_bonus)
 	_feedback(target, info, dealt)
+	hit_landed.emit(target, info, dealt)
+	if info.damage_type != "Physical" and _is_player(info.source):
+		element_hit.emit(target, info.damage_type, info.source)
 	if info.damage_type == "Lightning" and info.can_chain and _is_player(info.source):
 		_chain_lightning(target, info)
 	if died_here:
@@ -61,6 +79,7 @@ func apply_status(target: Node, status_id: String, stacks := 1, source: Node = n
 	if statuses == null:
 		return
 	statuses.apply(status_id, stacks, source, duration_bonus)
+	status_applied.emit(target, status_id, source)
 
 
 ## Damages every enemy within `radius` of `center`. Returns the enemies hit.
@@ -77,10 +96,28 @@ func area(center: Vector3, radius: float, template: DamageInfo, exclude: Array =
 	return hit
 
 
+## Units your weapon can hit besides enemies: a tribe's warriors while you help defend their
+## village (user, 2026-11-05: hit them twice before any raider and you turn on the tribe).
+const STRIKABLE := "strikable"
+
+
+## What your swings and shots can hit: enemies, and anyone STRIKABLE.
+func weapon_targets(center: Vector3, radius: float, exclude: Array = []) -> Array:
+	var out := enemies_in_radius(center, radius, exclude)
+	for e in get_tree().get_nodes_in_group(STRIKABLE):
+		if e in exclude or e.is_dead():
+			continue
+		var d: Vector3 = e.global_position - center
+		d.y = 0.0
+		if d.length() <= radius:
+			out.append(e)
+	return out
+
+
 func enemies_in_radius(center: Vector3, radius: float, exclude: Array = []) -> Array:
 	var out: Array = []
 	# The fight's crowd grid finds the nearby ones; without it (no arena), every enemy.
-	var pool: Array = crowd.near(center, radius + 0.4) if is_instance_valid(crowd) else get_tree().get_nodes_in_group("enemies")
+	var pool: Array = crowd.near(center, radius + 0.4, Enemy.Team.HOSTILE) if is_instance_valid(crowd) else get_tree().get_nodes_in_group("enemies")
 	for e in pool:
 		if not is_instance_valid(e) or not e.is_in_group("enemies") or e in exclude or e.is_dead():
 			continue
@@ -201,3 +238,8 @@ func interacting(at: Vector3, reach: float) -> Player:
 		return null
 	var p: Node = camera_rig.target
 	return p if p is Player and not p.is_dead() and (p as Node3D).global_position.distance_to(at) <= reach else null
+
+
+## Pantheon Valley code asks for an element's color here.
+func _element_color(element: String) -> Color:
+	return ElementFx.color(element)

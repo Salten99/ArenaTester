@@ -13,7 +13,41 @@ extends Node3D
 ## Animations that repeat until something else plays.
 const LOOPING := ["Idle_A", "Idle_B", "Melee_2H_Idle", "Melee_Unarmed_Idle", "Walking_A", "Walking_B",
 	"Walking_C", "Running_A", "Running_B", "Running_HoldingRifle", "Crouching", "Sneaking", "Jump_Idle", "Walking_Backwards",
-	"Running_Strafe_Left", "Running_Strafe_Right"]
+	"Running_Strafe_Left", "Running_Strafe_Right", "Cheering", "Waving", "UAL1_Sword_Idle", "Skeletons_Walking",
+	"Crouch_Idle", "Swim", "Swim_Idle", "Cheer"]
+
+## Variety (user, 2026-11-19: "multiple animations ... vs the same animation over and over"): the
+## clips each move picks from, your picks in the animation library (animation_notes.json). A loop
+## (LOOPING: idle, walk, run, crouch) is picked once per person, so a crowd moves differently but each
+## one consistently; a one-off move (attack, hit, dodge, death) picks again every time, never the clip
+## it just played. Names not listed play as they are. Walking_A/B/C, Idle_B, Sneaking and Spawn_Ground
+## were discarded: they map onto your picks.
+const POOLS := {
+	"Idle_A": ["Idle_A", "UAL1_Idle_Loop"], "Idle_B": ["Idle_A", "UAL1_Idle_Loop"],
+	"Walking_A": ["UAL1_Walk_Loop", "UAL1_Walk_Formal_Loop"], "Walking_B": ["UAL1_Walk_Loop", "UAL1_Walk_Formal_Loop"],
+	"Walking_C": ["UAL1_Walk_Loop", "UAL1_Walk_Formal_Loop"],
+	"Running_A": ["Running_A", "UAL1_Jog_Fwd_Loop"], "Running_B": ["Running_B", "UAL1_Sprint_Loop"],
+	"Sneaking": ["Crouching", "UAL1_Crouch_Fwd_Loop"], "Crouch_Idle": ["UAL1_Crouch_Idle_Loop"],
+	"Swim": ["UAL1_Swim_Fwd_Loop"], "Swim_Idle": ["UAL1_Swim_Idle_Loop"],
+	"Jump_Idle": ["Jump_Idle", "UAL1_Jump_Loop"],
+	"Dodge_Forward": ["Dodge_Forward", "UAL1_Roll"],
+	"Spawn_Ground": ["Sit_Floor_StandUp"],
+	"Death_A": ["Death_A", "Death_B"],
+	"Hit_A": ["Hit_A", "Hit_B"], "Hit_Arrow": ["UAL1_Hit_Chest"], "Hit_Arrow_Head": ["UAL1_Hit_Head"],
+	"Knockdown": ["Hit_B", "UAL2_Hit_Knockback"],
+	"Melee_1H_Attack_Chop": ["Melee_1H_Attack_Chop", "Chopping", "UAL2_Sword_Regular_B"],
+	"Melee_Unarmed_Attack_Punch_A": ["Melee_Unarmed_Attack_Punch_A", "UAL1_Punch_Jab", "UAL1_Punch_Cross", "UAL2_Melee_Hook"],
+	"Boss_Attack": ["UAL2_Sword_Regular_C", "UAL2_Sword_Regular_Combo", "Melee_1H_Attack_Chop"],
+	"Blade_Light": ["Melee_1H_Attack_Slice_Horizontal", "Melee_1H_Attack_Slice_Diagonal", "UAL2_Sword_Regular_A",
+		"UAL2_Sword_Regular_B", "UAL1_Sword_Attack"],
+	"Blade_Finisher": ["UAL2_Sword_Dash", "Melee_2H_Attack_Spinning"],
+	"Throw": ["Throw", "UAL2_OverhandThrow"],
+	"Ranged_Magic_Shoot": ["Ranged_Magic_Shoot", "UAL1_Spell_Simple_Shoot"],
+	"Cheer": ["Cheering", "Waving", "UAL2_Idle_FoldArms_Loop"],
+	"Shield_Up": ["Melee_Block", "UAL2_Idle_Shield_Loop", "UAL2_Sword_Block"],  # the Guardian's parry
+}
+## Someone with a one-handed weapon also idles with it raised (user: "one handed enemies").
+const ONE_HANDED_IDLE := "UAL1_Sword_Idle"
 
 static var _libraries := {}  ## skeleton shape -> AnimationLibrary
 static var _source_rest := {}  ## bone name -> rest position in the animation files' skeleton
@@ -35,6 +69,8 @@ const RAGDOLL_BONES := [
 	["upperleg.r", "lowerleg.r", 0.08], ["lowerleg.r", "foot.r", 0.06],
 ]
 ## At most this many bodies flop at once (more fall with the death animation): 30-40 enemies at 60 fps.
+## Set: this body ragdolls even past MAX_RAGDOLLS (Pantheon Valley).
+var ignore_ragdoll_cap := false
 const MAX_RAGDOLLS := 10
 ## Physics layer 6: ragdolls hit the ground and walls, not you or each other's capsules.
 const RAGDOLL_LAYER := 1 << 5
@@ -50,6 +86,7 @@ var _current := ""
 var _skeleton: Skeleton3D
 var _quad := {}  ## leg name -> [upper bone, lower bone, upper rest, lower rest]
 var _gait_phase := 0.0
+var _seat := -1.0  ## saddle height while riding (set_seat), or -1
 ## Large weapons are held in both hands (user, 2026-10-29): the left hand is pulled
 ## onto the handle (TwoBoneIK3D on the left arm, after every animation), at the
 ## point of the handle nearest the left shoulder. File name -> how far the handle
@@ -79,7 +116,10 @@ var _handle := Vector2.ZERO  ## the handle's span along the weapon's Y (down, up
 const TWO_HANDED_ANIMS := {"Idle_A": "Melee_2H_Idle", "Idle_B": "Melee_2H_Idle", "Running_A": "Running_HoldingRifle",
 	"Running_B": "Running_HoldingRifle", "Melee_1H_Attack_Chop": "Melee_2H_Attack_Chop",
 	"Melee_1H_Attack_Slice_Diagonal": "Melee_2H_Attack_Slice", "Melee_1H_Attack_Slice_Horizontal": "Melee_2H_Attack_Slice",
-	"Melee_1H_Attack_Stab": "Melee_2H_Attack_Stab"}
+	"Melee_1H_Attack_Stab": "Melee_2H_Attack_Stab", "Boss_Attack": "Melee_2H_Attack_Chop", "Blade_Light": "Melee_2H_Attack_Slice"}
+var _holding := false  ## a weapon in hand (an empty hand punches instead of chopping)
+var _picks := {}  ## loop name -> the clip this person uses for it
+var _last_clip := ""  ## the one-off clip played last (not picked twice in a row)
 
 
 ## Builds the model. Returns false if the files are missing (callers fall back to a capsule).
@@ -364,6 +404,8 @@ func set_weapon(weapon_path: String) -> void:
 
 
 func _set_weapon_model(weapon_path: String) -> void:
+	_holding = weapon_path != "" and ResourceLoader.exists(weapon_path)
+	_picks.clear()  # a new weapon may change the idle
 	var skeleton: Array = model.find_children("*", "Skeleton3D", true, false) if model != null else []
 	if skeleton.is_empty():
 		return
@@ -486,7 +528,7 @@ func _hold_with_both_hands(skeleton: Skeleton3D, weapon: Node3D, handle_up: floa
 ## (m/s). False if this model can't (no humanoid skeleton, too many already).
 ## Animals go limp differently: see BeastModel.ragdoll.
 func ragdoll(impulse: Vector3) -> bool:
-	if _skeleton == null or _ragdoll != null or ragdolls >= MAX_RAGDOLLS or _skeleton.find_bone("hips") < 0:
+	if _skeleton == null or _ragdoll != null or (ragdolls >= MAX_RAGDOLLS and not ignore_ragdoll_cap) or _skeleton.find_bone("hips") < 0:
 		return false
 	if anim != null:
 		anim.stop()
@@ -496,6 +538,7 @@ func ragdoll(impulse: Vector3) -> bool:
 		_left_ik.active = false
 	var sim := PhysicalBoneSimulator3D.new()
 	_skeleton.add_child(sim)
+	var scale_m := global_basis.get_scale().x
 	for entry in RAGDOLL_BONES:
 		var i := _skeleton.find_bone(entry[0])
 		if i < 0:
@@ -648,19 +691,21 @@ func is_ragdoll() -> bool:
 
 
 func play(anim_name: String, duration := 0.0, restart := false) -> void:
-	var clip: String = TWO_HANDED_ANIMS.get(anim_name, anim_name) if _left_ik != null else anim_name
-	if anim == null or not anim.has_animation(clip):
+	if anim == null:
+		return
+	if _split and anim_name == _current_upper and not restart and _upper.is_playing():
+		return
+	if not _split and anim_name == _current and not restart and anim.is_playing():
+		return
+	var clip := resolve(anim_name)
+	if not anim.has_animation(clip):
 		return
 	if _split:  # the legs are busy walking: the move plays on the upper body
-		if anim_name == _current_upper and not restart and _upper.is_playing():
-			return
 		var up_speed := _upper.get_animation(clip).length / duration if duration > 0.0 else 1.0
 		_upper.play(clip, -1, up_speed)
 		if restart:
 			_upper.seek(0.0, true)
 		_current_upper = anim_name
-		return
-	if anim_name == _current and not restart and anim.is_playing():
 		return
 	var length := anim.get_animation(clip).length
 	var speed := length / duration if duration > 0.0 else 1.0
@@ -669,6 +714,33 @@ func play(anim_name: String, duration := 0.0, restart := false) -> void:
 	if restart:
 		anim.seek(0.0, not far)
 	_current = anim_name
+
+
+## The clip `anim_name` plays for this person now (the two-handed version, then a POOLS pick).
+func resolve(anim_name: String) -> String:
+	var name: String = TWO_HANDED_ANIMS.get(anim_name, anim_name) if _left_ik != null else anim_name
+	var pool := pool_for(name)
+	if pool.is_empty():
+		return name
+	if name in LOOPING:
+		if not _picks.has(name) or not pool.has(_picks[name]):
+			_picks[name] = pool[randi() % pool.size()]
+		return _picks[name]
+	var fresh := pool.filter(func(c): return c != _last_clip)
+	if fresh.is_empty():
+		fresh = pool
+	_last_clip = fresh[randi() % fresh.size()]
+	return _last_clip
+
+
+## The clips `name` picks from that this model has.
+func pool_for(name: String) -> Array:
+	var pool: Array = POOLS.get(name, [name]).duplicate()
+	if name == "Melee_1H_Attack_Chop" and not _holding:
+		pool = POOLS["Melee_Unarmed_Attack_Punch_A"].duplicate()
+	elif name == "Idle_A" and _holding and _left_ik == null:
+		pool.append(ONE_HANDED_IDLE)
+	return pool.filter(func(c): return anim != null and anim.has_animation(str(c).get_slice("#", 0)))
 
 
 # ---------------------------------------------------------------- strike frames
@@ -683,7 +755,14 @@ const STRIKES := {"Melee_1H_Attack_Chop": 0.58, "Melee_1H_Attack_Jump_Chop": 0.7
 	"Melee_2H_Attack_Slice": 0.38, "Melee_2H_Attack_Spin": 1.17, "Melee_2H_Attack_Spinning": 0.27, "Melee_2H_Attack_Stab": 0.38,
 	"Melee_Dualwield_Attack_Chop": 0.55, "Melee_Dualwield_Attack_Slice": 0.58, "Melee_Dualwield_Attack_Stab": 0.38,
 	"Melee_Unarmed_Attack_Kick": 0.30, "Melee_Unarmed_Attack_Punch_A": 0.43, "Throw": 0.62,
+	# your picks (2026-11-19, measured the same way)
+	"Chopping": 0.32, "UAL2_Sword_Regular_A": 0.25, "UAL2_Sword_Regular_B": 0.27, "UAL2_Sword_Regular_C": 0.65,
+	"UAL2_Sword_Regular_Combo": 0.73, "UAL1_Sword_Attack": 0.40, "UAL2_Sword_Dash": 0.32, "UAL1_Punch_Jab": 0.20,
+	"UAL1_Punch_Cross": 0.18, "UAL2_Melee_Hook": 0.25, "UAL2_OverhandThrow": 0.38,
+	"UAL2_Sword_Heavy_Combo#0": 0.40, "UAL2_Sword_Heavy_Combo#1": 1.17, "UAL2_Sword_Heavy_Combo#2": 2.57,
 	"Human_ThrowBall": 0.75, "Human_ThrowWeapon": 0.65, "Human_ThrowSpear": 1.12, "Human_ThrowBoomerang": 0.85}
+## A long chain played one blow per press: "clip#n" -> [start, end] (s). Its 3rd swing (1.5-2.2 s) is skipped.
+const SEGMENTS := {"UAL2_Sword_Heavy_Combo#0": [0.0, 0.8], "UAL2_Sword_Heavy_Combo#1": [0.8, 1.5], "UAL2_Sword_Heavy_Combo#2": [2.2, 4.33]}
 ## A held blow waits this far (s of the clip) before its strike frame, then takes STRIKE_SNAP s to land it.
 const STRIKE_LEAD := 0.06
 const STRIKE_SNAP := 0.033
@@ -697,23 +776,41 @@ var _strike := {}  ## the blow playing: clip, at (its strike frame), after (spee
 ## Plays `anim_name` so its blow lands `windup` s from now and the whole move lasts `total` s.
 ## `hold`: it waits drawn back just before the blow until release_strike().
 func play_strike(anim_name: String, windup: float, total: float, hold := false) -> void:
-	var clip: String = TWO_HANDED_ANIMS.get(anim_name, anim_name) if _left_ik != null else anim_name
-	if anim == null or not anim.has_animation(clip) or not STRIKES.has(clip):
-		play(anim_name, total, true)
+	if anim == null:
+		return
+	var key := resolve(anim_name)
+	var clip := key.get_slice("#", 0)  # a SEGMENTS blow plays part of its clip
+	if not anim.has_animation(clip) or not STRIKES.has(key):
+		_play_clip(clip, anim_name, total)
 		_strike = {}
 		return
-	var length := anim.get_animation(clip).length
-	var at: float = STRIKES[clip]
+	var seg: Array = SEGMENTS.get(key, [0.0, anim.get_animation(clip).length])
+	var start: float = seg[0]
+	var length: float = seg[1]
+	var at: float = STRIKES[key]
 	var p := _upper if _split else anim
 	var hold_at: float = HOLD_AT.get(clip, at - STRIKE_LEAD)
-	var before := (hold_at if hold else at) / maxf(windup, 0.01)
+	var before := ((hold_at if hold else at) - start) / maxf(windup, 0.01)
 	p.play(clip, 0.05, before)
-	p.seek(0.0, true)
+	p.seek(start, true)
 	if _split:
 		_current_upper = anim_name
 	else:
 		_current = anim_name
 	_strike = {"clip": clip, "at": at, "after": (length - at) / maxf(total - windup, 0.05), "hold": hold, "hold_at": hold_at, "released": not hold, "past": false}
+
+
+## Plays an already picked clip over `duration` s from its start (play_strike without a strike frame).
+func _play_clip(clip: String, anim_name: String, duration: float) -> void:
+	if not anim.has_animation(clip):
+		return
+	var p := _upper if _split else anim
+	p.play(clip, -1, p.get_animation(clip).length / duration if duration > 0.0 else 1.0)
+	p.seek(0.0, true)
+	if _split:
+		_current_upper = anim_name
+	else:
+		_current = anim_name
 
 
 ## Lets a held blow land now (it takes STRIKE_SNAP s).
@@ -739,6 +836,10 @@ func _update_strike() -> void:
 	var p := _upper if _split else anim
 	if p == null or p.assigned_animation != _strike.clip:
 		_strike = {}
+		return
+	if p.current_animation == "":  # finished (or held still): nothing to time now
+		if _strike.released:
+			_strike = {}
 		return
 	var at := p.current_animation_position
 	if not _strike.released:
@@ -779,7 +880,10 @@ func set_split(legs: String) -> void:
 			_current = _current_upper
 		_upper.stop()
 		return
-	if anim == null or not anim.has_animation(legs) or not _ensure_upper():
+	if anim == null:
+		return
+	var legs_clip := resolve(legs)
+	if not anim.has_animation(legs_clip) or not _ensure_upper():
 		return
 	if not _split:
 		_split = true
@@ -791,8 +895,8 @@ func set_split(legs: String) -> void:
 			if strike_held() and not anim.is_playing():
 				_upper.pause()
 		_current_upper = _current
-	if anim.current_animation != legs:
-		anim.play(legs)
+	if anim.current_animation != legs_clip:
+		anim.play(legs_clip)
 		_current = legs
 
 
@@ -944,7 +1048,9 @@ func _on_attachment(n: Node) -> bool:
 
 ## The generated models keep their colors in vertex colors; the glTF importer
 ## doesn't switch those on, so this does (only for meshes that have them).
+## Models that aren't yours also get the pixel look (RetroLook.paint).
 static func use_vertex_colors(node: Node) -> void:
+	var yours := node.scene_file_path.contains("/own/")
 	for m in node.find_children("*", "MeshInstance3D", true, false):
 		var mesh: Mesh = (m as MeshInstance3D).mesh
 		if not mesh is ArrayMesh:
@@ -953,6 +1059,8 @@ static func use_vertex_colors(node: Node) -> void:
 			var mat := mesh.surface_get_material(i)
 			if mat is BaseMaterial3D and (mesh as ArrayMesh).surface_get_format(i) & Mesh.ARRAY_FORMAT_COLOR:
 				(mat as BaseMaterial3D).vertex_color_use_as_albedo = true
+			if mat is BaseMaterial3D and not yours:
+				RetroLook.paint(mat)
 
 
 ## Repaints the clothes in a god's color (user, 2026-11-01). `palette` names the row in
@@ -1066,6 +1174,12 @@ static func bounds(node: Node3D) -> AABB:
 func scale_of_rig() -> float:
 	return model.scale.x if model != null else 1.0
 
+
+## While riding: keep the posed hips on a saddle `height` meters up (-1 = off).
+func set_seat(height: float) -> void:
+	_seat = height
+	if height < 0.0:
+		position.y = 0.0
 
 
 # ---------------------------------------------------------------- wings
@@ -1191,6 +1305,10 @@ func _process(delta: float) -> void:
 		if w.basis.determinant() != 0.0:  # a model shrunk to nothing can't be inverted
 			var shoulder := _skeleton.global_transform * _skeleton.get_bone_global_pose(_skeleton.find_bone("upperarm.l")).origin
 			_left_grip.position = Vector3(0.0, clampf((w.affine_inverse() * shoulder).y, _handle.x, _handle.y), 0.0)
+	if _seat >= 0.0 and _skeleton != null and _skeleton.find_bone("hips") >= 0 and global_transform.basis.determinant() != 0.0:
+		var rel := global_transform.affine_inverse() * _skeleton.global_transform
+		var hips := (rel * _skeleton.get_bone_global_pose(_skeleton.find_bone("hips")).origin).y
+		position.y = _seat - hips + 0.06
 	if _quad.is_empty():
 		return
 	var kind := ""
@@ -1245,6 +1363,15 @@ static func _library_for(skeleton: Skeleton3D) -> AnimationLibrary:
 	var lib := AnimationLibrary.new()
 	for path in ModelRegistry.animation_files():
 		if not ResourceLoader.exists(path):
+			continue
+		if str(path).ends_with(".res"):  # baked picks (tools/bake_picked_anims.bat): already on the rig
+			var picked: AnimationLibrary = load(path)
+			for a in picked.get_animation_list():
+				if not lib.has_animation(a):
+					var c: Animation = picked.get_animation(a).duplicate(true)
+					c.loop_mode = Animation.LOOP_LINEAR if a in LOOPING or a.ends_with("_Loop") else Animation.LOOP_NONE
+					_refit(c, skeleton)
+					lib.add_animation(a, c)
 			continue
 		var scene: Node = (load(path) as PackedScene).instantiate()
 		var src: Array = scene.find_children("*", "Skeleton3D", true, false)

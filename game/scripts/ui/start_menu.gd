@@ -1,6 +1,6 @@
 class_name StartMenu
 extends Control
-## The start screen (user, 2026-11-20): Tutorial, Play (the endless waves), Test (TestArena) and Jail (the enemies you have defeated, in cells).
+## The start screen (user, 2026-11-20): Pantheon Valley (the valley's runs, user 2026-12-18), Tutorial, Play (the endless waves), Test (TestArena) and Jail (the enemies you have defeated, in cells).
 
 const SCENE := "res://scenes/start_menu.tscn"
 
@@ -9,7 +9,7 @@ func _ready() -> void:
 	get_tree().paused = false
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	set_anchors_preset(Control.PRESET_FULL_RECT)
-	var box := UiStyle.menu(self, Color(0.02, 0.02, 0.04), 360, "Arena", 32)
+	var box := UiStyle.menu(self, Color(0.02, 0.02, 0.04), 360, "Pantheon Valley 2.0", 32)
 	var main := VBoxContainer.new()  # the menu, and under Field Battle the map list in its place
 	main.add_theme_constant_override("separation", 10)
 	box.add_child(main)
@@ -17,7 +17,7 @@ func _ready() -> void:
 	maps.add_theme_constant_override("separation", 10)
 	maps.visible = false
 	box.add_child(maps)
-	for b in [["Tutorial", TutorialArena.SCENE], ["Play", TutorialArena.ENDLESS_SCENE], ["Field Battle", ""], ["Test", TestArena.SCENE], ["Jail", MuseumArena.MUSEUM_SCENE]]:
+	for b in [["Pantheon Valley", Flow.DIRECTOR], ["Tutorial", TutorialArena.SCENE], ["Play", TutorialArena.ENDLESS_SCENE], ["Field Battle", ""], ["Test", TestArena.SCENE], ["Jail", MuseumArena.MUSEUM_SCENE]]:
 		var button := _button(b[0], 48, 20)
 		if b[1] == "":
 			button.pressed.connect(_show_maps.bind(main, maps, true))

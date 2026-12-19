@@ -80,14 +80,15 @@ func _process(delta: float) -> void:
 		global_position = (global_position - _kick_shown).lerp(goal, clampf(follow_speed * delta, 0.0, 1.0)) + _kick
 		_kick_shown = _kick
 	_kick = _kick.lerp(Vector3.ZERO, clampf(18.0 * delta, 0.0, 1.0))
-	var k := clampf(look_smoothing * delta / maxf(Engine.time_scale, 0.01), 0.0, 1.0)  # real time: you can look round while the world is slowed (Cleave)
+	var k := clampf(look_smoothing * delta, 0.0, 1.0)
 	_view_yaw = lerp_angle(_view_yaw, yaw, k)
 	_view_pitch = lerpf(_view_pitch, pitch, k)
 	# Swung camera_side_deg round to your right (user, 2026-11-20), still looking at you: you stay in
 	# the middle of the screen, seen a little from over your right shoulder.
 	rotation = Vector3(_view_pitch, _view_yaw + (0.0 if first_person else deg_to_rad(t.camera_side_deg)), 0.0)
 	var aim: bool = target != null and is_instance_valid(target) and target.get("aiming") == true
-	camera.fov = lerpf(camera.fov, t.aim_fov if aim else 70.0, clampf(8.0 * delta, 0.0, 1.0))  # aiming zooms in a little
+	var spy: bool = target != null and is_instance_valid(target) and target.get("spying") == true
+	camera.fov = lerpf(camera.fov, t.spyglass_fov if spy else (t.aim_fov if aim else 70.0), clampf(8.0 * delta, 0.0, 1.0))  # aiming zooms in a little
 	_trauma = maxf(0.0, _trauma - t.shake_decay * delta)
 	var s := _trauma * _trauma * t.shake_max_offset
 	camera.h_offset = randf_range(-s, s)

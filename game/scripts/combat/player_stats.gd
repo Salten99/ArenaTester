@@ -46,3 +46,12 @@ func add_timed(id: String, stat: String, value: float, duration: float, max_stac
 ## Multiplier from a percent stat, e.g. 15 -> 1.15.
 func mult(stat: String) -> float:
 	return 1.0 + get_stat(stat) / 100.0
+
+
+# ---------------------------------------------------------------- from Pantheon Valley (2026-12-18)
+## The stats some code actually reads. A godly gift or level-up that raises any
+## other stat would do nothing, so it isn't offered (GodlyGiftManager.is_implemented,
+## LevelSystem.make_offer). Add a stat here when code starts reading it.
+const READ_STATS := ["max_hp_pct", "damage_pct", "melee_pct", "missile_pct", "magic_pct", "attack_speed_pct",
+	"move_speed_pct", "stamina_pct", "stamina_regen_pct", "crit_chance", "crit_damage_pct", "armor_pct",
+	"cdr_pct", "ultimate_cdr_pct", "chain_bonus", "lifesteal_pct", "dodge_distance_pct", "xp_gain_pct", "stealth_pct"]

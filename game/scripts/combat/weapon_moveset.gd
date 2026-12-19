@@ -92,8 +92,12 @@ func _base(p: Player) -> float:
 	return GameData.num(p.weapon(), "weapon_base_damage", 15.0)
 
 
-static func for_class(weapon_class: String) -> WeaponMoveset:
+static func for_class(weapon_class: String, race_id := "") -> WeaponMoveset:
+	if weapon_class == "Ranged" and race_id in BLOWGUN_RACES:
+		return Blowgun.new()
 	match weapon_class:
+		"Ranged": return Ranged.new()
+		"Caster": return Caster.new()
 		"Blade": return Blade.new()
 		"Twin": return Twin.new()
 		"Polearm": return Polearm.new()
@@ -234,3 +238,83 @@ static func _in_line(start: Vector3, dir: Vector3, length: float, width: float) 
 		if along >= -0.3 and along <= length and (to - dir * along).length() <= width:
 			out.append(e)
 	return out
+
+
+# Pantheon Valley sidearms (bow, blowgun, staff), back after the arena merge (2026-12-18).
+const BLOWGUN_RACES := ["frog"]
+
+
+## Bows and crossbows: arrows; the finisher fires a 3-arrow spread; heavy is a piercing shot.
+class Ranged extends WeaponMoveset:
+	func launch_scale() -> float:
+		return 1.0
+
+	func light_anims() -> Array:
+		return ["Ranged_Bow_Release", "Ranged_Bow_Release", "Ranged_Bow_Release"]
+
+	func heavy_anim() -> String:
+		return "Ranged_Bow_Draw"
+
+	func idle_anim() -> String:
+		return "Ranged_Bow_Idle"
+
+	func light_hit(p: Player, finisher: bool) -> void:
+		var spread: Array = [-0.15, 0.0, 0.15] if finisher else [0.0]
+		for angle in spread:
+			p.fire_projectile(p.facing.rotated(Vector3.UP, angle), 45.0, _base(p), DamageInfo.Kind.LIGHT, 0,
+				["on_light_hit", "on_combo_finisher"] if finisher else ["on_light_hit"])
+
+	func heavy_hit(p: Player) -> void:
+		p.fire_projectile(p.facing, 60.0, _base(p) * p.heavy_mult(), DamageInfo.Kind.HEAVY, 0, ["on_heavy_hit"])  # no pierce: that's a godly gift's (user, 2026-11-05)
+
+
+## A blowgun: the bow's shots as darts, the tube held at the mouth in the bow's aiming pose.
+class Blowgun extends Ranged:
+	func light_anims() -> Array:
+		return ["Ranged_Bow_Aiming_Idle", "Ranged_Bow_Aiming_Idle", "Ranged_Bow_Aiming_Idle"]
+
+	func heavy_anim() -> String:
+		return "Ranged_Bow_Aiming_Idle"
+
+	func idle_anim() -> String:
+		return "Ranged_Bow_Aiming_Idle"
+
+	func weapon_bone() -> String:
+		return "head"
+
+
+## Staffs and whips (as spell foci): magic bolts in the god's element; heavy is a blast at range.
+class Caster extends WeaponMoveset:
+	func launch_scale() -> float:
+		return 1.0
+
+	func light_anims() -> Array:
+		return ["Ranged_Magic_Shoot", "Ranged_Magic_Shoot", "Ranged_Magic_Spellcasting"]
+
+	func heavy_anim() -> String:
+		return "Ranged_Magic_Summon"
+
+	func light_hit(p: Player, finisher: bool) -> void:
+		var count := 3 if finisher else 1
+		for i in count:
+			p.fire_projectile(p.facing.rotated(Vector3.UP, (i - (count - 1) * 0.5) * 0.12), 30.0, _base(p),
+				DamageInfo.Kind.LIGHT, 0, ["on_light_hit", "on_combo_finisher"] if finisher else ["on_light_hit"], true)
+
+	const BOLT_SPEED := 22.0  ## the heavy's bolt (m/s): slow enough to see
+	const BOLT_PULL := 45.0  ## degrees a second it turns toward the one in your crosshair: a slight homing
+	const BURST := 3.0  ## its burst's radius (m)
+
+	## A bolt of your god's power that drifts toward your target and bursts on contact (user, 2026-11-08).
+	func heavy_hit(p: Player) -> void:
+		var base := _base(p) * p.heavy_mult()
+		var burst := func(center: Vector3) -> void:
+			if not is_instance_valid(p):
+				return
+			var t: CombatTuning = GameData.tuning
+			var element := p.element()
+			ElementFx.area(element, center, BURST)
+			Breakable.smash_near(p.get_tree(), center, BURST, center)
+			p.hit_targets(Combat.enemies_in_radius(center, BURST), base, DamageInfo.Kind.HEAVY,
+				t.knockback_explosion, true, t.hitstop_heavy, t.shake_heavy, center, element, true)
+		if p.fire_burst_bolt(BOLT_SPEED, BOLT_PULL, burst) == null:
+			burst.call(p.global_position + p.facing * 8.0)

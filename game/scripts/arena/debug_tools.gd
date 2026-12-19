@@ -36,3 +36,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action("debug_next_wave"):
 		for e in get_tree().get_nodes_in_group("enemies"):
 			e.queue_free()
+
+
+# ---------------------------------------------------------------- from Pantheon Valley (2026-12-18)
+## The godly gifts that make the Milestone 0 combo: slam ignites, lightning explodes the burning.
+const COMBO_KIT := ["forge_searing_strikes", "storm_thunderclap", "storm_static_strikes", "duo_forge_storm"]

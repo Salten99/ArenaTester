@@ -67,18 +67,28 @@ func next_wave() -> void:
 
 
 ## `token` is a unit id.
-func spawn(token: String, near: Vector3 = Vector3.INF) -> Enemy:
+## team, mini_boss and army: the valley's fights (Enemy.Team; -1 an arena foe).
+func spawn(token: String, near: Vector3 = Vector3.INF, team := -1, mini_boss := false, army := 1.0) -> Enemy:
 	var shield := token.ends_with(SHIELD_TAG)  # "horde_skeleton_warrior#shield": one with a shield (arena tactics)
 	token = token.trim_suffix(SHIELD_TAG)
 	var e := Enemy.new()
-	e.setup(token, player, director)
+	e.setup(token, player, director, team)
+	if mini_boss:
+		e.make_mini_boss()
+	if team >= 0:
+		e.peaceful = false  # called into a fight, it fights
+		e.corrupted = corrupted and team == Enemy.Team.HOSTILE
+	if team <= Enemy.Team.HOSTILE:
+		e.health_mult = health_mult * army
+		e.set_meta("xp_mult", army)
 	if tactics:
 		e.tactics = true
 		e.shielded = shield
 		if GameData.text(e.unit, "role") == "Magic":
 			e.element_status = RunRng.pick(WITCH_ELEMENTS)
 	arena.add_child(e)
-	members.append(e)
+	if team <= Enemy.Team.HOSTILE:
+		members.append(e)
 	if hit_damage > 0.0 and hits_to_kill.has(token):
 		e.health.setup(hit_damage * float(hits_to_kill[token]))
 	if e.shielded and e.model != null:
@@ -136,3 +146,80 @@ func _physics_process(delta: float) -> void:
 func resume() -> void:
 	running = true
 	next_wave()
+
+
+# ---------------------------------------------------------------- from Pantheon Valley (2026-12-18)
+signal all_waves_cleared
+
+
+## The mini boss (or champion) arrived after the last wave.
+signal boss_started(enemy: Enemy)
+
+
+## Arrives once the last wave is down; the fight ends when it falls. A unit
+## token ("unit_id" or "unit_id@race"); "" = none. Not counted as a wave.
+var boss := ""
+
+
+## Comes where the boss fell, once everyone else is down (Count Fuckula after his dragon).
+var second_boss := ""
+
+
+var _boss_spawned := false
+
+
+var _boss_node: Enemy
+
+
+var _boss_at := Vector3.INF
+
+
+## Units spawned for Count Fuckula's tribe use Void attacks and count as corrupted.
+var corrupted := false
+
+
+## Every hostile unit spawned gets this x its health (your allies' share, EncounterSystem.plan).
+var health_mult := 1.0
+
+
+## The planned waves' share of health and XP for each enemy of the one battle (Arena._one_battle);
+## not the boss's, whose health the plan budgets on its own.
+var army_mult := 1.0
+
+
+## Next wave when this fraction of the current one is left (0 = when all are dead).
+var overlap := 0.0
+
+
+## Where reinforcements come from (Vector3.INF = the ring around the center).
+var reserve_at := Vector3.INF
+
+
+var _wave_size := 0
+
+
+## True if `at` (from ground_y) is the land itself, not something standing on it.
+func _open_ground(at: Vector3) -> bool:
+	var land: Object = Combat.water
+	if land == null or not land.has_method("height"):
+		return true  # the arena: its floor is all there is
+	return at.y < land.height(at.x, at.z) + 0.6 and Combat.water_surface(at) == -INF
+
+
+## Back to idle after an encounter in the valley.
+func reset() -> void:
+	running = false
+	wave = -1
+	plan_waves = []
+	boss = ""
+	second_boss = ""
+	_boss_spawned = false
+	_boss_node = null
+	_boss_at = Vector3.INF
+	corrupted = false
+	health_mult = 1.0
+	army_mult = 1.0
+	members = []
+	reserve = []
+	reserve_at = Vector3.INF
+	battle_size = 0

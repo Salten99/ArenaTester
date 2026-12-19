@@ -21,7 +21,8 @@ func register(e: Node) -> void:
 ## Units whose cell lies within `radius` of `center` (a superset: callers check the
 ## real distance). Combat's hit searches use it instead of walking every unit
 ## (measured 2026-11-16: 0.27 ms per search over 1100 units).
-func near(center: Vector3, radius: float) -> Array:
+## team: only that side (the valley); -2 every unit.
+func near(center: Vector3, radius: float, team := -2) -> Array:
 	if _grid_frame != Engine.get_physics_frames():
 		_build_grid()
 	var cells: Dictionary = _far
@@ -31,7 +32,7 @@ func near(center: Vector3, radius: float) -> Array:
 	for dx in range(-r, r + 1):
 		for dz in range(-r, r + 1):
 			out.append_array(cells.get(c + Vector2i(dx, dz), []))
-	return out
+	return out if team == -2 else out.filter(func(u): return u.get("team") == team)
 
 
 func unregister(e: Node) -> void:
@@ -170,3 +171,61 @@ func _build_grid() -> void:
 		if not _far.has(far):
 			_far[far] = []
 		_far[far].append(u)
+
+
+# ---------------------------------------------------------------- from Pantheon Valley (2026-12-18)
+## Attackers per friendly warrior (the player's limit is max_attackers in the tuning).
+const ALLY_ATTACKERS := 2
+
+
+var _ally_holders := {}  # target instance id -> [attackers]
+
+
+## A token to attack a friendly warrior: at most ALLY_ATTACKERS at once each.
+func request_ally_token(e: Node, target: Node) -> bool:
+	var key := target.get_instance_id()
+	var list: Array = _ally_holders.get(key, []).filter(func(h): return is_instance_valid(h) and not h.is_dead() and h.target == target)
+	_ally_holders[key] = list
+	if e in list:
+		return true
+	if list.size() < ALLY_ATTACKERS:
+		list.append(e)
+		return true
+	return false
+
+
+## The unit of `team` within `radius` of `e` with the lowest score(unit, distance); INF skips a unit.
+## Searches outward ring by ring and stops once no nearer ring can win, so in a 500-unit
+## battle a unit looks at its neighbours, not at everyone (that cost 34 ms a re-pick).
+## score must be >= distance, or the early stop could miss the best unit.
+func best_near(e: Node3D, team: int, radius: float, score: Callable) -> Node3D:
+	if _grid_frame != Engine.get_physics_frames():
+		_build_grid()
+	var here: Vector3 = e.global_position
+	var c := Vector2i(floori(here.x / FAR_CELL), floori(here.z / FAR_CELL))
+	var cells: Dictionary = _far.get(team, {})
+	var best: Node3D = null
+	var best_s := INF
+	for ring in ceili(radius / FAR_CELL) + 1:
+		if (ring - 1) * FAR_CELL > minf(best_s, radius):
+			break  # every cell from here on is farther than the best so far
+		for dx in range(-ring, ring + 1):
+			for dz in range(-ring, ring + 1):
+				if maxi(absi(dx), absi(dz)) != ring:
+					continue  # inner rings were searched already
+				for u in cells.get(c + Vector2i(dx, dz), []):
+					if u == e or not is_instance_valid(u):
+						continue
+					var d: float = here.distance_to(u.global_position)
+					if d > radius:
+						continue
+					var s: float = score.call(u, d)
+					if s < best_s:
+						best_s = s
+						best = u
+	return best
+
+
+## Units in the crowd right now (tests, the benchmark).
+func crowd_count() -> int:
+	return enemies.filter(func(u): return is_instance_valid(u) and u.in_crowd).size()

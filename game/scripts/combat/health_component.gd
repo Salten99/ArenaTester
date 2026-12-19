@@ -2,6 +2,7 @@ class_name HealthComponent
 extends Node
 ## Hit points, shield and invulnerability for any character.
 
+signal changed(current: float, maximum: float)
 signal died
 
 var max_hp := 100.0
@@ -15,6 +16,7 @@ func setup(maximum: float) -> void:
 	max_hp = maximum
 	hp = maximum
 	dead = false
+	changed.emit(hp, max_hp)
 
 
 ## Applies damage and returns how much actually came off health.
@@ -25,6 +27,7 @@ func take(amount: float) -> float:
 	shield -= absorbed
 	var dealt := minf(hp, amount - absorbed)
 	hp -= dealt
+	changed.emit(hp, max_hp)
 	if hp <= 0.0:
 		dead = true
 		died.emit()
@@ -35,6 +38,7 @@ func heal(amount: float) -> void:
 	if dead:
 		return
 	hp = minf(max_hp, hp + amount)
+	changed.emit(hp, max_hp)
 
 
 func fraction() -> float:

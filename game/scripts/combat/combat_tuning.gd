@@ -848,3 +848,404 @@ extends Resource
 @export_range(-40.0, 12.0, 0.5) var sfx_volume_db := -4.0
 ## Each sound plays this much higher or lower at random (0.08 = within 8%), so repeats don't sound copied.
 @export_range(0.0, 0.3, 0.01) var sfx_pitch_jitter := 0.08
+
+
+# ---------------------------------------------------------------- from Pantheon Valley (2026-12-18)
+## Angels and bird people (Player.GLIDERS): how much harder they jump, and their fastest fall (m/s).
+@export_range(1.0, 4.0, 0.05) var glide_jump_mult := 1.8
+
+
+@export_range(0.5, 15.0, 0.25) var glide_fall_speed := 3.0
+
+
+## Vaulting (2026-11-19): sprinting into something up to this high (m) carries you over in vault_time s.
+@export_range(0.3, 2.0, 0.05) var vault_height := 1.2
+
+
+@export_range(0.2, 1.5, 0.05) var vault_time := 0.5
+
+
+## How often a sword (Blade) light combo is the long Quaternius chain instead of single swings (0-1).
+@export_range(0.0, 1.0, 0.05) var sword_chain_chance := 0.25
+
+
+## Stealth (user, 2026-11-05): crouched, enemies notice you only this fraction as far away...
+@export_range(0.1, 1.0, 0.05) var stealth_notice_scale := 0.45
+
+
+## ...and this fraction of that again when you're behind them (out of their sight).
+@export_range(0.1, 1.0, 0.05) var stealth_behind_scale := 0.5
+
+
+## A siege (user, 2026-11-16): seconds to get ready before the attack reaches the village (F starts it sooner).
+@export_range(5.0, 180.0, 5.0) var siege_prep_seconds := 60.0
+
+
+@export_range(0.0, 3.0, 0.05) var heavy_charge_speed := 0.6
+
+
+## How far your arrows, bolts and spells fly (m).
+@export_range(10.0, 200.0, 5.0) var missile_range := 75.0
+
+
+## Aiming help (user, 2026-11-05): an enemy this close to the crosshair (degrees), within the weapon's
+## sure range, is hit: bows and crossbows aim true at it; spells launch anywhere in the wider circle
+## and pull toward it.
+@export_range(0.0, 15.0, 0.5) var aim_cone_missile_deg := 3.0
+
+
+@export_range(0.0, 30.0, 0.5) var aim_cone_magic_deg := 10.0
+
+
+@export_range(5.0, 100.0, 1.0) var sure_range_bow := 30.0
+
+
+@export_range(5.0, 100.0, 1.0) var sure_range_caster := 45.0
+
+
+@export_range(0.0, 720.0, 10.0) var cast_pull_deg := 240.0
+
+
+## The spyglass: how narrow the view gets (degrees) and how far it identifies creatures (m).
+@export_range(4.0, 40.0, 1.0) var spyglass_fov := 12.0
+
+
+@export_range(50.0, 1000.0, 10.0) var spyglass_range := 450.0
+
+
+## Spells burst where they land: this wide (m), dealing this share of the spell's damage to those around.
+@export_range(0.0, 8.0, 0.5) var spell_blast_radius := 2.5
+
+
+@export_range(0.0, 200.0, 5.0) var spell_blast_pct := 50.0
+
+
+## The Fire Lance's stab animation plays this many times longer than other casts (user, 2026-11-08: 50% slower).
+@export_range(0.5, 3.0, 0.05) var lance_stab_slow := 1.5
+
+@export_group("Ultimate magic circle")
+
+
+## XP needed scales with this; lower = faster level-ups.
+@export_range(0.1, 5.0, 0.05) var xp_scale := 1.0
+
+
+## XP to the next level = 20 x level ^ this x xp_scale. Higher = later levels take longer
+## (1.4 until 2026-11-19, for 2-4 hour runs: level 10 needs 1000 XP instead of 500).
+@export_range(1.0, 2.5, 0.05) var xp_curve_exponent := 1.7
+
+@export_group("Healing")
+
+
+## Potions you carry; resting at a shrine fills them back up (H to drink).
+@export_range(0, 10) var potion_max := 3
+
+
+## A potion heals this % of your max health.
+@export_range(0.0, 100.0, 1.0) var potion_heal_pct := 40.0
+
+
+## Food (dropped by beasts and animals, found in barrels and crates) heals this % when you walk over it.
+@export_range(0.0, 100.0, 1.0) var food_heal_pct := 15.0
+
+
+## Percent chance a beast or animal you kill drops food...
+@export_range(0.0, 100.0, 1.0) var food_drop_chance_beast := 40.0
+
+
+## ...and a barrel or crate you smash.
+@export_range(0.0, 100.0, 1.0) var food_drop_chance_crate := 20.0
+
+@export_group("Mounts")
+
+
+## Multiplies the Mounts sheet's speed_mps / sprint_mps. 1.0 = the sheet's speeds
+## (a horse sprints 16 m/s, about twice your 8.25 m/s run).
+@export_range(0.5, 4.0, 0.05) var mount_speed_scale := 1.0
+
+
+## Count Fuckula's pushes come this many times the sheet's advance_interval_min apart
+## (user, 2026-10-30: more time between them).
+@export_range(0.5, 4.0, 0.05) var evil_push_scale := 1.75
+
+
+## Seconds to reach a village under attack before its region falls (120 x run length until 2026-10-30).
+@export_range(30.0, 900.0, 10.0) var border_defense_seconds := 300.0
+
+
+## A mount's health = its sheet hp x this (user, 2026-10-30: half).
+@export_range(0.1, 3.0, 0.05) var mount_health_mult := 0.5
+
+
+## Trampled at a full gallop (sprinting): the enemy is thrown back this fast (m/s,
+## Your mount on foot walks this far to your side (m).
+@export_range(1.0, 15.0, 0.5) var mount_follow_gap := 2.5  # 3.5 until 2026-11-05 (user: within 3 m of you)
+
+
+## Your mount on foot fights only enemies this close to you, so it stays at your side.
+@export_range(1.0, 30.0, 0.5) var mount_leash := 6.0
+
+
+## How fast your arrows and bolts fall (m/s per second): a little drop over distance.
+@export_range(0.0, 30.0, 0.25) var missile_gravity := 5.0
+
+
+## The throwing knife on G (HomingKnife).
+@export_range(0.0, 500.0, 1.0) var knife_damage := 40.0
+
+
+@export_range(0.5, 15.0, 0.25) var knife_radius := 4.5
+
+
+@export_range(0.0, 30.0, 0.25) var knife_cooldown := 4.0
+
+
+@export_range(5.0, 80.0, 1.0) var knife_speed := 20.0
+
+
+## How far it looks for someone to chase (m).
+@export_range(5.0, 120.0, 1.0) var knife_range := 40.0
+
+
+## A staff's or whip's light magic bolts launch this much of that (1 since the combat feel plan,
+## 2026-11-18: a spell lands like a heavy blow).
+@export_range(0.0, 1.0, 0.05) var launch_bolt_scale := 1.0
+
+
+## and up), goes ragdoll (people; animals fly whole) and gets back up if it lives.
+@export_range(0.0, 40.0, 0.5) var mount_throw_speed := 16.0
+
+
+@export_range(0.0, 20.0, 0.5) var mount_throw_lift := 6.0
+
+
+## A charging mount attacks just before it hits someone (user, 2026-11-01): it starts this
+## many seconds before reaching them, and the attack plays over mount_butt_time seconds.
+## The head comes down about a third of the way through, so keep lead near time x 0.36.
+@export_range(0.0, 1.0, 0.05) var mount_butt_lead := 0.25
+
+
+@export_range(0.2, 1.5, 0.05) var mount_butt_time := 0.7
+
+
+## Upward speed of a mount's jump (Space while riding). Gravity is 15, so 6.5 is
+## about 0.9 s in the air: a full gallop clears about 25 m (the narrow parts of a river).
+@export_range(0.0, 20.0, 0.5) var mount_jump_velocity := 6.5
+
+
+## The war chest's help in the final battle (WarChest): a catapult's stone and a meteor.
+@export_range(1.0, 30.0, 0.5) var catapult_interval := 5.0
+
+
+@export_range(0.0, 1000.0, 5.0) var catapult_damage := 90.0
+
+
+@export_range(0.5, 15.0, 0.5) var catapult_radius := 4.0
+
+
+@export_range(1, 30, 1) var meteors_per_volley := 8
+
+
+@export_range(0.0, 2000.0, 10.0) var meteor_damage := 250.0
+
+
+@export_range(0.5, 20.0, 0.5) var meteor_radius := 6.0
+
+
+## Trampled enemies are thrown only after this many seconds at a full gallop (user, 2026-11-05).
+@export_range(0.0, 10.0, 0.1) var mount_throw_after := 2.0
+
+
+## A mount on a road goes this much faster (user, 2026-11-05: roads you can ride).
+@export_range(1.0, 2.0, 0.05) var road_mount_speed := 1.25
+
+@export_group("Swimming")
+
+
+## Swimming speed (Shift for faster), on foot. A swimming mount goes swim_mount_factor x that.
+@export_range(0.5, 15.0, 0.05) var swim_speed := 2.2
+
+
+@export_range(0.5, 15.0, 0.05) var swim_sprint_speed := 3.3
+
+
+@export_range(0.5, 4.0, 0.1) var swim_mount_factor := 1.5
+
+
+## Stamina per second while swimming fast (Shift).
+@export_range(0.0, 100.0, 1.0) var swim_sprint_stamina := 15.0
+
+@export_group("Battles")
+
+
+## Enemy health per second the player clears at level 1 with no godly gifts, measured
+## by tests/battle_sim.tscn. Battles are sized from this and the Encounters
+## sheet's target_minutes, so raise it if fights end too fast.
+@export_range(1.0, 300.0, 0.5) var battle_player_dps := 131.0  # measured 120.6, 136.1, 129.8, 136.6 after the animation picks (2026-11-19; was 114, before that 91)
+
+
+## What warriors beside you add: battle_ally_dps x (number of warriors ^ battle_ally_scaling).
+## Each extra warrior adds less (they get swarmed and fall during long fights).
+## Measured: 4 warriors add ~21, 10 add ~29 enemy HP per second.
+@export_range(0.0, 100.0, 0.5) var battle_ally_dps := 0.0  # measured 0 on 3 seeds (2026-11-18): a raid's guards don't speed you up
+
+
+@export_range(0.1, 1.0, 0.05) var battle_ally_scaling := 0.35
+
+
+## How much stronger you count per level and per godly gift (0.06 = +6% each).
+@export_range(0.0, 0.5, 0.01) var battle_level_growth := 0.06
+
+
+@export_range(0.0, 0.5, 0.01) var battle_godly_gift_growth := 0.04
+
+
+## The final battle is a pitched battle (user, 2026-10-30): your tribe's warriors,
+## each allied tribe's, and each tribe Count Fuckula converted (on his side).
+@export_range(0, 60) var battle_home_warriors := 14
+
+
+@export_range(0, 40) var battle_ally_warriors := 10
+
+
+@export_range(0, 40) var battle_converted_warriors := 8
+
+
+## The final battle has at least this many on each side (user, 2026-11-05: 30 against 30).
+@export_range(0, 1000) var final_battle_min_side := 30
+
+
+## The final battle keeps at most this many of his army on the field; the rest march in
+## from behind his line as they fall (user, 2026-11-12: 500 on screen).
+@export_range(35, 1000) var final_battle_on_field := 500
+
+
+## Warriors fighting beside you are this much tougher than their sheet health (so they last the fight).
+@export_range(0.5, 10.0, 0.1) var ally_health_mult := 3.0
+
+
+## ...and take only this fraction of damage (0.12 = 12%), so they last a whole fight.
+@export_range(0.05, 1.0, 0.05) var ally_damage_taken := 0.12
+
+
+## The next wave comes when this fraction of the current one is left (keeps fights flowing).
+@export_range(0.0, 0.9, 0.05) var wave_overlap := 0.25
+
+
+## The most enemies in one wave.
+@export_range(5, 80) var max_wave_size := 28
+
+
+## Every fight: this many waves, each wave_growth times bigger than the one before,
+## then a mini boss once the last wave is down (user, 2026-10-29).
+@export_range(1, 10) var wave_count := 3
+
+
+@export_range(1.0, 3.0, 0.05) var wave_growth := 1.5
+
+
+## The first wave's size, from the fight's health budget, kept between these.
+@export_range(1, 40) var first_wave_min := 4
+
+
+@export_range(1, 40) var first_wave_max := 12
+
+
+## A mini boss has this many times its sheet health (and is drawn 2x size).
+@export_range(1.0, 10.0, 0.1) var mini_boss_hp_mult := 3.0
+
+@export_group("Waves")
+
+
+## Enemies per wave; the arena runs through them in order.
+@export var wave_sizes: PackedInt32Array = PackedInt32Array([8, 14, 22, 30, 40])
+
+
+@export_range(0.0, 10.0, 0.5) var time_between_waves := 2.0
+
+
+## Show a godly gift choice after every cleared wave.
+@export var godly_gift_after_each_wave := true
+
+@export_group("Feedback")
+
+
+## How often a wild pack has a giant among it (user, 2026-11-03: giant animals as mini bosses).
+@export_range(0.0, 1.0) var giant_chance := 0.16
+
+
+## x its normal size.
+@export var giant_scale := 2.6
+
+
+## x its normal health, damage and the XP it gives.
+@export var giant_health_mult := 5.0
+
+
+@export var giant_damage_mult := 2.2
+
+
+@export var giant_xp_mult := 10.0
+
+
+## A giant of an animal that never fought before hits at least this hard.
+@export var giant_min_damage := 18.0
+
+@export_group("Chests in caves and towers")
+
+
+## A cave's chest; a tower's pays double.
+@export var loot_supplies_min := 15
+
+
+@export var loot_supplies_max := 35
+
+
+@export var loot_xp := 18.0
+
+
+## Percent chance of a godly gift offer as well.
+@export_range(0.0, 100.0) var loot_gift_chance_cave := 35.0
+
+
+## Clearing a dungeon (a cave, or a castle down to its boss; user, 2026-11-06): XP and supplies,
+## plus a godly gift or a weapon.
+@export_range(0.0, 400.0, 5.0) var dungeon_xp := 60.0
+
+
+@export_range(0, 300, 5) var dungeon_supplies := 50
+
+
+## Chance (%) a chest also holds a weapon you can swap for (user, 2026-11-06).
+@export_range(0.0, 100.0) var loot_weapon_chance := 60.0
+
+
+@export_range(0.0, 100.0) var loot_gift_chance_tower := 70.0
+
+@export_group("Battles")
+
+
+## ...and the mini boss (or champion) comes in when only this many are left.
+@export_range(0, 40) var boss_when_left := 10
+
+@export_group("Gore and hit effects")
+
+
+## A flick of the mouse down this fast (radians/s of camera pitch) yanks it into a slam, this high (m).
+@export_range(0.5, 20.0, 0.1) var chain_flick_rate := 3.0
+
+
+@export_range(0.5, 10.0, 0.1) var chain_slam_height := 3.0
+
+
+## Loose boulders and branches around you in the valley: one cell of this size (m) in so many
+## holds one (x the biome's rocks or trees), out to item_field_radius.
+@export_range(5.0, 60.0, 1.0) var item_field_cell := 16.0
+
+
+@export_range(0.0, 1.0, 0.01) var item_field_chance := 0.35
+
+
+@export_range(20.0, 200.0, 5.0) var item_field_radius := 70.0
+
+@export_group("Crowd split")

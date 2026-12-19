@@ -47,6 +47,7 @@ var _fall_speed := 0.0  ## how fast you're falling (m/s), for the landing dust
 var _ghost_at := 0.0  ## when in the dash the next after-image is left (s)
 var max_stamina := 100.0
 
+var _race: Dictionary
 var _god: Dictionary
 var _weapon: Dictionary
 var _state_time := 0.0
@@ -95,30 +96,45 @@ func _ready() -> void:
 	shape.position.y = 0.9
 	add_child(shape)
 	_build_visuals()
-	add_child(cleave)
 	god_moves.player = self
-	for c in [health, statuses, abilities, god_moves]:
+	for c in [health, statuses, godly_gifts, abilities, god_moves]:
 		add_child(c)
 	if input_source == null:
 		input_source = PlayerInput.new()
 		add_child(input_source)
 	health.died.connect(_on_died)
+	mount = Mount.new()
+	mount.name = "Mount"
+	add_child(mount)
 	stats.stats_changed.connect(_on_stats_changed)
+	Combat.element_hit.connect(_on_element_hit)
 	setup(race_id, god_id, weapon_id)
 
 
 ## Applies race, god and weapon data. Safe to call again (pledging swaps only the god).
 ## p_race only picks the body file slot now (races give no skills or stats since 2026-11-24).
-func setup(p_race: String, p_god: String, p_weapon := "") -> void:
+func setup(p_race: String, p_god: String, p_weapon := "", p_sidearm := "") -> void:
 	race_id = p_race
 	god_id = p_god
+	_race = GameData.race(race_id)
 	_god = GameData.god(god_id)
+	var n := GameData.num
+	stats.set_source("race", {
+		"max_hp_pct": n.call(_race, "hp_mod_pct"), "melee_pct": n.call(_race, "melee_damage_mod_pct"),
+		"missile_pct": n.call(_race, "missile_damage_mod_pct"), "magic_pct": n.call(_race, "magic_damage_mod_pct"),
+		"attack_speed_pct": n.call(_race, "attack_speed_mod_pct"), "move_speed_pct": n.call(_race, "move_speed_mod_pct"),
+		"stamina_pct": n.call(_race, "stamina_mod_pct"),
+	})
 	var t: CombatTuning = GameData.tuning
 	health.setup(t.base_health * stats.mult("max_hp_pct"))
 	max_stamina = t.base_stamina * stats.mult("stamina_pct")
 	stamina = max_stamina
 	abilities.load_for(god_id)
-	equip(p_weapon if p_weapon != "" else weapon_id)
+	if mount != null and mount.is_inside_tree():
+		if mount.riding:
+			mount.dismount()
+		mount.refresh()
+	equip(p_weapon if p_weapon != "" else weapon_id, p_sidearm if p_sidearm != "" else sidearm_id)
 	if visual != null:
 		visual.set_weapon_aura(god_id)
 		if _body.get_file() == ModelRegistry.PLAYER_BODY:
@@ -130,9 +146,14 @@ func setup(p_race: String, p_god: String, p_weapon := "") -> void:
 ## Makes the player match the fight's state: race, god, weapon. Used on fight start.
 func apply_run_state(state: RunState) -> void:
 	if state.race_id != race_id or state.god_id != god_id:
-		setup(state.race_id, state.god_id, state.weapon_id)
-	elif state.weapon_id != weapon_id:
-		equip(state.weapon_id)
+		setup(state.race_id, state.god_id, state.weapon_id, state.sidearm_id)
+	elif state.weapon_id != weapon_id or state.sidearm_id != sidearm_id:
+		equip(state.weapon_id, state.sidearm_id)
+	godly_gifts.load_from(state)
+	LevelSystem.apply_all(state, stats)
+	if state.hp >= 0.0:
+		health.hp = clampf(state.hp, 1.0, health.max_hp)
+		health.changed.emit(health.hp, health.max_hp)
 
 
 ## Stat sources change max health and stamina: keep the current fraction.
@@ -148,14 +169,28 @@ func _on_stats_changed() -> void:
 ## Takes `id` in hand (a weapon picked up, or your fists once it's thrown). The weapon's row gives
 ## its damage, attack speed, reach and moveset, nothing else (user, 2026-11-20: no stat effects;
 ## the sword and shield still parries). Your body stays as it was built.
-func equip(id: String) -> void:
+func equip(id: String, side := "") -> void:
 	weapon_id = id
-	_weapon = GameData.weapon(id)
-	moveset = WeaponMoveset.for_class(GameData.text(_weapon, "weapon_class", "Fists"))
+	if side != "":
+		sidearm_id = side
+	_main = GameData.weapon(id)
+	_side = GameData.weapon(sidearm_id)
+	# Your class is your melee weapon (Pantheon Valley, user 2026-11-09): its row carries the class's stats.
+	var n := GameData.num
+	stats.set_source("class", {
+		"max_hp_pct": n.call(_main, "hp_mod_pct"), "melee_pct": n.call(_main, "melee_damage_mod_pct"),
+		"missile_pct": n.call(_main, "missile_damage_mod_pct"), "magic_pct": n.call(_main, "magic_damage_mod_pct"),
+		"attack_speed_pct": n.call(_main, "attack_speed_mod_pct"), "move_speed_pct": n.call(_main, "move_speed_mod_pct"),
+		"stamina_pct": n.call(_main, "stamina_mod_pct"), "armor_pct": n.call(_main, "armor_pct"), "stealth_pct": n.call(_main, "stealth_pct"),
+	})
+	_main_moveset = WeaponMoveset.for_class(GameData.text(_main, "weapon_class", "Fists"))
+	_side_moveset = WeaponMoveset.for_class(GameData.text(_side, "weapon_class", "Ranged"), race_id)
+	_weapon = _side if using_sidearm and not _side.is_empty() else _main
+	moveset = _side_moveset if using_sidearm and not _side.is_empty() else _main_moveset
 	_combo_index = 0
 	if visual != null:
 		visual.weapon_bone = moveset.weapon_bone()
-		visual.set_weapon(_hand_model())
+		visual.set_weapon(ModelRegistry.weapon_model(sidearm_id, race_id) if using_sidearm else _hand_model())
 		var shield := ModelRegistry.class_part(race_id, class_id(), "shield")
 		visual.set_offhand((shield if shield != "" else ModelRegistry.own(SHIELD)) if parries() else "")
 
@@ -195,8 +230,12 @@ func _physics_process(delta: float) -> void:
 	if state == State.DEAD:
 		velocity = Vector3.ZERO
 		return
+	if _thrown_left > 0.0:  # thrown off a dying mount
+		_update_thrown(delta)
+		return
 	var intent: PlayerIntent = input_source.read() if input_source != null else PlayerIntent.new()
-	aiming = aims_with_body()
+	aiming = aims_with_body() and (using_sidearm or intent.light_held or intent.heavy_held)
+	_bull_rush(delta)
 	_state_time += delta
 	if _thrown:
 		_thrown_time += delta
@@ -208,8 +247,8 @@ func _physics_process(delta: float) -> void:
 	_combo_timer -= delta
 	if Combat.now_msec() - _stamina_used_msec > t.stamina_regen_delay * 1000.0:
 		stamina = minf(max_stamina, stamina + t.stamina_regen * stats.mult("stamina_regen_pct") * delta)
-	# Wounds heal once you haven't been hit for a moment.
-	if health.hp < health.max_hp and Combat.now_msec() - _last_hurt_msec > t.rest_regen_delay * 1000.0:
+	# Out of a fight, wounds heal once you haven't been hit for a moment.
+	if not Run.in_fight and health.hp < health.max_hp and Combat.now_msec() - _last_hurt_msec > t.rest_regen_delay * 1000.0:
 		health.heal(health.max_hp * t.rest_regen_pct / 100.0 * delta)
 
 	_crosshair = intent.crosshair
@@ -220,8 +259,31 @@ func _physics_process(delta: float) -> void:
 		var held_aim := state == State.GRAB or abilities.beaming()
 		visual.set_aim_pitch(intent.aim_pitch if aims_with_body() or held_aim else 0.0)
 	var move_dir := _world_dir(intent.move, intent.aim_yaw)
+	var riding := mount != null and mount.riding
+	_update_swimming()
+	if swimming:
+		# No fighting in deep water: swim to a bank or a bridge.
+		intent.light = false
+		intent.heavy = false
+		intent.dodge = false
+		intent.signature = false
+		intent.special = false
+		intent.ultimate = false
+		intent.throw_knife = false
+		intent.throw = false
+		if state in [State.LIGHT, State.HEAVY, State.CAST]:
+			_set_state(State.FREE)
 	if flying:
 		intent.dodge = false  # Ctrl flies down instead
+	spying = intent.spyglass_held and not swimming
+	# C or the wheel switches to your bow or staff and back (Pantheon Valley). Between attacks, never mid-swing.
+	if state == State.CHAIN:  # the wheel reels the chain in, it doesn't switch weapons
+		intent.switch_weapon = false
+		intent.sidearm = false
+	if intent.sidearm or intent.switch_weapon:
+		_sidearm_out = not _sidearm_out
+	if state == State.FREE and _sidearm_out != using_sidearm:
+		_use_sidearm(_sidearm_out and not swimming)
 	if abilities.spells.placing():  # Kaminari: a click places a pillar, not an attack (user, 2026-11-20)
 		_update_pillar_aim(intent)
 		intent.light = false
@@ -257,7 +319,11 @@ func _physics_process(delta: float) -> void:
 	elif intent.light and intent.light_held and (state == State.FREE or (state == State.LIGHT and _hit_done)):
 		_light_hold = 0.0
 		light_now = false
-	if intent.dodge and (parries() or (parry_for_all and not intent.dash and move_dir.length() < 0.1)):
+	if mount != null and state == State.FREE and (intent.mount or _mount_hold >= 0.0):
+		_mount_key(intent, riding)
+	elif intent.dodge and riding:
+		pass  # dodge does nothing while riding (user, 2026-11-08): you stay on
+	elif intent.dodge and (parries() or (parry_for_all and not intent.dash and move_dir.length() < 0.1)):
 		if state != State.PARRY and stamina >= t.parry_stamina_cost:
 			_start_parry(intent.aim_yaw)
 	elif intent.dodge and state != State.DODGE and stamina >= t.dodge_stamina_cost:
@@ -272,6 +338,9 @@ func _physics_process(delta: float) -> void:
 			_queued_light = false
 			_start_heavy(intent.aim_yaw)
 	_update_throw(delta, intent)
+	_knife_left = maxf(0.0, _knife_left - delta)
+	if intent.throw_knife and state == State.FREE:
+		throw_knife(intent.aim_yaw)
 	if state == State.FREE and _aim_slot == "":
 		# Every spell (user, 2026-11-20): hold its key to aim (a circle on the ground where it lands),
 		# as long as you like; let go to cast it there. Without an aim point (scripted) it casts at once.
@@ -293,6 +362,7 @@ func _physics_process(delta: float) -> void:
 
 	_update_state(delta, intent)
 	_move(delta, intent, move_dir)
+	_unstick()
 	_update_animation()
 
 
@@ -314,16 +384,12 @@ func _update_state(delta: float, intent: PlayerIntent) -> void:
 					_start_light(intent.aim_yaw)
 		State.HEAVY:
 			var windup := _heavy_windup()
-			if cleave.aiming:
-				pass  # Cleave lets go of the swing itself (cleave_released)
-			elif not _hit_done and _state_time >= windup:
+			if not _hit_done and _state_time >= windup:
 				# Held past the windup: charge (stamina) until released, full or out.
 				var charging := intent.heavy_held and stamina > 0.0 and heavy_charge < 1.0 and t.heavy_charge_time > 0.0
 				if charging:
 					heavy_charge = minf(1.0, heavy_charge + delta / t.heavy_charge_time)
 					spend_stamina(t.heavy_charge_stamina * delta)
-				elif intent.heavy_held and heavy_charge >= 1.0 and cleave.usable():
-					cleave.start()  # full and still held with a blade or axe: aim a Cleave
 				else:
 					_hit_done = true
 					_heavy_hit_at = _state_time
@@ -367,6 +433,9 @@ func _move(delta: float, intent: PlayerIntent, move_dir: Vector3) -> void:
 		velocity.y = fly * 0.7 * (float(intent.jump_held) - float(intent.dodge_held))
 		_finish_move(delta)
 		return
+	if swimming:
+		_swim(delta, intent, move_dir)
+		return
 	if abilities.lance_push() != Vector3.ZERO:  # a beam at the ground in mid-air carries you
 		velocity = abilities.lance_push()
 		_finish_move(delta)
@@ -392,6 +461,8 @@ func _move(delta: float, intent: PlayerIntent, move_dir: Vector3) -> void:
 		return
 	if not on_floor:
 		velocity.y -= t.gravity * delta * (t.fall_gravity_mult if velocity.y < 0.0 else 1.0)  # heavier on the way down: less float
+		if race_id in GLIDERS and _thrown_left <= 0.0:
+			velocity.y = maxf(velocity.y, -t.glide_fall_speed)  # a slow glide down
 		_fall_speed = maxf(-velocity.y, 0.0)
 	elif _fall_speed > 0.0:  # just touched down
 		if _fall_speed >= t.landing_fx_speed:
@@ -416,16 +487,28 @@ func _move(delta: float, intent: PlayerIntent, move_dir: Vector3) -> void:
 	var nimble := free or state in [State.GRAB, State.CHAIN]  # you can jump and slide with something on your hand or chain
 	var chained := state == State.CHAIN  # the chain never slows you (user, 2026-11-19)
 	var factor := 1.0 if free or chained else (t.attack_move_factor if state in [State.LIGHT, State.CAST] else (t.heavy_move_factor if state == State.HEAVY else (t.grab_move_factor * (t.large_carry_factor if grabber.carrying_large() else 1.0) if state == State.GRAB else 0.0)))
-	var sprinting := intent.sprint and (free or chained) and _can_sprint()
-	_sprinting = sprinting and move_dir.length() > 0.1
-	if sprinting and move_dir.length() > 0.1:
+	var riding := mount != null and mount.riding
+	if riding:
+		factor = 1.0 if free else 0.6  # a mount keeps moving while you swing
+	var sprinting := intent.sprint and (free or chained or riding) and (riding or _can_sprint())
+	_sprinting = sprinting and not riding and move_dir.length() > 0.1
+	_was_sprinting = sprinting and not riding
+	if sprinting and not riding and move_dir.length() > 0.1:
 		spend_stamina(t.sprint_stamina * delta)
 	var skip_update := false
 	var jumped := false
 	if on_floor:
 		_wall_run_left = t.wall_run_time
 
-	if nimble and _jump_now(intent, delta, on_floor):
+	if riding:
+		# A mount jumps (no sliding or wall-jumps), as high as its own jump; some jump again in the air.
+		if on_floor:
+			_mount_air_jump = true
+		if intent.jump and (on_floor or (_mount_air_jump and mount.double_jump())):
+			if not on_floor:
+				_mount_air_jump = false
+			velocity.y = mount.jump_speed() * (t.glide_jump_mult if race_id in GLIDERS else 1.0)
+	elif nimble and _jump_now(intent, delta, on_floor):
 		jumped = true
 		# Ground jump, with a small speed boost if it cancels a slide.
 		if is_sliding:
@@ -436,6 +519,8 @@ func _move(delta: float, intent: PlayerIntent, move_dir: Vector3) -> void:
 			skip_update = true
 		var current := Vector2(velocity.x, velocity.z).length()
 		velocity.y = minf(t.jump_velocity_base + current * t.jump_speed_scale, t.jump_velocity_max) * _jump_power
+		if race_id in GLIDERS:
+			velocity.y *= t.glide_jump_mult
 		is_sliding = false
 		is_crouching = false
 	elif nimble and intent.jump and not on_floor and _wall_grace > 0.0 and _wall_jump_timer <= 0.0:
@@ -472,6 +557,7 @@ func _move(delta: float, intent: PlayerIntent, move_dir: Vector3) -> void:
 	if nimble and intent.slide and on_floor and not is_sliding and not is_crouching:
 		if move_dir.length() > 0.0:
 			is_sliding = true
+			_slide_time = 0.0
 			_slide_timer = t.slide_duration_sprint if sprinting else t.slide_duration
 			_slide_dir = move_dir.normalized()
 			var boosted_speed := minf(h.length() + t.slide_speed_gain, t.max_speed)
@@ -494,7 +580,7 @@ func _move(delta: float, intent: PlayerIntent, move_dir: Vector3) -> void:
 			velocity.x = move_dir.x * t.crouch_speed
 			velocity.z = move_dir.z * t.crouch_speed
 		else:
-			var base_speed: float = t.sprint_speed if sprinting else t.move_speed
+			var base_speed: float = mount.speed(sprinting) * _road_factor() if riding else (t.sprint_speed if sprinting else t.move_speed)
 			var target := base_speed * speed_mult * factor
 			var current := Vector2(velocity.x, velocity.z).length()
 			if move_dir.length() > 0.0 and factor > 0.0:
@@ -630,7 +716,7 @@ func look_direction() -> Vector3:
 
 ## Winding up a throw, you lean with where you look: the crosshair shows and the view narrows.
 func aims_with_body() -> bool:
-	return throw_charge >= 0.0
+	return throw_charge >= 0.0 or GameData.text(_weapon, "weapon_class") in GameData.SIDEARM_CLASSES  # a bow or staff too (Pantheon Valley)
 
 
 ## The throw key (G, user 2026-11-20): press it with a weapon in hand to wind up, hold it to put
@@ -708,6 +794,12 @@ func _throw_clip() -> String:
 
 ## Where the camera looks.
 func camera_focus() -> Vector3:
+	if _thrown_left > 0.0 and visual != null:
+		var hips: PhysicsBody3D = visual.ragdoll_hips()
+		if hips != null:
+			return hips.global_position - Vector3.UP * 0.9
+	if mount != null and mount.riding:  # the view (and the crosshair) rise with the saddle
+		return global_position + Vector3.UP * maxf(mount.seat_height() - 1.0, 0.0)
 	return global_position
 
 
@@ -729,6 +821,7 @@ func _finish_move(delta: float) -> void:
 	_knock = _knock.move_toward(Vector3.ZERO, GameData.tuning.knockback_friction * delta * 2.0)
 	move_and_slide()
 	velocity -= _knock
+	_try_vault()
 	rotation.y = atan2(-facing.x, -facing.z)
 	var body := get_node_or_null("Body") as Node3D
 	if body != null:
@@ -773,7 +866,6 @@ func _heavy_recovery() -> float:
 
 var grabber := Grabber.new(self)
 var chain := Chain.new(self)
-var cleave := Cleave.new(self)  ## the blades' charged heavy (Small Magic overhaul)
 
 
 ## Where `e` should be while you hold it (in your hand or on the chain), or INF if you don't.
@@ -898,15 +990,6 @@ func is_sprinting() -> bool:
 	return _sprinting
 
 
-## Cleave let go: the swing plays out and recovers like a heavy, but the cut (Cleave.release) is the hit.
-func cleave_released() -> void:
-	_hit_done = true
-	_heavy_hit_at = _state_time
-	if visual != null:
-		visual.release_strike()
-	Sfx.play("swing_heavy", global_position + Vector3.UP)
-
-
 ## Heavy damage multiplier, with the charge.
 func heavy_mult() -> float:
 	var t: CombatTuning = GameData.tuning
@@ -930,7 +1013,7 @@ func spend_stamina(amount: float) -> void:
 
 ## Deals one swing's damage to every target. Used by every weapon moveset.
 func hit_targets(targets: Array, base: float, kind: DamageInfo.Kind, knockback: float, knockdown: bool,
-		hitstop: float, shake: float, impact: Vector3, damage_type := "Physical", explosive := false, god_blast := true, launch := true, with_element := false) -> void:
+		hitstop: float, shake: float, impact: Vector3, damage_type := "Physical", explosive := false, god_blast := true, launch := true, with_element := false, events: Variant = null) -> void:
 	if kind == DamageInfo.Kind.HEAVY:  # a charged heavy hits harder and knocks farther (user, 2026-11-05)
 		knockback *= 1.0 + heavy_charge * GameData.tuning.heavy_charge_knockback
 		if damage_type == "Physical" and god_blast:  # your god's explosion where a weapon heavy lands, hit or miss (user, 2026-11-08); not for spells, thrown bodies or items (2026-11-19)
@@ -956,6 +1039,19 @@ func hit_targets(targets: Array, base: float, kind: DamageInfo.Kind, knockback: 
 		if weapon_hit:
 			god_moves.on_weapon_hit(e, info)
 		landed.append(e)
+	if landed.is_empty():
+		return
+	# Godly gifts (Pantheon Valley): each landed swing fires its events, per enemy and once per swing.
+	if events == null:  # not given: from the kind of blow ([] = none)
+		events = []
+		if kind == DamageInfo.Kind.LIGHT:
+			events = ["on_light_hit", "on_combo_finisher"] if state == State.LIGHT and _combo_index >= _combo_hits() - 1 else ["on_light_hit"]
+		elif kind == DamageInfo.Kind.HEAVY:
+			events = ["on_heavy_hit"]
+	for event in events:
+		for e in landed:
+			godly_gifts.trigger(event, {"target": e, "position": e.global_position, "phase": "target"})
+		godly_gifts.trigger(event, {"target": landed[0], "position": impact, "phase": "swing", "targets": landed})
 
 
 ## The element riding a weapon hit: a share of its damage in your god's element, its burst and status.
@@ -1001,6 +1097,7 @@ func _jump_now(intent: PlayerIntent, delta: float, on_floor: bool) -> bool:
 		return false
 	_jump_charging = false
 	_jump_power = 1.0 if _jump_tapped else lerpf(1.0, t.jump_charge_max, clampf(_jump_hold / maxf(t.jump_charge_time, 0.01), 0.0, 1.0))
+	_pick_jump_clips()
 	return true
 
 
@@ -1047,13 +1144,19 @@ func _boosted(base: float, damage_type: String, category: String, target: Node) 
 		pct += GameData.num(_god, "dmg_element_pct")
 	elif damage_type == GameData.text(_god, "weak_element"):
 		pct += GameData.num(_god, "weak_element_pct")
+	pct += godly_gifts.damage_bonus_pct(target)
 	return base * maxf(0.1, 1.0 + pct / 100.0)
 
 
 func make_hit(base: float, damage_type: String, category: String, target: Node, kind: DamageInfo.Kind) -> DamageInfo:
 	var info := DamageInfo.make(_boosted(base, damage_type, category, target), damage_type, kind, self)
 	info.category = category
-	return roll_crit(info)
+	# Godly gifts and level-ups raise your crit chance and damage (Pantheon Valley).
+	var t: CombatTuning = GameData.tuning
+	if RunRng.chance(t.base_crit_chance + stats.get_stat("crit_chance")):
+		info.is_crit = true
+		info.amount *= (t.base_crit_damage + stats.get_stat("crit_damage_pct")) / 100.0
+	return info
 
 
 ## Your crit roll on a hit of yours: base_crit_chance % for base_crit_damage %. Every hit you deal rolls
@@ -1081,7 +1184,7 @@ func _god_passive_on_hit(target: Node) -> void:
 func enemies_in_arc(reach: float, half_angle_deg: float) -> Array:
 	var out: Array = []
 	var cos_limit := cos(deg_to_rad(half_angle_deg))
-	for e in Combat.enemies_in_radius(global_position, reach):
+	for e in Combat.weapon_targets(global_position, reach):
 		var to: Vector3 = e.global_position - global_position
 		to.y = 0.0
 		if to.length() < 0.8 or to.normalized().dot(facing) >= cos_limit:
@@ -1131,7 +1234,9 @@ func _start_dodge(dir: Vector3) -> void:
 	spend_stamina(GameData.tuning.dodge_stamina_cost)
 	_dodge_dir = dir.normalized()
 	_ghost_at = 0.0
-	facing = _dodge_dir
+	_dodge_clip = dodge_clip(facing, _dodge_dir)
+	if _dodge_clip == "Dodge_Forward":
+		facing = _dodge_dir  # sideways and back you keep facing your foe
 	_queued_light = false
 	_set_state(State.DODGE)
 	collision_mask = 0b001  # pass through enemies while dodging (after: a cancelled chain pull restores it)
@@ -1335,14 +1440,24 @@ func take_hit(info: DamageInfo) -> float:
 		else:
 			_parry(info.source)
 		return 0.0
-	var amount := info.amount
+	var amount := info.amount * maxf(0.1, 1.0 - stats.get_stat("armor_pct") / 100.0)
 	# Enemy hits, and the poison or burning they leave on you, are scaled down
 	# (first playtest: a Witch's poison alone did most of the damage).
 	var own := is_instance_valid(info.source) and info.source == self
 	if info.kind == DamageInfo.Kind.ENEMY or (info.kind == DamageInfo.Kind.STATUS and not own):
 		amount *= GameData.tuning.enemy_damage_scale
+	if mount != null and mount.riding and mount.max_hp > 0.0:
+		Combat.shake(GameData.tuning.shake_player_hit * 0.5)
+		return mount.absorb(amount)  # the mount takes the hit
+	if health.fraction() >= LOW_HEALTH:
+		_low_health_fired = false  # healed back up: the low-health gift can fire again
 	var dealt := health.take(amount)
 	if dealt > 0.0:
+		Run.note("damage_taken", dealt)
+		godly_gifts.trigger("on_take_damage", {"attacker": info.source, "position": global_position})
+		if not _low_health_fired and health.fraction() < LOW_HEALTH:
+			_low_health_fired = true
+			godly_gifts.trigger("on_low_health", {"position": global_position})
 		_last_hurt_msec = Combat.now_msec()
 		_knock = info.knockback_dir * info.knockback * (0.0 if god_moves.armored() else 0.5)  # Rock Armor stands firm
 		if info.knockdown and not god_moves.armored():  # only a charge knocks you down: it throws you the way it ran
@@ -1362,6 +1477,8 @@ func take_hit(info: DamageInfo) -> float:
 
 
 func _on_died() -> void:
+	if mount != null and mount.riding:
+		mount.dismount()
 	_set_state(State.DEAD)
 	_stop_aiming()
 	throw_charge = -1.0
@@ -1483,20 +1600,38 @@ func _reset_visual() -> void:
 var trail: SwingTrail  ## the ribbon your melee weapon leaves while it swings (user, 2026-11-18)
 
 
+var _was_on_floor := true
+
+
 func _update_animation() -> void:
+	var dt := get_physics_process_delta_time()
+	_emote_left = maxf(0.0, _emote_left - dt)
+	_vault_left = maxf(0.0, _vault_left - dt)
+	_slide_time += dt
+	var on_floor := is_on_floor()
+	if on_floor and not _was_on_floor and _air_time > 0.3 and state == State.FREE:
+		_land()
+	if on_floor:
+		_air_time = 0.0
+		if not _jump_charging:
+			_jump_clip = ""
+			_jump_set = -1
+	else:
+		_air_time += dt
+	_was_on_floor = on_floor
 	if visual == null:
 		return
 	if trail == null:
 		trail = SwingTrail.new()
 		add_child(trail)
 	trail.model = visual
-	trail.active = state in [State.LIGHT, State.HEAVY] and weapon_id != GameData.FISTS
+	trail.active = state in [State.LIGHT, State.HEAVY] and weapon_id != GameData.FISTS and not using_sidearm
 	if trail.active:
 		trail.tint(element())
 	# The body split (combat feel plan, 2026-11-18): moving during any move, the legs keep walking.
 	var flat_speed := Vector2(velocity.x, velocity.z).length()
 	var acting := throw_charge >= 0.0 or state in [State.LIGHT, State.HEAVY, State.CAST, State.PARRY, State.GRAB] 		or (state == State.CHAIN and chain.mode not in [Chain.Mode.PULL, Chain.Mode.KICK, Chain.Mode.SLING, Chain.Mode.ORBIT, Chain.Mode.PENDULUM, Chain.Mode.ZIP])
-	if acting and flat_speed > 0.6 and is_on_floor():
+	if acting and flat_speed > 0.6 and is_on_floor() and not swimming and not (mount != null and mount.riding):
 		visual.set_split(_legs_clip(flat_speed))
 	else:
 		visual.set_split("")
@@ -1504,7 +1639,7 @@ func _update_animation() -> void:
 		State.DEAD:
 			visual.play("Death_A")
 		State.DODGE:
-			visual.play("Dodge_Forward", GameData.tuning.dodge_duration)
+			visual.play(_dodge_clip, GameData.tuning.dodge_duration)
 		State.CAST:
 			visual.play(_cast_clip, GameData.tuning.cast_clip_time * _cast_slow)
 		State.PARRY:
@@ -1523,7 +1658,14 @@ func _update_animation() -> void:
 					visual.play("Melee_2H_Attack_Spinning")
 		State.FREE:
 			var speed := Vector2(velocity.x, velocity.z).length()
-			visual.flapping = not is_on_floor()  # winged races beat their wings
+			visual.flapping = not is_on_floor() and not swimming and not (mount != null and mount.riding)  # winged races beat their wings
+			if mount != null and mount.riding:
+				return  # the mount poses the rider
+			if swimming:
+				visual.play("Swim" if speed > 0.3 else "Swim_Idle")
+				return
+			if _vault_left > 0.0:
+				return  # the climb over plays out (_try_vault)
 			if _thrown:
 				visual.play("Death_A")  # the rig has no fall clip: the backward death fall stands in
 			elif _getup > 0.0:
@@ -1531,15 +1673,17 @@ func _update_animation() -> void:
 			elif throw_charge >= 0.0:
 				pass  # drawn back on the throw clip (_update_throw)
 			elif _jump_charging and is_on_floor():
-				visual.play("Crouching")
+				visual.play("Crouch_Idle")
 			elif is_crouching:
-				visual.play("Sneaking" if Vector2(velocity.x, velocity.z).length() > 0.3 else "Crouching")
+				visual.play("Sneaking" if speed > 0.3 else "Crouch_Idle")
 			elif is_sliding:
-				visual.play("Dodge_Forward", 0.6)
+				visual.play("UAL2_Slide_Start" if _slide_time < _clip_length("UAL2_Slide_Start") else "UAL2_Slide_Loop")
 			elif wall_running:
 				visual.play("Running_B")
 			elif not is_on_floor():
-				visual.play("Jump_Idle")
+				visual.play(_air_clip())
+			elif _emote_left > 0.0 and speed < GameData.tuning.move_speed * 0.6:
+				visual.play(_emote)
 			elif speed > GameData.tuning.move_speed * 1.6:
 				visual.play("Running_B")
 			elif speed > GameData.tuning.move_speed * 0.6:
@@ -1584,3 +1728,454 @@ func _flash(color: Color) -> void:
 # ---------------------------------------------------------------- status auras
 
 ## A looping effect while a status lasts (burning, frozen, poisoned...).
+
+
+# ---------------------------------------------------------------- Pantheon Valley (back in after the arena merge, 2026-12-18)
+## Tried to swim water only the Frogfolk can cross (rapids, deep lakes).
+signal water_blocked
+@export var sidearm_id := "bow"  ## held on its own key (user, 2026-11-06: a melee weapon and a sidearm, as in shooter-brawlers)
+var using_sidearm := false
+var spying := false  ## looking through the spyglass (the HUD names what's in the middle)
+var _main: Dictionary
+var _side: Dictionary
+var _main_moveset: WeaponMoveset
+var _side_moveset: WeaponMoveset
+## These races jump much higher and glide down, on foot and mounted (user, 2026-11-01).
+const GLIDERS := ["angel", "bird"]
+var godly_gifts := GodlyGiftManager.new()
+var _knife_left := 0.0  ## seconds until the knife can be thrown again
+## The race's mount (X to ride).
+var mount: Mount
+## In deep water: slow, floating, no attacks (see Combat.water).
+var swimming := false
+var _surface := -INF
+var _blocked_cooldown := 0.0
+## The current's push, fixed when you enter rapids or a deep lake, so it always
+## drives you back the way you came (even past the middle).
+var _current := Vector2.ZERO
+## Frogfolk swim this much faster than everyone else.
+const SWIM_ENTER := 1.3  ## water deeper than this at your feet: you swim...
+const SWIM_EXIT := 0.8   ## ...until it's shallower than this
+const SWIM_FLOAT := 1.05 ## how far below the surface your feet float
+## Thrown off a dying mount: limp (ragdoll) for THROWN_TIME, then you get up.
+const THROWN_TIME := 2.0
+## Holding the mount key this long on foot tells your mount to stay; a tap rides (or calls it back).
+const MOUNT_HOLD := 0.4
+var _sidearm_out := false  ## switched to your bow or staff (C or the wheel), until you switch back
+var _mount_hold := -1.0  ## seconds the mount key has been held on foot, -1 when it isn't
+var _thrown_left := 0.0
+## In a cave or at a tower (LootSpots): your mount stays outside.
+var no_mount := false
+var _mount_air_jump := true
+## The jump's clips (user's picks, 2026-11-19): a tap plays Jump_Full_Short, a full charge Jump_Full_Long,
+## anything between a start / air / land set picked at random (JUMP_SETS). "" when not jumping.
+const JUMP_SETS := [["Jump_Start", "Jump_Idle", "Jump_Land"], ["UAL1_Jump_Start", "UAL1_Jump_Loop", "UAL1_Jump_Land"]]
+var _jump_clip := ""  ## the whole-jump clip, or ""
+var _jump_set := -1  ## index into JUMP_SETS, or -1
+var _air_time := 0.0  ## seconds since you left the ground
+## A short move that plays over the idle while you stand (landing, the slide's exit, opening a chest).
+var _emote := ""
+var _emote_left := 0.0
+var _dodge_clip := "Dodge_Forward"
+var _slide_time := 0.0
+var _vault_left := 0.0
+var _was_sprinting := false
+
+
+## Draws the sidearm (true) or goes back to the main weapon.
+func _use_sidearm(on: bool, force := false) -> void:
+	on = on and not _side.is_empty()
+	if on == using_sidearm and not force:
+		return
+	using_sidearm = on
+	_weapon = _side if on else _main
+	moveset = _side_moveset if on else _main_moveset
+	if visual != null:
+		visual.weapon_bone = moveset.weapon_bone()
+		visual.set_weapon(ModelRegistry.weapon_model(sidearm_id if on else weapon_id, race_id))
+		var shield := ModelRegistry.class_part(race_id, class_id(), "shield")
+		visual.set_offhand((shield if shield != "" else ModelRegistry.own(SHIELD)) if parries() else "")
+
+
+func _update_swimming() -> void:
+	_surface = Combat.water_surface(global_position)
+	if _surface == -INF:
+		swimming = false
+		return
+	var depth := _surface - global_position.y
+	if not swimming and depth > SWIM_ENTER:
+		swimming = true
+		is_sliding = false
+		is_crouching = false
+	elif swimming and depth < SWIM_EXIT:
+		swimming = false
+
+
+## Floating at the surface, slow strokes toward where you steer. Space hops you
+## up a bank. Riding? Your mount swims with you, a little faster.
+func _swim(delta: float, intent: PlayerIntent, move_dir: Vector3) -> void:
+	var t: CombatTuning = GameData.tuning
+	var fast := intent.sprint and _can_sprint()
+	if fast:
+		spend_stamina(t.swim_sprint_stamina * delta)
+	var speed := (t.swim_sprint_speed if fast else t.swim_speed) * stats.mult("move_speed_pct")
+	if race_id == ValleyTerrain.SWIMMER_RACE:  # the Frogfolk swim as fast as they run (user, 2026-10-29)
+		speed = (t.sprint_speed if fast else t.move_speed) * stats.mult("move_speed_pct")
+	if mount != null and mount.riding:
+		speed *= t.swim_mount_factor
+	var target_y := _surface - SWIM_FLOAT
+	velocity.y = clampf((target_y - global_position.y) * 4.0, -4.0, 4.0)
+	if intent.jump:
+		velocity.y = 5.0
+	var want := move_dir.normalized() * speed if move_dir.length() > 0.1 else Vector3.ZERO
+	# Rapids and deep lakes: a current pushes everyone but the Frogfolk back out.
+	var push := Vector2.ZERO
+	if Combat.water != null:
+		push = Combat.water.current_push(global_position.x, global_position.z, race_id)
+	if push == Vector2.ZERO:
+		_current = Vector2.ZERO
+	elif _current == Vector2.ZERO:
+		_current = push
+	push = _current
+	_blocked_cooldown -= delta
+	if push != Vector2.ZERO:
+		want = Vector3(push.x, 0.0, push.y) * (speed + 4.0)
+		if _blocked_cooldown <= 0.0:
+			_blocked_cooldown = 4.0
+			water_blocked.emit()
+	velocity.x = move_toward(velocity.x, want.x, 12.0 * delta)
+	velocity.z = move_toward(velocity.z, want.z, 12.0 * delta)
+	if move_dir.length() > 0.1:
+		facing = _turn_toward(move_dir, 6.0 * delta)
+	_finish_move(delta)
+
+
+## Adds knockback, moves, and turns the body to face `facing`.
+## Height of the first solid floor (terrain, bridge, roof) under (x, z), casting
+## down from `from_y`; -INF if there is none.
+## Your mount died under you: you go limp and fly (a ragdoll), then get up where you land.
+func throw_off(impulse: Vector3) -> void:
+	if visual == null:
+		return
+	visual.ignore_ragdoll_cap = true
+	if not visual.ragdoll(impulse):
+		return
+	_set_state(State.FREE)
+	_thrown_left = THROWN_TIME
+
+
+## How far this weapon's shots are sure to hit what the crosshair is on (bow 30 m, spells 45 m).
+func sure_range() -> float:
+	var t: CombatTuning = GameData.tuning
+	if GameData.text(_weapon, "weapon_class") == "Caster":
+		return t.sure_range_caster
+	return t.sure_range_bow
+
+
+## The enemy nearest the crosshair within `cone_deg` and `reach` of `from`, or null.
+func sure_target(from: Vector3, cone_deg: float, reach: float) -> Enemy:
+	if _crosshair == Vector3.INF or cone_deg <= 0.0:
+		return null
+	var look := (_crosshair - from).normalized()
+	var best: Enemy = null
+	var best_angle := deg_to_rad(cone_deg)
+	for e in Combat.enemies_in_radius(from, reach):
+		var to: Vector3 = e.global_position + Vector3.UP * e.aim_height() - from
+		var a := look.angle_to(to)
+		if a < best_angle:
+			best_angle = a
+			best = e
+	return best
+
+
+## Throws your god's homing knife at whoever you're facing most, or straight ahead if no one's near.
+func throw_knife(aim_yaw: float) -> bool:
+	if _knife_left > 0.0:
+		return false
+	var t: CombatTuning = GameData.tuning
+	_face_yaw(aim_yaw)
+	var aim := aim_direction(global_position + Vector3.UP * 1.3)
+	var best: Node3D = null
+	var best_score := INF
+	for e in Combat.enemies_in_radius(global_position, t.knife_range):
+		var to: Vector3 = e.global_position - global_position
+		var score := to.length() * (2.0 - to.normalized().dot(aim))  # close and near the crosshair
+		if score < best_score:
+			best_score = score
+			best = e
+	if HomingKnife.fire(self, best, global_position + Vector3.UP * 1.3 + aim * 18.0) == null:
+		return false
+	_knife_left = t.knife_cooldown
+	_cast_clip = HomingKnife.throw_clip(element())
+	_cast_slow = 1.0
+	_set_state(State.CAST)
+	return true
+
+
+func _update_thrown(delta: float) -> void:
+	_thrown_left -= delta
+	velocity = Vector3.ZERO
+	if _thrown_left > 0.0:
+		return
+	var hips: PhysicsBody3D = visual.ragdoll_hips()
+	var at := hips.global_position if hips != null else global_position
+	visual.unragdoll()
+	var ground := floor_below(at.x, at.z, at.y + 3.0)
+	global_position = Vector3(at.x, ground + 0.05 if ground != -INF else global_position.y, at.z)
+	visual.play("Spawn_Ground", 0.8, true)
+
+
+## Roads (ValleyTerrain.roads) are quicker on a mount (user, 2026-11-05).
+func _road_factor() -> float:
+	var land: Object = Combat.water
+	if land != null and land.has_method("near_road") and land.near_road(global_position.x, global_position.z, 1.0):
+		return GameData.tuning.road_mount_speed
+	return 1.0
+
+
+## The mount key (user, 2026-11-16, after Far Cry Primal): riding, a press gets off. On foot,
+## a tap rides (or, after an order, calls it back), a hold sends it away, and a tap through the
+## spyglass sends it at the enemy you look at, or to the spot.
+func _mount_key(i: PlayerIntent, riding: bool) -> void:
+	if riding:
+		mount.toggle()
+		return
+	if i.mount and spying:
+		var hud = get_parent().get("hud")
+		mount.order(hud.spied if hud != null else null, i.crosshair)
+		return
+	if i.mount:
+		_mount_hold = 0.0
+	if i.mount_held:
+		_mount_hold += get_physics_process_delta_time()
+		if _mount_hold >= MOUNT_HOLD:
+			_mount_hold = -1.0
+			mount.send_away()
+		return
+	_mount_hold = -1.0  # let go: a tap
+	if mount.has_orders():
+		mount.come_back()
+	else:
+		mount.toggle()
+
+
+## Fires a projectile weapon shot (Ranged and Caster movesets). Caster shots use the god's element.
+func fire_projectile(dir: Vector3, speed: float, base: float, kind: DamageInfo.Kind, pierce: int,
+		events: Array, elemental := false) -> Projectile:
+	var t: CombatTuning = GameData.tuning
+	if kind == DamageInfo.Kind.HEAVY:
+		speed *= 1.0 + heavy_charge * t.heavy_charge_speed  # a charged shot flies faster
+	var element := element() if elemental else "Physical"
+	var info := make_hit(base, element, _category(), null, kind)
+	info.knockback = GameData.tuning.knockback_light
+	info.hitstop = GameData.tuning.hitstop_light
+	if elemental:  # a spell lands like a heavy blow (combat feel plan, 2026-11-18): its freeze and shake
+		info.hitstop = t.hitstop_heavy
+		info.shake = t.shake_heavy * 0.6
+	var from := global_position + Vector3.UP * 1.3 + dir * 0.6
+	if _category() == "Magic" and visual != null:  # a spell leaves the staff's tip (user, 2026-11-09)
+		var tip: Node3D = visual.weapon_tip()
+		if tip != null and tip.global_position.distance_to(from) < 3.0:
+			from = tip.global_position
+	# Aim where the crosshair is, up or down too; a finisher's spread keeps its angle around that.
+	var drop: float = t.missile_gravity if _category() == "Missile" else 0.0
+	var shot := aim_direction(from, speed, drop).rotated(Vector3.UP, facing.signed_angle_to(dir, Vector3.UP))
+	var magic := _category() == "Magic"
+	var sure := sure_target(from, t.aim_cone_magic_deg if magic else t.aim_cone_missile_deg, sure_range())
+	if sure != null and not magic and is_equal_approx(facing.signed_angle_to(dir, Vector3.UP), 0.0):
+		var at: Vector3 = sure.global_position + Vector3.UP * sure.aim_height()
+		var fly := from.distance_to(at) / speed
+		shot = (at + Vector3.UP * 0.5 * drop * fly * fly - from).normalized()  # true at the one you aimed at
+	elif sure != null and magic:  # a spell leaves anywhere in the wide circle, then pulls in
+		shot = shot.rotated(shot.cross(Vector3.UP).normalized() if absf(shot.y) < 0.99 else Vector3.RIGHT, deg_to_rad(RunRng.randf_range(-1.0, 1.0) * t.aim_cone_magic_deg)) \
+			.rotated(Vector3.UP, deg_to_rad(RunRng.randf_range(-1.0, 1.0) * t.aim_cone_magic_deg))
+	var p := Projectile.fire(from, shot, speed, info,
+		Combat._element_color(element) if elemental else Color(1.0, 0.95, 0.7), pierce)
+	if p != null:
+		p.aimed = true
+		p.on_hit = _projectile_hit.bind(events)
+		p.drop = drop
+		p.lifetime = t.missile_range / speed  # user, 2026-11-05: 75 m
+		p.bright = true
+		if sure != null:
+			p.homing = sure
+			p.pull_deg = t.cast_pull_deg if magic else 720.0  # an arrow at the one in the crosshair can't miss
+	if p != null and moveset is WeaponMoveset.Blowgun:  # a dart, not an arrow
+		(p._mesh.mesh as BoxMesh).size = Vector3(0.04, 0.04, 0.35)
+	if p != null and kind == DamageInfo.Kind.HEAVY and _category() == "Missile":
+		var boom := element()  # a heavy arrow or bullet: your god's explosion where it lands (user, 2026-11-08)
+		p.on_land = func(at: Vector3, _normal: Vector3) -> void: ElementFx.area(boom, at, 2.0)
+	return p
+
+
+## A slow bolt of your god's power (a staff's heavy, user 2026-11-08): it drifts toward the enemy
+## in the crosshair (pull_deg a second) and bursts on the first enemy, wall or ground it touches.
+func fire_burst_bolt(speed: float, pull_deg: float, on_burst: Callable) -> Projectile:
+	var t: CombatTuning = GameData.tuning
+	var from := global_position + Vector3.UP * 1.3 + facing * 0.6
+	var info := make_hit(0.0, element(), _category(), null, DamageInfo.Kind.HEAVY)
+	var p := Projectile.fire(from, aim_direction(from, speed, 0.0), speed, info, Combat._element_color(element()), 0)
+	if p == null:
+		return null
+	p.aimed = true
+	p.bright = true
+	p.lifetime = t.missile_range / speed
+	p.homing = sure_target(from, t.aim_cone_magic_deg, sure_range())
+	p.pull_deg = pull_deg
+	p.on_burst = on_burst
+	p.scale = Vector3.ONE * 2.0  # a big bolt
+	return p
+
+
+func _projectile_hit(target: Node, info: DamageInfo, dealt: float, events: Array) -> void:
+	_after_weapon_hit(target, info, dealt)
+	if info.category == "Magic" and is_instance_valid(target):
+		_spell_blast(target, info)
+	for event in events:
+		godly_gifts.trigger(event, {"target": target, "position": target.global_position, "phase": "target"})
+		godly_gifts.trigger(event, {"target": target, "position": target.global_position, "phase": "swing", "targets": [target]})
+
+
+## Spells burst where they land (user, 2026-11-06: spells explode, arrows pin): the ones
+## around the one you hit take part of the damage.
+func _spell_blast(target: Node3D, info: DamageInfo) -> void:
+	var t: CombatTuning = GameData.tuning
+	var at := target.global_position
+	ElementFx.area(info.damage_type, at, t.spell_blast_radius, "burst")
+	var around := Combat.enemies_in_radius(at, t.spell_blast_radius).filter(func(e): return e != target)
+	hit_targets(around, GameData.num(_side, "weapon_base_damage", 12.0) * t.spell_blast_pct / 100.0, DamageInfo.Kind.LIGHT,
+		t.knockback_explosion * 0.5, false, 0.0, 0.0, at, info.damage_type, true, true, true, false, [])
+
+
+## Light or Stone damage on a corrupted enemy clears the Void mark (Council II 13).
+func _on_element_hit(target: Node, element: String, source: Node) -> void:
+	if source == self and element in ["Light", "Stone"] and target.get("corrupted") == true:
+		statuses.remove("void")
+
+
+## Plays `clip` over the idle while you stand still, for its length (or `seconds`).
+func emote(clip: String, seconds := 0.0) -> void:
+	if visual == null or visual.anim == null or not visual.anim.has_animation(clip):
+		return
+	_emote = clip
+	_emote_left = seconds if seconds > 0.0 else visual.anim.get_animation(clip).length
+	visual.play(clip, 0.0, true)
+
+
+func _clip_length(clip: String) -> float:
+	return visual.anim.get_animation(clip).length if visual != null and visual.anim != null and visual.anim.has_animation(clip) else 0.0
+
+
+## Which clips this jump plays (user's picks): by how long you held it.
+func _pick_jump_clips() -> void:
+	var t: CombatTuning = GameData.tuning
+	_jump_clip = ""
+	_jump_set = -1
+	_air_time = 0.0
+	if _jump_tapped:
+		_jump_clip = "Jump_Full_Short"
+	elif _jump_power >= t.jump_charge_max - 0.01:
+		_jump_clip = "Jump_Full_Long"
+	else:
+		_jump_set = randi() % JUMP_SETS.size()
+
+
+## Your dodge's clip (user's picks): forward turns you and rolls, back and sideways keep you facing.
+static func dodge_clip(face: Vector3, dir: Vector3) -> String:
+	var f := Vector2(face.x, face.z).normalized()
+	var d := Vector2(dir.x, dir.z).normalized()
+	if f == Vector2.ZERO or d == Vector2.ZERO or f.dot(d) > 0.5:
+		return "Dodge_Forward"
+	if f.dot(d) < -0.5:
+		return "Dodge_Backward"
+	return "Dodge_Right" if f.cross(d) > 0.0 else "Dodge_Left"
+
+
+## Vaulting (user's pick, 2026-11-19): sprinting into something waist-high carries you over it.
+func _try_vault() -> void:
+	var t: CombatTuning = GameData.tuning
+	if _vault_left > 0.0 or state != State.FREE or not _was_sprinting or not is_on_floor() or not is_on_wall():
+		return
+	var fwd := Vector3(facing.x, 0.0, facing.z).normalized()
+	if fwd == Vector3.ZERO or get_wall_normal().dot(fwd) > -0.5:
+		return
+	if not (_ray_hits(Vector3.UP * 0.4, fwd) and not _ray_hits(Vector3.UP * (t.vault_height + 0.15), fwd)):
+		return  # nothing low ahead, or too tall to vault
+	_vault_left = t.vault_time
+	velocity.y = sqrt(2.0 * t.gravity * (t.vault_height + 0.25))
+	var speed := maxf(Vector2(velocity.x, velocity.z).length(), t.move_speed)
+	velocity.x = fwd.x * speed
+	velocity.z = fwd.z * speed
+	if visual != null:
+		visual.play("UAL2_ClimbUp_1m", t.vault_time, true)
+
+
+func _ray_hits(up: Vector3, fwd: Vector3) -> bool:
+	var from := global_position + up
+	var q := PhysicsRayQueryParameters3D.create(from, from + fwd * 0.9, collision_mask, [get_rid()])
+	return not get_world_3d().direct_space_state.intersect_ray(q).is_empty()
+
+
+## The clip while airborne: the whole-jump clip until it ends, a set's start then its air loop, else a fall.
+func _air_clip() -> String:
+	if _jump_clip != "" and _air_time < _clip_length(_jump_clip):
+		return _jump_clip
+	if _jump_set >= 0:
+		var set_clips: Array = JUMP_SETS[_jump_set]
+		return set_clips[0] if _air_time < _clip_length(set_clips[0]) else set_clips[1]
+	return "Jump_Idle"
+
+
+## Touching down: a set's landing (a fall lands like the KayKit set), unless a whole-jump clip already lands.
+func _land() -> void:
+	if _jump_clip != "":
+		return
+	emote(JUMP_SETS[maxi(_jump_set, 0)][2], 0.35)
+
+
+## Safety net: if anything ever pushes you under the valley's ground, pop back up.
+func _unstick() -> void:
+	if Combat.water == null or not Combat.water.has_method("height"):
+		return
+	var ground: float = Combat.water.height(global_position.x, global_position.z)
+	if global_position.y < ground - 0.6:
+		global_position.y = ground + 0.3
+		velocity.y = 0.0
+
+
+var _low_health_fired := false
+const LOW_HEALTH := 0.3
+const RUSH_RACES := ["minotaur"]
+var _rush_time := 0.0
+var _rushed := {}  ## enemy instance id -> seconds before it can be trampled again
+
+
+func _bull_rush(delta: float) -> void:
+	for id in _rushed.keys():
+		_rushed[id] -= delta
+		if _rushed[id] <= 0.0:
+			_rushed.erase(id)
+	var t: CombatTuning = GameData.tuning
+	var speed := Vector2(velocity.x, velocity.z).length()
+	if not race_id in RUSH_RACES or (mount != null and mount.riding) or not is_on_floor() or speed < t.sprint_speed * 0.85:
+		_rush_time = 0.0
+		return
+	_rush_time += delta
+	var row: Dictionary = mount.data if mount != null else {}
+	for e in enemies_in_arc(Mount.TRAMPLE_RANGE, 50.0):
+		if _rushed.has(e.get_instance_id()):
+			continue
+		_rushed[e.get_instance_id()] = Mount.TRAMPLE_REPEAT
+		var info := make_hit(GameData.num(row, "charge_damage", 40.0), "Physical", "Melee", e, DamageInfo.Kind.HEAVY)
+		info.knockback = GameData.num(row, "attack_force", 20.0)
+		info.knockback_dir = (e.global_position - global_position).normalized()
+		info.knockdown = true
+		info.no_launch = true
+		Combat.deal(e, info)
+		if _rush_time >= t.mount_throw_after:
+			e.throw(info.knockback_dir * t.mount_throw_speed + Vector3.UP * t.mount_throw_lift, self)
+
+
+## Whether a held light attack may become a grab: your melee weapon out, on foot.
+func _can_grab() -> bool:
+	return not using_sidearm and not swimming and not (mount != null and mount.riding)

@@ -19,7 +19,12 @@ TIMEOUT_S = 300  # the whole suite takes under a minute
 
 def main() -> int:
     godot, game = sys.argv[1], sys.argv[2]
-    proc = subprocess.Popen([godot, "--headless", "--path", game, "--fixed-fps", "60", "res://tests/test_main.tscn"],
+    code = run(godot, game, "res://tests/test_main.tscn")
+    return run(godot, game, "res://tests/valley/valley_main.tscn") or code  # the Pantheon Valley mode's tests
+
+
+def run(godot: str, game: str, scene: str) -> int:
+    proc = subprocess.Popen([godot, "--headless", "--path", game, "--fixed-fps", "60", scene],
                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace")
     timer = threading.Timer(TIMEOUT_S, proc.kill)
     timer.start()

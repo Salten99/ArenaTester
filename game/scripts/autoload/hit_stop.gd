@@ -6,7 +6,6 @@ extends Node
 var _hit_end := 0
 var _slow_end := 0
 var _slow_scale := 1.0
-var _hold_scale := 1.0  ## Cleave's aim: the world held slow until hold(1.0) lets it go
 
 
 func _ready() -> void:
@@ -29,12 +28,6 @@ func slow(duration: float, scale: float) -> void:
 	_update()
 
 
-## Holds the world at `scale` until called again with 1.0 (Cleave's aim). Hit-stop and slow motion still win while they run.
-func hold(scale: float) -> void:
-	_hold_scale = scale
-	_update()
-
-
 func _process(_delta: float) -> void:
 	if _hit_end > 0 or _slow_end > 0:
 		_update()
@@ -48,12 +41,11 @@ func _update() -> void:
 	if _slow_end <= now:
 		_slow_end = 0
 		_slow_scale = 1.0
-	Engine.time_scale = GameData.tuning.hitstop_time_scale if _hit_end > 0 else minf(_slow_scale if _slow_end > 0 else 1.0, _hold_scale)
+	Engine.time_scale = GameData.tuning.hitstop_time_scale if _hit_end > 0 else (_slow_scale if _slow_end > 0 else 1.0)
 
 
 func clear() -> void:
 	_hit_end = 0
 	_slow_end = 0
 	_slow_scale = 1.0
-	_hold_scale = 1.0
 	Engine.time_scale = 1.0
