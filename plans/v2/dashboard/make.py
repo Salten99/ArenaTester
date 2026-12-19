@@ -1,3 +1,4 @@
+import os
 # Writes the progress files the 2.0 plan dashboard reads. Edit the lists, rerun, re-upload.
 import json
 stages = [
@@ -23,6 +24,6 @@ B = [
  (32,"Tools","Making it","Rework"),(33,"Production and workflow","Making it","Rework"),(34,"Playtesting and logging","Making it","Rework"),
 ]
 branches = [{"branch":n,"name":nm,"group":g,"breadth":a or "Not asked yet","asked":1 if a else 0,"tickets_closed":0,"tickets_total":0} for n,nm,g,a in B]
-json.dump({"rows":stages},open("stages.json","w",encoding="utf-8"),indent=1)
-json.dump({"rows":branches},open("branches.json","w",encoding="utf-8"),indent=1)
+json.dump({"rows":stages},open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"stages.json"),"w",encoding="utf-8"),indent=1)
+json.dump({"rows":branches},open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"branches.json"),"w",encoding="utf-8"),indent=1)
 print(sum(b["asked"] for b in branches),"of",len(branches))
