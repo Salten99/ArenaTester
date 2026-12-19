@@ -54,6 +54,9 @@ func load_all() -> void:
 			push_error("GameData: %s line %d: %s" % [file, json.get_error_line(), json.get_error_message()])
 			continue
 		var parsed = json.data
+		if table == "lists":  # dropdown lists (a dict, not rows)
+			lists = parsed
+			continue
 		if not parsed is Array:
 			push_error("GameData: %s is not a list of rows." % file)
 			continue
