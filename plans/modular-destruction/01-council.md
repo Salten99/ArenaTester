@@ -80,7 +80,7 @@ Test whether the valley's ground is deterministic from a seed, by regenerating o
 | # | Question | Council suggestion |
 |---|---|---|
 | A | Does a valley dig change the ground under the player's feet, or only look right? | Start cosmetic for the valley; real collision only in the arena and field battles |
-| B | Is the map tool its own plan, after steps 1–8? | Yes, its own plan |
+| B | Is the map tool its own plan, after steps 1–8? | Yes, its own plan. **User (2026-12-19): no, it stays part of the plan.** |
 | C | Do enemies path around fresh rubble, or re-path after it settles? | Re-path after it settles, not on each piece |
 | D | Are destroyed structures saved across a reload? | Not in the first version; reset with the area |
 | E | Hold-then-rearm: how long (the plan says 3–4 s)? | Tuning value in `game/tuning/combat_tuning.tres`, starting at 3 s |

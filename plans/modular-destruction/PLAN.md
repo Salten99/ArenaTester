@@ -4,7 +4,7 @@ Made 2026-12-19. This widens the destruction part of the [Small Magic overhaul](
 
 It doesn't replace tickets 17–21 and 28 in `docs/wayfinder/tickets`. It gives them one shared shape, so each ticket builds a piece of the same system.
 
-**Council (2026-12-19):** the record is [01-council.md](01-council.md). It found the valley ground is not a pure formula and is already tiled; it also found navigation and save state missing, and proposed splitting the map tool out. The fixes are in sections 2, 6.2, 8, 9 and 10, and the [For the 2.0 plan](#for-the-20-plan) section is new.
+**Council (2026-12-19):** the record is [01-council.md](01-council.md). It found the valley ground is not a pure formula and is already tiled; it also found navigation and save state missing, and proposed splitting the map tool out (the user kept it in). The fixes are in sections 2, 6.2, 8, 9 and 10, and the [For the 2.0 plan](#for-the-20-plan) section is new.
 
 ## End goal (user, 2026-12-19)
 
@@ -300,7 +300,7 @@ Each step ends with something you can try in the Test arena, a test in `tools\ru
 | 6 | **Your first kit** | You model a small stone, brick, timber and tile kit of 0.5 m blocks in Blender. A sketched house is built from it, and the import step turns one hand-assembled house into a structure file too. It stands and breaks in the Test arena. | new: kit import |
 | 7 | **Diggable sand** | The pit's height grid, the floor shader, craters and trenches. Walls on dug sand lose support. | 28 |
 | 8 | **The Colosseum** | The podium wall and the four columns rebuilt as structures with the code builder. Rebuilt in the wave gap. Outer stands stay solid (overhaul rule). | 20 |
-| 9 | **The map tool** | Terrain sculpting and painting, placing sketches, linked walls and bridges, scatter, water, one map file. The Colosseum is re-made in it. Council: make this its own plan, gated on steps 1–8 (section 9 #12). | new: map tool |
+| 9 | **The map tool** | Terrain sculpting and painting, placing sketches, linked walls and bridges, scatter, water, one map file. The Colosseum is re-made in it. Stays in this plan (user, 2026-12-19), after steps 1–8. | new: map tool |
 | 10 | **Field battles** | The river and beach maps re-made in the map tool: fort, towers, village and bridge as structures, diggable everywhere. Checked with 400 soldiers. | new |
 | 11 | **The valley** | Determinism test first (same seed, same ground). Then tiles rebuilt from formula + saved edits, diggable everywhere. Kit and sketched buildings replace the generated ones race by race; the current slicer stays as the fallback. | new |
 | 12 | **Polish** | Weight overload, the scripted tree fall, rubble sound per structure, dust and chips per material. | 19, 30 |
@@ -326,7 +326,7 @@ These change how the game plays, so they're left open. Each has a suggested star
 | 9 | Do craters slow movement? | A little on the rim, not in the bowl |
 | 10 | ~~Piece size~~ | **Decided (user, 2026-12-19):** 0.5 m blocks showing bricks, 0.25 m grid |
 | 11 | Structure files as JSON (like the rest of the game data) or Godot resources | JSON, to match `game/data` |
-| 12 | Which map is the first one built fully from pieces? Is the map tool its own plan? | The Colosseum (small, already the main game), then a field battle map. Council: yes, the map tool is its own plan, gated on steps 1–8 |
+| 12 | Which map is the first one built fully from pieces? ~~Is the map tool its own plan?~~ | The Colosseum (small, already the main game), then a field battle map. **Map tool decided (user, 2026-12-19):** it stays part of this plan and the 2.0 plan, not split out (the council had suggested splitting it) |
 | 13 | Does a valley dig change real collision, or only look right? | Cosmetic first in the valley; real collision only in the arena and field battles (council) |
 | 14 | Do enemies re-path around fresh rubble and dug ground? When? | Re-path after the rubble settles, not on each piece (council). How navigation data is rebuilt is still open |
 | 15 | Are destroyed structures and craters kept across a reload? | Not in the first version: reset with the area (council) |
@@ -366,14 +366,14 @@ This plan is one part of the larger 2.0 plan. This section says what it needs fr
 - A support graph that runs on events, with a release queue.
 - The materials file (`game/data/materials.json`).
 - A debris layer that can hit enemies.
-- One map tool, once it's its own plan (step 9).
+- One map tool (step 9), part of this plan.
 - Diggable ground: the arena pit first, then field battles, then the valley.
 
 **Its gate and milestones**
 - **Gate:** Council XI applies. Research and prototypes in the Test arena can go ahead. Converting real levels waits for three recorded runs to death.
 - **Milestone A (core, steps 1–5):** bench, budget, one pillar and one wall in code, the sketch tool for walls and openings, world verbs. Every spell breaks a structure.
 - **Milestone B (kit and pit, steps 6–8):** the first four-piece kit, sand digging, and the Colosseum podium rebuilt. Playable in the arena.
-- **Milestone C (maps and field battles, steps 9–10):** the map tool as its own plan, then the field battle maps at 400 soldiers.
+- **Milestone C (maps and field battles, steps 9–10):** the map tool, then the field battle maps at 400 soldiers.
 - **Milestone D (valley, step 11):** determinism test first, then diggable tiles.
 - **Step 12 (polish)** is not on the 2.0 critical path.
 
