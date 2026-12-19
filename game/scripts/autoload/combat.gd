@@ -240,6 +240,3 @@ func interacting(at: Vector3, reach: float) -> Player:
 	return p if p is Player and not p.is_dead() and (p as Node3D).global_position.distance_to(at) <= reach else null
 
 
-## Pantheon Valley code asks for an element's color here.
-func _element_color(element: String) -> Color:
-	return ElementFx.color(element)

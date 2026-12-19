@@ -457,6 +457,7 @@ func _multi_hit(a: Dictionary, player: Node, dir: Vector3, at := Vector3.INF) ->
 	var targets := Combat.nearest_enemies(center, ultimate_radius() if at != Vector3.INF else reach, hits)
 	var from: Vector3 = player.global_position + Vector3.UP if at == Vector3.INF else at + Vector3.UP * GameData.tuning.ult_circle_height  # an ultimate's hits come from its circle
 	for i in hits:
+		targets = targets.filter(func(x): return is_instance_valid(x) and not x.is_dead())  # a hit that killed one goes to the rest
 		if targets.is_empty():
 			return
 		var e: Node = targets[i % targets.size()]
@@ -470,3 +471,7 @@ func _add_status(a: Dictionary, info: DamageInfo) -> void:
 	var status := GameData.text(a, "status_effect")
 	if status != "" and RunRng.chance(GameData.num(a, "status_chance_pct", 100.0)):
 		info.with_status(status)
+	if a.get("slot") == "Ultimate" and info.source is Player:  # e.g. the Forge's Masterwork: your ultimate sets them on Fire
+		var gift: String = (info.source as Player).godly_gifts.ultimate_status()
+		if gift != "":
+			info.with_status(gift)

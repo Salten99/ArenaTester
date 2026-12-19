@@ -95,11 +95,12 @@ func _physics_process(delta: float) -> void:
 			queue_free()
 			return
 	global_position = next
-	if on_burst.is_valid() and not _targets().is_empty():
+	var near := _targets()  # once a frame: it's a crowd query
+	if on_burst.is_valid() and not near.is_empty():
 		on_burst.call(global_position)
 		queue_free()
 		return
-	for e in _targets():
+	for e in near:
 		if template == null:
 			break  # a shot with no damage only flies
 		var info := Combat._copy(template)

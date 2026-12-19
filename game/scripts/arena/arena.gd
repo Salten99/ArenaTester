@@ -358,20 +358,11 @@ var encounter_id := ""
 var _offering_god := false
 
 
-## Whose godly gifts the Practice arena offers after each wave, for the god you picked.
-func _practice_offer_gods(god: String) -> Array:
-	# The picked god comes first (user, 2026-11-17); Practice is for animations and effects, not gifts.
-	return [god] + OFFER_GODS.filter(func(g): return g != god)
-
 
 ## Warriors fighting on your side in this encounter (the Valley brings some).
 func _friendly_count() -> int:
 	return 0
 
-
-## True when this fight belongs to a run (death ends the run, wins go back to the valley).
-func _in_run() -> bool:
-	return encounter_id != ""
 
 
 func _physics_process(delta: float) -> void:

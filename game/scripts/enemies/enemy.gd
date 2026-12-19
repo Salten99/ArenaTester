@@ -489,7 +489,7 @@ func _think(delta: float) -> void:
 				desired = (tangent * 0.35 + radial).limit_length(1.0) * speed * 0.6
 			else:
 				state = State.CHASE
-				desired = to_target.normalized() * speed
+				desired = _flank_move(to_target, reach) * speed  # straight in; your mount round to the far side
 		State.WINDUP:
 			if is_ranged() and _aim_at == Vector3.INF and target != null and _state_len - _state_time <= t.ranged_aim_lock:
 				_aim_at = target.global_position + Vector3.UP  # stop tracking: the shot goes where you were
@@ -551,6 +551,9 @@ func _think(delta: float) -> void:
 		face = Vector3(_aim_at.x - global_position.x, 0.0, _aim_at.z - global_position.z)
 	if face.length() > 0.1:
 		rotation.y = lerp_angle(rotation.y, atan2(-face.x, -face.z), clampf(10.0 * delta, 0.0, 1.0))
+	if water_bound and Combat.water != null and desired.length() > 0.1 and not _deep_water(global_position + desired.normalized() * 2.0):
+		desired = Vector3.ZERO  # the shore: stay in the water
+		_wander_to = Vector3.INF
 	velocity.x = desired.x + _knock.x
 	velocity.z = desired.z + _knock.z
 	_knock = _knock.move_toward(Vector3.ZERO, t.knockback_friction * delta * maxf(1.0, _knock.length()))
@@ -1283,14 +1286,19 @@ func _strike(reach: float, to_target: Vector3, dist: float) -> void:
 	if is_ranged():
 		_shoot(info, damage_type)
 		for k in range(1, BURSTS.get(unit_id, 1)):  # a minigun: the rest of the burst (valley, from GodsGame)
-			get_tree().create_timer(k * BURST_GAP, false).timeout.connect(func():
-				if is_instance_valid(target) and not is_dead():
-					var shot := DamageInfo.make(info.amount, damage_type, DamageInfo.Kind.ENEMY, self)
-					shot.knockback = 1.0
-					shot.knockback_dir = info.knockback_dir
-					_shoot(shot, damage_type))
+			# A bound method, not a lambda: if the demon dies mid-burst, its freed self drops the call.
+			get_tree().create_timer(k * BURST_GAP, false).timeout.connect(_burst_shot.bind(info.amount, damage_type, info.knockback_dir))
 		return
 	Combat.deal(target, info)
+
+
+func _burst_shot(amount: float, damage_type: String, dir: Vector3) -> void:
+	if not is_instance_valid(target) or is_dead():
+		return
+	var shot := DamageInfo.make(amount, damage_type, DamageInfo.Kind.ENEMY, self)
+	shot.knockback = 1.0
+	shot.knockback_dir = dir
+	_shoot(shot, damage_type)
 
 
 ## Bows, slings, crossbows and spells fire a real shot at the locked aim point:
@@ -1666,8 +1674,6 @@ const GROUPS := {Team.HOSTILE: "enemies", Team.FRIENDLY: "allies", Team.NEUTRAL:
 const ALLY_SIGHT := 70.0
 
 
-var _hit_clip := "Hit_A"  ## the stagger to play: an arrow to the chest or head has its own (user, 2026-11-19)
-
 
 var _cheer_until := 0  ## Time.get_ticks_msec() until it cheers (villagers when you win a fight)
 
@@ -1822,12 +1828,6 @@ func set_dormant(on: bool) -> void:
 			director.register(self)
 
 
-## This tick is a far unit's turn in a big crowd: it walks without collisions (_think).
-var _far_turn := false
-
-
-const ITEM_THROW_WINDUP := 0.2
-
 
 ## Knocked off a floating island (user, 2026-11-07): far below its post it stays down there, no
 ## walking back to a spot it can't reach.
@@ -1840,21 +1840,6 @@ func _rehome() -> void:
 static func _deep_water(p: Vector3) -> bool:
 	return Combat.water != null and Combat.water.water_surface(p.x, p.z) - Combat.water.height(p.x, p.z) > 1.5
 
-
-## The water level under this unit (-INF on dry land), re-measured only after it moves
-## a metre: measuring every tick cost 10 ms for 500 units in the valley.
-var _surface := -INF
-
-
-var _surface_at := Vector2.INF
-
-
-func _surface_here() -> float:
-	var at := Vector2(global_position.x, global_position.z)
-	if at.distance_squared_to(_surface_at) > 1.0:
-		_surface = Combat.water_surface(global_position)
-		_surface_at = at
-	return _surface
 
 
 ## True for someone in the water (a water monster's prey).
@@ -1979,8 +1964,10 @@ func _idle_move(speed: float) -> Vector3:
 ## Your mount fights from the far side of its target, away from the camera, so it isn't in
 ## your view (user, 2026-11-08, after Far Cry Primal). Everyone else goes straight in.
 func _away_from_camera(to_target: Vector3) -> Vector3:
+	if companion_look.is_empty():
+		return Vector3.ZERO
 	var cam := get_viewport().get_camera_3d()
-	if companion_look.is_empty() or cam == null:
+	if cam == null:
 		return Vector3.ZERO
 	var away := global_position + to_target - cam.global_position
 	away.y = 0.0
@@ -2039,15 +2026,15 @@ const BURST_SPREAD := 0.05  ## how far a burst's shots stray, per meter of range
 
 
 var _barrels: Node3D
+var _barrels_looked := false  # a model without barrels (or no model): look only once
 
 
 ## The minigun's barrels turn with every shot (the user's model has them as their own part).
 func _spin_barrels() -> void:
-	if _barrels == null and model != null:
-		_barrels = model.find_child("barrels", true, false) as Node3D
-		if _barrels == null:
-			_barrels = Node3D.new()  # a model without barrels: look only once
-	if _barrels.is_inside_tree() and _barrels.get_parent() != null:
+	if not _barrels_looked:
+		_barrels_looked = true
+		_barrels = model.find_child("barrels", true, false) as Node3D if model != null else null
+	if is_instance_valid(_barrels) and _barrels.is_inside_tree():
 		_barrels.rotate_object_local(_barrel_axis(), 0.9)
 
 
@@ -2058,10 +2045,6 @@ func _barrel_axis() -> Vector3:
 	var size := mesh.mesh.get_aabb().size
 	return Vector3.RIGHT if size.x >= size.y and size.x >= size.z else (Vector3.UP if size.y >= size.z else Vector3.BACK)
 
-
-## Bosses, mini bosses and champions: they keep their feet and fight with the boss moves.
-func is_boss() -> bool:
-	return mini_boss or unit_id.begins_with("champ_") or GameData.text(unit, "role") == "Boss"
 
 
 ## Cheers, waves or folds its arms for `seconds` while it stands (villagers when you win a fight).

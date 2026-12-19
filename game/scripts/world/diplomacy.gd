@@ -20,7 +20,8 @@ static func change_reputation(state: RunState, race: String, delta: int) -> void
 ## A tribe mission was completed (you defended their village): they become
 ## allies and their god appears.
 static func complete_mission(state: RunState, race: String) -> String:
-	change_reputation(state, race, ALLIED_AT)
+	var rep := int(state.tribes.get(race, {}).get("reputation", 0))
+	change_reputation(state, race, maxi(ALLIED_AT - rep, 0))  # allied even after you wronged them once
 	return state.tribes.get(race, {}).get("god", "")
 
 

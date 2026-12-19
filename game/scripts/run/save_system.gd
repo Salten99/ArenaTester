@@ -75,9 +75,11 @@ static func _write(path: String, data: Dictionary) -> bool:
 	return DirAccess.rename_absolute(ProjectSettings.globalize_path(tmp), abs_path) == OK
 
 
+## The file, or its complete .tmp when the file is missing or broken (a crash mid-swap).
 static func _read(path: String):
-	if not FileAccess.file_exists(path):
-		path += ".tmp"
-		if not FileAccess.file_exists(path):
-			return null
-	return JSON.parse_string(FileAccess.get_file_as_string(path))
+	for p in [path, path + ".tmp"]:
+		if FileAccess.file_exists(p):
+			var d = JSON.parse_string(FileAccess.get_file_as_string(p))
+			if d is Dictionary:
+				return d
+	return null

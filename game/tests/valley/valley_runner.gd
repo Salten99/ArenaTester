@@ -119,6 +119,7 @@ func _ready() -> void:
 		"test_item_field",
 		"test_batch_2026_11_09",
 		"test_wall_occluders",
+		"test_audit_2026_12_19",
 	]
 	if OS.get_environment("ONLY") != "":  # ONLY=test_mount,test_stealth runs just those
 		tests = tests.filter(func(name): return name in OS.get_environment("ONLY").split(","))
@@ -1528,7 +1529,7 @@ func test_exploration_life() -> void:
 	hawk.queue_free()
 	# Finding things.
 	Run.state.flags.erase("discovered")
-	var xp: int = Run.state.xp
+	var xp: float = Run.state.xp
 	var level: int = Run.state.level
 	var some: Enemy = v.wilds.groups[0].units[0]
 	v.wilds.groups[0].asleep = false
@@ -2189,6 +2190,37 @@ func test_saves_survive() -> void:
 	check(SaveSystem.load_profile().is_empty() and FileAccess.file_exists(aside) and not FileAccess.file_exists(SaveSystem.PROFILE_PATH),
 		"a broken profile is kept as profile.broken.json")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(aside))
+
+
+## The deep audit of 2026-12-19: each check fails if its fix is undone.
+func test_audit_2026_12_19() -> void:
+	# A big battle splits a kill's XP into shares under 0.5: they add up instead of rounding to nothing.
+	var s := RunState.new()
+	for _i in ceili(LevelSystem.xp_to_next(1) / 0.3) + 1:
+		LevelSystem.add_xp(s, 0.3)
+	check(s.level == 2, "small XP shares add up to a level")
+	# A tribe you once wronged still becomes your ally when you finish its mission.
+	s.tribes = {"elf": {"god": "storm_god", "region": "", "reputation": -35, "status": "neutral"}}
+	Diplomacy.complete_mission(s, "elf")
+	check(s.tribes.elf.status == "allied", "a finished tribe mission makes them allies even from -35")
+	# A finished encounter pays out once.
+	s.encounters = {"e": {"def": "ba_first_raid", "region": "", "state": "available", "race": "", "god": ""}}
+	EncounterSystem.finish(s, "e", true)
+	var paid := s.supplies
+	EncounterSystem.finish(s, "e", true)
+	check(paid == 20 and s.supplies == paid, "finishing an encounter twice pays once")
+	# A broken main save with a complete temp file beside it loads the temp file, not nothing.
+	var run := _fresh_run(32)
+	run.supplies = 66
+	SaveSystem.save_run(run, "test")
+	var abs_path := ProjectSettings.globalize_path(SaveSystem.RUN_PATH)
+	DirAccess.copy_absolute(abs_path, abs_path + ".tmp")
+	var f := FileAccess.open(SaveSystem.RUN_PATH, FileAccess.WRITE)
+	f.store_string("{broken")
+	f.close()
+	var back := SaveSystem.load_run()
+	check(back != null and back.supplies == 66, "a broken save falls back to its complete temp file")
+	SaveSystem.delete_run()
 
 
 func test_open_offers_come_back() -> void:

@@ -37,7 +37,7 @@ var events: Array = []        ## append-only events [{t, event, ...}] for recaps
 var level := 1
 
 
-var xp := 0
+var xp := 0.0
 
 
 var level_picks: Array = []   ## upgrade ids chosen at level-ups, in order
@@ -106,7 +106,7 @@ static func from_dict(raw: Dictionary) -> RunState:
 	# JSON turns ints into floats; restore the counters.
 	s.seed = int(s.seed)
 	s.level = int(s.level)
-	s.xp = int(s.xp)
+	s.xp = float(s.xp)
 	s.supplies = int(s.supplies)
 	s.pending_level_ups = int(s.pending_level_ups)
 	s.potions = int(s.potions)

@@ -77,6 +77,8 @@ func slow_fraction() -> float:
 
 func _physics_process(delta: float) -> void:
 	for id in active.keys():
+		if not active.has(id):
+			continue  # an earlier tick this frame removed it (a kill, a reaction)
 		var entry: Dictionary = active[id]
 		var data := GameData.status(id)
 		var tick_damage := GameData.num(data, "damage_per_tick")

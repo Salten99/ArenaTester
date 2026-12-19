@@ -341,9 +341,6 @@ func _offer_what_was_left_open() -> void:
 		_elder_speaks()  # you quit before the elder finished
 
 
-func _in_run() -> bool:
-	return true
-
 
 func _friendly_count() -> int:
 	return _friendlies

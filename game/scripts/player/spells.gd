@@ -378,7 +378,7 @@ func _barrage(a: Dictionary, player: Node, dir: Vector3) -> void:
 		_later(i * 0.075, func():
 			if not _alive(player):
 				return
-			var aim: Vector3 = (player.facing as Vector3).rotated(Vector3.UP, randf_range(-0.05, 0.05))
+			var aim: Vector3 = (player.facing as Vector3).rotated(Vector3.UP, RunRng.randf_range(-0.05, 0.05))
 			var info: DamageInfo = player.make_hit(GameData.num(a, "base_damage", 6.0), "Ice", "Magic", null, DamageInfo.Kind.ABILITY)
 			_runner()._add_status(a, info)
 			var shot := Projectile.fire(player.global_position + Vector3.UP * 1.3 + aim * 0.8, aim, 40.0, info, ElementFx.color("Ice"))
@@ -570,7 +570,7 @@ func _update_demon(delta: float) -> void:
 		d.tick = t.sand_demon_tick
 		for e in Combat.enemies_in_radius(feet, GameData.num(d.a, "radius_m", 4.0)):
 			ElementFx.dust(e.global_position, 0.6)
-			_runner()._strike(d.a, player, e, feet + Vector3(randf_range(-1, 1), -2.0, randf_range(-1, 1)), true)
+			_runner()._strike(d.a, player, e, feet + Vector3(RunRng.randf_range(-1, 1), -2.0, RunRng.randf_range(-1, 1)), true)
 	d.snap -= delta
 	if d.snap <= 0.0 and not d.lunging:  # the crocodile head lunges at the nearest
 		d.snap = t.sand_demon_snap

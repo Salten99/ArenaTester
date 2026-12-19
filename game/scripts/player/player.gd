@@ -1151,21 +1151,16 @@ func _boosted(base: float, damage_type: String, category: String, target: Node) 
 func make_hit(base: float, damage_type: String, category: String, target: Node, kind: DamageInfo.Kind) -> DamageInfo:
 	var info := DamageInfo.make(_boosted(base, damage_type, category, target), damage_type, kind, self)
 	info.category = category
-	# Godly gifts and level-ups raise your crit chance and damage (Pantheon Valley).
+	return roll_crit(info)
+
+
+## Your crit roll on a hit of yours: base_crit_chance % for base_crit_damage %, raised by godly gifts and
+## level-ups. Every hit you deal rolls it, god moves and the ground you set burning included (user, 2026-12-18).
+func roll_crit(info: DamageInfo) -> DamageInfo:
 	var t: CombatTuning = GameData.tuning
 	if RunRng.chance(t.base_crit_chance + stats.get_stat("crit_chance")):
 		info.is_crit = true
 		info.amount *= (t.base_crit_damage + stats.get_stat("crit_damage_pct")) / 100.0
-	return info
-
-
-## Your crit roll on a hit of yours: base_crit_chance % for base_crit_damage %. Every hit you deal rolls
-## it, god moves and the ground you set burning included (user, 2026-12-18).
-static func roll_crit(info: DamageInfo) -> DamageInfo:
-	var t: CombatTuning = GameData.tuning
-	if RunRng.chance(t.base_crit_chance):
-		info.is_crit = true
-		info.amount *= t.base_crit_damage / 100.0
 	return info
 
 
@@ -1990,7 +1985,7 @@ func fire_projectile(dir: Vector3, speed: float, base: float, kind: DamageInfo.K
 		shot = shot.rotated(shot.cross(Vector3.UP).normalized() if absf(shot.y) < 0.99 else Vector3.RIGHT, deg_to_rad(RunRng.randf_range(-1.0, 1.0) * t.aim_cone_magic_deg)) \
 			.rotated(Vector3.UP, deg_to_rad(RunRng.randf_range(-1.0, 1.0) * t.aim_cone_magic_deg))
 	var p := Projectile.fire(from, shot, speed, info,
-		Combat._element_color(element) if elemental else Color(1.0, 0.95, 0.7), pierce)
+		ElementFx.color(element) if elemental else Color(1.0, 0.95, 0.7), pierce)
 	if p != null:
 		p.aimed = true
 		p.on_hit = _projectile_hit.bind(events)
@@ -2014,7 +2009,7 @@ func fire_burst_bolt(speed: float, pull_deg: float, on_burst: Callable) -> Proje
 	var t: CombatTuning = GameData.tuning
 	var from := global_position + Vector3.UP * 1.3 + facing * 0.6
 	var info := make_hit(0.0, element(), _category(), null, DamageInfo.Kind.HEAVY)
-	var p := Projectile.fire(from, aim_direction(from, speed, 0.0), speed, info, Combat._element_color(element()), 0)
+	var p := Projectile.fire(from, aim_direction(from, speed, 0.0), speed, info, ElementFx.color(element()), 0)
 	if p == null:
 		return null
 	p.aimed = true
@@ -2175,7 +2170,3 @@ func _bull_rush(delta: float) -> void:
 		if _rush_time >= t.mount_throw_after:
 			e.throw(info.knockback_dir * t.mount_throw_speed + Vector3.UP * t.mount_throw_lift, self)
 
-
-## Whether a held light attack may become a grab: your melee weapon out, on foot.
-func _can_grab() -> bool:
-	return not using_sidearm and not swimming and not (mount != null and mount.riding)

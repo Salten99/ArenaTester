@@ -315,7 +315,7 @@ func _run(b: Dictionary, ctx: Dictionary) -> void:
 		"Heal":
 			player.health.heal(player.health.max_hp * _value(b) / 100.0)
 		"Shield":
-			player.health.shield += player.health.max_hp * _value(b) / 100.0
+			player.health.shield = minf(player.health.shield + player.health.max_hp * _value(b) / 100.0, player.health.max_hp)  # stacks up to your max health, no further
 		"Knockback/Pull":
 			var tpl := _godly_gift_hit(0.0, element, status)
 			tpl.knockback = GameData.tuning.knockback_light * _value(b)

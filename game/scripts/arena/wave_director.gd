@@ -109,7 +109,16 @@ func spawn(token: String, near: Vector3 = Vector3.INF, team := -1, mini_boss := 
 		origin = RunRng.pick(spawn_points)
 		dist = RunRng.randf_range(0.0, 1.2)
 	var pos := origin + Vector3(cos(angle) * dist, 0.0, sin(angle) * dist)
-	pos.y = ground_y(pos.x, pos.z) + 0.1
+	pos.y = ground_y(pos.x, pos.z)
+	for attempt in 11:  # the valley: on open ground, not on a roof, a tree or a wall top, not in the water
+		if _open_ground(pos):
+			break
+		angle = RunRng.randf_range(0.0, TAU)
+		var at := origin + Vector3(cos(angle) * dist, 0.0, sin(angle) * dist)
+		at.y = ground_y(at.x, at.z)
+		if _open_ground(at):
+			pos = at
+	pos.y += 0.1
 	e.global_position = pos
 	return e
 

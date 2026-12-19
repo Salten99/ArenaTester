@@ -40,6 +40,6 @@ func _physics_process(delta: float) -> void:
 	if _tick_left <= 0.0:
 		_tick_left = tick
 		# Ground you set (a burning trail, ice, quicksand) rolls your crit on each pulse, not once for its life.
-		Combat.area(global_position, radius, Player.roll_crit(Combat._copy(template)) if Combat._is_player(template.source) else template)
+		Combat.area(global_position, radius, (template.source as Player).roll_crit(Combat._copy(template)) if Combat._is_player(template.source) else template)
 	if lifetime <= 0.0:
 		queue_free()

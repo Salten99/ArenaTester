@@ -101,7 +101,7 @@ static func fall(state: RunState, region: String) -> void:
 	var tribe: String = state.regions[region].get("tribe", "")
 	if tribe != "" and state.tribes.has(tribe):
 		state.tribes[tribe]["status"] = "corrupted"
-		for id in ["tm_" + tribe]:  # e.g. a camp they asked you to clear: no gift from a fallen tribe
-			if state.encounters.get(id, {}).get("state", "") == "available":
-				state.encounters[id]["state"] = "expired"
+		var id := "tm_" + tribe  # e.g. a camp they asked you to clear: no gift from a fallen tribe
+		if state.encounters.get(id, {}).get("state", "") == "available":
+			state.encounters[id]["state"] = "expired"
 	state.evil["pending"] = {}

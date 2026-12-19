@@ -26,11 +26,7 @@ static func home_region(race_id := "") -> String:
 	var wanted := GameData.text(GameData.race(race_id), "home_region") if race_id != "" else ""
 	if wanted != "" and not GameData.row("valley_regions", wanted).is_empty():
 		return wanted
-	for r in GameData.rows("valley_regions"):
-		if GameData.text(r, "player_home") == "Yes":
-			return r.region_id
-	var all := GameData.rows("valley_regions")
-	return all[0].region_id if not all.is_empty() else ""
+	return ValleyLayout.south()
 
 
 ## Every region but yours has a tribe (user, 2026-10-29), Count Fuckula's included:
@@ -158,8 +154,7 @@ static func _add(state: RunState, id: String, def_id: String, region: String, ra
 
 
 ## The god a race's tribe worships (and the god it starts with on the start screen): the god
-## whose default_race it is, or (for
-## races no god names, like the Catfolk) the race's first starting god.
+## whose default_race it is, or (for, like the Catfolk) the race's first starting god.
 ## races no god names, like the Catfolk) its first starting god. Set-aside gods are skipped: ""
 ## if none of them is kept.
 static func patron(race: String) -> String:

@@ -174,24 +174,6 @@ func _build_grid() -> void:
 
 
 # ---------------------------------------------------------------- from Pantheon Valley (2026-12-18)
-## Attackers per friendly warrior (the player's limit is max_attackers in the tuning).
-const ALLY_ATTACKERS := 2
-
-
-var _ally_holders := {}  # target instance id -> [attackers]
-
-
-## A token to attack a friendly warrior: at most ALLY_ATTACKERS at once each.
-func request_ally_token(e: Node, target: Node) -> bool:
-	var key := target.get_instance_id()
-	var list: Array = _ally_holders.get(key, []).filter(func(h): return is_instance_valid(h) and not h.is_dead() and h.target == target)
-	_ally_holders[key] = list
-	if e in list:
-		return true
-	if list.size() < ALLY_ATTACKERS:
-		list.append(e)
-		return true
-	return false
 
 
 ## The unit of `team` within `radius` of `e` with the lowest score(unit, distance); INF skips a unit.
@@ -225,7 +207,3 @@ func best_near(e: Node3D, team: int, radius: float, score: Callable) -> Node3D:
 						best = u
 	return best
 
-
-## Units in the crowd right now (tests, the benchmark).
-func crowd_count() -> int:
-	return enemies.filter(func(u): return is_instance_valid(u) and u.in_crowd).size()

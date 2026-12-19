@@ -65,7 +65,7 @@ func resume() -> bool:
 	if GameData.weapon(state.weapon_id).is_empty():  # taken off the Weapons sheet since this save
 		state.weapon_id = GameData.weapon_options(state.race_id)[0]
 	if GameData.weapon(state.sidearm_id).is_empty():
-		state.sidearm_id = GameData.sidearms()[0]
+		state.sidearm_id = GameData.sidearm_for(state.weapon_id)  # the same pick a new run makes
 	ValleyLayout.use(state)
 	RunRng.start_run(state.seed)
 	if state.rng_state != 0:

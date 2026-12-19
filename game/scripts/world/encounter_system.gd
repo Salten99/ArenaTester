@@ -174,7 +174,7 @@ static func start(state: RunState, encounter_id: String) -> void:
 ## Applies the result. Returns a god id to offer (pledge or godly gift), or "".
 static func finish(state: RunState, encounter_id: String, won: bool) -> String:
 	var e: Dictionary = state.encounters.get(encounter_id, {})
-	if e.is_empty():
+	if e.is_empty() or e.get("state", "") == "done":  # already paid out: never twice
 		return ""
 	e["state"] = "done" if won else "failed"
 	if not won:

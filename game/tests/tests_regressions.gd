@@ -368,3 +368,31 @@ func test_review_lane_c() -> void:
 	var t: CombatTuning = load(GameData.TUNING_PATH)
 	var off: Array = was.keys().filter(func(k): return not is_equal_approx(float(t.get(k)), float(was[k])))
 	check(off.is_empty(), "the %d moved feel numbers keep their old values (changed: %s)" % [was.size(), off])
+
+
+## The deep audit of 2026-12-19: each check fails if its fix is undone.
+func test_audit_fixes_7() -> void:
+	var p: Player = _arena.player
+	# Ground you set burning rolls the same crit as your blows: level-ups and gifts raise it.
+	p.stats.set_source("audit", {"crit_chance": 100.0})
+	var tick := p.roll_crit(DamageInfo.make(10.0, "Fire", DamageInfo.Kind.STATUS, p))
+	check(tick.is_crit, "a hazard tick uses your raised crit chance")
+	p.stats.set_source("audit", {})
+	# Hurt Shield stacks up to your max health, no further.
+	p.godly_gifts.add_godly_gift("nature_heartwood")
+	p.health.shield = p.health.max_hp * 0.95
+	p.godly_gifts.trigger("on_take_damage", {})
+	check(p.health.shield <= p.health.max_hp + 0.01 and p.health.shield > p.health.max_hp * 0.95, "the shield grows, capped at max health")
+	p.health.shield = 0.0
+	# The Forge's Masterwork: your ultimate sets what it hits on Fire.
+	p.godly_gifts.add_godly_gift("forge_masterwork")
+	var hit := DamageInfo.make(10.0, "Physical", DamageInfo.Kind.ABILITY, p)
+	p.abilities._add_status({"slot": "Ultimate"}, hit)
+	check(hit.statuses.any(func(s): return s.id == "fire"), "Masterwork's ultimate applies Fire")
+	# A minigun with no model (the capsule) still shoots: spinning its barrels doesn't crash.
+	var foe: Enemy = _cluster(1, 6.0)[0]
+	var model := foe.model
+	foe.model = null
+	foe._spin_barrels()
+	foe.model = model
+	check(foe._barrels == null, "no model, no barrels, no crash")

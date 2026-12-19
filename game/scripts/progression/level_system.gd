@@ -24,7 +24,7 @@ static func xp_to_next(level: int) -> int:
 ## Adds XP (after the XP Gain stat). Returns how many level-ups it caused.
 static func add_xp(state: RunState, amount: float, stats: PlayerStats = null) -> int:
 	var gain := amount * (stats.mult("xp_gain_pct") if stats != null else 1.0)
-	state.xp += int(round(gain))
+	state.xp += gain  # fractional: a big battle splits each kill's XP into small shares
 	var ups := 0
 	while state.xp >= xp_to_next(state.level):
 		state.xp -= xp_to_next(state.level)
