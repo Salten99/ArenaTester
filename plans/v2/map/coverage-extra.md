@@ -108,3 +108,4 @@ Read by `coverage.py`. One line per item the text search misses: `- group | item
 - Decisions ledger | D202 What a tribe gives you: as built, its people fight beside you in its v | map/tickets/17-07 | Stage 5 decision
 - Decisions ledger | D203 A race in 2.0 is a look only: it sets the body model and nothing else; | map/tickets/12-02 | Stage 5 decision
 - Decisions ledger | D204 No classes in 2.0. Fists do the same damage as every weapon; weapons a | map/tickets/09-03 | Stage 5 decision
+- Decisions ledger | D205 Each weapon keeps its moves as built (weapon_moveset.gd), now chosen b | map/tickets/09-05 | Stage 5 decision

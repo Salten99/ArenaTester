@@ -1,7 +1,7 @@
 # Weapon moves per class (weapon_moveset.gd): keep, rework or rebuild
 Type: grilling
 Branch: 9 Weapon classes and movesets
-Status: open
+Status: closed
 Blocked by: 09-03 Which classes stay in 2.0 and what each one is
 Needs from other branches: none
 Informs: 21-04 Player attack clips for each moveset (the per-class weapon moves can be decided before the attack clips)
@@ -21,4 +21,4 @@ Which per-class moves stay? The code has light_hit, heavy_hit, _swing, _smash_ah
 - Moveset MAP and old tickets 04-08 name per-god specs, not per-weapon moves (L-paper-trail 2.2).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-20 (D205). "Keep each weapon's moves". Each weapon keeps its moves as built (weapon_moveset.gd), now chosen by weapon, not class: fists 3-hit combo and kick; warhammer ground slam with heavy knockback; sword and shield dash-slash; twin khopesh fast 5-hit combo and flurry; polearm long reach and sweep; bow pinning arrow; staff blast 8 m ahead. These moves are each weapon's effect under D204; the numbers are 09-04's.
