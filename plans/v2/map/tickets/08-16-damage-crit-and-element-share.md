@@ -1,7 +1,7 @@
 # Damage, crit and the element share on hits
 Type: grilling
 Branch: 8 Core combat
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: 11-05 Element damage numbers: weapon share and weakness (which elements exist and how they react); 10-01 Gods and magic: earlier decisions (the god's element rule)
 Sources: E1-player.md 2.12; ledger D41 (blood and element colour); L-paper-trail (audit item 6 fixed)
@@ -17,4 +17,4 @@ Which damage parts stay? Parts: base crit chance 5%, crit damage 150%, the weapo
 - Code: hit_targets player.gd:1015, make_hit 1151, roll_crit 1159, _element_hit 1058.
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-20 (D209). "Keep as built". Damage rules kept as built: 5% base crit chance, crits do 150%, weapon damage multiplier 1.3, burning ground crits like any hit; all tunable in the tuning file.

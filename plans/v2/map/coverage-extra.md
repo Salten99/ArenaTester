@@ -111,3 +111,6 @@ Read by `coverage.py`. One line per item the text search misses: `- group | item
 - Decisions ledger | D205 Each weapon keeps its moves as built (weapon_moveset.gd), now chosen b | map/tickets/09-05 | Stage 5 decision
 - Decisions ledger | D206 Throwing your weapon (G) kept as built: hold to charge (0.6 s), 35-70  | map/tickets/08-12 | Stage 5 decision
 - Decisions ledger | D207 Homing knife kept as built: V throws it in the arena and the valley; i | map/tickets/09-08 | Stage 5 decision
+- Decisions ledger | D208 Element share kept: every weapon and fist hit adds 30% of its damage i | map/tickets/11-05 | Stage 5 decision
+- Decisions ledger | D209 Damage rules kept as built: 5% base crit chance, crits do 150%, weapon | map/tickets/08-16 | Stage 5 decision
+- Decisions ledger | D210 Weapon numbers under D204: every weapon keeps its speed and reach, and | map/tickets/09-04 | Stage 5 decision

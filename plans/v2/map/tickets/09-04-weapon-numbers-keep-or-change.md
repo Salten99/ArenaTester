@@ -1,7 +1,7 @@
 # Weapon numbers: damage, attack speed, reach and heavy per weapon
 Type: grilling
 Branch: 9 Weapon classes and movesets
-Status: open
+Status: closed
 Blocked by: 09-03 Which classes stay in 2.0 and what each one is
 Needs from other branches: 08-16 Damage, crit and the element share on hits (the damage and crit rules)
 Sources: E1-player.md 2.3 table (weapons.json); ledger D56
@@ -18,4 +18,4 @@ Which weapon numbers stay? For each weapon the user picks keep or change: base d
 - weapon_damage_mult 1.3 on weapon and fist hits (combat_tuning.gd:197).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-20 (D210). "Same damage per second". Weapon numbers under D204: every weapon keeps its speed and reach, and its per-hit damage is set so its damage per second matches the fists; a fast weapon hits lighter, a slow one harder. Today's numbers (fists 8, warhammer 22, sword and shield 24, twin khopesh 10, polearm 19, bow 13, staff 12) are rebalanced to that rule when built (D187); heavy moves stay per D205.

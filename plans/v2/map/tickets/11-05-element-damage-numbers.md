@@ -1,7 +1,7 @@
 # Element damage numbers: weapon share and weakness
 Type: grilling
 Branch: 11 Elements and status effects
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Informs: 08-16 Damage, crit and the element share on hits (which elements exist can be decided before how a weapon hit reads)
@@ -21,4 +21,4 @@ Two numbers set how much element each hit carries. Decide both:
 - Whether the weakness is applied to the enemy side or the player side is unchecked.
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-20 (D208). "Drop the weakness table" (the 30% share was not changed). Element share kept: every weapon and fist hit adds 30% of its damage in the god's element (tuning). The god weakness table is dropped: elements have no weaknesses in 2.0. Cut when built (D187).

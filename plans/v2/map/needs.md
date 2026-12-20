@@ -39,11 +39,9 @@ Each open ticket that needs a decision from another branch. Each need names the 
 | 08-13 The chain (grapple hook): keep, rework or drop | 21-13 Characters, creatures and animation: grab, carry and chain animations (chain animations; none in the clip list, unchecked) |
 | 08-14 Blocking and parrying: who can parry, and whether blocking exists | 09-03 Which classes stay in 2.0 and what each one is (the class list (only Guardian parries today)) |
 | 08-15 Friendly fire: does your own side get hurt | 15-08 Allies in valley fights and in Play (allies, the mount, companions and villagers in a fight) |
-| 08-16 Damage, crit and the element share on hits | 11-05 Element damage numbers: weapon share and weakness (which elements exist and how they react); 10-01 Gods and magic: earlier decisions (the god's element rule) |
 | 08-17 Health and damage taken: the base number and the held-minion rule | 04-04 Progression and meta: level-ups and healing per mode (health upgrades); 13-03 Enemy roles in a fight (enemy damage per enemy type (enemy_damage_scale)) |
 | 08-18 Where the combat numbers live: the tuning file or the code | 29-04 Code architecture and health: feel numbers into the tuning file (the code health rules (the file layout)) |
 | 08-19 One pace for the world: time control | 18-19 Debris settling, freezing and fading (how slowed debris behaves) |
-| 09-04 Weapon numbers: damage, attack speed, reach and heavy per weapon | 08-16 Damage, crit and the element share on hits (the damage and crit rules) |
 | 09-06 Fists and the starting kit | 12-05 The character pick at the start (the valley starting pick (HANDOFF open question on fists)); 04-07 Progression and meta: starting options table (starting options) |
 | 09-07 Sidearms: the bow and the staff on C and the wheel | 04-06 Progression and meta: unlocks between runs (sidearm unlocks, if any) |
 | 09-09 Weapon pickups, racks and the potion key (H) | 16-03 What each 2.0 map is for, and its size and layout (where pickups and racks are placed); 04-04 Progression and meta: level-ups and healing per mode (potions and healing items in 2.0 progression) |
