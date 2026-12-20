@@ -1,7 +1,7 @@
 # Weapon pickups, racks and the potion key (H)
 Type: grilling
 Branch: 9 Weapon classes and movesets
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: 16-03 What each 2.0 map is for, and its size and layout (where pickups and racks are placed); 04-04 Progression and meta: level-ups and healing per mode (potions and healing items in 2.0 progression)
 Sources: E1-player.md 3.3 and 3.4 (potion unchecked, dead key until verified)
@@ -17,4 +17,4 @@ Keep as built (first option): weapon pickups, racks (F) and the potion key H sta
 - Potion: key bound (controls.gd:9, 29); "potion" appears in run_state.gd; no handler in player.gd or player_input.gd (E1 3.4, unchecked whether it works).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-20 (D217). "Keep both; wire H to potions". Weapon pickups (6 per map) and the throwing-spear racks (F) stay as built; the potion key H is wired to drink a potion in the valley.

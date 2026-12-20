@@ -6,7 +6,6 @@ Each open ticket that needs a decision from another branch. Each need names the 
 |---|---|
 | 03-03 Modes and flow: what a first-time player sees | 12-05 The character pick at the start (whether the race is picked at the start in 2.0; ledger D72 says the dwarf only, for now) |
 | 03-04 Modes and flow: how long a run lasts in each mode | 14-03 Arena wave mix and count (how many waves a Play run has and what ends the last one) |
-| 04-04 Progression and meta: level-ups and healing per mode | 17-14 Valley mode content: shrines in 2.0, valley only or any mode (whether shrines exist in 2.0, valley-only or in any mode) |
 | 04-05 Progression and meta: godly gifts per mode | 10-01 Gods and magic: earlier decisions (which gods (and so which gifts) exist in 2.0) |
 | 04-06 Progression and meta: unlocks between runs | 12-03 Which races stay in the data (which races are unlocked at start in 2.0; races.unlocked_at_start drives unlocking, unlock_condition blank in all 20 rows) |
 | 04-08 Progression and meta: race upgrades plan | 12-04 Race stats and race columns: keep or remove (whether races have stats, passives or actives in 2.0) |
@@ -42,9 +41,7 @@ Each open ticket that needs a decision from another branch. Each need names the 
 | 08-17 Health and damage taken: the base number and the held-minion rule | 04-04 Progression and meta: level-ups and healing per mode (health upgrades); 13-03 Enemy roles in a fight (enemy damage per enemy type (enemy_damage_scale)) |
 | 08-18 Where the combat numbers live: the tuning file or the code | 29-04 Code architecture and health: feel numbers into the tuning file (the code health rules (the file layout)) |
 | 08-19 One pace for the world: time control | 18-19 Debris settling, freezing and fading (how slowed debris behaves) |
-| 09-06 Fists and the starting kit | 12-05 The character pick at the start (the valley starting pick (HANDOFF open question on fists)); 04-07 Progression and meta: starting options table (starting options) |
 | 09-07 Sidearms: the bow and the staff on C and the wheel | 04-06 Progression and meta: unlocks between runs (sidearm unlocks, if any) |
-| 09-09 Weapon pickups, racks and the potion key (H) | 16-03 What each 2.0 map is for, and its size and layout (where pickups and racks are placed); 04-04 Progression and meta: level-ups and healing per mode (potions and healing items in 2.0 progression) |
 | 09-10 Weapon look: size, god-colour glow and which models stay | 20-04 Style guide: what it must fix (the style guide (look of weapons)); 28-03 Asset production plan: who makes each asset (who makes each weapon model); 32-02 Tools: the Sculta compiler (the compiler for the Sculta tools (Round 3 weapon rebuild blocked)) |
 | 10-02 Lord of the Forge's spells on the new systems | 18-20 World verbs spells call (the world verbs every spell calls); 23-10 Feedback kit: hit-stop, squash, shake and jolt (the feedback kit: charge, shake, jolt, FOV) |
 | 10-03 Warden of Winter's spells on the new systems | 18-20 World verbs spells call (the world verbs); 23-10 Feedback kit: hit-stop, squash, shake and jolt (the feedback kit); 11-04 Stacking, removal and chaining rules (frost and fire rules, whether Ice puts out Fire) |
@@ -56,7 +53,6 @@ Each open ticket that needs a decision from another branch. Each need names the 
 | 11-02 Statuses of the shelved gods: drop or park | 10-01 Gods and magic: earlier decisions (the ten shelved gods stay out of 2.0 (the brief); this ticket asks what happens to their statuses) |
 | 12-03 Which races stay in the data | 17-05 What barbarian camps are for in 2.0 (which camps use a race); 17-07 What tribes do in 2.0 (which tribes use a race) |
 | 12-04 Race stats and race columns: keep or remove | 29-07 Code architecture and health: unread data columns and tables (the clear-out of unread tables); 29-04 Code architecture and health: feel numbers into the tuning file (the numbers-in-tuning rule) |
-| 12-05 The character pick at the start | 26-02 Which screens 2.0 has (the start screen and menu design) |
 | 12-06 The elemental avatar: the Fire skin in play | 20-04 Style guide: what it must fix (the style guide's colours and materials for the skin) |
 | 12-07 The other three elemental skins: colours and bodies | 20-04 Style guide: what it must fix (the style guide (colours and materials)); 21-14 Characters, creatures and animation: god body models (whether each god has its own body model, the body_<god>.glb slot) |
 | 13-07 Enemy reactions to hits | 21-05 Enemy hit, stagger, knockdown and get-up clips (which reaction clips exist or are made for stagger, knockdown and get-up) |

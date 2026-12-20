@@ -1,7 +1,7 @@
 # Progression and meta: earlier decisions
 Type: grilling
 Branch: 04 Progression and meta
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: 02-breadth.md (branch 4: "Rework. Keep levelling and gifts; decide what counts across modes; clear out or wire the unread tables"); ledger rows below; 00-state/C-data.md sections 2-4
@@ -28,4 +28,4 @@ Ledger rows:
 - Stage 2 answer for branch 4: keep levelling and gifts; decide what counts across modes; clear out or wire the unread tables.
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-20 (D211). "Keep as built". Earlier progression decisions kept as built: D73/D83 (minus the class pick, D204), D78, D79, D97, D106; D74, D76, D77 stay overtaken; D133 is answered by 04-06.

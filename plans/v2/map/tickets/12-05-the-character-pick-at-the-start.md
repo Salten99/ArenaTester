@@ -1,7 +1,7 @@
 # The character pick at the start
 Type: grilling
 Branch: 12 Races and the player's look
-Status: open
+Status: closed
 Blocked by: Do races exist in 2.0, and what do they do
 Needs from other branches: 26-02 Which screens 2.0 has (the start screen and menu design)
 Sources: docs/wayfinder/tickets/08-elemental-avatars.md ("how the avatar replaces race selection in the menu and the code"); plans/v2/00-decisions-ledger.md D73, D83, D102; plans/v2/00-state/E1-player.md section 4.1 ("the player already picks a god")
@@ -20,4 +20,4 @@ What does the player pick before a run in 2.0? Choose one:
 - The valley start screen offers two picks, race and class; the god is chosen in the game (D73; the valley build, ArenaGame state unchecked).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-20 (D214). "God in Play; race in the valley". The pick before a run: Play keeps the god pick (its element, a shared body); the valley start keeps the race pick (a look only, D203) and drops the class pick (D204); the valley god is still picked in the game.

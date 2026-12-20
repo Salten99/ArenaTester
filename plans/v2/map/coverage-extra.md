@@ -114,3 +114,10 @@ Read by `coverage.py`. One line per item the text search misses: `- group | item
 - Decisions ledger | D208 Element share kept: every weapon and fist hit adds 30% of its damage i | map/tickets/11-05 | Stage 5 decision
 - Decisions ledger | D209 Damage rules kept as built: 5% base crit chance, crits do 150%, weapon | map/tickets/08-16 | Stage 5 decision
 - Decisions ledger | D210 Weapon numbers under D204: every weapon keeps its speed and reach, and | map/tickets/09-04 | Stage 5 decision
+- Decisions ledger | D211 Earlier progression decisions kept as built: D73/D83 (minus the class  | map/tickets/04-01 | Stage 5 decision
+- Decisions ledger | D212 Shrines stay in the valley only, as built: rest to level up and refill | map/tickets/17-14 | Stage 5 decision
+- Decisions ledger | D213 starting_options.json (11 unread rows) and the meta.gd comment about i | map/tickets/04-07 | Stage 5 decision
+- Decisions ledger | D214 The pick before a run: Play keeps the god pick (its element, a shared  | map/tickets/12-05 | Stage 5 decision
+- Decisions ledger | D215 Level-ups and healing per mode, kept as built: the valley waits for a  | map/tickets/04-04 | Stage 5 decision
+- Decisions ledger | D216 Start kit: fists plus the weapons that spawn at the starting point. Pl | map/tickets/09-06 | Stage 5 decision
+- Decisions ledger | D217 Weapon pickups (6 per map) and the throwing-spear racks (F) stay as bu | map/tickets/09-09 | Stage 5 decision

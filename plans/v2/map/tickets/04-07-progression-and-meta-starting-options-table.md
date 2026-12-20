@@ -1,7 +1,7 @@
 # Progression and meta: starting options table
 Type: grilling
 Branch: 04 Progression and meta
-Status: open
+Status: closed
 Blocked by: Progression and meta: earlier decisions
 Needs from other branches: none
 Sources: 00-state/C-data.md section 4 and question Q5 (starting_options has no reader); meta.gd:3 comment; 00-state/C-data.md section 7 (the Fists question in the valley pick is in branch 9, not here)
@@ -20,4 +20,4 @@ The table starting_options.json (11 rows, 5 columns) has no code reader, and met
 - Q5 in C-data: these tables describe old designs, or are features to rebuild.
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-20 (D213). "Delete the table". starting_options.json (11 unread rows) and the meta.gd comment about it are deleted when the valley is built (D187).

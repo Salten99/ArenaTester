@@ -1,7 +1,7 @@
 # Progression and meta: level-ups and healing per mode
 Type: grilling
 Branch: 04 Progression and meta
-Status: open
+Status: closed
 Blocked by: Modes and flow: which modes stay and what happens to the rest
 Needs from other branches: 17-14 Valley mode content: shrines in 2.0, valley only or any mode (whether shrines exist in 2.0, valley-only or in any mode)
 Sources: ledger D77, D78, D79; 00-state/C-data.md section 2 (level_up_options read by arena/arena.gd:500); 00-state/D-modes.md section 4 (arena modes end with Try again)
@@ -20,4 +20,4 @@ Where does a player level up and heal in each mode?
 - Potion key H is bound but nothing handles it (E1-player.md section 2).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-20 (D215). "Keep as built". Level-ups and healing per mode, kept as built: the valley waits for a shrine and heals with potions (3, refilled at shrines), food and godly gifts; Play and Field Battle level up at once (the upgrade menu on the spot) and Play drops a health orb after each wave; one XP curve (exponent 1.4-1.7) for every mode.
