@@ -182,6 +182,7 @@ Date shorthand: "12-18" = 2026-12-18.
 | D165 | Scope check: the review after every 10 closed tickets checks that the open count dropped and the map tools are clean, and updates the existing progress dashboard. If the count did not drop, the review flags it and the user decides whether to cut (replaces the council's automatic cut). A cut takes whatever serves the five pillars (D163) least; the user confirms each cut. No cut list is written until a check triggers. | "Open count dropped", "Map tools clean", "updates to a dashboard"; "Flag it, you decide"; "Whatever fails the pillars most"; "No, only when a check triggers"; "Update the existing one" | 2026-12-20 | `plans/v2/map/tickets/33-04` | HOLDS |
 | D166 | Earlier mode decisions kept as built (D1, D2, D72, D73, D80, D82, D83, D91); D93 (Custom battle from the start screen) is dropped because Custom battle is out of 2.0. | "Keep as built; drop D93" | 2026-12-20 | `plans/v2/map/tickets/03-01` | HOLDS |
 | D167 | The cut modes Jail, Practice and Custom battle are deleted now (scenes and code). The Jail name is not kept, and the Practice weapon question closes with the mode. | "Delete now"; "Yes, both go" | 2026-12-20 | `plans/v2/map/tickets/03-02` | HOLDS |
+| D168 | The smallest 2.0, the first piece built and playtested end to end, is Play with its Tutorial. The other modes wait for their own tickets (D159). | "Play, with its Tutorial" | 2026-12-20 | `plans/v2/map/tickets/01-04` | HOLDS |
 
 ---
 

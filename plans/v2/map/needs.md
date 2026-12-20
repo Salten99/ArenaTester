@@ -4,7 +4,6 @@ Each open ticket that needs a decision from another branch. Each need names the 
 
 | Ticket | Needs |
 |---|---|
-| 01-04 Vision and pillars: the smallest 2.0 | 03: which modes stay and what happens to the rest (03-02 Modes and flow: which modes stay and the rest) |
 | 03-03 Modes and flow: what a first-time player sees | 12-05 The character pick at the start (whether the race is picked at the start in 2.0; ledger D72 says the dwarf only, for now) |
 | 03-04 Modes and flow: how long a run lasts in each mode | 14-03 Arena wave mix and count (how many waves a Play run has and what ends the last one) |
 | 04-04 Progression and meta: level-ups and healing per mode | 17-14 Valley mode content: shrines in 2.0, valley only or any mode (whether shrines exist in 2.0, valley-only or in any mode) |
