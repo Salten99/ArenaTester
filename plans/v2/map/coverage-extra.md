@@ -93,3 +93,5 @@ Read by `coverage.py`. One line per item the text search misses: `- group | item
 - Decisions ledger | D187 Plan first, then build: every playtest and all building wait until the | PLAN.md | Stage 5 decision
 - Decisions ledger | D188 UI earlier decisions kept as built: the 2.0 start menu is Pantheon Val | map/tickets/26-01 | Stage 5 decision
 - Decisions ledger | D189 2.0 screens: every screen today stays (start menu, loadout, pause, con | map/tickets/26-02 | Stage 5 decision
+- Decisions ledger | D190 Earlier code decisions kept as built: D1, D11, D14, D15, D16. | map/tickets/29-01 | Stage 5 decision
+- Decisions ledger | D191 Big files are split only when their system is built or reworked, not i | map/tickets/29-02 | Stage 5 decision

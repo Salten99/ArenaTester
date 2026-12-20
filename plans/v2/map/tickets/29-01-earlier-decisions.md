@@ -1,7 +1,7 @@
 # Code architecture and health: earlier decisions
 Type: grilling
 Branch: 29 Code architecture and health
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: 00-decisions-ledger.md D1, D11, D14, D15, D16 (and section 9 for process); 02-breadth.md row 29; 01-brief.md ("Arena Game is the one game")
@@ -19,4 +19,4 @@ Go through each earlier decision about code and tuning. Keep, change or drop eac
 - CLAUDE.md "Working rules" states D14 and D15 (ArenaGame `CLAUDE.md`).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-20 (D190). "Keep as built". Earlier code decisions kept as built: D1, D11, D14, D15, D16.
