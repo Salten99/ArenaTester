@@ -183,6 +183,8 @@ Date shorthand: "12-18" = 2026-12-18.
 | D166 | Earlier mode decisions kept as built (D1, D2, D72, D73, D80, D82, D83, D91); D93 (Custom battle from the start screen) is dropped because Custom battle is out of 2.0. | "Keep as built; drop D93" | 2026-12-20 | `plans/v2/map/tickets/03-01` | HOLDS |
 | D167 | The cut modes Jail, Practice and Custom battle are deleted now (scenes and code). The Jail name is not kept, and the Practice weapon question closes with the mode. | "Delete now"; "Yes, both go" | 2026-12-20 | `plans/v2/map/tickets/03-02` | HOLDS |
 | D168 | The smallest 2.0, the first piece built and playtested end to end, is Play with its Tutorial. The other modes wait for their own tickets (D159). | "Play, with its Tutorial" | 2026-12-20 | `plans/v2/map/tickets/01-04` | HOLDS |
+| D169 | Earlier run-ending decisions kept as built: D75 (2-4 h valley run), D76, D77, D80; D84 stays overtaken. The death part of D76/D77 is overtaken by D170 the same day. | "Keep as built" | 2026-12-20 | `plans/v2/map/tickets/05-01` | HOLDS |
+| D170 | In the 2.0 valley a death ends the run, and the profile counts it as a loss. Overtakes "deaths do not end runs" (D76) and waking at the last shrine (D77). Built when the valley piece is built (D159). | "Yes, death ends the run" | 2026-12-20 | `plans/v2/map/tickets/05-02` | HOLDS |
 
 ---
 

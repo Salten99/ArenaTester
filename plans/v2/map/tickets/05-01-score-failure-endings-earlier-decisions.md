@@ -1,7 +1,7 @@
 # Score, failure and endings: earlier decisions
 Type: grilling
 Branch: 05 Score, failure and endings
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: 02-breadth.md (branch 5: "Rework. Every mode gets a clear end, a recap, and a record of how you did."); ledger rows below; 00-state/D-modes.md sections 3-4
@@ -25,4 +25,5 @@ Ledger rows:
 - Ticket 06 (docs/wayfinder/tickets/06-run-loop.md) asked the same question for the demo: how a run goes from start to death, what the score counts, what the death screen shows, how restart works. Its questions are asked in the tickets below.
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-20 (D169). "Keep as built": D75, D76, D77 and D80 hold; D84 stays overtaken. The same day 05-02 (D170) overtook the death part of D76 and D77.
+Fact update: since D167 deleted Custom battle, nothing in the valley calls Run.end(false) except a fall with no shrine rested at (valley.gd `_on_player_died` falls back to the base arena's death).

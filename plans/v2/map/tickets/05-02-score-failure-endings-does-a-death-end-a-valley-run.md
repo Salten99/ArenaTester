@@ -1,7 +1,7 @@
 # Score, failure and endings: does a death end a valley run
 Type: grilling
 Branch: 05 Score, failure and endings
-Status: open
+Status: closed
 Blocked by: Score, failure and endings: earlier decisions
 Needs from other branches: none
 Sources: ledger D76, D77; 00-state/D-modes.md section 3 (Defeat); 00-state/E2-world.md section 4; L-paper-trail.md 1.1 (AUDIT_2026-12-19b items 8 and 9, branch 5)
@@ -21,4 +21,4 @@ In the valley, does a death ever end the run in 2.0? Choose one:
 - The profile counts the valley deaths only through record_run (meta.gd:65-82).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-20 (D170). "Yes, death ends the run": option (b). A death in the valley ends the run and the profile counts it as a loss. This overtakes D76 (deaths do not end runs) and D77 (wake at the last shrine). Built with the valley piece, under D159.

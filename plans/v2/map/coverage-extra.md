@@ -72,3 +72,5 @@ Read by `coverage.py`. One line per item the text search misses: `- group | item
 - Decisions ledger | D166 Earlier mode decisions kept; D93 dropped | map/tickets/03-01 | Stage 5 decision
 - Decisions ledger | D167 Jail, Practice and Custom battle deleted now | map/tickets/03-02 | Stage 5 decision
 - Decisions ledger | D168 First piece: Play with its Tutorial | map/tickets/01-04 | Stage 5 decision
+- Decisions ledger | D169 Run-ending decisions kept | map/tickets/05-01 | Stage 5 decision
+- Decisions ledger | D170 A valley death ends the run | map/tickets/05-02 | Stage 5 decision
