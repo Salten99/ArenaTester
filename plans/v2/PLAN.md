@@ -10,7 +10,7 @@ Pantheon Valley 2.0: a playable game built to a release standard, not published 
 - **Out:** multiplayer, translation, consoles and mobile, mod support, publishing; Jail, Practice and Custom battle (no screens or music, D156; their code is 03-02); the 10 shelved gods; generated assets of any kind, models, sound and music included (D154).
 
 ## How we work
-- **Build as we go (D159):** everything is planned in depth on [the map](map/MAP.md). A piece is built and playtested as soon as its own tickets, and the tickets they need, are closed. What a playtest teaches can reopen or change open tickets.
+- **Plan first, then build (D187, replaces D159's timing):** everything is planned in depth on [the map](map/MAP.md) first. No playtests and no building until the whole game is planned. Then each chunk is built and playtested piece by piece, and what a playtest teaches can reopen or change tickets.
 - **One decision ticket per session.** Questions are multiple choice, recommendation first, with an Other box. Task and research tickets ("AFK": Claude runs them, no answer needed) run alongside.
 - **Fewer sessions (D160):** "keep as built" is the first option wherever something already exists, so a branch with nothing to change closes fast. The 34 "earlier decisions" tickets are worked in batches. Sound and music are down to a handful of tickets. The asset plan is filled in from the other branches.
 - **A map check after every 10 closed tickets** (R3-2). Each check also compares the open count with the last check. If the open count did not drop, the check flags it and the user decides whether to cut; a cut takes whatever serves the pillars least (D165). Each check updates the dashboard.
@@ -26,7 +26,7 @@ All of them are in [00-decisions-ledger.md](00-decisions-ledger.md) (D1-D161). T
 ## Top risks and mitigations
 From the council ([03-council.md](03-council.md), ranked):
 1. **Planning takes 6-14 months** (the producer's estimate before the session cuts). Mitigation: D160's cuts; build as we go; measure the first 10 tickets and redo the estimate (33-11 sizes the building).
-2. **Feel is decided without play.** Mitigation: D158, play now and record the three feel prototypes.
+2. **Feel is decided without play.** Mitigation: the feel tickets that need a recording (06-02, 07-04, 08-06 and those waiting on them) stay open until the play phase (D187).
 3. **The look never gets picked, so all the art waits.** Mitigation: 20-01 and 20-02 early, in one session. The prototype (20-03) uses licence-checked models only.
 4. **Sound and music sources never close.** Mitigation: 24-05 and 25-04 can close on "none found", with silence or a Kenney stand-in.
 5. **Deaths aren't logged, so the playtest log can't be trusted.** Mitigation: 34-08 (a test death) and 34-02/34-03, early.
@@ -34,7 +34,7 @@ From the council ([03-council.md](03-council.md), ranked):
 7. **Gamepad layout chosen without a pad.** Mitigation: a 30-minute real-pad test before 27-03, and 27-02's docs check rerun.
 
 ## The frontier: what to do next, in order
-**0. Play (D158), the user, now.** Play one run each of Play, Tutorial, Pantheon Valley and Field Battle. In the same sitting, record the movement (06-02), the camera in first and third person (07-04) and a hit in a horde (08-06). Write down what feels good, bad and missing. This is input only; nothing is built.
+**0. Play (D158; moved to after planning by D187).** Play one run each of Play, Tutorial, Pantheon Valley and Field Battle. In the same sitting, record the movement (06-02), the camera in first and third person (07-04) and a hit in a horde (08-06). Write down what feels good, bad and missing. This is input only; nothing is built.
 
 **1. AFK checks (Claude, any time, in parallel), 22 tickets with nothing blocking them:**
 - **Code checks:** 07-02, 08-02, 09-02, 13-04, 13-06, 14-02, 14-05, 14-09, 15-03, 17-02, 17-03, 23-11, 24-07, 26-12, 27-05, 27-08, 28-09, 29-09, 29-11, 30-04, 31-05, 34-08.
@@ -65,7 +65,7 @@ From the council ([03-council.md](03-council.md), ranked):
 11. 08-19 the world pace
 12. 20-01 and 20-02 the looks to prototype
 
-**4. The first piece (D159).** When 01-04 names it, work the tickets that piece needs, then build it, playtest it, and fold what you learned back into the map. Then the next piece.
+**4. The first piece (D168: Play with its Tutorial).** Built once the whole game is planned (D187): build it, playtest it, fold what you learned back into the map. Then the next piece.
 
 ## Where everything is
 | What | File |

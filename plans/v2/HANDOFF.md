@@ -16,7 +16,7 @@ Written 2026-12-20. Repo `C:\Users\samue\Desktop\ArenaGame`, branch `valley-mode
 5. [03-council.md](03-council.md): only if you need the reasons behind the work order.
 
 ## The rules that matter (from the user)
-- **Build as we go (D159):** a piece is built and playtested once its own tickets and the tickets they need are closed. Playtests can reopen or change tickets.
+- **Plan first, then build (D187):** no playtests and no building until the whole game is planned; then each chunk piece by piece. Skip tickets that wait on a recording (06-02, 07-04, 08-06 and their dependents) and keep planning the rest.
 - **One decision ticket per session.** Ask through AskUserQuestion: multiple choice, recommendation first and marked "(Recommended)", an Other box, at most 4 questions per call. Task and research tickets run alongside as AFK work.
 - **"Keep as built" is option one** wherever something exists (D160). Earlier-decisions tickets are worked in batches.
 - **Map check after every 10 closed tickets** (R3-2). Not yet decided by the user: the council's "open count must drop, else cut something".
@@ -26,7 +26,7 @@ Written 2026-12-20. Repo `C:\Users\samue\Desktop\ArenaGame`, branch `valley-mode
 - Python: `C:/ProgramData/anaconda3/python.exe` (bare `python` isn't on PATH). Run `tools\run_tests.bat` after any game code change.
 
 ## Next steps (PLAN.md "The frontier")
-0. **The user plays** (D158): one run each of Play, Tutorial, Pantheon Valley and Field Battle. In the same sitting they record 06-02 (movement), 07-04 (camera in first and third person) and 08-06 (a hit in a horde). Their notes feed the feel tickets. The user hasn't reported back yet.
+0. **Playtests wait until planning is done (D187).** The notes sheet is ready at `playtests/2026-12-20-feel-recording.md` for when the play phase starts.
 1. **AFK checks (Claude):** 07-02, 08-02, 09-02, 13-04, 13-06, 14-02, 14-05, 14-09, 15-03, 17-02, 17-03, 23-11, 24-07, 26-12, 27-05, 27-08, 28-09, 29-09, 29-11, 30-04, 31-05, 34-08. These are read and measure only: write findings into each ticket under `## Findings` and set `Status: findings ready`. The user's review closes a ticket. Split them among parallel agents by file; no two agents edit the same ticket.
    - **Waiting on the user's review:** findings in 20-05, 21-02, 24-05, 27-02, 28-06, 28-07.
    - **27-02:** its Godot docs half is unchecked (the docs site returned HTTP 429); rerun it.
