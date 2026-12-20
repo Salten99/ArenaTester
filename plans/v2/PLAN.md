@@ -112,6 +112,6 @@ From the council ([03-council.md](03-council.md), ranked):
   | 11-06 | 29-04 |
   | 06-14 | filing; owner branch 10 (10-07) |
 
-- **About 240 tickets** got "keep as built" as their first option.
+- **198 tickets** got "keep as built" as their first option.
 - **The council's blocker fixes** are in, and the old rule's wording ("before building") is updated to D159.
 - **Checks:** 0 loops, 0 unknown links, coverage 0 gaps.
