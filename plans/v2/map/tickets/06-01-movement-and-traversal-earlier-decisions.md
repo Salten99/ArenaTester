@@ -1,7 +1,7 @@
 # Movement and traversal: earlier decisions
 Type: grilling
 Branch: 6 Movement and traversal
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: brief (re-confirmed in each branch); 00-decisions-ledger.md rows D2, D53, D54, D58, D59, D60, D61, D74, D95, D104, D116; 00-state/E1-player.md sections 1 and 6
@@ -27,4 +27,4 @@ These earlier decisions touch movement. For each one, keep, change or drop it:
 - D60 says "once per airtime" but the flag name in the old ticket does not exist in code (E1 section 1.3, not confirmed).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-20 (D171). "Keep as built": every row listed in the Question holds as the ledger says.

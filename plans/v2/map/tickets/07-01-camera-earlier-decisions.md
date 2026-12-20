@@ -1,7 +1,7 @@
 # Camera: earlier decisions
 Type: grilling
 Branch: 7 Camera
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: brief (re-confirmed in each branch); ledger D2, D50, D51, D52, D54, D62? (no), D96 (fog of war, valley); Council XI (first person left open, L-paper-trail)
@@ -20,4 +20,4 @@ For each earlier decision that touches the camera, keep, change or drop it:
 - Council XI left the first-person or third-person default open (ledger D51 status, L-paper-trail).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-20 (D172). "Keep as built": every row listed in the Question holds as the ledger says.

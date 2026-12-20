@@ -185,6 +185,9 @@ Date shorthand: "12-18" = 2026-12-18.
 | D168 | The smallest 2.0, the first piece built and playtested end to end, is Play with its Tutorial. The other modes wait for their own tickets (D159). | "Play, with its Tutorial" | 2026-12-20 | `plans/v2/map/tickets/01-04` | HOLDS |
 | D169 | Earlier run-ending decisions kept as built: D75 (2-4 h valley run), D76, D77, D80; D84 stays overtaken. The death part of D76/D77 is overtaken by D170 the same day. | "Keep as built" | 2026-12-20 | `plans/v2/map/tickets/05-01` | HOLDS |
 | D170 | In the 2.0 valley a death ends the run, and the profile counts it as a loss. Overtakes "deaths do not end runs" (D76) and waking at the last shrine (D77). Built when the valley piece is built (D159). | "Yes, death ends the run" | 2026-12-20 | `plans/v2/map/tickets/05-02` | HOLDS |
+| D171 | Earlier movement decisions kept as built: D2, D53, D54, D58, D59, D60, D61, D74, D95, D104, D116. | "Keep as built" | 2026-12-20 | `plans/v2/map/tickets/06-01` | HOLDS |
+| D172 | Earlier camera decisions kept as built: D50, D51 (settled as it works today; the arena opens in first person, T switches), D52, D2/D54. | "Keep as built" | 2026-12-20 | `plans/v2/map/tickets/07-01` | HOLDS |
+| D173 | Earlier combat decisions kept as built: D41, D55, D74, D86, D101, D105 (player health tripled; settled for 2.0), D106, D88. | "Keep as built" | 2026-12-20 | `plans/v2/map/tickets/08-01` | HOLDS |
 
 ---
 

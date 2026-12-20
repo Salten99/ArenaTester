@@ -1,7 +1,7 @@
 # Core combat: earlier decisions
 Type: grilling
 Branch: 8 Core combat
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: brief (re-confirmed in each branch); ledger D41, D55, D74, D86, D101, D105, D106, D88; L-paper-trail ticket 05 and 22
@@ -24,4 +24,4 @@ For each earlier decision that touches core combat, keep, change or drop it:
 - Base health in code is 400 (combat_tuning.gd:153); D105 says 600 for the valley. Two numbers, see 08-17.
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-20 (D173). "Keep as built": every row listed in the Question holds as the ledger says.
