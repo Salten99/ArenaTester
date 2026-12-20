@@ -31,3 +31,10 @@ One entry after every 10 closed tickets (D165). Each checks that the open count 
 - **Dashboard:** refreshed (D165).
 - **Rule change:** D187, plan first, then build. Playtests and building wait until the whole game is planned; the recording tickets (06-02, 07-04, 08-06) and the tickets waiting on them stay open until then.
 - **Held by recordings:** 08-07 (hit-stop) waits on 08-06.
+
+## Check 5: 2026-12-20
+- **Open count:** 287 → 275 (12 closed: 17-01, 15-01, 17-15, 15-08, 04-03, 17-06, 14-06, 17-07, 12-02, 09-03, 09-11, 09-05). It dropped.
+- **Tools:** `check_links.py` problems 0, cycles 0. `coverage.py` 462 items, 0 gaps (D195-D205 pinned).
+- **Dashboard:** refreshed (D165).
+- **Big change:** D204, no classes. Fists equal every weapon's damage; weapons differ by effect and are found or taken from enemies; signature moves dropped (D74, D101, D102 overtaken). 14 weapon and combat tickets carry a D204 note and get their question rewritten before they are asked.
+- **Cut later (recorded, not built, D187):** the home base table (D200), the race stats on the start screen (D203), the three extra arena settings (D177).
