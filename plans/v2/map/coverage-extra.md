@@ -66,3 +66,4 @@ Read by `coverage.py`. One line per item the text search misses: `- group | item
 - Decisions ledger | D160 Fewer sessions: batch the 34 earlier-decisions tickets, offer "keep as | stage 4 fold-in | council ruling
 - Decisions ledger | D161 Fold every map fix the council listed into the map (Stage 4). / "Yes, | stage 4 fold-in | council ruling
 - Decisions ledger | D162 PLAN.md approved; Stage 5 (working the map) starts in the order PLAN.m | PLAN.md | Stage 4 approval
+- Decisions ledger | D163 The 2.0 pillars, phrase plus one-line test | map/tickets/01-02 | Stage 5 decision

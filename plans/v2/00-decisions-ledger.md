@@ -177,6 +177,7 @@ Date shorthand: "12-18" = 2026-12-18.
 | D160 | Fewer sessions: batch the 34 earlier-decisions tickets, offer "keep as built" as option one, merge the sound and music tickets into about 6, generate the asset plan (branch 28) instead of grilling it. | "Yes, all four" (council round answers) | 2026-12-19 | `plans/v2/03-council.md` | HOLDS |
 | D161 | Fold every map fix the council listed into the map (Stage 4). | "Yes, fold them all" (council round answers) | 2026-12-19 | `plans/v2/03-council.md` | HOLDS |
 | D162 | PLAN.md approved; Stage 5 (working the map) starts in the order PLAN.md sets. | "Yes, approve it" | 2026-12-20 | `plans/v2/PLAN.md` | HOLDS |
+| D163 | The 2.0 pillars, each a phrase plus a one-line test: (1) fluid and controlled movement; (2) attacks are detailed, physics-based and accurate (an enemy hit from the left moves to the left); (3) combat feels heavy; (4) big battles from the ground; (5) smooth and correct. | "Yes, close 01-02" (pillar words are the user's) | 2026-12-20 | `plans/v2/map/tickets/01-02` | HOLDS |
 
 ---
 
