@@ -5,7 +5,7 @@ Written 2026-12-20. Repo `C:\Users\samue\Desktop\ArenaGame`, branch `valley-mode
 ## Where it stands
 - The deep plan (grilling → wayfinder map → council → fold-back) is complete. **[PLAN.md](PLAN.md) was approved by the user on 2026-12-20 (D162).** Stage 5, working the map, has just started; no Stage 5 ticket is closed yet.
 - The map: [map/MAP.md](map/MAP.md), with 360 tickets (346 open) in 34 branches. It has no loops, and coverage is 420 items with 0 gaps.
-- Dashboard: https://claude.ai/artifact/Y7cMeyNdh9jQkVqNEXBYKK. Stages 0-4 show as done; Stage 5 is at 0.
+- Dashboard: https://claude.ai/artifact/6YvPuUnmv8sGPN7vBaYmEq. Stages 0-4 show as done; Stage 5 is at 0.
 - Last offer to the user, unanswered: run the 22 AFK checking tasks while they play.
 
 ## Read first, in this order
@@ -56,8 +56,8 @@ Written 2026-12-20. Repo `C:\Users\samue\Desktop\ArenaGame`, branch `valley-mode
 - `Informs:` lines in a ticket don't block; `Blocked by` and `Needs from other branches` do.
 - **Updating the dashboard** (see [dashboard/README.md](dashboard/README.md)):
   1. Edit the stage list in `dashboard/make.py` and run it, then run `make_map.py`.
-  2. Upload `dashboard/stages.json` and `dashboard/branches.json` with `upload_asset` to artifact `fbf78cd0-b9ea-4565-a44b-c3d68c15e352`.
-  3. Use `db_write update` on `datasets/stages` (now version 8) and `datasets/branches` (now version 6), with the new `/_blob` url and a fresh `updated.at`. `ifVersion` must match; read with `db_get` if unsure.
+  2. Upload `dashboard/stages.json` and `dashboard/branches.json` with `upload_asset` to artifact `2cf2a7ec-84c2-49e6-b5eb-4f0a8b2f0eba`.
+  3. Use `db_write update` on `datasets/stages` and `datasets/branches` (both version 1 since the rebuild), with the new `/_blob` url and a fresh `updated.at`. `ifVersion` must match; read with `db_get` if unsure.
 
 ## Open items outside the work order
 - **H2:** rewrite CLAUDE.md after Stage 0. That is now ticket 29-08 (doc rewrites).
