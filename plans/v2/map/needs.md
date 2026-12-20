@@ -67,7 +67,6 @@ Each open ticket that needs a decision from another branch. Each need names the 
 | 12-05 The character pick at the start | 26-02 Which screens 2.0 has (the start screen and menu design) |
 | 12-06 The elemental avatar: the Fire skin in play | 20-04 Style guide: what it must fix (the style guide's colours and materials for the skin) |
 | 12-07 The other three elemental skins: colours and bodies | 20-04 Style guide: what it must fix (the style guide (colours and materials)); 21-14 Characters, creatures and animation: god body models (whether each god has its own body model, the body_<god>.glb slot) |
-| 13-05 Crowd touch limit: how many can reach you | 07-09 Camera: crowd readability, how close enemies read in a crowd (how close enemies read in a crowd); 08-20 Core combat: melee spacing, how close a fight gets (how close a fight gets) |
 | 13-07 Enemy reactions to hits | 21-05 Enemy hit, stagger, knockdown and get-up clips (which reaction clips exist or are made for stagger, knockdown and get-up) |
 | 13-08 Cleave and enemies: can an enemy be cut | 08-10 Cleave: keep the freeze and clip-plane split, rebuild the ring question (Cleave's rules as a whole) |
 | 13-10 Enemies and AI: which branch owns enemy navigation | 18: Navigation rebuild after digging and rubble (18-23) |

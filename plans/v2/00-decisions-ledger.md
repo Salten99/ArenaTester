@@ -200,6 +200,7 @@ Date shorthand: "12-18" = 2026-12-18.
 | D183 | Melee spacing kept as built: an enemy closes to its attack reach (attack_range_m + 0.4 x size, enemy.gd:457), about 2.4 m for basic foes, 2.6 m for the berserker, 3.6 m or more for the cyclops and troll. Retuned after the Play playtest if needed. | "Keep as built" | 2026-12-20 | `plans/v2/map/tickets/08-20` | HOLDS |
 | D184 | Crowd readability kept as built: Play opens in first person (T for third, camera 6.5 m behind); in the Colosseum enemies come in about 13-16 m out under very light fog, so the whole crowd reads clearly; in big battles units past 45 m (crowd_far_range) think and animate at half rate. Revisited with the camera recording (07-04). | "Keep as built" | 2026-12-20 | `plans/v2/map/tickets/07-09` | HOLDS |
 | D185 | Feedback kit kept as built: hit-stop (light 0.055 s, heavy 0.12 s), one camera shake channel (hits, explosions, player hit), knockback (light 5.5, heavy 14.5, explosion 7), all in combat_tuning.tres and tuned after playing. No separate jolt channel and no squash and stretch in 2.0 (not chosen). | "Keep the built three" | 2026-12-20 | `plans/v2/map/tickets/23-10` | HOLDS |
+| D186 | Crowd attack limit kept as built: 4 melee attackers plus 1 shooter at a time (max_attackers, max_ranged_attackers), 8 on the field in Play; shooters without a turn hold at range (B13). MAX_TOUCHING 6 is the push-apart cap, not an attack limit (13-04 findings). Tuned after the Play playtest. | "Keep as built" | 2026-12-20 | `plans/v2/map/tickets/13-05` | HOLDS |
 
 ---
 
