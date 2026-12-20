@@ -1,7 +1,7 @@
 # Sidearms: the bow and the staff on C and the wheel
 Type: grilling
 Branch: 9 Weapon classes and movesets
-Status: open
+Status: closed
 Blocked by: 09-02 List the weapon classes as the data has them
 Needs from other branches: 04-06 Progression and meta: unlocks between runs (sidearm unlocks, if any)
 Sources: E1-player.md 3.2; ledger D2 (kept), D99 (revolver, UNCLEAR for 2.0), D100 (overtaken), D132 (guns out of the demo)
@@ -18,4 +18,4 @@ Does the sidearm switch stay (C, mouse wheel)? Which sidearms: bow (13 damage, 2
 - Sidearm tests: 3 bow test files, 4 bow, 3 staff (E1 3.2).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-20 (D221). "Bow and staff only". Sidearms: bow and staff only (found like any weapon, D204; C switches to one you carry; numbers per D210). Guns stay out (D132 holds; the valley revolver, D99, is not in 2.0).

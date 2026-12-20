@@ -7,7 +7,6 @@ Each open ticket that needs a decision from another branch. Each need names the 
 | 03-03 Modes and flow: what a first-time player sees | 12-05 The character pick at the start (whether the race is picked at the start in 2.0; ledger D72 says the dwarf only, for now) |
 | 03-04 Modes and flow: how long a run lasts in each mode | 14-03 Arena wave mix and count (how many waves a Play run has and what ends the last one) |
 | 04-05 Progression and meta: godly gifts per mode | 10-01 Gods and magic: earlier decisions (which gods (and so which gifts) exist in 2.0) |
-| 04-06 Progression and meta: unlocks between runs | 12-03 Which races stay in the data (which races are unlocked at start in 2.0; races.unlocked_at_start drives unlocking, unlock_condition blank in all 20 rows) |
 | 04-08 Progression and meta: race upgrades plan | 12-04 Race stats and race columns: keep or remove (whether races have stats, passives or actives in 2.0) |
 | 05-03 Score, failure and endings: a valley death before any shrine | 17-06 Is there a home base in 2.0, and what is it for (whether the valley start has a shrine or a home base where the player wakes) |
 | 05-04 Score, failure and endings: how Play and Tutorial end | 14-03 Arena wave mix and count (count of waves, what ends the last wave, wave_sizes setting (location unchecked)) |
@@ -41,7 +40,6 @@ Each open ticket that needs a decision from another branch. Each need names the 
 | 08-17 Health and damage taken: the base number and the held-minion rule | 04-04 Progression and meta: level-ups and healing per mode (health upgrades); 13-03 Enemy roles in a fight (enemy damage per enemy type (enemy_damage_scale)) |
 | 08-18 Where the combat numbers live: the tuning file or the code | 29-04 Code architecture and health: feel numbers into the tuning file (the code health rules (the file layout)) |
 | 08-19 One pace for the world: time control | 18-19 Debris settling, freezing and fading (how slowed debris behaves) |
-| 09-07 Sidearms: the bow and the staff on C and the wheel | 04-06 Progression and meta: unlocks between runs (sidearm unlocks, if any) |
 | 09-10 Weapon look: size, god-colour glow and which models stay | 20-04 Style guide: what it must fix (the style guide (look of weapons)); 28-03 Asset production plan: who makes each asset (who makes each weapon model); 32-02 Tools: the Sculta compiler (the compiler for the Sculta tools (Round 3 weapon rebuild blocked)) |
 | 10-02 Lord of the Forge's spells on the new systems | 18-20 World verbs spells call (the world verbs every spell calls); 23-10 Feedback kit: hit-stop, squash, shake and jolt (the feedback kit: charge, shake, jolt, FOV) |
 | 10-03 Warden of Winter's spells on the new systems | 18-20 World verbs spells call (the world verbs); 23-10 Feedback kit: hit-stop, squash, shake and jolt (the feedback kit); 11-04 Stacking, removal and chaining rules (frost and fire rules, whether Ice puts out Fire) |
@@ -51,7 +49,6 @@ Each open ticket that needs a decision from another branch. Each need names the 
 | 10-07 The ultimates: keep unchanged or rework | 21-12 Clip names for each god's specials and casts (the cast and ride animations); 23-05 What a great fire spell and a great hit look like (the ultimate's visual effects) |
 | 10-08 A hit-charged meter that feeds the ultimate | 23-10 Feedback kit: hit-stop, squash, shake and jolt (the charge bar) |
 | 11-02 Statuses of the shelved gods: drop or park | 10-01 Gods and magic: earlier decisions (the ten shelved gods stay out of 2.0 (the brief); this ticket asks what happens to their statuses) |
-| 12-03 Which races stay in the data | 17-05 What barbarian camps are for in 2.0 (which camps use a race); 17-07 What tribes do in 2.0 (which tribes use a race) |
 | 12-04 Race stats and race columns: keep or remove | 29-07 Code architecture and health: unread data columns and tables (the clear-out of unread tables); 29-04 Code architecture and health: feel numbers into the tuning file (the numbers-in-tuning rule) |
 | 12-06 The elemental avatar: the Fire skin in play | 20-04 Style guide: what it must fix (the style guide's colours and materials for the skin) |
 | 12-07 The other three elemental skins: colours and bodies | 20-04 Style guide: what it must fix (the style guide (colours and materials)); 21-14 Characters, creatures and animation: god body models (whether each god has its own body model, the body_<god>.glb slot) |
@@ -71,7 +68,6 @@ Each open ticket that needs a decision from another branch. Each need names the 
 | 16-05 Field battle map size for 2.0 | 31-03 Performance budgets: a frame budget for each mode (frame budget for 400 soldiers on one map); 15: Paper fights (15-02) |
 | 16-06 The level planner: keep it, replace it, or retire it | 32-06 Tools: the level planner + 18-22 Sketch tool and map tool: one editor plugin or two (the map tool's save format and the one-editor-plugin question) |
 | 17-04 Which of the 11 valley regions stay in 2.0 | 19-02 Terrain and plants: what stays (the terrain and plant set each region uses) |
-| 17-05 What barbarian camps are for in 2.0 | 14-06 Encounter families and their modes (camp fights as encounters); 05-02 Score, failure and endings: does a death end a valley run (whether a camp counts as a run end) |
 | 17-09 Height of the tower climb gap | 06-04 Jump, charged jump, fall gravity and double jump (the jump height the arena uses (traversal)); 06-08 Climbing mossy walls and tower climbs (the climb rule for towers); 06: Jump, charged jump, fall gravity and double jump (06-04) |
 | 17-11 How long a valley run is, and what ends it | 03-03 Modes and flow: the front door (the modes and their front door); 05-04 Score, failure and endings: how Play and Tutorial end + 05-05 Score, failure and endings: how Field Battle ends (how every mode ends and the recap) |
 | 17-13 Villages: keep the D112 layout or change it | 19-02 Terrain and plants: what stays (the village ground and its plants) |

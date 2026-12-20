@@ -38,3 +38,10 @@ One entry after every 10 closed tickets (D165). Each checks that the open count 
 - **Dashboard:** refreshed (D165).
 - **Big change:** D204, no classes. Fists equal every weapon's damage; weapons differ by effect and are found or taken from enemies; signature moves dropped (D74, D101, D102 overtaken). 14 weapon and combat tickets carry a D204 note and get their question rewritten before they are asked.
 - **Cut later (recorded, not built, D187):** the home base table (D200), the race stats on the start screen (D203), the three extra arena settings (D177).
+
+## Check 6: 2026-12-20
+- **Open count:** 275 → 259 (16 closed: 08-12, 09-08, 11-05, 08-16, 09-04, 04-01, 17-14, 04-07, 12-05, 04-04, 09-06, 09-09, 17-05, 12-03, 04-06, 09-07). It dropped.
+- **Tools:** `check_links.py` problems 0, cycles 0. `coverage.py` 478 items, 0 gaps (D206-D221 pinned).
+- **Dashboard:** refreshed (D165).
+- **Weapons branch:** only 09-10 (weapon looks) is still open; it waits on the style guide (20-04), who makes assets (28-03) and the Sculta compiler (32-02).
+- **Cut or built later (recorded, D187):** wall weapons pickable (D206), the weakness table (D208), weapon damage rebalanced to equal damage per second (D210), the valley weapon pick (D216), H wired to potions (D217), starting_options.json (D213), the 4 camp types wired (D218).

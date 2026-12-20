@@ -121,3 +121,7 @@ Read by `coverage.py`. One line per item the text search misses: `- group | item
 - Decisions ledger | D215 Level-ups and healing per mode, kept as built: the valley waits for a  | map/tickets/04-04 | Stage 5 decision
 - Decisions ledger | D216 Start kit: fists plus the weapons that spawn at the starting point. Pl | map/tickets/09-06 | Stage 5 decision
 - Decisions ledger | D217 Weapon pickups (6 per map) and the throwing-spear racks (F) stay as bu | map/tickets/09-09 | Stage 5 decision
+- Decisions ledger | D218 Barbarian camps: the 4 camp types in barbarian_camps.json (raider outp | map/tickets/17-05 | Stage 5 decision
+- Decisions ledger | D219 All 20 race rows stay in their groups as built: owl, elephant, dragon, | map/tickets/12-03 | Stage 5 decision
+- Decisions ledger | D220 Unlocks between runs kept as built: the profile keeps gods, races, cod | map/tickets/04-06 | Stage 5 decision
+- Decisions ledger | D221 Sidearms: bow and staff only (found like any weapon, D204; C switches  | map/tickets/09-07 | Stage 5 decision

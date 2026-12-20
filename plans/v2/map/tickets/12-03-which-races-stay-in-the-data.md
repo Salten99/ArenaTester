@@ -1,7 +1,7 @@
 # Which races stay in the data
 Type: grilling
 Branch: 12 Races and the player's look
-Status: open
+Status: closed
 Blocked by: Do races exist in 2.0, and what do they do
 Needs from other branches: 17-05 What barbarian camps are for in 2.0 (which camps use a race); 17-07 What tribes do in 2.0 (which tribes use a race)
 Sources: plans/v2/00-state/C-data.md (START_HIDDEN_RACES, SHELVED_RACES); plans/v2/00-decisions-ledger.md D110, D71, D72
@@ -23,4 +23,4 @@ Decide whether the four shelved races stay shelved, and what happens to the six 
 - Each race has a per-race look in the valley's model registry (C-data.md, races reader list).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-20 (D219). "Keep as built". All 20 race rows stay in their groups as built: owl, elephant, dragon, fennec stay shelved; gnome, gnoll, centaur, treekin, ratfolk, cat stay hidden from the start screen; the dwarf is playable; the rest are tribe peoples.
