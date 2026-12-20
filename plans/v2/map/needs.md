@@ -71,7 +71,6 @@ Each open ticket that needs a decision from another branch. Each need names the 
 | 13-07 Enemy reactions to hits | 21-05 Enemy hit, stagger, knockdown and get-up clips (which reaction clips exist or are made for stagger, knockdown and get-up) |
 | 13-08 Cleave and enemies: can an enemy be cut | 08-10 Cleave: keep the freeze and clip-plane split, rebuild the ring question (Cleave's rules as a whole) |
 | 13-10 Enemies and AI: which branch owns enemy navigation | 18: Navigation rebuild after digging and rubble (18-23) |
-| 14-03 Arena wave mix and count | 13-03 Enemy roles in a fight (the enemy roles that fill each slot) |
 | 14-06 Encounter families and their modes | 17-06 Is there a home base in 2.0, and what is it for; 03-02 Modes and flow: which modes stay and what happens to the rest (the three modes and where encounters sit in each) |
 | 14-08 Bosses per arena setting and valley | 16-02 Which maps 2.0 ships + 16-03 What each 2.0 map is for, and its size and layout (which map each arena setting is played on) |
 | 14-10 Colossus: role and model | 20-03 Look prototype: the same scene in 2-3 looks (the chosen look, for the boss model); 21-06 Creature clip names and rigs (the rig it uses (stone humanoid)); 28-02 Asset production plan: master asset list (whether a model for it is on the asset list (generated models stay until replaced, D24)); 16: Which maps 2.0 ships (16-02) |

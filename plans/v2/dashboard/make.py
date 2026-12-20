@@ -9,7 +9,7 @@ stages = [
  {"order":5,"stage":"Stage 2b/2c: coverage and links","done":2,"total":2,"note":"Coverage 415 items, 0 gaps; links wired, 0 loops; 4 conflicts settled"},
  {"order":6,"stage":"Stage 3: council","done":1,"total":1,"note":"9 seats; play now, build as we go, fewer sessions, fixes approved"},
  {"order":7,"stage":"Stage 4: fold back, PLAN.md","done":1,"total":1,"note":"PLAN.md approved 2026-12-20"},
- {"order":8,"stage":"Stage 5: work the tickets","done":0,"total":1,"note":"307 of 360 open (map check 2: 317 -> 307, tools clean). First piece: Play with its Tutorial (D168). Jail, Practice and Custom battle deleted. Next: Play tickets"},
+ {"order":8,"stage":"Stage 5: work the tickets","done":0,"total":1,"note":"298 of 360 open (map check 3: 307 -> 298, tools clean). Play: Colosseum only (D177), roster and roles kept, wave mix tuned after its playtest. Next: Play tickets"},
 ]
 B = [
  (1,"Vision and pillars","Direction","Grill pillars first"),(2,"World, setting and tone","Direction","Light: text only"),

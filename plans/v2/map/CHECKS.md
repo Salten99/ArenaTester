@@ -17,3 +17,10 @@ One entry after every 10 closed tickets (D165). Each checks that the open count 
 - **Dashboard:** refreshed (D165).
 - **Built since check 1:** Jail, Practice and Custom battle deleted from the game (D167, commit 178bb7e); tests pass.
 - **First piece:** Play with its Tutorial (D168). Its movement, camera and combat earlier decisions are kept (D171-D173); its feel tickets wait on the user's recordings (06-02, 07-04, 08-06).
+
+## Check 3: 2026-12-20
+- **Open count:** 307 → 298 (9 closed: 13-01, 14-01, 16-01, 16-02, 16-07, 16-03, 13-02, 13-03, 14-03). It dropped. Run one ticket early, at 9, to keep the check beside a commit.
+- **Frontier:** 50 → 48; 83 wait on another branch.
+- **Tools:** `check_links.py` problems 0, cycles 0. `coverage.py` 439 items, 0 gaps (D174-D182 pinned).
+- **Dashboard:** refreshed (D165).
+- **For the Play piece:** the Colosseum is its only arena (D177); the three other settings come out when Play is built. Enemy roster and roles stay as built (D180, D181). The wave mix is retuned after its playtest, with its rules moved into the tuning file (D182).

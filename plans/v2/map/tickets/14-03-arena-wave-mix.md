@@ -1,7 +1,7 @@
 # Arena wave mix and count
 Type: grilling
 Branch: 14 Waves, encounters and bosses
-Status: open
+Status: closed
 Blocked by: Waves, encounters and bosses: earlier decisions; Wave tuning: check the readers and the stall path
 Needs from other branches: 13-03 Enemy roles in a fight (the enemy roles that fill each slot)
 Sources: 02-breadth.md (14: retune the mix); 00-state/E2-world.md section 2; 00-state/N-bugs.md row B1
@@ -17,4 +17,4 @@ Which parts of the arena wave mix does 2.0 change, and to what? The user's bread
 - B1: today's mix kept on 2026-12-18 (N row B1). The baseline table matches the code for waves 1 and 2 only (E2 section 2).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-20 (D182). "Tune it after playing" for all three parts. Arena wave mix: today's count formula (14, 17, 20 ...), slot rules, Large every 4th wave and boss every 5th are the starting point; the user retunes them after playtesting the built Play piece. Building Play moves the slot rules, LARGE_EVERY and BOSS_EVERY into combat_tuning.tres so they can be tuned in the Inspector (project rule: feel numbers in the tuning file).

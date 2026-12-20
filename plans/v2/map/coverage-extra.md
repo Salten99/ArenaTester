@@ -85,3 +85,4 @@ Read by `coverage.py`. One line per item the text search misses: `- group | item
 - Decisions ledger | D179 What each map is for: the Colosseum serves Play and its Tuto | map/tickets/16-03 | Stage 5 decision
 - Decisions ledger | D180 Enemy roster kept as built: every row stays in the data; eac | map/tickets/13-02 | Stage 5 decision
 - Decisions ledger | D181 Enemy roles kept as built: Play's wave-slot roles (basic, sh | map/tickets/13-03 | Stage 5 decision
+- Decisions ledger | D182 Wave mix tuned after the Play playtest | map/tickets/14-03 | Stage 5 decision
