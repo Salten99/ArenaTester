@@ -1,7 +1,7 @@
 # Where the UAL animation packs are, and their licence
 Type: research
 Branch: 21 Characters, creatures and animation
-Status: findings ready
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: lane G sections 1, 4, 12 (question 3), unchecked item 9; lane F section 5; `docs/wayfinder/tickets/12-animation-sources.md`
@@ -34,4 +34,4 @@ Checked 2026-12-19. Nothing downloaded.
 Sources: `GodsGame/asset_library/itch/quaternius-ual1/Universal Animation Library[Standard]/License.txt`, `.../README.txt`; `GodsGame/asset_library/itch/quaternius-ual2/Universal Animation Library 2[Standard]/License.txt`; https://quaternius.com/packs/universalanimationlibrary.html (read 2026-12-19).
 
 ## Resolution
-(empty until closed)
+Findings accepted by the user, 2026-12-20 ("Close all"). Closed.

@@ -1,7 +1,7 @@
 # Asset production plan: licence check for models already on disk
 Type: research
 Branch: 28 Asset production plan
-Status: findings ready
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: 00-state/F-art.md section 5 (rows KayKit weapons, free/ non-animal files, human-throwing pack, UAL); 00-state/L-paper-trail.md section 1.1 (credits and licence rows); 00-decisions-ledger.md D25 (licence check per model, unchecked)
@@ -48,4 +48,4 @@ Checked 2026-12-19. Paths are repo-relative to `ArenaGame` unless marked `GodsGa
 Sources: https://quaternius.com/packs/universalanimationlibrary.html (read 2026-12-19); https://kaylousberg.itch.io/kaykit-character-animations (read 2026-12-19, "CC0 ... no attribution required"; it also asks that unmodified copies not be resold or claimed as one's own); Dinosaur, UAL 2 and Human Throwing zips in Downloads (read locally).
 
 ## Resolution
-(empty until closed)
+Findings accepted by the user, 2026-12-20 ("Close all"). Closed.

@@ -1,7 +1,7 @@
 # Check the wheel binding and leftover gamepad bindings
 Type: task
 Branch: 27 Controls and input
-Status: findings ready
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: 00-state/K-ui-controls.md section 2 (Controls menu, wheel unchecked), section 3 (wheel binding), section 9 (unchecked list)
@@ -18,7 +18,7 @@ Do not change any file.
 - The `[input]` section is missing from `project.godot` (K-ui-controls.md section 1).
 
 ## Resolution
-(empty until closed)
+Findings accepted by the user, 2026-12-20 ("Close all"). Closed.
 
 ## Findings
 Checked 2026-12-19; one headless Godot run printed the engine's default `ui_*` actions (a script kept outside the repo; no project file changed).

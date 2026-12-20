@@ -1,7 +1,7 @@
 # Check how the shipped build is exported
 Type: task
 Branch: 27 Controls and input
-Status: findings ready
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: 00-state/K-ui-controls.md section 4 (export type unchecked), section 9 (shipped export type; whether `--perf` is documented)
@@ -17,7 +17,7 @@ Report, as facts with file and line:
 - Whether the export is debug or release is unchecked.
 
 ## Resolution
-(empty until closed)
+Findings accepted by the user, 2026-12-20 ("Close all"). Closed.
 
 ## Findings
 Checked 2026-12-19, read only; no export run.

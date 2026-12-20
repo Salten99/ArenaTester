@@ -1,7 +1,7 @@
 # Performance budgets: measure the known per-frame hot spots
 Type: task
 Branch: 31 Performance budgets
-Status: findings ready
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: 00-state/N-bugs.md rows SCALE-3, SCALE-5, SCALE-6 (UNCHECKED: allocation per call and per frame); 00-state/N-bugs.md "Unchecked list"
@@ -14,7 +14,7 @@ Measure the three known allocation and lookup hot spots and report the cost per 
 - Headless frame tests exist for 40 enemies and field battles (00-state/I-performance.md).
 
 ## Resolution
-(empty until closed)
+Findings accepted by the user, 2026-12-20 ("Close all"). Closed.
 
 ## Findings
 Measured 2026-12-19, Godot 4.7.2 headless on this PC (RTX 5060 Ti machine, but no rendering in headless: times below are the script side only; the GPU cost of drawing is NOT measured). A scratch runner (outside the repo, in `%TEMP%`) built the real arena (`scenes/main.tscn`), then called the real functions in a loop. Warm-up call first; average of 1,000 calls (300 for the snake).

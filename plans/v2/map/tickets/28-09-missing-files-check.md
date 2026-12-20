@@ -1,7 +1,7 @@
 # Asset production plan: check the missing model and data files
 Type: task
 Branch: 28 Asset production plan
-Status: findings ready
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: 00-state/F-art.md sections 1, 6 and 11 (unchecked list); 00-state/L-paper-trail.md section 5 (gaps: `MAGIC_ANIMATIONS.md`, the generator scripts)
@@ -15,7 +15,7 @@ For each name the code or data loads and that has no file on disk, check whether
 - The generator scripts (`make_characters.py` and others) are not in this repo (00-state/F-art.md section 6).
 
 ## Resolution
-(empty until closed)
+Findings accepted by the user, 2026-12-20 ("Close all"). Closed.
 
 ## Findings
 Checked 2026-12-19 by grep and listing; no game run.

@@ -1,7 +1,7 @@
 # Count the numbers typed in code
 Type: task
 Branch: 29 Code architecture and health
-Status: findings ready
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: 03-council.md (seat 3, Engine; missing tickets: a count of the numbers typed in code)
@@ -14,7 +14,7 @@ Count the numbers typed directly in `game/scripts` (not in the tuning file). Giv
 - The number-literal line count is highest in `enemy.gd` (223), `player.gd` (164) and `endless_arena.gd` (148) (00-state/B-code.md "Hard-coded feel numbers").
 
 ## Resolution
-(empty until closed)
+Findings accepted by the user, 2026-12-20 ("Close all"). Closed.
 
 ## Findings
 Method (2026-12-19, read only): a script read every `game/scripts/**/*.gd` (103 files), dropped comments and string contents, and counted every number literal (`3`, `0.25`, `.5`). Script: `%TEMP%\...\scratchpad\nums.py` (not in the repo). Split, by a text rule only (not by reading each one), so treat the split as approximate (about plus or minus 10%):

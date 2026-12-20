@@ -1,7 +1,7 @@
 # Audit what the valley generator builds
 Type: task
 Branch: 17 Valley mode content
-Status: findings ready
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: 02-breadth.md (17: "audit generation"); 00-state/E2-world.md lines 163, 173, 279 (valley terrain, world and events generation unchecked); 00-state/L-paper-trail.md (valley generation not read by the 12-19 audits)
@@ -15,7 +15,7 @@ Read scripts/valley/valley_terrain.gd, valley_world.gd, world_events.gd, valley_
 - The valley's height and generation must be deterministic from the seed for diggable valley ground (modular-destruction PLAN.md section 6.2).
 
 ## Resolution
-(empty until closed)
+Findings accepted by the user, 2026-12-20 ("Close all"). Closed.
 
 
 ## Findings

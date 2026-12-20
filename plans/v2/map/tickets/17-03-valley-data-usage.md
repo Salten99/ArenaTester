@@ -1,7 +1,7 @@
 # Which valley data rows are read at runtime
 Type: task
 Branch: 17 Valley mode content
-Status: findings ready
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: 00-state/C-data.md lines 10, 30, 94, 100, 124, 131 (tables with no reader); 00-state/E2-world.md lines 111, 155-159, 277, 290 (valley data counts and unchecked placements); 02-breadth.md (17: "cut what stays unused")
@@ -25,7 +25,7 @@ Report: table, reader (file and line), rows used at runtime, rows never used. Do
 - Which villager rows are placed in villages at runtime is unchecked (E2-world.md line 277).
 
 ## Resolution
-(empty until closed)
+Findings accepted by the user, 2026-12-20 ("Close all"). Closed.
 
 
 ## Findings

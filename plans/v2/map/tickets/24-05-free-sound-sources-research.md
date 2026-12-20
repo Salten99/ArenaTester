@@ -1,7 +1,7 @@
 # Free sound sources for stone, sand, crowd, spells and UI
 Type: research
 Branch: 24 Sound effects
-Status: findings ready
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: ticket 30 "From the council" ("source one stone set and one sand set; Kenney's impacts are plates and metal"); ticket 30 Question bullet 3 (new sounds for destruction); 00-state/J-audio.md section 2 and section 8
@@ -52,6 +52,7 @@ Checked on 2026-12-19. "Opened" = official page read with WebFetch. "Search" = s
 - Pixabay per-category counts and whether its Content ID claims apply to sound effects: not checked.
 
 ## Resolution
+Findings accepted by the user, 2026-12-20 ("Close all"). Closed.
 Resolution options (for the user to pick; not an answer):
 - A. Close on "none found" for any gap in the list above, with silence as the fallback.
 - B. Close on "none found" for any gap, with the Kenney packs as the fallback.

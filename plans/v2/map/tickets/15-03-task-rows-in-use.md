@@ -1,7 +1,7 @@
 # Army and villager rows in use: check at runtime
 Type: task
 Branch: 15 Allies, factions and armies
-Status: findings ready
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: 00-state/E2-world.md sections 3 and 12 (unchecked items); 00-state/C-data.md sections 1 and 3
@@ -19,6 +19,7 @@ Read-only check (no Godot run, no edits). Record in Resolution:
 - Field battle constants: `FOES = [horde_skeleton_warrior, orc_axe_warrior]` and an ally unit `human_man_at_arms` (`field_battle.gd:18-19`) (E2 section 3).
 
 ## Resolution
+Findings accepted by the user, 2026-12-20 ("Close all"). Closed.
 (empty until closed; the lists go here with file:line)
 
 

@@ -1,7 +1,7 @@
 # Asset production plan: licence check for Polyfork picks and new sources
 Type: research
 Branch: 28 Asset production plan
-Status: findings ready
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Informs: 09-10 Weapon look: size, god-colour glow and which models stay (which Polyfork picks the weapon classes need; the licence check covers every candidate, so it does not wait)
@@ -54,4 +54,4 @@ Checked 2026-12-19.
 Sources: https://polyfork.dev/licensing (read 2026-12-19); https://polyfork.dev/ (read 2026-12-19); https://kaylousberg.itch.io/kaykit-character-animations (read 2026-12-19); https://quaternius.com/packs/universalanimationlibrary.html (read 2026-12-19); https://kenney.nl/support (read 2026-12-19); https://poly.pizza/ (read 2026-12-19); https://poly.pizza/docs/press (search result, not opened).
 
 ## Resolution
-(empty until closed)
+Findings accepted by the user, 2026-12-20 ("Close all"). Closed.

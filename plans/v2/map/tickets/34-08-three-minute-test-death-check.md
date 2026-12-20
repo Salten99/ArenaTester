@@ -1,7 +1,7 @@
 # Three-minute test death check
 Type: task
 Branch: 34 Playtesting and logging
-Status: findings ready
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: STAGE4-RULES.md (branch 34 item); 00-state/P1-modes-seen.md
@@ -14,7 +14,7 @@ For each mode, check whether a death can be reached within three minutes of play
 - Runs are logged to `user://playtest_log.txt` by `autoload/playtest.gd` (00-state/B-code.md autoloads table).
 
 ## Resolution
-(empty until closed)
+Findings accepted by the user, 2026-12-20 ("Close all"). Closed.
 
 ## Findings
 Run 2026-12-19, headless, `--fixed-fps 60`, read only (scratch runner outside the repo in `%TEMP%`). Each scene from `scripts/ui/start_menu.gd:20` was loaded straight from its `.tscn` with the element menu skipped (`Arena.loadout_picked = true`), then **180 game-seconds** (10,800 physics ticks) were stepped with the player **idle** (no input at all, no dodge, no fighting back). Times are game time, not wall time. An idle player is the worst case for staying alive; it says nothing about whether a person who plays would die.

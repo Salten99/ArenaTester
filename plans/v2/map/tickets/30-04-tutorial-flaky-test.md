@@ -1,7 +1,7 @@
 # Testing and quality: find the cause of the flaky tutorial test
 Type: task
 Branch: 30 Testing and quality
-Status: findings ready
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: 00-state/N-bugs.md row BL-1; 00-state/A-build-tests.md "Facts" (test_tutorial passed in two runs; flakiness rate unchecked)
@@ -15,7 +15,7 @@ Find which seed makes `test_tutorial` fail, and what state causes it (a drop kic
 - The check now prints the step and the weapon (00-state/N-bugs.md BL-1).
 
 ## Resolution
-(empty until closed)
+Findings accepted by the user, 2026-12-20 ("Close all"). Closed.
 
 ## Findings
 **Failing seed: 12.** Run 2026-12-19, read only. The real `test_tutorial` (`game/tests/tests_arena.gd:660-705`) never sets a seed on the arena it builds (`run_seed` stays -1 = a clock-based seed, `arena.gd:18`, `run_rng.gd:start_run`), so it cannot be repeated as written. I ran a scratch copy of its body (outside the repo, in `%TEMP%`, a script that extends `tests_arena.gd` and sets `_arena.run_seed = N` before the arena enters the tree), one fresh Godot process per seed, `--headless --fixed-fps 60`.

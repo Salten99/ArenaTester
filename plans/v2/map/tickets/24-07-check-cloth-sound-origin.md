@@ -1,7 +1,7 @@
 # Check where the four cloth sounds came from
 Type: task
 Branch: 24 Sound effects
-Status: findings ready
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: 00-state/J-audio.md section 2 (origin unchecked) and section 6 item 1; `scripts/combat/sfx.gd` line 1-4 and line 27
@@ -14,7 +14,7 @@ The swing sound uses four files named `cloth1` to `cloth4`. Which pack are they 
 - The licence folder has `LICENSE_rpg_audio.txt` and `LICENSE_impact_sounds.txt` only. No file names the cloth pack (J-audio.md section 2).
 
 ## Resolution
-(empty until closed)
+Findings accepted by the user, 2026-12-20 ("Close all"). Closed.
 
 ## Findings
 Checked 2026-12-19, read only.

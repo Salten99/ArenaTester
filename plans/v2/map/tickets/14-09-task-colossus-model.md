@@ -1,7 +1,7 @@
 # Colossus: check its model name resolves
 Type: task
 Branch: 14 Waves, encounters and bosses
-Status: findings ready
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: 00-state/G-animation.md section 10 and section 11 items 4 and 6; 00-state/E2-world.md section 2
@@ -19,6 +19,7 @@ Read-only check (no Godot run, no edits). Record in Resolution:
 - The only colossus model file is `gen/unit_angel_marble_colossus.glb`, a generated model (G section 10).
 
 ## Resolution
+Findings accepted by the user, 2026-12-20 ("Close all"). Closed.
 (empty until closed; the resolution path and the fallback go here)
 
 

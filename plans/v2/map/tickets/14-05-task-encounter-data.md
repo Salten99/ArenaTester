@@ -1,7 +1,7 @@
 # Encounter data: check the columns and rows read
 Type: task
 Branch: 14 Waves, encounters and bosses
-Status: findings ready
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: 00-state/C-data.md section 3 and section 8; 00-state/E2-world.md section 6; 00-state/C-data.md section 4 (barbarian_camps has no reader)
@@ -19,6 +19,7 @@ Read-only check (no Godot run, no edits). Record in Resolution:
 - `barbarian_camps` has no code reader (C-data section 4); branch 17 owns camps.
 
 ## Resolution
+Findings accepted by the user, 2026-12-20 ("Close all"). Closed.
 (empty until closed; the row table and the column readers go here)
 
 

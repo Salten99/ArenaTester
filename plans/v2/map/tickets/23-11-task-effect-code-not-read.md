@@ -1,7 +1,7 @@
 # Read the effect code not yet read: cost and state
 Type: task
 Branch: 23 Visual effects
-Status: findings ready
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: lane H section 9 (unchecked list); lane N SCALE-2, SCALE-3
@@ -14,7 +14,7 @@ Some effect code was not read in full. Report, with no changes: (a) `ultimate_fx
 - Lane N SCALE-2 and SCALE-3 (UNCHECKED).
 
 ## Resolution
-(empty until closed)
+Findings accepted by the user, 2026-12-20 ("Close all"). Closed.
 
 
 ## Findings

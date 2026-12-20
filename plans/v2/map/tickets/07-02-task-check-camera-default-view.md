@@ -1,7 +1,7 @@
 # Check the camera's starting view before deciding the default
 Type: task
 Branch: 7 Camera
-Status: findings ready
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: E1-player.md 1.13 (default view UNCHECKED; ledger D51 says the arena opens in first person)
@@ -15,7 +15,7 @@ Task (AFK): read the rest of camera_rig.gd _ready (lines after 30-35) and the ar
 - Ledger D51 says the arena opens in first person (UNCLEAR for 2.0).
 
 ## Resolution
-(empty until closed)
+Findings accepted by the user, 2026-12-20 ("Close all"). Closed.
 
 ## Findings
 (Read-only check, 2026-12-19. Facts only.)

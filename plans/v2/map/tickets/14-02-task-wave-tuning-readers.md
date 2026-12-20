@@ -1,7 +1,7 @@
 # Wave tuning: check the readers and the stall path
 Type: task
 Branch: 14 Waves, encounters and bosses
-Status: findings ready
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: 00-state/E2-world.md section 2 and section 12 (unchecked list); 00-state/N-bugs.md row SCALE-8 (UNCHECKED)
@@ -17,6 +17,7 @@ Read-only check (no Godot run, no edits). Record in Resolution:
 - Valley encounter tuning values (`encounter_system.gd` and `combat_tuning.gd:1120-1161`). Whether `wave_sizes` is read at all is unchecked (E2 section 2).
 
 ## Resolution
+Findings accepted by the user, 2026-12-20 ("Close all"). Closed.
 (empty until closed; the reader table and the stall answer go here)
 
 ## Findings

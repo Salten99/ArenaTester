@@ -1,7 +1,7 @@
 # Find the death and end screens
 Type: task
 Branch: 26 UI, HUD and menus
-Status: findings ready
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: 00-state/K-ui-controls.md section 9 (unchecked list); 03-council.md (seat 6, UI)
@@ -14,7 +14,7 @@ Find every death screen and every end-of-run screen in the game, for each mode, 
 - The screen list in "Which screens 2.0 has" does not locate them (26-02, Question).
 
 ## Resolution
-(empty until closed)
+Findings accepted by the user, 2026-12-20 ("Close all"). Closed.
 
 ## Findings
 Checked 2026-12-19 by reading `game/scripts`. All "screens" below are messages plus one button (`hud.show_message` + `hud.show_action`, `hud.gd:244` and `:261`) unless stated.

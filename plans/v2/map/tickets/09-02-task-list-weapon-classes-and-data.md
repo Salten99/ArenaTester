@@ -1,7 +1,7 @@
 # List the weapon classes as the data has them
 Type: task
 Branch: 9 Weapon classes and movesets
-Status: findings ready
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: E1-player.md 2.3 and 3.1 (only the Barbarian row read); weapons.json (class_name field); ledger D74 and D102 (four classes: Barbarian, Rogue, Guardian, Lancer)
@@ -15,7 +15,7 @@ Task (AFK): read game/data/weapons.json (every row, class_name and attack_catego
 - Knife tuning fields not checked (E1 2.10). Bow and staff values come from the caller (E1 3.2).
 
 ## Resolution
-(empty until closed)
+Findings accepted by the user, 2026-12-20 ("Close all"). Closed.
 
 ## Findings
 (Read-only check, 2026-12-19. Source: `game/data/weapons.json`, 7 rows.)

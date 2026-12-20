@@ -1,7 +1,7 @@
 # Crowd touch limit: check the code
 Type: task
 Branch: 13 Enemies and AI
-Status: findings ready
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: 00-state/E2-world.md section 1 ("unchecked whether this is per token or total"); 00-state/N-bugs.md rows B13 and "full()"
@@ -21,6 +21,7 @@ Read-only check (no Godot run, no edits). Answer these four questions from the c
 - B13 decided "hold at range" on 2026-12-18 and fixed in d1045ed (N row B13).
 
 ## Resolution
+Findings accepted by the user, 2026-12-20 ("Close all"). Closed.
 (empty until closed; the answers to 1 to 4 go here with file:line)
 
 ## Findings

@@ -1,7 +1,7 @@
 # Check which combat feel gaps are built, and whether the Cleave ring is gone
 Type: task
 Branch: 8 Core combat
-Status: findings ready
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: L-paper-trail ticket 05 (build state unchecked; four gaps); ticket 22 (Cleave ring dropped); E1-player.md 2.4 (ring code unchecked)
@@ -15,7 +15,7 @@ Task (AFK): for each of the four combat feel gaps from ticket 05 (1 move freely,
 - element_hit_share 0.3 (combat_tuning.gd:205) suggests gap 4 is partly built (E1 2.12, unchecked).
 
 ## Resolution
-(empty until closed)
+Findings accepted by the user, 2026-12-20 ("Close all"). Closed.
 
 ## Findings
 (Read-only check, 2026-12-19. Ticket text: `docs/wayfinder/tickets/05-combat-feel-gaps.md`, which says all four were built 2026-11-25. Checked against code now.)

@@ -1,7 +1,7 @@
 # Licence and source of the free and KayKit models
 Type: research
 Branch: 20 Art direction and style guide
-Status: findings ready
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: lane F sections 5, 9, 12 (question 2) and unchecked items 4, 5; ledger D25; `docs/wayfinder/tickets/12-animation-sources.md`; CREDITS.md (GodsGame)
@@ -30,4 +30,5 @@ Checked 2026-12-19. Full findings are in `plans/v2/map/tickets/28-06-licence-che
 - KayKit Rig_Medium animations: CC0, "no attribution required" per `https://kaylousberg.itch.io/kaykit-character-animations`.
 
 ## Resolution
+Findings accepted by the user, 2026-12-20 ("Close all"). Closed.
 (empty until closed) The licence table, with each source checked.

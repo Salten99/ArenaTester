@@ -1,7 +1,7 @@
 # Gamepad button support research
 Type: research
 Branch: 27 Controls and input
-Status: findings ready
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: 01-brief.md (full gamepad support); 00-state/K-ui-controls.md section 3 and section 9 (gamepad confirmed absent by grep; Godot default UI actions not checked)
@@ -62,3 +62,6 @@ Checked on 2026-12-19. The official Godot 4.7 docs pages could not be read: ever
 - **Rumble:** `Input.start_joy_vibration` and `stop_joy_vibration`; the page advises an in-game slider to reduce or disable it.
 - **Other page notes:** held pad buttons send no echo (repeat) events; pad input reaches the game even when its window is unfocused (`ignore_joypad_on_unfocused_application` setting; default on only for projects created in 4.8+); pad input does not stop screen sleep.
 - **Per-controller button icons:** the page has **no** section on icons or detecting which pad type is in use, and no helper. Not found in the docs read; the Input class page (for device-name functions such as `get_joy_name`) was not read, so that part stays unchecked.
+
+## Resolution
+Findings accepted by the user, 2026-12-20 ("Close all"). Closed.

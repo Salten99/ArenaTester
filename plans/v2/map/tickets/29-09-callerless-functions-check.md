@@ -1,7 +1,7 @@
 # Code architecture and health: check the whole game for functions with no caller
 Type: task
 Branch: 29 Code architecture and health
-Status: findings ready
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: 00-state/N-bugs.md "Unchecked list" (callerless-function check, only `_air_clip` checked); 00-state/B-code.md "Unchecked list"
@@ -14,7 +14,7 @@ Run a search across `game/` for every `func` with no caller and every constant w
 - Grep is the method used by lanes B and N; no full search exists (00-state/B-code.md).
 
 ## Resolution
-(empty until closed)
+Findings accepted by the user, 2026-12-20 ("Close all"). Closed.
 
 ## Findings
 Method (2026-12-19, read only): a script listed every `func` and `const` in `game/**/*.gd` (about 1,680 funcs and 590 top-level consts under `game/scripts`; Godot's own callbacks such as `_ready` skipped) and counted whole-word matches of each name in every `.gd`, `.tscn`, `.tres`, `.json`, `.cfg`, `.godot` and `.gdshader` file under `game/`, tests included. Script: `%TEMP%\...\scratchpad\callers.py` (not in the repo). Limits: it matches by name only, so a function that shares its name with another class's function, or that is named in a comment or a string, counts as "has a caller" (misses are possible, false alarms are not); signal handlers connected by string and `call("name")` count as callers.
