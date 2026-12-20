@@ -223,7 +223,7 @@ Work order: **01-02 Vision and pillars: the pillars** first (breadth answer for 
 
 ### 7 Camera · [not yet specified](fog/07.md)
 - [ ] [07-01 Camera: earlier decisions](tickets/07-01-camera-earlier-decisions.md) · grilling · open
-- [ ] [07-02 Check the camera's starting view before deciding the default](tickets/07-02-task-check-camera-default-view.md) · task · open
+- [ ] [07-02 Check the camera's starting view before deciding the default](tickets/07-02-task-check-camera-default-view.md) · task · findings ready
 - [ ] [07-03 Default view: first person or third person](tickets/07-03-default-view-first-or-third.md) · grilling · open
 - [ ] [07-04 Record the camera in first and third person, then react](tickets/07-04-prototype-camera-views-recording.md) · prototype · open
 - [ ] [07-05 Third person: distance, shoulder, side, field of view and aim pitch](tickets/07-05-third-person-distance-shoulder-and-aim.md) · grilling · open
@@ -234,7 +234,7 @@ Work order: **01-02 Vision and pillars: the pillars** first (breadth answer for 
 
 ### 8 Core combat · [not yet specified](fog/08.md)
 - [ ] [08-01 Core combat: earlier decisions](tickets/08-01-core-combat-earlier-decisions.md) · grilling · open
-- [ ] [08-02 Check which combat feel gaps are built, and whether the Cleave ring is gone](tickets/08-02-task-check-build-state-of-combat-feel-gaps.md) · task · open
+- [ ] [08-02 Check which combat feel gaps are built, and whether the Cleave ring is gone](tickets/08-02-task-check-build-state-of-combat-feel-gaps.md) · task · findings ready
 - [ ] [08-03 Light attack and combo: keep, rework or rebuild](tickets/08-03-light-attack-and-combo.md) · grilling · open
 - [ ] [08-04 Heavy attack and heavy charge](tickets/08-04-heavy-attack-and-charge.md) · grilling · open
 - [ ] [08-05 Stamina: one pool, its costs and its regeneration](tickets/08-05-stamina-one-pool.md) · grilling · open
@@ -257,7 +257,7 @@ Work order: **01-02 Vision and pillars: the pillars** first (breadth answer for 
 
 ### 9 Weapon classes and movesets · [not yet specified](fog/09.md)
 - [ ] [09-01 Weapon classes and movesets: earlier decisions](tickets/09-01-weapon-classes-earlier-decisions.md) · grilling · open
-- [ ] [09-02 List the weapon classes as the data has them](tickets/09-02-task-list-weapon-classes-and-data.md) · task · open
+- [ ] [09-02 List the weapon classes as the data has them](tickets/09-02-task-list-weapon-classes-and-data.md) · task · findings ready
 - [ ] [09-03 Which classes stay in 2.0 and what each one is](tickets/09-03-which-classes-stay-in-2-0.md) · grilling · open
 - [ ] [09-04 Weapon numbers: damage, attack speed, reach and heavy per weapon](tickets/09-04-weapon-numbers-keep-or-change.md) · grilling · open
 - [ ] [09-05 Weapon moves per class (weapon_moveset.gd): keep, rework or rebuild](tickets/09-05-weapon-moves-per-class.md) · grilling · open
@@ -301,9 +301,9 @@ Work order: **01-02 Vision and pillars: the pillars** first (breadth answer for 
 - [ ] [13-01 Enemies and AI: earlier decisions](tickets/13-01-earlier-decisions.md) · grilling · open
 - [ ] [13-02 Enemy roster for 2.0](tickets/13-02-enemy-roster.md) · grilling · open
 - [ ] [13-03 Enemy roles in a fight](tickets/13-03-enemy-roles.md) · grilling · open
-- [ ] [13-04 Crowd touch limit: check the code](tickets/13-04-task-crowd-token-check.md) · task · open
+- [ ] [13-04 Crowd touch limit: check the code](tickets/13-04-task-crowd-token-check.md) · task · findings ready
 - [ ] [13-05 Crowd touch limit: how many can reach you](tickets/13-05-crowd-touch-limit.md) · grilling · open
-- [ ] [13-06 Enemy data columns: check what reads them](tickets/13-06-task-enemy-data-columns.md) · task · open
+- [ ] [13-06 Enemy data columns: check what reads them](tickets/13-06-task-enemy-data-columns.md) · task · findings ready
 - [ ] [13-07 Enemy reactions to hits](tickets/13-07-enemy-reactions.md) · grilling · open
 - [ ] [13-08 Cleave and enemies: can an enemy be cut](tickets/13-08-cleave-and-enemies.md) · grilling · open
 - [ ] [13-09 Enemies and AI: enemy pathing and movement](tickets/13-09-enemy-pathing-and-movement.md) · grilling · open
@@ -311,14 +311,14 @@ Work order: **01-02 Vision and pillars: the pillars** first (breadth answer for 
 
 ### 14 Waves, encounters and bosses · [not yet specified](fog/14.md)
 - [ ] [14-01 Waves, encounters and bosses: earlier decisions](tickets/14-01-earlier-decisions.md) · grilling · open
-- [ ] [14-02 Wave tuning: check the readers and the stall path](tickets/14-02-task-wave-tuning-readers.md) · task · open
+- [ ] [14-02 Wave tuning: check the readers and the stall path](tickets/14-02-task-wave-tuning-readers.md) · task · findings ready
 - [ ] [14-03 Arena wave mix and count](tickets/14-03-arena-wave-mix.md) · grilling · open
 - [ ] [14-04 Reinforcements while a wave stalls](tickets/14-04-reinforcements-stalled-wave.md) · grilling · open
-- [ ] [14-05 Encounter data: check the columns and rows read](tickets/14-05-task-encounter-data.md) · task · open
+- [ ] [14-05 Encounter data: check the columns and rows read](tickets/14-05-task-encounter-data.md) · task · findings ready
 - [ ] [14-06 Encounter families and their modes](tickets/14-06-encounter-families.md) · grilling · open
 - [ ] [14-07 Valley fight shape](tickets/14-07-valley-fight-shape.md) · grilling · open
 - [ ] [14-08 Bosses per arena setting and valley](tickets/14-08-bosses.md) · grilling · open
-- [ ] [14-09 Colossus: check its model name resolves](tickets/14-09-task-colossus-model.md) · task · open
+- [ ] [14-09 Colossus: check its model name resolves](tickets/14-09-task-colossus-model.md) · task · findings ready
 - [ ] [14-10 Colossus: role and model](tickets/14-10-colossus-role-and-model.md) · grilling · open
 - [ ] [14-11 Mini bosses and giant animals](tickets/14-11-mini-bosses-giants.md) · grilling · open
 - [ ] [14-12 Final battle of a valley run](tickets/14-12-final-battle.md) · grilling · open
@@ -327,7 +327,7 @@ Work order: **01-02 Vision and pillars: the pillars** first (breadth answer for 
 ### 15 Allies, factions and armies · [not yet specified](fog/15.md)
 - [ ] [15-01 Allies, factions and armies: earlier decisions](tickets/15-01-earlier-decisions.md) · grilling · open
 - [ ] [15-02 Paper fights](tickets/15-02-paper-fights.md) · grilling · open
-- [ ] [15-03 Army and villager rows in use: check at runtime](tickets/15-03-task-rows-in-use.md) · task · open
+- [ ] [15-03 Army and villager rows in use: check at runtime](tickets/15-03-task-rows-in-use.md) · task · findings ready
 - [ ] [15-04 Army composition in a field battle](tickets/15-04-army-composition.md) · grilling · open
 - [ ] [15-05 Ally formation layout](tickets/15-05-formation-layout.md) · grilling · open
 - [ ] [15-06 Morale, routs and the rally banner](tickets/15-06-morale-routs-banner.md) · grilling · open
@@ -347,8 +347,8 @@ Work order: **01-02 Vision and pillars: the pillars** first (breadth answer for 
 
 ### 17 Valley mode content · [not yet specified](fog/17.md)
 - [ ] [17-01 Valley mode content: earlier decisions](tickets/17-01-earlier-decisions.md) · grilling · open
-- [ ] [17-02 Audit what the valley generator builds](tickets/17-02-audit-valley-generation.md) · task · open
-- [ ] [17-03 Which valley data rows are read at runtime](tickets/17-03-valley-data-usage.md) · task · open
+- [ ] [17-02 Audit what the valley generator builds](tickets/17-02-audit-valley-generation.md) · task · findings ready
+- [ ] [17-03 Which valley data rows are read at runtime](tickets/17-03-valley-data-usage.md) · task · findings ready
 - [ ] [17-04 Which of the 11 valley regions stay in 2.0](tickets/17-04-valley-regions-keep.md) · grilling · open
 - [ ] [17-05 What barbarian camps are for in 2.0](tickets/17-05-camps-purpose.md) · grilling · open
 - [ ] [17-06 Is there a home base in 2.0, and what is it for](tickets/17-06-home-base-purpose.md) · grilling · open
@@ -459,7 +459,7 @@ Work order: **01-02 Vision and pillars: the pillars** first (breadth answer for 
 - [ ] [23-08 Damage numbers and blood: cap, pool, setting, or none](tickets/23-08-damage-numbers-and-blood-caps.md) · grilling · open
 - [ ] [23-09 Warm up every effect while the arena loads](tickets/23-09-task-effect-warm-up.md) · task · open
 - [ ] [23-10 Feedback kit: hit-stop, squash, shake and jolt](tickets/23-10-feedback-kit.md) · grilling · open
-- [ ] [23-11 Read the effect code not yet read: cost and state](tickets/23-11-task-effect-code-not-read.md) · task · open
+- [ ] [23-11 Read the effect code not yet read: cost and state](tickets/23-11-task-effect-code-not-read.md) · task · findings ready
 - [x] [23-12 Fire in the sand arena](tickets/23-12-arena-fire.md) · grilling · closed (duplicate)
 
 ### 24 Sound effects · [not yet specified](fog/24.md)
@@ -469,7 +469,7 @@ Work order: **01-02 Vision and pillars: the pillars** first (breadth answer for 
 - [ ] [24-04 Which events get a sound in 2.0](tickets/24-04-which-events-get-a-sound.md) · grilling · open
 - [ ] [24-05 Free sound sources for stone, sand, crowd, spells and UI](tickets/24-05-free-sound-sources-research.md) · research · findings ready
 - [ ] [24-06 Where the game's sounds come from](tickets/24-06-sound-source-choice.md) · grilling · open
-- [ ] [24-07 Check where the four cloth sounds came from](tickets/24-07-check-cloth-sound-origin.md) · task · open
+- [ ] [24-07 Check where the four cloth sounds came from](tickets/24-07-check-cloth-sound-origin.md) · task · findings ready
 - [ ] [24-08 When sound comes in (X14)](tickets/24-08-when-sound-comes-in.md) · grilling · open
 - [ ] [24-09 Sounds for destruction and Cleave](tickets/24-09-destruction-and-cleave-sounds.md) · grilling · open
 - [ ] [24-10 Does a sound change with size, charge and phase?](tickets/24-10-sound-size-and-phase.md) · grilling · open
@@ -497,17 +497,17 @@ Work order: **01-02 Vision and pillars: the pillars** first (breadth answer for 
 - [ ] [26-09 UI, HUD and menus: menu and HUD actions that get a sound](tickets/26-09-menu-and-hud-actions-that-get-a-sound.md) · grilling · open
 - [ ] [26-10 Valley HUD: what it shows](tickets/26-10-valley-hud.md) · grilling · open
 - [ ] [26-11 Field Battle HUD: what it shows](tickets/26-11-field-battle-hud.md) · grilling · open
-- [ ] [26-12 Find the death and end screens](tickets/26-12-find-death-and-end-screens.md) · task · open
+- [ ] [26-12 Find the death and end screens](tickets/26-12-find-death-and-end-screens.md) · task · findings ready
 
 ### 27 Controls and input · [not yet specified](fog/27.md)
 - [ ] [27-01 Controls and input: earlier decisions](tickets/27-01-controls-earlier-decisions.md) · grilling · open
 - [ ] [27-02 Gamepad button support research](tickets/27-02-gamepad-button-support-research.md) · research · findings ready
 - [ ] [27-03 Gamepad action map](tickets/27-03-gamepad-action-map.md) · grilling · open
 - [ ] [27-04 Keep the input map and rebinding](tickets/27-04-keep-the-input-map-and-rebinding.md) · grilling · open
-- [ ] [27-05 Check the wheel binding and leftover gamepad bindings](tickets/27-05-wheel-and-leftover-bindings-check.md) · task · open
+- [ ] [27-05 Check the wheel binding and leftover gamepad bindings](tickets/27-05-wheel-and-leftover-bindings-check.md) · task · findings ready
 - [ ] [27-06 Help screen rewrite](tickets/27-06-help-screen-rewrite.md) · grilling · open
 - [ ] [27-07 Debug keys in release builds](tickets/27-07-debug-keys-in-release.md) · grilling · open
-- [ ] [27-08 Check how the shipped build is exported](tickets/27-08-check-shipped-build-export.md) · task · open
+- [ ] [27-08 Check how the shipped build is exported](tickets/27-08-check-shipped-build-export.md) · task · findings ready
 
 ### 28 Asset production plan · [not yet specified](fog/28.md)
 - [ ] [28-01 Asset production plan: earlier decisions](tickets/28-01-earlier-decisions.md) · grilling · open
@@ -518,7 +518,7 @@ Work order: **01-02 Vision and pillars: the pillars** first (breadth answer for 
 - [ ] [28-06 Asset production plan: licence check for models already on disk](tickets/28-06-licence-check-on-disk-sources.md) · research · findings ready
 - [ ] [28-07 Asset production plan: licence check for Polyfork picks and new sources](tickets/28-07-licence-check-new-sources.md) · research · findings ready
 - [ ] [28-08 Asset production plan: where credits and licences are kept](tickets/28-08-credits-file.md) · grilling · open
-- [ ] [28-09 Asset production plan: check the missing model and data files](tickets/28-09-missing-files-check.md) · task · open
+- [ ] [28-09 Asset production plan: check the missing model and data files](tickets/28-09-missing-files-check.md) · task · findings ready
 - [ ] [28-10 Asset production plan: the blocked Round 3 weapon rebuild](tickets/28-10-round-3-weapon-rebuild.md) · grilling · open
 - [ ] [28-11 Asset production plan: naming and folder rules for assets](tickets/28-11-naming-and-folders.md) · grilling · open
 - [ ] [28-12 Asset production plan: the route from Blender to Godot](tickets/28-12-blender-to-godot-route.md) · grilling · open
@@ -532,15 +532,15 @@ Work order: **01-02 Vision and pillars: the pillars** first (breadth answer for 
 - [ ] [29-06 Code architecture and health: dead code and duplicates](tickets/29-06-dead-code-and-duplicates.md) · grilling · open
 - [ ] [29-07 Code architecture and health: unread data columns and tables](tickets/29-07-unread-data-columns.md) · grilling · open
 - [ ] [29-08 Code architecture and health: which docs are rewritten, and when](tickets/29-08-doc-rewrites.md) · grilling · open
-- [ ] [29-09 Code architecture and health: check the whole game for functions with no caller](tickets/29-09-callerless-functions-check.md) · task · open
+- [ ] [29-09 Code architecture and health: check the whole game for functions with no caller](tickets/29-09-callerless-functions-check.md) · task · findings ready
 - [ ] [29-10 Code architecture and health: data formats for 2.0](tickets/29-10-game-data-formats-and-saves.md) · grilling · open
-- [ ] [29-11 Count the numbers typed in code](tickets/29-11-count-numbers-typed-in-code.md) · task · open
+- [ ] [29-11 Count the numbers typed in code](tickets/29-11-count-numbers-typed-in-code.md) · task · findings ready
 
 ### 30 Testing and quality · [not yet specified](fog/30.md)
 - [ ] [30-01 Testing and quality: earlier decisions](tickets/30-01-earlier-decisions.md) · grilling · open
 - [ ] [30-02 Testing and quality: define a major bug](tickets/30-02-define-major-bug.md) · grilling · open
 - [ ] [30-03 Testing and quality: a fast smoke set](tickets/30-03-fast-smoke-set.md) · grilling · open
-- [ ] [30-04 Testing and quality: find the cause of the flaky tutorial test](tickets/30-04-tutorial-flaky-test.md) · task · open
+- [ ] [30-04 Testing and quality: find the cause of the flaky tutorial test](tickets/30-04-tutorial-flaky-test.md) · task · findings ready
 - [ ] [30-05 Testing and quality: the hand-run scenes](tickets/30-05-hand-run-scenes.md) · grilling · open
 - [ ] [30-06 Testing and quality: the leak lines printed at exit](tickets/30-06-engine-exit-leak-lines.md) · grilling · open
 - [ ] [30-07 Testing and quality: the hands-on feel check](tickets/30-07-hands-on-feel-check.md) · prototype · open
@@ -552,7 +552,7 @@ Work order: **01-02 Vision and pillars: the pillars** first (breadth answer for 
 - [ ] [31-02 Performance budgets: the target machine](tickets/31-02-target-machine.md) · grilling · open
 - [ ] [31-03 Performance budgets: a frame budget for each mode](tickets/31-03-frame-budget-per-mode.md) · grilling · open
 - [x] [31-04 Performance budgets: why the field battle tests got slower](tickets/31-04-field-battle-slowdown-cause.md) · task · closed
-- [ ] [31-05 Performance budgets: measure the known per-frame hot spots](tickets/31-05-measure-hot-spots.md) · task · open
+- [ ] [31-05 Performance budgets: measure the known per-frame hot spots](tickets/31-05-measure-hot-spots.md) · task · findings ready
 - [ ] [31-06 Performance budgets: caps for damage numbers, blood and effects](tickets/31-06-caps-for-counts.md) · grilling · open
 - [ ] [31-07 Performance budgets: the crowd split (Council X phase 2)](tickets/31-07-crowd-split-phase-two.md) · grilling · open
 - [ ] [31-08 Performance budgets: physics interpolation](tickets/31-08-physics-interpolation.md) · prototype · open
@@ -592,5 +592,5 @@ Work order: **01-02 Vision and pillars: the pillars** first (breadth answer for 
 - [ ] [34-05 Playtesting and logging: how notes from play become tickets](tickets/34-05-notes-to-tickets.md) · grilling · open
 - [ ] [34-06 Playtesting and logging: who plays, how many runs, and when](tickets/34-06-who-plays-and-when.md) · grilling · open
 - [ ] [34-07 First 15 minutes with a friend](tickets/34-07-first-15-minutes-with-a-friend.md) · grilling · open
-- [ ] [34-08 Three-minute test death check](tickets/34-08-three-minute-test-death-check.md) · task · open
+- [ ] [34-08 Three-minute test death check](tickets/34-08-three-minute-test-death-check.md) · task · findings ready
 

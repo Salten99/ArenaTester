@@ -1,7 +1,7 @@
 # Check where the four cloth sounds came from
 Type: task
 Branch: 24 Sound effects
-Status: open
+Status: findings ready
 Blocked by: none
 Needs from other branches: none
 Sources: 00-state/J-audio.md section 2 (origin unchecked) and section 6 item 1; `scripts/combat/sfx.gd` line 1-4 and line 27
@@ -15,3 +15,11 @@ The swing sound uses four files named `cloth1` to `cloth4`. Which pack are they 
 
 ## Resolution
 (empty until closed)
+
+## Findings
+Checked 2026-12-19, read only.
+- The four files are `game/sounds/kenney/cloth1.ogg` to `cloth4.ogg` (each with a `.import`). `sfx.gd:27-28` plays them for `swing` and `swing_heavy`.
+- **Nothing in the repo names their pack.** The two licence files beside them are `LICENSE_rpg_audio.txt` ("RPG Audio by Kenney Vleugels (Kenney.nl)", CC0) and `LICENSE_impact_sounds.txt` ("Impact Sounds (1.0)", Kenney, CC0). No file, commit message or `.ogg` header text confirms which one. `.import` files hold only import settings.
+- The names `cloth1..4` do not follow the Impact Sounds scheme (`impact<Material>_<weight>_00N`, which the other 10 prefixes in `sfx.gd:19-30` use); they follow the `name1..n` scheme the `sfx.gd:17` comment attributes to the RPG pack. So the file naming points to RPG Audio (CC0). This is an inference from names, not a recorded source.
+- Added to git in commit `b1aa44a` ("Impact sounds (Kenney CC0 Impact Sounds + RPG Audio in sounds/kenney)..."), the same commit as the licence files; no per-file record.
+- Not checked: the original Kenney RPG Audio download (not on this PC's repo; no network check done).

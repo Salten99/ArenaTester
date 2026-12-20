@@ -9,99 +9,99 @@ Items marked **GAP** are covered nowhere yet: each becomes a ticket, fog, or an 
 
 | Item | Covered by |
 |---|---|
-| scripts/arena/ | 04-01, 04-04, 04-05, 13-02, 13-03, 13-06, 14-02, 14-05 (+10) |
-| scripts/autoload/ | 08-06, 10-06, 12-02, 12-08, 20-02, 22-02, 27-01, 27-02 (+5) |
-| scripts/combat/ | 06-02, 10-04, 11-01, 13-08, 15-02, 18-06, 19-02, 23-02 (+5) |
-| scripts/enemies/ | 13-03, 13-04, 13-07, 15-10 |
-| scripts/flow/ | 05-07, 12-01, 12-04 |
-| scripts/player/ | 06-02, 09-02, 10-02, 11-05, 21-10 |
+| scripts/arena/ | 04-01, 04-04, 04-05, 07-02, 13-02, 13-03, 13-06, 14-02 (+16) |
+| scripts/autoload/ | 07-02, 08-06, 09-02, 10-06, 12-02, 12-08, 13-06, 14-05 (+11) |
+| scripts/combat/ | 06-02, 08-02, 09-02, 10-04, 11-01, 13-08, 14-02, 14-09 (+12) |
+| scripts/enemies/ | 13-03, 13-04, 13-06, 13-07, 14-09, 15-03, 15-10, 17-03 (+2) |
+| scripts/flow/ | 05-07, 12-01, 12-04, 13-06, 17-02, 17-03, 29-11 |
+| scripts/player/ | 06-02, 07-02, 08-02, 09-02, 10-02, 11-05, 14-09, 17-03 (+5) |
 | scripts/progression/ | 04-01, 29-02 (progression code belongs to branch 4; its file sizes to 29) |
 | scripts/run/ | 03-01, 04-02, 29-02 (run flow and saving) |
-| scripts/ui/ | 03-01, 25-02, 26-01, 26-03, 26-07, 26-11, 27-05, 27-06 (+1) |
-| scripts/valley/ | 02-02, 15-03, 15-10, 17-01, 17-02, 17-06, 17-13, 22-03 (+2) |
-| scripts/visual/ | 20-05, 21-04, 21-06, 21-09 |
-| scripts/world/ | 12-02, 15-03, 15-09, 17-02, 17-08, 28-01, 28-11 |
-| arena/arena.gd (554 lines) | 01-01, 01-02, 03-01, 03-02, 03-04, 04-01, 04-02, 04-03 (+107) |
-| arena/endless_arena.gd (772 lines) | 05-04, 05-08, 06-08, 06-10, 13-02, 13-03, 14-02, 14-03 (+12) |
-| arena/field_battle.gd (516 lines) | 05-05, 06-10, 13-02, 15-01, 15-02, 15-03, 15-04, 15-05 (+5) |
+| scripts/ui/ | 03-01, 13-06, 14-05, 25-02, 26-01, 26-03, 26-07, 26-11 (+6) |
+| scripts/valley/ | 02-02, 07-02, 14-02, 14-05, 14-09, 15-03, 15-10, 17-01 (+11) |
+| scripts/visual/ | 14-09, 17-03, 20-05, 21-04, 21-06, 21-09, 29-09, 29-11 (+1) |
+| scripts/world/ | 12-02, 14-02, 14-05, 15-03, 15-09, 17-02, 17-03, 17-08 (+2) |
+| arena/arena.gd (554 lines) | 01-01, 01-02, 03-01, 03-02, 03-04, 04-01, 04-02, 04-03 (+115) |
+| arena/endless_arena.gd (772 lines) | 05-04, 05-08, 06-08, 06-10, 07-02, 13-02, 13-03, 13-04 (+16) |
+| arena/field_battle.gd (516 lines) | 05-05, 06-10, 13-02, 15-01, 15-02, 15-03, 15-04, 15-05 (+7) |
 | combat/breakable.gd (340 lines) | 18-08, 18-18, 18-19, 29-03 |
-| combat/combat_tuning.gd (1251 lines) | 06-02, 06-03, 06-04, 06-05, 06-06, 06-07, 06-08, 06-09 (+44) |
-| combat/element_fx.gd (621 lines) | 23-02, 23-03, 23-11, 29-06 |
-| combat/godly_gift_manager.gd (402 lines) | 04-05 |
-| combat/ultimate_fx.gd (414 lines) | 23-03, 23-11 |
-| combat/vfx.gd (384 lines) | 23-02, 23-03, 23-07, 23-08, 23-11, 29-06, 31-05, 31-06 |
-| combat/weapon_moveset.gd (320 lines) | 08-03, 08-04, 09-04, 09-05, 21-04, 24-04 |
-| enemies/enemy.gd (2052 lines) | 03-01, 05-05, 07-06, 08-01, 08-09, 08-11, 08-13, 08-15 (+52) |
-| flow/run_director.gd (672 lines) | 03-01, 03-04, 04-07, 05-07, 12-01, 12-04, fog/26 |
+| combat/combat_tuning.gd (1251 lines) | 06-02, 06-03, 06-04, 06-05, 06-06, 06-07, 06-08, 06-09 (+50) |
+| combat/element_fx.gd (621 lines) | 23-02, 23-03, 23-11, 29-06, 29-11 |
+| combat/godly_gift_manager.gd (402 lines) | 04-05, 29-09 |
+| combat/ultimate_fx.gd (414 lines) | 23-03, 23-11, 29-11 |
+| combat/vfx.gd (384 lines) | 23-02, 23-03, 23-07, 23-08, 23-11, 29-06, 29-09, 29-11 (+2) |
+| combat/weapon_moveset.gd (320 lines) | 08-03, 08-04, 09-02, 09-04, 09-05, 21-04, 24-04 |
+| enemies/enemy.gd (2052 lines) | 03-01, 05-05, 07-06, 08-01, 08-09, 08-11, 08-13, 08-15 (+58) |
+| flow/run_director.gd (672 lines) | 03-01, 03-04, 04-07, 05-07, 12-01, 12-04, 13-06, 17-02 (+4) |
 | player/ability_runner.gd (477 lines) | 10-09, 29-02 (runs the god abilities) |
-| player/chain.gd (769 lines) | 06-10, 07-06, 08-03, 08-11, 08-13, 08-18, 09-06, 10-04 (+5) |
-| player/god_moves.gd (475 lines) | 06-04, 10-09, 19-12 |
-| player/mount.gd (417 lines) | 06-01, 06-11, 06-13, 07-01, 07-08, 08-15, 15-07, 24-04 (+6) |
-| player/player.gd (2171 lines) | 02-02, 03-03, 03-04, 03-05, 04-04, 05-03, 05-04, 05-05 (+80) |
-| player/spells.gd (1393 lines) | 07-01, 07-05, 07-06, 08-05, 10-02, 10-03, 10-04, 10-05 (+30) |
-| ui/hud.gd (587 lines) | 26-05, 26-06, 26-07, 26-10, 26-11, 27-06, 29-03, fog/26 |
+| player/chain.gd (769 lines) | 06-10, 07-06, 08-03, 08-11, 08-13, 08-18, 09-06, 10-04 (+8) |
+| player/god_moves.gd (475 lines) | 06-04, 10-09, 19-12, 29-11 |
+| player/mount.gd (417 lines) | 06-01, 06-11, 06-13, 07-01, 07-02, 07-08, 08-15, 15-07 (+9) |
+| player/player.gd (2171 lines) | 02-02, 03-03, 03-04, 03-05, 04-04, 05-03, 05-04, 05-05 (+92) |
+| player/spells.gd (1393 lines) | 07-01, 07-05, 07-06, 08-05, 10-02, 10-03, 10-04, 10-05 (+34) |
+| ui/hud.gd (587 lines) | 13-06, 14-05, 17-02, 17-03, 26-05, 26-06, 26-07, 26-10 (+6) |
 | valley/loot_spots.gd (419 lines) | 17-02 (part of the valley generation audit) |
-| valley/valley.gd (1116 lines) | 01-01, 02-01, 02-02, 03-01, 03-02, 04-01, 04-02, 04-03 (+114) |
-| valley/valley_terrain.gd (1149 lines) | 17-01, 17-02, 17-12 |
-| valley/valley_world.gd (1268 lines) | 17-01, 17-02, 18-24, 19-02, 22-03, 22-04 |
-| valley/world_events.gd (688 lines) | 15-03, 17-01, 17-02 |
+| valley/valley.gd (1116 lines) | 01-01, 02-01, 02-02, 03-01, 03-02, 04-01, 04-02, 04-03 (+123) |
+| valley/valley_terrain.gd (1149 lines) | 17-01, 17-02, 17-03, 17-12, 29-09, 29-11 |
+| valley/valley_world.gd (1268 lines) | 17-01, 17-02, 17-03, 18-24, 19-02, 22-03, 22-04, 29-11 |
+| valley/world_events.gd (688 lines) | 13-06, 15-03, 17-01, 17-02, 17-03, 29-11 |
 | visual/beast_model.gd (304 lines) | 21-05, 21-06 |
-| visual/character_model.gd (1336 lines) | 21-03, 21-04, 21-05, 21-09, 21-11, 22-07 |
+| visual/character_model.gd (1336 lines) | 21-03, 21-04, 21-05, 21-09, 21-11, 22-07, 28-09, 29-09 (+2) |
 
 ## Scenes (10 items, 0 gaps)
 
 | Item | Covered by |
 |---|---|
-| scenes/endless_arena.tscn | 05-04, 05-08, 06-08, 06-10, 13-02, 13-03, 14-02, 14-03 (+12) |
-| scenes/field_battle.tscn | 05-05, 06-10, 13-02, 15-01, 15-02, 15-03, 15-04, 15-05 (+5) |
+| scenes/endless_arena.tscn | 05-04, 05-08, 06-08, 06-10, 07-02, 13-02, 13-03, 13-04 (+17) |
+| scenes/field_battle.tscn | 05-05, 06-10, 13-02, 15-01, 15-02, 15-03, 15-04, 15-05 (+8) |
 | scenes/gladiator_arena.tscn | 22-03, 22-06 |
-| scenes/main.tscn | 01-01, 01-02, 03-02, 11-06, 12-08, 15-02, 16-02, 16-04 (+11) |
-| scenes/museum_arena.tscn | 03-02 |
-| scenes/run_director.tscn | 03-01, 03-04, 04-07, 05-07, 12-01, 12-04, fog/26 |
-| scenes/start_menu.tscn | 03-01, 03-03, 03-05, 25-02, 26-01, 26-06, 34-07 |
-| scenes/test_arena.tscn | 03-03, 03-05, 07-04, 14-09 |
-| scenes/tutorial_arena.tscn | 26-07, fog/26 |
-| scenes/valley.tscn | 01-01, 02-01, 02-02, 03-01, 03-02, 04-01, 04-02, 04-03 (+126) |
+| scenes/main.tscn | 01-01, 01-02, 03-02, 09-02, 11-06, 12-08, 15-02, 16-02 (+14) |
+| scenes/museum_arena.tscn | 03-02, 34-08 |
+| scenes/run_director.tscn | 03-01, 03-04, 04-07, 05-07, 12-01, 12-04, 13-06, 17-02 (+4) |
+| scenes/start_menu.tscn | 03-01, 03-03, 03-05, 25-02, 26-01, 26-06, 26-12, 34-07 (+1) |
+| scenes/test_arena.tscn | 03-03, 03-05, 07-02, 07-04, 14-09, 34-08 |
+| scenes/tutorial_arena.tscn | 26-07, 26-12, 30-04, 34-08, fog/26 |
+| scenes/valley.tscn | 01-01, 02-01, 02-02, 03-01, 03-02, 04-01, 04-02, 04-03 (+136) |
 
 ## Data tables (20 items, 0 gaps)
 
 | Item | Covered by |
 |---|---|
-| data/army_units.json | 13-02, 13-06, 14-08, 15-03, 15-04 |
+| data/army_units.json | 13-02, 13-06, 14-05, 14-08, 15-03, 15-04 |
 | data/barbarian_camps.json | 05-07, 14-05, 17-03, 17-05 |
-| data/barbarians_beasts.json | 13-02, 13-06, 14-09 |
-| data/champions.json | 08-01, 08-09, 10-01, 13-01, 13-07, 17-03, fog/08, fog/17 |
+| data/barbarians_beasts.json | 13-02, 13-06, 14-05, 14-09, 15-03 |
+| data/champions.json | 08-01, 08-09, 10-01, 13-01, 13-07, 14-05, 17-03, fog/08 (+1) |
 | data/duo_godly_gifts.json | 04-01, 04-05 |
 | data/encounters.json | 05-07, 14-01, 14-02, 14-03, 14-04, 14-05, 14-06, 14-07 (+13) |
-| data/evil_tribe.json | 02-01, 02-03, 13-02, 15-09, 17-03, 17-07, 17-08 |
-| data/god_abilities.json | 10-02, 10-08 |
+| data/evil_tribe.json | 02-01, 02-03, 13-02, 14-05, 15-09, 17-02, 17-03, 17-07 (+2) |
+| data/god_abilities.json | 10-02, 10-08, 23-11 |
 | data/godly_gifts.json | 04-01, 04-05 |
-| data/gods.json | 01-03, 02-01, 02-03, 04-03, 04-05, 04-06, 06-14, 10-01 (+27) |
+| data/gods.json | 01-03, 02-01, 02-03, 04-03, 04-05, 04-06, 06-14, 10-01 (+30) |
 | data/home_base_buildings.json | 17-03, 17-06 |
 | data/level_up_options.json | 04-04 |
-| data/lists.json | 04-06, 04-08, 06-03, 06-12, 07-06, 08-02, 08-15, 08-18 (+25) |
+| data/lists.json | 04-06, 04-08, 06-03, 06-12, 07-06, 08-02, 08-15, 08-18 (+30) |
 | data/mounts.json | 06-01, 06-13, 17-03, 20-08, 28-06, fog/17 |
-| data/races.json | 02-02, 04-01, 04-03, 04-06, 04-08, 06-12, 09-01, 09-03 (+12) |
+| data/races.json | 02-02, 04-01, 04-03, 04-06, 04-08, 06-12, 09-01, 09-02 (+16) |
 | data/starting_options.json | 04-07, 17-03 |
 | data/status_effects.json | 10-02, 10-03, 10-04, 10-05, 10-06, 11-02, 11-03, 11-04 |
 | data/tribe_members.json | 13-02, 15-03, 15-09, 17-03, 17-07 |
-| data/valley_regions.json | 17-03, 17-04 |
+| data/valley_regions.json | 17-02, 17-03, 17-04 |
 | data/weapons.json | 04-07, 08-03, 08-12, 09-01, 09-02, 09-03, 09-04, 09-07 (+21) |
 
 ## Asset folders (13 items, 0 gaps)
 
 | Item | Covered by |
 |---|---|
-| models/ | 14-09, 19-01, 20-01, 20-03, 20-05, 20-06, 20-07, 20-08 (+19) |
-| models/free/ | 20-03, 20-04, 20-05, 20-12, 25-04, 28-01, 28-06, 28-11 |
+| models/ | 14-09, 17-02, 19-01, 20-01, 20-03, 20-05, 20-06, 20-07 (+20) |
+| models/free/ | 14-09, 20-03, 20-04, 20-05, 20-12, 25-04, 28-01, 28-06 (+1) |
 | models/fx/ | 19-01, 23-01, 28-01, 28-08, 28-11, 32-01 |
-| models/gen/ | 14-09, 20-03, 20-06, 20-09, 21-07, 21-08, 28-01, 28-02 (+3) |
-| models/human/ | 21-03, 28-12, 32-08 |
+| models/gen/ | 14-09, 17-02, 20-03, 20-06, 20-09, 21-07, 21-08, 28-01 (+5) |
+| models/human/ | 21-03, 28-09, 28-12, 32-08 |
 | models/kaykit/ | 28-01, 28-11 |
-| models/own/ | 19-01, 20-01, 20-04, 20-06, 20-08, 21-01, 23-01, 24-06 (+6) |
-| models/quaternius/ | 21-02, 21-03 |
-| sounds/ | 24-05, 24-06, 24-13, 28-07, 28-08 |
-| sounds/kenney/ | 24-05, 24-13, 28-07, 28-08 |
+| models/own/ | 14-09, 19-01, 20-01, 20-04, 20-06, 20-08, 21-01, 23-01 (+7) |
+| models/quaternius/ | 21-02, 21-03, 28-09 |
+| sounds/ | 24-05, 24-06, 24-07, 24-13, 28-07, 28-08 |
+| sounds/kenney/ | 24-05, 24-07, 24-13, 28-07, 28-08 |
 | textures/ | 22-08, 28-02 (textures follow the chosen look and the asset list) |
 | textures/photo/ | 22-02, 22-08, 28-06 (photo ground textures: look, shaders, licence check) |
 | materials/ | 22-08 (materials follow the chosen look) |
@@ -115,7 +115,7 @@ Items marked **GAP** are covered nowhere yet: each becomes a ticket, fog, or an 
 | shaders/cleave_half.gdshader | 22-08 |
 | shaders/element_skin.gdshader | 12-06, 22-07, 22-08 |
 | shaders/far_crowd.gdshader | 13-05, 22-08, 24-04, 24-12 |
-| shaders/ground.gdshader | 01-01, 01-02, 01-03, 06-03, 06-04, 06-05, 08-16, 09-04 (+31) |
+| shaders/ground.gdshader | 01-01, 01-02, 01-03, 06-03, 06-04, 06-05, 08-16, 09-04 (+33) |
 | shaders/ice_snake_skin.gdshader | 22-08 |
 | shaders/laid.gdshaderinc | 18-14, 22-08 |
 | shaders/quicksand.gdshader | 06-05, 10-06, 13-09, 19-03, 19-12, 22-08, fog/10 |
@@ -131,24 +131,24 @@ Items marked **GAP** are covered nowhere yet: each becomes a ticket, fog, or an 
 | action move_right | 27-04, 27-03 (as above) |
 | action jump | 06-01, 06-02, 06-04, 06-07, 06-12, 06-13, 09-05, 10-02 (+13) |
 | action sprint | 06-02, 06-03, 06-09, 06-11, 08-05, 10-03, 24-04, 26-05 (+1) |
-| action dodge | 04-01, 06-01, 06-02, 06-05, 08-01, 08-05, 08-14, 09-11 (+6) |
+| action dodge | 04-01, 06-01, 06-02, 06-05, 08-01, 08-02, 08-05, 08-14 (+8) |
 | action ability_signature | 27-04, 10-09 (ability keys) |
 | action ability_special | 27-04, 10-09 (ability keys) |
 | action ability_ultimate | 27-04, 10-07 (ability keys) |
 | action throw_weapon | 08-12 |
-| action throw_knife | 09-08, 27-06 |
+| action throw_knife | 09-02, 09-08, 27-06 |
 | action drink_potion | 09-09 (potion key H, no handler) |
-| action sidearm | 03-01, 09-01, 09-07, 12-08, 27-03, 27-06 |
+| action sidearm | 03-01, 09-01, 09-02, 09-07, 12-08, 27-03, 27-06 |
 | action spyglass | 07-01, 07-08, 15-07, 26-02, 26-05, 27-03, 27-06 |
 | action god_mode | 27-07 (debug key in release builds) |
-| action camera_view | 27-02 |
+| action camera_view | 07-02, 27-02 |
 | action choose_1 | 26-08, 27-04 (level-up choices; menus with a gamepad) |
 | action choose_2 | 26-08, 27-04 (as above) |
 | action choose_3 | 26-08, 27-04 (as above) |
 | action release_mouse | 27-02 |
 | action interact | 09-09, 27-03, 27-06 |
-| action mount | 06-01, 06-11, 06-13, 07-01, 07-08, 08-15, 15-07, 24-04 (+6) |
-| action valley_map | 17-02 |
+| action mount | 06-01, 06-11, 06-13, 07-01, 07-02, 07-08, 08-15, 15-07 (+9) |
+| action valley_map | 14-05, 17-02, 17-03, 29-11 |
 | action retro_look | 20-02, 22-02, 26-01 |
 | action debug_help | 27-06, 27-07 (debug keys in release builds) |
 | action debug_spawn | 27-07 (debug keys in release builds) |
@@ -179,7 +179,7 @@ Items marked **GAP** are covered nowhere yet: each becomes a ticket, fog, or an 
 | docs/SAND_FX_PLAN.md | 19-01, 19-03, 19-12 |
 | MAGIC_ANIMATIONS.md | 28-09 |
 | docs/level_planner.html | 16-03, 16-06, 32-05, 32-06, fog/32 |
-| mockups/sculta/ (review.md, style_ref/STYLE.md, polyfork/) and mockups/polyfork_catalog/ | 09-10, 20-03, 20-04, 20-05, 20-06, 20-07, 28-03, 28-07 (+3) |
+| mockups/sculta/ (review.md, style_ref/STYLE.md, polyfork/) and mockups/polyfork_catalog/ | 09-10, 20-03, 20-04, 20-05, 20-06, 20-07, 28-03, 28-07 (+4) |
 | game/ARCHITECTURE.md, docs/CODE_MAP.md | 29-08 (doc rewrites) |
 | agent-harness/ (ARENA.md, cli-anything-arena skill) | 32-05, 32-07 |
 
@@ -191,7 +191,7 @@ Items marked **GAP** are covered nowhere yet: each becomes a ticket, fog, or an 
 | demo map 02-pick-roster | 10-09 |
 | demo map 03-clear-junk | 29-06 (dead code and duplicates) |
 | demo map 04-code-map | 10-03, 10-04 |
-| demo map 05-combat-feel-gaps | 10-02, 10-05 |
+| demo map 05-combat-feel-gaps | 08-02, 10-02, 10-05 |
 | demo map 06-run-loop | 03-04, 05-01, 05-04 |
 | demo map 07-itch-export | 27-08 (out of scope as publishing (brief); the export check stays in 27-08) |
 | demo map 08-elemental-avatars | 06-14, 10-03, 10-07, 12-01, 12-05, 12-06, 12-07, 21-01 |
@@ -213,7 +213,7 @@ Items marked **GAP** are covered nowhere yet: each becomes a ticket, fog, or an 
 | demo map 24-feedback-kit | 23-10 |
 | demo map 25-spell-post-pass | 23-04 |
 | demo map 26-warm-grade | 22-01, 22-05, 23-05 |
-| demo map 27-particle-pools | 23-07 |
+| demo map 27-particle-pools | 23-07, 27-08 |
 | demo map 28-sand-floor | 18-24, 18-26, 19-03, 19-04, 19-12, 20-05 |
 | demo map 29-arena-fire | 11-04, 19-13, 23-12 |
 | demo map 30-audio-buses-cues | 24-02, 24-10, 24-11, 24-12, 25-01, 25-04, 25-06 |
@@ -456,8 +456,8 @@ Items marked **GAP** are covered nowhere yet: each becomes a ticket, fog, or an 
 | no valley frame-time test or rendered frame numbers | 22-05, 22-06, 23-05, 31-03, fog/22, fog/23, fog/31 |
 | no licence files for part of `free/` | 20-01, 20-03, 20-05, 20-07, 20-09, 20-11, 21-02, 21-03 (+17) |
 | no generators for `gen/` | 20-06 |
-| no Sculta compiler | 09-10, 20-06, 20-07, 28-10, 32-02, 32-03 |
-| no UAL source packs | 21-02, 21-03, 24-05, 24-06, 25-04, 28-06, 28-07 |
+| no Sculta compiler | 09-10, 20-06, 20-07, 28-09, 28-10, 32-02, 32-03 |
+| no UAL source packs | 13-06, 17-02, 21-02, 21-03, 24-05, 24-06, 25-04, 28-06 (+2) |
 | no audit of valley generation | 17-01, 17-02 |
 | arena runs save nothing and log no deaths to the profile | 04-02 |
 | the data check covers 6 of 20 tables | 21-07 |
@@ -466,7 +466,7 @@ Items marked **GAP** are covered nowhere yet: each becomes a ticket, fog, or an 
 
 | Item | Covered by |
 |---|---|
-| GodsGame/CLAUDE.md | 07-04, 08-18, 11-01, 11-06, 18-11, 18-12, 18-13, 29-01 (+4) |
+| GodsGame/CLAUDE.md | 07-04, 08-18, 11-01, 11-06, 13-06, 18-11, 18-12, 18-13 (+7) |
 | GodsGame/CREDITS.md | 20-05, 21-02, 24-06, 25-04, 28-06, 28-07, 28-08 |
 | GodsGame/DECISIONS.md | 17-09, 17-12, 17-13, 20-02 |
 | GodsGame/GETTING_STARTED.md | out of scope (setup notes for the old project; GodsGame is a read-only reference (R2-8)) |
