@@ -9,7 +9,7 @@ stages = [
  {"order":5,"stage":"Stage 2b/2c: coverage and links","done":2,"total":2,"note":"Coverage 415 items, 0 gaps; links wired, 0 loops; 4 conflicts settled"},
  {"order":6,"stage":"Stage 3: council","done":1,"total":1,"note":"9 seats; play now, build as we go, fewer sessions, fixes approved"},
  {"order":7,"stage":"Stage 4: fold back, PLAN.md","done":1,"total":1,"note":"PLAN.md approved 2026-12-20"},
- {"order":8,"stage":"Stage 5: work the tickets","done":0,"total":1,"note":"346 open tickets; next: play each mode, AFK checks, earlier-decisions batch"},
+ {"order":8,"stage":"Stage 5: work the tickets","done":0,"total":1,"note":"315 of 360 open (map check 1: 346 -> 317, tools clean). Closed: 28 findings, 01-02 pillars, 33-03 rhythm, 33-04 scope check. Next: 01-04 smallest 2.0 after 03-02"},
 ]
 B = [
  (1,"Vision and pillars","Direction","Grill pillars first"),(2,"World, setting and tone","Direction","Light: text only"),

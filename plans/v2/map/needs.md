@@ -195,7 +195,6 @@ Each open ticket that needs a decision from another branch. Each need names the 
 | 32-08 Tools: the Blender helper scripts for the user's own models | 28-12 the route from Blender to Godot (the route from Blender to Godot) |
 | 32-09 Tools: the feel lab | 06-01 earlier decisions (movement feel rules); 08-01 earlier decisions (combat feel rules) |
 | 33-02 Production and workflow: 2.0 milestones | 01-02 the pillars (the pillars (milestones are checked against them)) |
-| 33-04 Production and workflow: the scope check against "it never gets finished" | 01-02 the pillars (the pillars the scope is checked against) |
 | 33-06 Production and workflow: clean up the old branches and worktrees | 15-01 earlier decisions (whether the battle work in claude/festive-meitner-b5a1be is kept) |
 | 33-10 Production and workflow: Small Magic phase two, go or wait | 18-21 Destruction bench: measured budget (destruction bench result) |
 | 34-02 Playtesting and logging: what each run writes to the log | 05-07 what the run recap shows (the run recap and the result kinds); 03-04 how long a run lasts in each mode (the run structure in each mode) |

@@ -68,3 +68,4 @@ Read by `coverage.py`. One line per item the text search misses: `- group | item
 - Decisions ledger | D162 PLAN.md approved; Stage 5 (working the map) starts in the order PLAN.m | PLAN.md | Stage 4 approval
 - Decisions ledger | D163 The 2.0 pillars, phrase plus one-line test | map/tickets/01-02 | Stage 5 decision
 - Decisions ledger | D164 Weekly rhythm: as time allows, mixed sessions, play inside each | map/tickets/33-03 | Stage 5 decision
+- Decisions ledger | D165 Scope check: count, tools, dashboard; flag and user decides; cut by pillars | map/tickets/33-04 | Stage 5 decision

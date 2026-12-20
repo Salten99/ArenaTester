@@ -13,7 +13,7 @@ Pantheon Valley 2.0: a playable game built to a release standard, not published 
 - **Build as we go (D159):** everything is planned in depth on [the map](map/MAP.md). A piece is built and playtested as soon as its own tickets, and the tickets they need, are closed. What a playtest teaches can reopen or change open tickets.
 - **One decision ticket per session.** Questions are multiple choice, recommendation first, with an Other box. Task and research tickets ("AFK": Claude runs them, no answer needed) run alongside.
 - **Fewer sessions (D160):** "keep as built" is the first option wherever something already exists, so a branch with nothing to change closes fast. The 34 "earlier decisions" tickets are worked in batches. Sound and music are down to a handful of tickets. The asset plan is filled in from the other branches.
-- **A map check after every 10 closed tickets** (R3-2). Each check also compares the open count with the last check. *Council recommendation, not yet a user decision:* if the open count did not drop, the next session cuts something.
+- **A map check after every 10 closed tickets** (R3-2). Each check also compares the open count with the last check. If the open count did not drop, the check flags it and the user decides whether to cut; a cut takes whatever serves the pillars least (D165). Each check updates the dashboard.
 - Claude does the work and explains it plainly; the user decides, plays, and makes levels, maps, modular pieces, lore and some models.
 
 ## Key decisions so far
