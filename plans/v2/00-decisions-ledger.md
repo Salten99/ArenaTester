@@ -207,6 +207,8 @@ Date shorthand: "12-18" = 2026-12-18.
 | D190 | Earlier code decisions kept as built: D1, D11, D14, D15, D16. | "Keep as built" | 2026-12-20 | `plans/v2/map/tickets/29-01` | HOLDS |
 | D191 | Big files are split only when their system is built or reworked, not in a first pass. Today 7 files are over 1,000 lines: player.gd 2,171, enemy.gd 2,047, spells.gd 1,393, character_model.gd 1,336, valley_world.gd 1,268, combat_tuning.gd 1,251, valley_terrain.gd 1,149. | "When a system is touched" | 2026-12-20 | `plans/v2/map/tickets/29-02` | HOLDS |
 | D192 | The combat feel target, from pillars 2 and 3 (D163): "Every hit is heavy, and the enemy reacts to where and how hard it was hit." Test: a hit that feels light, or whose reaction does not match its direction or force, fails. Every combat ticket is checked against it. | "Use pillars 2 and 3" (wording drafted by Claude from the pillars, chosen by the user) | 2026-12-20 | `plans/v2/map/tickets/08-21` | HOLDS |
+| D193 | Earlier weapon decisions kept as built: D2, D23, D56, D74, D102, D106, D110 hold; D3, D27, D29 and D100 stay overtaken. | "Keep as built" | 2026-12-20 | `plans/v2/map/tickets/09-01` | HOLDS |
+| D194 | Earlier race and look decisions kept as built: D4, D72, D102, D106, D110, D73/D83 and the elemental avatar (ticket 08) hold; D30 stays overtaken (the 2.0 look is branch 20's). | "Keep as built" | 2026-12-20 | `plans/v2/map/tickets/12-01` | HOLDS |
 
 ---
 

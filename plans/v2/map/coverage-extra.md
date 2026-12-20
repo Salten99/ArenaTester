@@ -96,3 +96,5 @@ Read by `coverage.py`. One line per item the text search misses: `- group | item
 - Decisions ledger | D190 Earlier code decisions kept as built: D1, D11, D14, D15, D16. | map/tickets/29-01 | Stage 5 decision
 - Decisions ledger | D191 Big files are split only when their system is built or reworked, not i | map/tickets/29-02 | Stage 5 decision
 - Decisions ledger | D192 The combat feel target, from pillars 2 and 3 (D163): "Every hit is hea | map/tickets/08-21 | Stage 5 decision
+- Decisions ledger | D193 Earlier weapon decisions kept as built: D2, D23, D56, D74, D102, D106, | map/tickets/09-01 | Stage 5 decision
+- Decisions ledger | D194 Earlier race and look decisions kept as built: D4, D72, D102, D106, D1 | map/tickets/12-01 | Stage 5 decision

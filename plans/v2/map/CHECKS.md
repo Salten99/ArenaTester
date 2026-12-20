@@ -24,3 +24,10 @@ One entry after every 10 closed tickets (D165). Each checks that the open count 
 - **Tools:** `check_links.py` problems 0, cycles 0. `coverage.py` 439 items, 0 gaps (D174-D182 pinned).
 - **Dashboard:** refreshed (D165).
 - **For the Play piece:** the Colosseum is its only arena (D177); the three other settings come out when Play is built. Enemy roster and roles stay as built (D180, D181). The wave mix is retuned after its playtest, with its rules moved into the tuning file (D182).
+
+## Check 4: 2026-12-20
+- **Open count:** 298 → 287 (11 closed: 08-20, 07-09, 23-10, 13-05, 26-01, 26-02, 29-01, 29-02, 08-21, 09-01, 12-01). It dropped.
+- **Tools:** `check_links.py` problems 0, cycles 0. `coverage.py` 0 gaps (D183-D194 pinned).
+- **Dashboard:** refreshed (D165).
+- **Rule change:** D187, plan first, then build. Playtests and building wait until the whole game is planned; the recording tickets (06-02, 07-04, 08-06) and the tickets waiting on them stay open until then.
+- **Held by recordings:** 08-07 (hit-stop) waits on 08-06.

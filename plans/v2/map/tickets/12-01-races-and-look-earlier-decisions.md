@@ -1,7 +1,7 @@
 # Races and the player's look: earlier decisions
 Type: grilling
 Branch: 12 Races and the player's look
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: plans/v2/00-decisions-ledger.md D4, D29, D30, D37, D72, D73, D83, D102, D106, D110; plans/v2/00-state/E1-player.md section 9 (elemental avatar); docs/wayfinder/tickets/08-elemental-avatars.md; plans/v2/00-state/C-data.md (races); plans/v2/02-breadth.md row 12
@@ -27,4 +27,4 @@ Decisions to re-confirm:
 - Race stat columns are shown on the start screen only, never applied (C-data.md item 2).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-20 (D194). "Keep as built". Earlier race and look decisions kept as built: D4, D72, D102, D106, D110, D73/D83 and the elemental avatar (ticket 08) hold; D30 stays overtaken (the 2.0 look is branch 20's).

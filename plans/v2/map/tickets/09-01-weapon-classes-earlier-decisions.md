@@ -1,7 +1,7 @@
 # Weapon classes and movesets: earlier decisions
 Type: grilling
 Branch: 9 Weapon classes and movesets
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: brief (re-confirmed in each branch); ledger D2, D3, D23, D27, D29, D56, D74, D100, D102, D106, D110; movesets MAP and tickets 03-08
@@ -26,4 +26,4 @@ For each earlier decision that touches weapon classes and movesets, keep, change
 - D23 text: "no script-generated assets in the finished game" (ledger row D23, 2026-12-19).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-20 (D193). "Keep as built". Earlier weapon decisions kept as built: D2, D23, D56, D74, D102, D106, D110 hold; D3, D27, D29 and D100 stay overtaken.
