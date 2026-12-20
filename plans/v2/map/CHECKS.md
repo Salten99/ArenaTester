@@ -9,3 +9,11 @@ One entry after every 10 closed tickets (D165). Each checks that the open count 
 - **01-02 pillars (D163) unblock:** 08-21 (feel target), 33-02 (milestones), 33-04 (scope check / cut rule). Every other branch is now checked against the five pillars when its ticket is worked.
 - **Findings that corrected ticket facts:** 13-04 (push-apart cap vs attack turns), 14-05 (missed the `ev_` rows), 15-03 (six army roles; tribe members are not soldiers). The corrections are in those closed tickets. Open tickets that cite them refresh their Facts when worked, as the "Working a ticket" rule already says.
 - **Not done in this check:** no time estimates yet. The skeptic's "check the total against 5 to 10 hours a week" waits for 33-11, which runs after 33-02. The dashboard was not updated (that rule came with D165, after this check).
+
+## Check 2: 2026-12-20, at commit a315002
+- **Open count:** 317 → 307 (10 closed: 33-03, 33-04, 03-01, 03-02, 01-04, 05-01, 05-02, 06-01, 07-01, 08-01). It dropped.
+- **Frontier:** 51 → 50; 74 wait on another branch.
+- **Tools:** `check_links.py` problems 0, cycles 0. `coverage.py` 430 items, 0 gaps (D164-D173 pinned).
+- **Dashboard:** refreshed (D165).
+- **Built since check 1:** Jail, Practice and Custom battle deleted from the game (D167, commit 178bb7e); tests pass.
+- **First piece:** Play with its Tutorial (D168). Its movement, camera and combat earlier decisions are kept (D171-D173); its feel tickets wait on the user's recordings (06-02, 07-04, 08-06).
