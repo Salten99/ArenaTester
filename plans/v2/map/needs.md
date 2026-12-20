@@ -36,7 +36,6 @@ Each open ticket that needs a decision from another branch. Each need names the 
 | 08-09 Knockback, knockdown and enemy launches | 21-05 Enemy hit, stagger, knockdown and get-up clips (knockdown, get-up and stagger clips (the branch 21 answer says none exist yet)); 13-07 Enemy reactions to hits (enemy weight rules) |
 | 08-10 Cleave: keep the freeze and clip-plane split, rebuild the ring question | 09-03 Which classes stay in 2.0 and what each one is (which weapon can cleave (blade only?)); 23-04 Three screen effects: shockwave, cut line, flash (the cut effect) |
 | 08-11 Grab, crush and hurl: keep, rework or rebuild | 13-07 Enemy reactions to hits (which enemies can be grabbed (enemy weights)); 21-13 Characters, creatures and animation: grab, carry and chain animations (grab and carry animations) |
-| 08-12 Throwing your weapon (G): keep, rework or drop | 09-03 Which classes stay in 2.0 and what each one is (which weapons can be thrown) |
 | 08-13 The chain (grapple hook): keep, rework or drop | 21-13 Characters, creatures and animation: grab, carry and chain animations (chain animations; none in the clip list, unchecked) |
 | 08-14 Blocking and parrying: who can parry, and whether blocking exists | 09-03 Which classes stay in 2.0 and what each one is (the class list (only Guardian parries today)) |
 | 08-15 Friendly fire: does your own side get hurt | 15-08 Allies in valley fights and in Play (allies, the mount, companions and villagers in a fight) |
@@ -47,7 +46,6 @@ Each open ticket that needs a decision from another branch. Each need names the 
 | 09-04 Weapon numbers: damage, attack speed, reach and heavy per weapon | 08-16 Damage, crit and the element share on hits (the damage and crit rules) |
 | 09-06 Fists and the starting kit | 12-05 The character pick at the start (the valley starting pick (HANDOFF open question on fists)); 04-07 Progression and meta: starting options table (starting options) |
 | 09-07 Sidearms: the bow and the staff on C and the wheel | 04-06 Progression and meta: unlocks between runs (sidearm unlocks, if any) |
-| 09-08 Homing knife (V): keep, rework or drop | 08-12 Throwing your weapon (G): keep, rework or drop (the throw (G) rules) |
 | 09-09 Weapon pickups, racks and the potion key (H) | 16-03 What each 2.0 map is for, and its size and layout (where pickups and racks are placed); 04-04 Progression and meta: level-ups and healing per mode (potions and healing items in 2.0 progression) |
 | 09-10 Weapon look: size, god-colour glow and which models stay | 20-04 Style guide: what it must fix (the style guide (look of weapons)); 28-03 Asset production plan: who makes each asset (who makes each weapon model); 32-02 Tools: the Sculta compiler (the compiler for the Sculta tools (Round 3 weapon rebuild blocked)) |
 | 10-02 Lord of the Forge's spells on the new systems | 18-20 World verbs spells call (the world verbs every spell calls); 23-10 Feedback kit: hit-stop, squash, shake and jolt (the feedback kit: charge, shake, jolt, FOV) |

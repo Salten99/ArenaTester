@@ -1,7 +1,7 @@
 # Throwing your weapon (G): keep, rework or drop
 Type: grilling
 Branch: 8 Core combat
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: 09-03 Which classes stay in 2.0 and what each one is (which weapons can be thrown)
 Sources: E1-player.md 2.9; ledger D2 (G throws your weapon)
@@ -18,4 +18,4 @@ Does the thrown weapon stay? Parts: hold G to charge (0.6 s), speed (35 to 70), 
 - Throw appears in 13 test files.
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-20 (D206). "keep all as built but make weapons stuck in the wall pick up able too". Throwing your weapon (G) kept as built: hold to charge (0.6 s), 35-70 m/s, 3x damage, drop 6; it lands as a pickup and you are back to fists. Change: a weapon stuck in a wall can be picked up too (today it stays stuck). Built when the piece is built (D187).

@@ -109,3 +109,5 @@ Read by `coverage.py`. One line per item the text search misses: `- group | item
 - Decisions ledger | D203 A race in 2.0 is a look only: it sets the body model and nothing else; | map/tickets/12-02 | Stage 5 decision
 - Decisions ledger | D204 No classes in 2.0. Fists do the same damage as every weapon; weapons a | map/tickets/09-03 | Stage 5 decision
 - Decisions ledger | D205 Each weapon keeps its moves as built (weapon_moveset.gd), now chosen b | map/tickets/09-05 | Stage 5 decision
+- Decisions ledger | D206 Throwing your weapon (G) kept as built: hold to charge (0.6 s), 35-70  | map/tickets/08-12 | Stage 5 decision
+- Decisions ledger | D207 Homing knife kept as built: V throws it in the arena and the valley; i | map/tickets/09-08 | Stage 5 decision
