@@ -44,7 +44,6 @@ Each open ticket that needs a decision from another branch. Each need names the 
 | 08-17 Health and damage taken: the base number and the held-minion rule | 04-04 Progression and meta: level-ups and healing per mode (health upgrades); 13-03 Enemy roles in a fight (enemy damage per enemy type (enemy_damage_scale)) |
 | 08-18 Where the combat numbers live: the tuning file or the code | 29-04 Code architecture and health: feel numbers into the tuning file (the code health rules (the file layout)) |
 | 08-19 One pace for the world: time control | 18-19 Debris settling, freezing and fading (how slowed debris behaves) |
-| 08-21 Core combat: the feel target | 01: the pillars (01-02 Vision and pillars: the pillars, the words every feel decision is checked against) |
 | 09-03 Which classes stay in 2.0 and what each one is | 12-02 Do races exist in 2.0, and what do they do (whether races exist (classes are the same for every race, D102)) |
 | 09-04 Weapon numbers: damage, attack speed, reach and heavy per weapon | 08-16 Damage, crit and the element share on hits (the damage and crit rules) |
 | 09-06 Fists and the starting kit | 12-05 The character pick at the start (the valley starting pick (HANDOFF open question on fists)); 04-07 Progression and meta: starting options table (starting options) |
