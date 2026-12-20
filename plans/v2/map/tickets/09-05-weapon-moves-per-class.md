@@ -15,6 +15,7 @@ Keep as built (first option): each class keeps the moves the code gives it today
 Which per-class moves stay? The code has light_hit, heavy_hit, _swing, _smash_ahead, _smash_around and _base, and a match on weapon_class. The user says, per class, whether the light, heavy and special moves stay, change or go.
 
 ## Facts it rests on
+- D204 (2026-12-20): no classes in 2.0; fists equal every weapon's damage; weapons are mostly cosmetic with their own effects, found in the world and taken from enemies; signature moves dropped. Reread this ticket's question against D204 before asking it.
 - weapon_moveset.gd: light_hit 47, heavy_hit 55, _swing 71, _smash_ahead 78, _smash_around 83, _base 91, match at 98; comment at 108 says swords have wide fast arcs and a dash-slash heavy (E1 2.3).
 - One punch and one kick in the clip list (branch 21 answer).
 - Moveset MAP and old tickets 04-08 name per-god specs, not per-weapon moves (L-paper-trail 2.2).

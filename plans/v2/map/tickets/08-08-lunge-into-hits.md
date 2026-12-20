@@ -12,6 +12,7 @@ Keep as built (first option): the light lunge stays at 1.6 m distance, 1.3 m sto
 Does a light swing still carry the player toward the target? Parts: distance (1.6 m), stop short (1.3 m), tween time (0.15 s), and the Lancer signature lunge (D74). The user picks keep, rework or drop for each.
 
 ## Facts it rests on
+- D204 (2026-12-20): no classes in 2.0; fists equal every weapon's damage; weapons are mostly cosmetic with their own effects, found in the world and taken from enemies; signature moves dropped. Reread this ticket's question against D204 before asking it.
 - hit_lunge_m 1.6, hit_lunge_stop 1.3, lunge_time 0.15 (combat_tuning.gd:213, E1 2.5). Code: lunge() player.gd:1121, _lunge_step 1129.
 - Audit B6 (second lunge threw the player) fixed by killing the first tween (docs/council/audit-swarm-2026-12-18.md:69).
 

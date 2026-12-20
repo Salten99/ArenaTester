@@ -12,6 +12,7 @@ Keep as built (first option): the light attack and combo stay as built today.
 Which light attack parts stay, change or go? Parts: the combo chain (length per weapon), the queued tap during a swing, the combo window, the arc, the reach bonus, light speed, move factor while swinging, the 0.3 s windup.
 
 ## Facts it rests on
+- D204 (2026-12-20): no classes in 2.0; fists equal every weapon's damage; weapons are mostly cosmetic with their own effects, found in the world and taken from enemies; signature moves dropped. Reread this ticket's question against D204 before asking it.
 - light_windup_fraction 0.25 (combat_tuning.gd:157), combo_window 0.45 (T:281), light_arc_degrees 95 (T:192), swing_reach_bonus 0.9 (T:194), light_speed_mult 1.25 (T:665), attack_move_factor 0.7 (T:113).
 - Combo length from weapons.json light_combo_hits (fists 3, warhammer 3).
 - Combo appears in 4 test files (names not read).

@@ -78,7 +78,7 @@
    "group": "The player",
    "breadth": "Decide in its tickets",
    "asked": 1,
-   "tickets_closed": 2,
+   "tickets_closed": 4,
    "tickets_total": 11
   },
   {
@@ -105,7 +105,7 @@
    "group": "The player",
    "breadth": "Decide in its tickets",
    "asked": 1,
-   "tickets_closed": 2,
+   "tickets_closed": 3,
    "tickets_total": 8
   },
   {

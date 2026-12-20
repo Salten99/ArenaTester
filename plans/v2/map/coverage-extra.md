@@ -106,3 +106,5 @@ Read by `coverage.py`. One line per item the text search misses: `- group | item
 - Decisions ledger | D200 No home base in 2.0: home_base_buildings.json (9 unread rows) and the  | map/tickets/17-06 | Stage 5 decision
 - Decisions ledger | D201 Encounter families kept as built: Tribe Missions, Champion Trial, Wild | map/tickets/14-06 | Stage 5 decision
 - Decisions ledger | D202 What a tribe gives you: as built, its people fight beside you in its v | map/tickets/17-07 | Stage 5 decision
+- Decisions ledger | D203 A race in 2.0 is a look only: it sets the body model and nothing else; | map/tickets/12-02 | Stage 5 decision
+- Decisions ledger | D204 No classes in 2.0. Fists do the same damage as every weapon; weapons a | map/tickets/09-03 | Stage 5 decision

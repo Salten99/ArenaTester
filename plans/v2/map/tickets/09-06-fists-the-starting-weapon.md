@@ -12,6 +12,7 @@ Keep as built (first option): the starting pick stays as it is today (fists and 
 What does the player start with? Options: fists and the chain only (ticket 05), or a starting weapon. Does fist combat stay as a class of its own (fist kick heavy, 3 combo hits, 3.6 attacks per second)? The user picks.
 
 ## Facts it rests on
+- D204 (2026-12-20): no classes in 2.0; fists equal every weapon's damage; weapons are mostly cosmetic with their own effects, found in the world and taken from enemies; signature moves dropped. Reread this ticket's question against D204 before asking it.
 - FISTS default when no weapon, game_data.gd:40-41 (E1 3.1).
 - Fists row: damage 8, 3.6/s, reach 1.6 m, heavy front kick knockback (E1 2.3).
 - The valley fists question is open in HANDOFF.md (branch 12 owns the starting pick).

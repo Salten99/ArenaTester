@@ -1,7 +1,7 @@
 # Class signature moves: one per class
 Type: grilling
 Branch: 9 Weapon classes and movesets
-Status: open
+Status: closed
 Blocked by: 09-03 Which classes stay in 2.0 and what each one is
 Needs from other branches: 08-14 Blocking and parrying: who can parry, and whether blocking exists (the parry rule); 06-05 Dash, dodge and the god dash rows (the Rogue roll into stealth)
 Informs: 08-08 Lunge: keep, rework or drop (the class signature moves can be decided before the lunge rule)
@@ -18,4 +18,4 @@ Each class has one signature move (D74): Barbarian shoulder charge, Rogue roll i
 - Stealth: crouch to sneak (D52) for the valley.
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-20, answered by D204 (09-03): classes are removed and the four signature moves are dropped ("Drop them").

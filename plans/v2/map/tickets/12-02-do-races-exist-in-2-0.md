@@ -1,7 +1,7 @@
 # Do races exist in 2.0, and what do they do
 Type: grilling
 Branch: 12 Races and the player's look
-Status: open
+Status: closed
 Blocked by: Races and the player's look: earlier decisions
 Needs from other branches: 17-07 What tribes do in 2.0 (whether tribes are of a race and what a tribe's race does)
 Sources: plans/v2/00-state/L-paper-trail.md (races OPEN for branch 12: docs/RACE_UPGRADES_PLAN.md, docs/RACE_REFERENCES.md, docs/EXPANSION_PROPOSAL.md); plans/v2/00-state/C-data.md; plans/v2/00-state/E1-player.md (gliding, section 9 "angel or bird")
@@ -22,4 +22,4 @@ Pick what a race is in 2.0:
 - docs/EXPANSION_PROPOSAL.md proposes 10 races and 10 gods with animal forms; it is a proposal, not a decision (L-paper-trail).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-20 (D203). The user: "Keep as built: a look only". A race in 2.0 is a look only: it sets the body model and nothing else; tribes keep their races. The race stats shown but never applied come off the valley start screen when the valley is built (D187).
