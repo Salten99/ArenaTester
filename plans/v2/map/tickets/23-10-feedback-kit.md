@@ -1,7 +1,7 @@
 # Feedback kit: hit-stop, squash, shake and jolt
 Type: grilling
 Branch: 23 Visual effects
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Informs: 08-07 Hit-stop: keep, change or drop (the feedback kit can be decided before the hit-stop keep/change/drop)
@@ -15,4 +15,4 @@ Which feedback effects does every hit, spell and kill use, and what does each on
 - Combat feel plan from four reference reels (46 user mentions): mostly FIXED (lane L section 1.3).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-20 (D185). "Keep the built three". Feedback kit kept as built: hit-stop (light 0.055 s, heavy 0.12 s), one camera shake channel (hits, explosions, player hit), knockback (light 5.5, heavy 14.5, explosion 7), all in combat_tuning.tres and tuned after playing. No separate jolt channel and no squash and stretch in 2.0 (not chosen).
