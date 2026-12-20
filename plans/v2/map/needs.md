@@ -150,7 +150,6 @@ Each open ticket that needs a decision from another branch. Each need names the 
 | 25-04 Music sources and licences | 28-08 where credits and licences are kept (licence and credits entry per music file) |
 | 25-05 Where the music comes from | 28-02 master asset list (the music list); 28-08 where credits and licences are kept (music licence entries) |
 | 25-06 How music reacts to combat | 24-08 When sound comes in (X14) (the Music bus and ducking, merged from 24-02); 14-03 Arena wave mix and count (wave and enemy counts that drive the layers) |
-| 26-02 Which screens 2.0 has | 03-02 which modes stay and what happens to the rest (which mode screens exist) |
 | 26-03 One look for every screen (prototype) | 20-03 Look prototype: the same scene in 2-3 looks (the chosen look); 22-05 Warm grade and arena lighting: before and after (materials and grade); 20-04 Art direction and style guide: style guide, what it must fix (also the fonts for the one UI look) |
 | 26-04 What the settings screen holds | 27-04 Keep the input map and rebinding (rebinding keys); 22-02 The retro screen filter: default on or off, and kept or not (retro look on/off) |
 | 26-05 Accessibility basics | 23-04 Three screen effects: shockwave, cut line, flash (effects that flash or shake the screen); 24-04 Which events get a sound in 2.0 (sound cues that need a visual stand-in) |

@@ -91,3 +91,5 @@ Read by `coverage.py`. One line per item the text search misses: `- group | item
 - Decisions ledger | D185 Feedback kit kept: hit-stop, shake, knockback | map/tickets/23-10 | Stage 5 decision
 - Decisions ledger | D186 Crowd attack limit kept: 4 melee + 1 shooter | map/tickets/13-05 | Stage 5 decision
 - Decisions ledger | D187 Plan first, then build: every playtest and all building wait until the | PLAN.md | Stage 5 decision
+- Decisions ledger | D188 UI earlier decisions kept as built: the 2.0 start menu is Pantheon Val | map/tickets/26-01 | Stage 5 decision
+- Decisions ledger | D189 2.0 screens: every screen today stays (start menu, loadout, pause, con | map/tickets/26-02 | Stage 5 decision

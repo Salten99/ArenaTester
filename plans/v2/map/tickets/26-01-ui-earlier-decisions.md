@@ -1,7 +1,7 @@
 # UI, HUD and menus: earlier decisions
 Type: grilling
 Branch: 26 UI, HUD and menus
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: ticket rule 1; 02-breadth.md branch 26 answer (Rebuild); 01-brief.md (friends and family; Windows with gamepad); ledger D130 and D1 (menu list); ledger D39 (retro toggle); 00-state/K-ui-controls.md section 2
@@ -20,4 +20,4 @@ Keep as built: the start menu as the code has it today (six mode buttons, Contro
 - The retro toggle is on O and stored in the profile (`retro_look.gd:57, 68`; K-ui-controls.md section 5).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-20 (D188). "Keep as built". UI earlier decisions kept as built: the 2.0 start menu is Pantheon Valley, Tutorial, Play, Field Battle and Test, plus Controls and Quit; O keeps toggling the retro look (its look is branch 22's); the breadth answer stands (one UI design for every screen, settings, accessibility basics, gamepad-ready).
