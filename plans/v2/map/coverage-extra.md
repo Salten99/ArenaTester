@@ -90,4 +90,4 @@ Read by `coverage.py`. One line per item the text search misses: `- group | item
 - Decisions ledger | D184 Crowd readability kept as built | map/tickets/07-09 | Stage 5 decision
 - Decisions ledger | D185 Feedback kit kept: hit-stop, shake, knockback | map/tickets/23-10 | Stage 5 decision
 - Decisions ledger | D186 Crowd attack limit kept: 4 melee + 1 shooter | map/tickets/13-05 | Stage 5 decision
-- Decisions ledger | D187 Plan first; playtests and building wait until planning is done | PLAN.md | Stage 5 decision
+- Decisions ledger | D187 Plan first, then build: every playtest and all building wait until the | PLAN.md | Stage 5 decision
