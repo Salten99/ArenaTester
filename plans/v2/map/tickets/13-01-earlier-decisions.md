@@ -1,7 +1,7 @@
 # Enemies and AI: earlier decisions
 Type: grilling
 Branch: 13 Enemies and AI
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: 02-breadth.md (branch 13 answer, 2026-12-19); 00-decisions-ledger.md rows D17, D42, D55, D88, D111, D118, D119; 00-state/N-bugs.md rows B13, B14; 00-plan-for-the-plan.md 1.2 (no design call made for the user)
@@ -27,4 +27,4 @@ Decisions to re-confirm:
 - Stage 1 rule: no design or balance call is made for the user (00-plan-for-the-plan.md 1.2, D10).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-20 (D174). "Keep as built": every row listed holds.

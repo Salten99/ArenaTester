@@ -1,7 +1,7 @@
 # Waves, encounters and bosses: earlier decisions
 Type: grilling
 Branch: 14 Waves, encounters and bosses
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: 02-breadth.md (branch 14 answer, 2026-12-19); 00-decisions-ledger.md rows D80, D88, D89, D115; 00-state/N-bugs.md rows B1 and A19b-3; 00-state/E2-world.md section 2
@@ -26,4 +26,4 @@ Fixed bug, not a decision (for reference): A19b-3, the endless wave ramp ran on 
 - A19b-3 fixed (N row A19b-3).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-20 (D175). "Keep; reopen B1 for the retune": the breadth answer, D88, D89 (settled for the valley), D115 and D80 hold. B1, today's wave mix, is reopened as the starting point of the wave retune in branch 14.

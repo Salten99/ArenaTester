@@ -188,6 +188,8 @@ Date shorthand: "12-18" = 2026-12-18.
 | D171 | Earlier movement decisions kept as built: D2, D53, D54, D58, D59, D60, D61, D74, D95, D104, D116. | "Keep as built" | 2026-12-20 | `plans/v2/map/tickets/06-01` | HOLDS |
 | D172 | Earlier camera decisions kept as built: D50, D51 (settled as it works today; the arena opens in first person, T switches), D52, D2/D54. | "Keep as built" | 2026-12-20 | `plans/v2/map/tickets/07-01` | HOLDS |
 | D173 | Earlier combat decisions kept as built: D41, D55, D74, D86, D101, D105 (player health tripled; settled for 2.0), D106, D88. | "Keep as built" | 2026-12-20 | `plans/v2/map/tickets/08-01` | HOLDS |
+| D174 | Earlier enemy decisions kept as built: the breadth answer for branch 13, D17, D111, D119, D88, D55, D118, D42 and B13 (a shooter without a turn holds at range). | "Keep as built" | 2026-12-20 | `plans/v2/map/tickets/13-01` | HOLDS |
+| D175 | Earlier wave decisions kept: the breadth answer for branch 14, D88, D89 (settled for the valley), D115, D80. B1 (today's wave mix) is reopened: it is the starting point of the wave retune the breadth answer asks for. | "Keep; reopen B1 for the retune" | 2026-12-20 | `plans/v2/map/tickets/14-01` | HOLDS |
 
 ---
 

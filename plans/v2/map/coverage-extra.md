@@ -77,3 +77,5 @@ Read by `coverage.py`. One line per item the text search misses: `- group | item
 - Decisions ledger | D171 Movement earlier decisions kept | map/tickets/06-01 | Stage 5 decision
 - Decisions ledger | D172 Camera earlier decisions kept | map/tickets/07-01 | Stage 5 decision
 - Decisions ledger | D173 Combat earlier decisions kept | map/tickets/08-01 | Stage 5 decision
+- Decisions ledger | D174 Enemy earlier decisions kept | map/tickets/13-01 | Stage 5 decision
+- Decisions ledger | D175 Wave earlier decisions kept; B1 reopened for the retune | map/tickets/14-01 | Stage 5 decision
