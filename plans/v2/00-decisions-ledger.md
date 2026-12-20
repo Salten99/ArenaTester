@@ -198,6 +198,7 @@ Date shorthand: "12-18" = 2026-12-18.
 | D181 | Enemy roles kept as built: Play's wave-slot roles (basic, shooter, caster, brute, darter, shield, tough, large) picked by the wave rule; the unit rows' role column stays unread for this. 14-03 retunes the counts. | "Keep as built" | 2026-12-20 | `plans/v2/map/tickets/13-03` | HOLDS |
 | D182 | Arena wave mix: today's count formula (14, 17, 20 ...), slot rules, Large every 4th wave and boss every 5th are the starting point; the user retunes them after playtesting the built Play piece. Building Play moves the slot rules, LARGE_EVERY and BOSS_EVERY into combat_tuning.tres so they can be tuned in the Inspector (project rule: feel numbers in the tuning file). | "Tune it after playing" (count, mix, Large and boss pace) | 2026-12-20 | `plans/v2/map/tickets/14-03` | HOLDS |
 | D183 | Melee spacing kept as built: an enemy closes to its attack reach (attack_range_m + 0.4 x size, enemy.gd:457), about 2.4 m for basic foes, 2.6 m for the berserker, 3.6 m or more for the cyclops and troll. Retuned after the Play playtest if needed. | "Keep as built" | 2026-12-20 | `plans/v2/map/tickets/08-20` | HOLDS |
+| D184 | Crowd readability kept as built: Play opens in first person (T for third, camera 6.5 m behind); in the Colosseum enemies come in about 13-16 m out under very light fog, so the whole crowd reads clearly; in big battles units past 45 m (crowd_far_range) think and animate at half rate. Revisited with the camera recording (07-04). | "Keep as built" | 2026-12-20 | `plans/v2/map/tickets/07-09` | HOLDS |
 
 ---
 

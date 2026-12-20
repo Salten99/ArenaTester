@@ -87,3 +87,4 @@ Read by `coverage.py`. One line per item the text search misses: `- group | item
 - Decisions ledger | D181 Enemy roles kept as built: Play's wave-slot roles (basic, sh | map/tickets/13-03 | Stage 5 decision
 - Decisions ledger | D182 Wave mix tuned after the Play playtest | map/tickets/14-03 | Stage 5 decision
 - Decisions ledger | D183 Melee spacing kept as built | map/tickets/08-20 | Stage 5 decision
+- Decisions ledger | D184 Crowd readability kept as built | map/tickets/07-09 | Stage 5 decision
