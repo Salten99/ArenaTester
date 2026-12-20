@@ -1,7 +1,7 @@
 # Core combat: melee spacing, how close a fight gets
 Type: grilling
 Branch: 08 Core combat
-Status: open
+Status: closed
 Blocked by: Core combat: earlier decisions
 Needs from other branches: none
 Sources: 13-05 Crowd touch limit: how many can reach you
@@ -22,4 +22,4 @@ The user then sets the distance for the chosen option. Claude does not pick the 
 - Raised as an unlinked need in 13-05 ("how close a fight gets (core combat)")
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-20 (D183). "Keep as built". Melee spacing kept as built: an enemy closes to its attack reach (attack_range_m + 0.4 x size, enemy.gd:457), about 2.4 m for basic foes, 2.6 m for the berserker, 3.6 m or more for the cyclops and troll. Retuned after the Play playtest if needed.

@@ -197,6 +197,7 @@ Date shorthand: "12-18" = 2026-12-18.
 | D180 | Enemy roster kept as built: every row stays in the data; each mode keeps the types it uses today, and trimming waits until each mode is built. The Minigun Demon, Wendigo and Colossus lose their arena boss slots with D177. | "Keep as built" | 2026-12-20 | `plans/v2/map/tickets/13-02` | HOLDS |
 | D181 | Enemy roles kept as built: Play's wave-slot roles (basic, shooter, caster, brute, darter, shield, tough, large) picked by the wave rule; the unit rows' role column stays unread for this. 14-03 retunes the counts. | "Keep as built" | 2026-12-20 | `plans/v2/map/tickets/13-03` | HOLDS |
 | D182 | Arena wave mix: today's count formula (14, 17, 20 ...), slot rules, Large every 4th wave and boss every 5th are the starting point; the user retunes them after playtesting the built Play piece. Building Play moves the slot rules, LARGE_EVERY and BOSS_EVERY into combat_tuning.tres so they can be tuned in the Inspector (project rule: feel numbers in the tuning file). | "Tune it after playing" (count, mix, Large and boss pace) | 2026-12-20 | `plans/v2/map/tickets/14-03` | HOLDS |
+| D183 | Melee spacing kept as built: an enemy closes to its attack reach (attack_range_m + 0.4 x size, enemy.gd:457), about 2.4 m for basic foes, 2.6 m for the berserker, 3.6 m or more for the cyclops and troll. Retuned after the Play playtest if needed. | "Keep as built" | 2026-12-20 | `plans/v2/map/tickets/08-20` | HOLDS |
 
 ---
 
