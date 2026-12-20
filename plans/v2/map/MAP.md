@@ -13,7 +13,7 @@ Every ticket on this map closed, with each piece built and playtested as soon as
 - One decision ticket per session; research and task tickets can run in parallel. A quick check of the whole map after every 10 closed tickets (R3-2).
 - Claude does the work and explains plainly (R2-4). The user makes the modular pieces, levels and maps, writing and lore, and some models (R2-3, Q8).
 - How the 34 branches were scoped: [../02-breadth.md](../02-breadth.md). Coverage: [../02-coverage.md](../02-coverage.md). Cross-branch links and conflicts: [../02-links.md](../02-links.md); every need: [needs.md](needs.md). `Informs:` lines in a ticket mean "read it, but it does not block".
-- Progress dashboard: https://claude.ai/artifact/Y7cMeyNdh9jQkVqNEXBYKK (data: `../dashboard/`).
+- Progress dashboard: https://claude.ai/artifact/6YvPuUnmv8sGPN7vBaYmEq (data: `../dashboard/`).
 
 ## Decisions so far
 - Stage 0, [where we are](../00-state/STATE.md): confirmed by the user.
