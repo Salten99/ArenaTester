@@ -67,7 +67,6 @@ Each open ticket that needs a decision from another branch. Each need names the 
 | 12-05 The character pick at the start | 26-02 Which screens 2.0 has (the start screen and menu design) |
 | 12-06 The elemental avatar: the Fire skin in play | 20-04 Style guide: what it must fix (the style guide's colours and materials for the skin) |
 | 12-07 The other three elemental skins: colours and bodies | 20-04 Style guide: what it must fix (the style guide (colours and materials)); 21-14 Characters, creatures and animation: god body models (whether each god has its own body model, the body_<god>.glb slot) |
-| 13-02 Enemy roster for 2.0 | 16-03 What each 2.0 map is for, and its size and layout (which map or setting each arena enemy roster is used on); 03-02 Modes and flow: which modes stay and what happens to the rest (which modes use which roster) |
 | 13-05 Crowd touch limit: how many can reach you | 07-09 Camera: crowd readability, how close enemies read in a crowd (how close enemies read in a crowd); 08-20 Core combat: melee spacing, how close a fight gets (how close a fight gets) |
 | 13-07 Enemy reactions to hits | 21-05 Enemy hit, stagger, knockdown and get-up clips (which reaction clips exist or are made for stagger, knockdown and get-up) |
 | 13-08 Cleave and enemies: can an enemy be cut | 08-10 Cleave: keep the freeze and clip-plane split, rebuild the ring question (Cleave's rules as a whole) |
@@ -84,7 +83,6 @@ Each open ticket that needs a decision from another branch. Each need names the 
 | 15-08 Allies in valley fights and in Play | 17-15 Valley mode content: valley events that bring people to a fight (which valley events bring people to a fight) |
 | 15-09 Factions and tribes | 17-05 What barbarian camps are for in 2.0 + 17-06 Is there a home base in 2.0, and what is it for + 17-07 What tribes do in 2.0 (what camps, home base and tribes are for); 02-03 World, setting and tone: names and titles (the naming rule for factions (no invented names)) |
 | 15-10 Villagers' cheer | 21-11 Valley animation picks: restore or drop (which clip set the villagers use; the cheer clip is missing today) |
-| 16-02 Which maps 2.0 ships | 03-02 Modes and flow: which modes stay and what happens to the rest (which maps each mode uses (the three modes and the Test tool)) |
 | 16-04 Which map is the first built fully from pieces | 18-12 Structure file format (the structure format and the first kit (pieces made by the user)); 18-25 Milestones A to D and the first playable moment (the first playable moment (Colosseum pillar in the Test arena)) |
 | 16-05 Field battle map size for 2.0 | 31-03 Performance budgets: a frame budget for each mode (frame budget for 400 soldiers on one map); 15: Paper fights (15-02) |
 | 16-06 The level planner: keep it, replace it, or retire it | 32-06 Tools: the level planner + 18-22 Sketch tool and map tool: one editor plugin or two (the map tool's save format and the one-editor-plugin question) |

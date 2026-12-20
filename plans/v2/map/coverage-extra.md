@@ -79,3 +79,9 @@ Read by `coverage.py`. One line per item the text search misses: `- group | item
 - Decisions ledger | D173 Combat earlier decisions kept | map/tickets/08-01 | Stage 5 decision
 - Decisions ledger | D174 Enemy earlier decisions kept | map/tickets/13-01 | Stage 5 decision
 - Decisions ledger | D175 Wave earlier decisions kept; B1 reopened for the retune | map/tickets/14-01 | Stage 5 decision
+- Decisions ledger | D176 Earlier map decisions kept as built: D20, D21, D22, D23, D1, | map/tickets/16-01 | Stage 5 decision
+- Decisions ledger | D177 2.0 ships the Colosseum as the only arena setting (Western T | map/tickets/16-02 | Stage 5 decision
+- Decisions ledger | D178 A 2.0 map is done when it is built from the user's modular p | map/tickets/16-07 | Stage 5 decision
+- Decisions ledger | D179 What each map is for: the Colosseum serves Play and its Tuto | map/tickets/16-03 | Stage 5 decision
+- Decisions ledger | D180 Enemy roster kept as built: every row stays in the data; eac | map/tickets/13-02 | Stage 5 decision
+- Decisions ledger | D181 Enemy roles kept as built: Play's wave-slot roles (basic, sh | map/tickets/13-03 | Stage 5 decision

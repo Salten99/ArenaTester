@@ -1,7 +1,7 @@
 # Levels and maps: earlier decisions
 Type: grilling
 Branch: 16 Levels and maps
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: 02-breadth.md (16: Rebuild); 00-decisions-ledger.md rows D1, D20, D21, D22, D23, D91, D92; modular-destruction PLAN.md "End goal" and section 9 #10, #12; 01-brief.md "Scope in", "Who does what"
@@ -24,4 +24,4 @@ Decisions to confirm:
 - The arena has four settings today: Colosseum, Western Town, Fantasy Forest, Medieval Castle, each with its own roster and boss. (plans/v2/00-state/E2-world.md line 55; endless_arena.gd:60-79)
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-20 (D176). The user: "Keep as built". Earlier map decisions kept as built: D20, D21, D22, D23, D1, D91, D92, and the breadth answer (maps rebuilt from the user's modular pieces with the map tool).

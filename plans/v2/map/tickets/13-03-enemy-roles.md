@@ -1,7 +1,7 @@
 # Enemy roles in a fight
 Type: grilling
 Branch: 13 Enemies and AI
-Status: open
+Status: closed
 Blocked by: Enemy roster for 2.0; Enemy data columns: check what reads them
 Needs from other branches: none
 Sources: 02-breadth.md (13: "a clear role and real reactions per enemy"); 00-state/E2-world.md sections 1 and 2; 00-state/C-data.md section 3
@@ -17,4 +17,4 @@ For each enemy type kept in the roster, what is its role in a fight, and which r
 - Enemy AI constants (for example `POISE_BY_KIND`, `SHIELD_ARC`) are in `scripts/enemies/enemy.gd:97-100` (E2 section 1).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-20 (D181). The user: "Keep as built". Enemy roles kept as built: Play's wave-slot roles (basic, shooter, caster, brute, darter, shield, tough, large) picked by the wave rule; the unit rows' role column stays unread for this. 14-03 retunes the counts.

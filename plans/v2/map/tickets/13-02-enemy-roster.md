@@ -1,7 +1,7 @@
 # Enemy roster for 2.0
 Type: grilling
 Branch: 13 Enemies and AI
-Status: open
+Status: closed
 Blocked by: Enemies and AI: earlier decisions
 Needs from other branches: 16-03 What each 2.0 map is for, and its size and layout (which map or setting each arena enemy roster is used on); 03-02 Modes and flow: which modes stay and what happens to the rest (which modes use which roster)
 Sources: 02-breadth.md (13: trim); 00-state/E2-world.md section 1; 00-state/C-data.md section 1 and 7; L-paper-trail.md section 2.1 (old ticket 09 "race enemies", stale in part: orc and minotaur as enemies)
@@ -17,4 +17,4 @@ Which enemy types does 2.0 keep, and in which mode does each one appear? The dat
 - Old ticket 09 (race enemies) is stale in part: its orc and minotaur demo list is overtaken. (L-paper-trail section 2.1)
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-20 (D180). The user: "Keep as built". Enemy roster kept as built: every row stays in the data; each mode keeps the types it uses today, and trimming waits until each mode is built. The Minigun Demon, Wendigo and Colossus lose their arena boss slots with D177.

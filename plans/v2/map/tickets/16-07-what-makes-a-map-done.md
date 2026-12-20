@@ -1,7 +1,7 @@
 # Levels and maps: what makes a map done
 Type: grilling
 Branch: 16 Levels and maps
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: 03-council.md (seat 5, Levels: define "map done" first)
@@ -14,4 +14,4 @@ What makes a 2.0 map done? The choices are: built from its modular pieces and pl
 - 16-03 asks what each map is for, its size and its layout (map/tickets/16-03-what-each-map-is-for.md).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-20 (D178). The user: "Built, played, checked vs brief". A 2.0 map is done when it is built from the user's modular pieces, playtested once, and its layout checked against its brief from 16-03.
