@@ -98,3 +98,11 @@ Read by `coverage.py`. One line per item the text search misses: `- group | item
 - Decisions ledger | D192 The combat feel target, from pillars 2 and 3 (D163): "Every hit is hea | map/tickets/08-21 | Stage 5 decision
 - Decisions ledger | D193 Earlier weapon decisions kept as built: D2, D23, D56, D74, D102, D106, | map/tickets/09-01 | Stage 5 decision
 - Decisions ledger | D194 Earlier race and look decisions kept as built: D4, D72, D102, D106, D1 | map/tickets/12-01 | Stage 5 decision
+- Decisions ledger | D195 Earlier valley decisions kept as built: D81, D82, D95, D96, D97, D98,  | map/tickets/17-01 | Stage 5 decision
+- Decisions ledger | D196 Earlier ally decisions kept as built: the breadth answer for branch 15 | map/tickets/15-01 | Stage 5 decision
+- Decisions ledger | D197 Valley events that bring people into a fight, kept as built: village r | map/tickets/17-15 | Stage 5 decision
+- Decisions ledger | D198 Fights with allies at your side, kept as built: Field Battle (your bat | map/tickets/15-08 | Stage 5 decision
+- Decisions ledger | D199 What counts across modes, kept as built: wins, deaths (every valley de | map/tickets/04-03 | Stage 5 decision
+- Decisions ledger | D200 No home base in 2.0: home_base_buildings.json (9 unread rows) and the  | map/tickets/17-06 | Stage 5 decision
+- Decisions ledger | D201 Encounter families kept as built: Tribe Missions, Champion Trial, Wild | map/tickets/14-06 | Stage 5 decision
+- Decisions ledger | D202 What a tribe gives you: as built, its people fight beside you in its v | map/tickets/17-07 | Stage 5 decision

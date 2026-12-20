@@ -1,7 +1,7 @@
 # Allies in valley fights and in Play
 Type: grilling
 Branch: 15 Allies, factions and armies
-Status: open
+Status: closed
 Blocked by: Allies, factions and armies: earlier decisions
 Needs from other branches: 17-15 Valley mode content: valley events that bring people to a fight (which valley events bring people to a fight)
 Informs: 14-12 Final battle of a valley run (allies across valley fights can be decided before the final battle)
@@ -17,4 +17,4 @@ Which fights bring allies to your side in 2.0: the Field Battle only, valley eve
 - A19-4: the merge lost helper calls, including valley spawns on roofs and water (N row A19-4, fixed in 6c4b096).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-20 (D198). "Keep as built". Fights with allies at your side, kept as built: Field Battle (your battle line), the valley's final battle (your tribe and allies), and village and caravan fights (their own people). Play stays solo.

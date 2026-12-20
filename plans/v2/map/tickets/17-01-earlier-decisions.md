@@ -1,7 +1,7 @@
 # Valley mode content: earlier decisions
 Type: grilling
 Branch: 17 Valley mode content
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: 02-breadth.md (17: Rework); 00-decisions-ledger.md section 6 (D81, D82, D95, D96, D97, D98, D112, D113, D115, D117, D76, D77, D78, D75, D104, D2, D88); 00-plan-for-the-plan.md Part 5.1 item 17
@@ -31,4 +31,4 @@ Decisions to confirm:
 - The 12-19 audits did not read valley_terrain.gd, valley_world.gd or world_events.gd (E2-world.md line 173).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-20 (D195). "Keep as built". Earlier valley decisions kept as built: D81, D82, D95, D96, D97, D98, D112, D113, D115, D117, D78, D75, D2/D104, D88; D76 and D77 stay overtaken by D170.

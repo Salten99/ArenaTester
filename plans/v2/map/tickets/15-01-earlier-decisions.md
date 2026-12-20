@@ -1,7 +1,7 @@
 # Allies, factions and armies: earlier decisions
 Type: grilling
 Branch: 15 Allies, factions and armies
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: 02-breadth.md (branch 15 answer, 2026-12-19); 00-decisions-ledger.md D80, D81, D90, D91, D92, D93; memory field-battle-vision.md; 00-state/N-bugs.md row A19-2; 01-brief.md (scope out)
@@ -26,4 +26,4 @@ Fixed bug, not a decision: A19-2, a tribe you wronged never became an ally, is f
 - Brief scope out line for Custom battle (01-brief.md).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-20 (D196). "Keep as built". Earlier ally decisions kept as built: the breadth answer for branch 15, D92, D91, D80, D81; D93 stays dropped.

@@ -1,7 +1,7 @@
 # What tribes do in 2.0
 Type: grilling
 Branch: 17 Valley mode content
-Status: open
+Status: closed
 Blocked by: Valley mode content: earlier decisions; Which valley data rows are read at runtime
 Needs from other branches: 15-08 Allies in valley fights and in Play (how tribe members fight beside you (allies and factions)); 14-06 Encounter families and their modes (the events that bring a tribe in)
 Sources: ledger D81 (tribes never conquered; they join through events), D112 (villages), D103 and D120 (overtaken); 00-state/E2-world.md lines 14-15 (tribe_members.json 80 rows; evil_tribe.json has no unit rows), 97; 02-breadth.md (17: "decide what tribes are for")
@@ -22,4 +22,4 @@ Also: are tribes kept as a valley feature only, or in the arena and field battle
 - Villager cheer has no clip and no hook (audit 12-19 item 15, open, owned by branch 15).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-20 (D202). "Keep as built", "A place to trade". What a tribe gives you: as built, its people fight beside you in its village fights, it rides to the final battle as an ally, and events change how much it likes you; plus new, its village is a place to trade or get supplies. Tribes stay valley-only.

@@ -1,7 +1,7 @@
 # Encounter families and their modes
 Type: grilling
 Branch: 14 Waves, encounters and bosses
-Status: open
+Status: closed
 Blocked by: Waves, encounters and bosses: earlier decisions; Encounter data: check the columns and rows read
 Needs from other branches: 17-06 Is there a home base in 2.0, and what is it for; 03-02 Modes and flow: which modes stay and what happens to the rest (the three modes and where encounters sit in each)
 Informs: 17-07 What tribes do in 2.0 (the encounter families can be decided before what tribes do)
@@ -17,4 +17,4 @@ Which encounter families does 2.0 keep, and in which mode does each one run: Pan
 - The brief's three modes are Pantheon Valley, Play (with Tutorial) and Field Battle (brief, scope in).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-20 (D201). "Keep as built". Encounter families kept as built: Tribe Missions, Champion Trial, Wild God, Barbarian and Evil Tribe, all in the valley; Play has none. The 4 never-spawned rows (tm_escort_caravan, tm_hunt_beast, ba_raid_home, ev_assault) stay in the data until branch 17 trims.

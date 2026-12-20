@@ -69,7 +69,6 @@ Each open ticket that needs a decision from another branch. Each need names the 
 | 13-07 Enemy reactions to hits | 21-05 Enemy hit, stagger, knockdown and get-up clips (which reaction clips exist or are made for stagger, knockdown and get-up) |
 | 13-08 Cleave and enemies: can an enemy be cut | 08-10 Cleave: keep the freeze and clip-plane split, rebuild the ring question (Cleave's rules as a whole) |
 | 13-10 Enemies and AI: which branch owns enemy navigation | 18: Navigation rebuild after digging and rubble (18-23) |
-| 14-06 Encounter families and their modes | 17-06 Is there a home base in 2.0, and what is it for; 03-02 Modes and flow: which modes stay and what happens to the rest (the three modes and where encounters sit in each) |
 | 14-08 Bosses per arena setting and valley | 16-02 Which maps 2.0 ships + 16-03 What each 2.0 map is for, and its size and layout (which map each arena setting is played on) |
 | 14-10 Colossus: role and model | 20-03 Look prototype: the same scene in 2-3 looks (the chosen look, for the boss model); 21-06 Creature clip names and rigs (the rig it uses (stone humanoid)); 28-02 Asset production plan: master asset list (whether a model for it is on the asset list (generated models stay until replaced, D24)); 16: Which maps 2.0 ships (16-02) |
 | 14-12 Final battle of a valley run | 05-02 Score, failure and endings: does a death end a valley run (what ends a valley run); 15-08 Allies in valley fights and in Play (which allies join the final battle) |
@@ -77,7 +76,6 @@ Each open ticket that needs a decision from another branch. Each need names the 
 | 15-04 Army composition in a field battle | 13-03 Enemy roles in a fight (the enemy roles, so each army type has a role) |
 | 15-05 Ally formation layout | 16-02 Which maps 2.0 ships + 16-03 What each 2.0 map is for, and its size and layout (which field battle map or maps 2.0 has) |
 | 15-07 What the player can order in a field battle | 27-03 Gamepad action map (the input map for any order key) |
-| 15-08 Allies in valley fights and in Play | 17-15 Valley mode content: valley events that bring people to a fight (which valley events bring people to a fight) |
 | 15-09 Factions and tribes | 17-05 What barbarian camps are for in 2.0 + 17-06 Is there a home base in 2.0, and what is it for + 17-07 What tribes do in 2.0 (what camps, home base and tribes are for); 02-03 World, setting and tone: names and titles (the naming rule for factions (no invented names)) |
 | 15-10 Villagers' cheer | 21-11 Valley animation picks: restore or drop (which clip set the villagers use; the cheer clip is missing today) |
 | 16-04 Which map is the first built fully from pieces | 18-12 Structure file format (the structure format and the first kit (pieces made by the user)); 18-25 Milestones A to D and the first playable moment (the first playable moment (Colosseum pillar in the Test arena)) |
@@ -85,8 +83,6 @@ Each open ticket that needs a decision from another branch. Each need names the 
 | 16-06 The level planner: keep it, replace it, or retire it | 32-06 Tools: the level planner + 18-22 Sketch tool and map tool: one editor plugin or two (the map tool's save format and the one-editor-plugin question) |
 | 17-04 Which of the 11 valley regions stay in 2.0 | 19-02 Terrain and plants: what stays (the terrain and plant set each region uses) |
 | 17-05 What barbarian camps are for in 2.0 | 14-06 Encounter families and their modes (camp fights as encounters); 05-02 Score, failure and endings: does a death end a valley run (whether a camp counts as a run end) |
-| 17-06 Is there a home base in 2.0, and what is it for | 04-03 Progression and meta: what counts across modes (where build-ups and upgrades are kept (meta progression)); 03-02 Modes and flow: which modes stay and what happens to the rest (which modes have a base) |
-| 17-07 What tribes do in 2.0 | 15-08 Allies in valley fights and in Play (how tribe members fight beside you (allies and factions)); 14-06 Encounter families and their modes (the events that bring a tribe in) |
 | 17-09 Height of the tower climb gap | 06-04 Jump, charged jump, fall gravity and double jump (the jump height the arena uses (traversal)); 06-08 Climbing mossy walls and tower climbs (the climb rule for towers); 06: Jump, charged jump, fall gravity and double jump (06-04) |
 | 17-11 How long a valley run is, and what ends it | 03-03 Modes and flow: the front door (the modes and their front door); 05-04 Score, failure and endings: how Play and Tutorial end + 05-05 Score, failure and endings: how Field Battle ends (how every mode ends and the recap) |
 | 17-13 Villages: keep the D112 layout or change it | 19-02 Terrain and plants: what stays (the village ground and its plants) |
