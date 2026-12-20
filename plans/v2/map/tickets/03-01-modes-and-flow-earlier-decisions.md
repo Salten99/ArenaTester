@@ -1,7 +1,7 @@
 # Modes and flow: earlier decisions
 Type: grilling
 Branch: 03 Modes and flow
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: 02-breadth.md (branch 3: "Rework. Cut modes leave; the 3 modes get one clear front door"); ledger rows below; 00-state/D-modes.md sections 1 and 3; 01-stage1-answers.md R2-5
@@ -32,4 +32,4 @@ Stage 1 and Stage 2 answers (not ledger rows):
 - Practice and Custom battle are reached from the valley's director screen (scenes/run_director.tscn; run_director.gd:318-327 and 426-434; D-modes.md section 3).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-20 (D166). "Keep as built; drop D93": D1, D2, D72, D73, D80, D82, D83 and D91 hold as they are. D3 stays overtaken (its key is for branch 8 or 9). D93 is dropped, because Custom battle is out of 2.0.

@@ -1,7 +1,7 @@
 # Modes and flow: which modes stay and what happens to the rest
 Type: grilling
 Branch: 03 Modes and flow
-Status: open
+Status: closed
 Blocked by: Modes and flow: earlier decisions
 Needs from other branches: none
 Sources: 01-stage1-answers.md R2-5 (modes in 2.0); 02-breadth.md (branch 3); 00-state/D-modes.md sections 2, 4, 9 (Q1, Q3, Q5); 00-state/E2-world.md section 3 (Jail saves to user://jail.cfg)
@@ -23,4 +23,4 @@ Also confirm the Jail name is not kept in 2.0 if Jail is cut. (D-modes Q5: the b
 - Custom battle sets Run.practice = true and has no save or profile (D-modes.md section 3).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-20 (D167). "Delete now": Jail (museum_arena, user://jail.cfg), Practice (main.tscn from the director) and Custom battle are deleted, scenes and code. "Yes, both go": the Jail name is not kept, and the Practice weapon question (flow.gd:80) closes with the mode.
