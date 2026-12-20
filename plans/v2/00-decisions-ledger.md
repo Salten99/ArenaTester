@@ -176,6 +176,7 @@ Date shorthand: "12-18" = 2026-12-18.
 | D159 | Build as we go: plan everything in depth, and build and playtest each piece as soon as its tickets and the tickets it needs are closed; playtests can reopen or change open tickets. Replaces R3-1 and D155. | "i just wanted to make a plan that outlined everything in depth and as we progressed through it and build and playtest as we dive in depth"; then "Build each piece when ready" (council round answers) | 2026-12-19 | `plans/v2/03-council.md` | HOLDS |
 | D160 | Fewer sessions: batch the 34 earlier-decisions tickets, offer "keep as built" as option one, merge the sound and music tickets into about 6, generate the asset plan (branch 28) instead of grilling it. | "Yes, all four" (council round answers) | 2026-12-19 | `plans/v2/03-council.md` | HOLDS |
 | D161 | Fold every map fix the council listed into the map (Stage 4). | "Yes, fold them all" (council round answers) | 2026-12-19 | `plans/v2/03-council.md` | HOLDS |
+| D162 | PLAN.md approved; Stage 5 (working the map) starts in the order PLAN.md sets. | "Yes, approve it" | 2026-12-20 | `plans/v2/PLAN.md` | HOLDS |
 
 ---
 

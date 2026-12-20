@@ -1,6 +1,6 @@
 # Pantheon Valley 2.0: the plan
 
-Written 2026-12-20 at the end of Stage 4 (the deep plan's fold-back). It waits for the user's yes. Everything here links to the file that holds the detail.
+Written 2026-12-20 at the end of Stage 4 (the deep plan's fold-back). Approved by the user on 2026-12-20 (D162). Everything here links to the file that holds the detail.
 
 ## Destination
 Pantheon Valley 2.0: a playable game built to a release standard, not published (that comes later). Every mode works, there are no major bugs, play is smooth and correct, and the art and assets are at a stable point. For friends and family. Full brief: [01-brief.md](01-brief.md).
