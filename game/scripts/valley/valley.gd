@@ -41,8 +41,6 @@ var resting := false  ## at a shrine: the level-ups you earned are offered now
 var helpers: Array = []
 var fog: FogOfWar  ## what the map shows (the rest stays dark until you go there)
 var war: WarChest  ## what the war chest bought, at work in the final battle
-## A custom battle from the start screen (Run.state.flags.battle), or {} in a normal run.
-var battle: Dictionary = {}
 var _battle_village: Village
 var _friendlies := 0
 var _region := ""
@@ -54,7 +52,6 @@ var _tick_left := 0.0
 
 func _prepare_run() -> void:
 	encounter_id = ""
-	battle = Run.state.flags.get("battle", {}) if Run.active else {}
 	world_scene = null
 	Run.in_fight = false  # a fresh valley has no fight yet (F9 reloads mid-fight without going through Flow)
 	if not Run.active:
@@ -86,7 +83,7 @@ func _build_level() -> void:
 		var home := ValleyTerrain.region_center(home_region())
 		var spot := home + Vector2(0.0, -10.0)
 		player_start = Vector3(spot.x, terrain.height(spot.x, spot.y) + 1.0, spot.y)
-		if Run.state.encounters.get("first_fight", {}).get("state", "") == "available" and battle.is_empty():
+		if Run.state.encounters.get("first_fight", {}).get("state", "") == "available":
 			player_start = _hill_over_camp()
 
 
@@ -235,9 +232,6 @@ func _begin() -> void:
 	Combat.hit_landed.connect(_on_hit_landed)
 	_refresh_sites()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	if not battle.is_empty():
-		_start_custom_battle.call_deferred()
-		return
 	if Run.state.encounters.get("first_fight", {}).get("state", "") == "available":
 		_play_opening.call_deferred()
 		return
@@ -646,7 +640,7 @@ var _pitched := false
 var _front := Vector3.BACK  ## from the battle's center toward your side
 var _battle_center := Vector3.ZERO
 const LINE_GAP := 22.0  ## each line's distance from the center
-var _line_gap := LINE_GAP  ## this battle's (a custom battle sets its own)
+var _line_gap := LINE_GAP  ## this battle's
 const LINE_WIDTH := 14  ## units per row
 
 
@@ -893,118 +887,8 @@ func _update_region() -> void:
 		Run.checkpoint("region")  # DECISIONS 5b: autosave on entering a region
 
 
-# ---------------------------------------------------------------- custom battles
-
-## A custom battle (user, 2026-11-05, like the big field battles of medieval sandbox games):
-## chosen on the start screen, two armies of chosen troops fight one of four ways, and you
-## fight in your own army's line. No valley run around it: it's a throwaway run (Run.practice).
-##   plain   two lines on open ground in the chosen region
-##   river   one line on each bank of a river with a bridge: cross it, or swim
-##   defend  your army holds a village's square; theirs comes in through a gate
-##   siege   theirs holds the square; you break in
-const SCENARIOS := {"plain": "Pitched battle", "river": "Battle at the river", "defend": "Castle defense", "siege": "Castle siege"}
-const ROLES := ["Melee", "Ranged", "Magic", "Large", "Cavalry"]
-
-
-func _start_custom_battle() -> void:
-	var field := battle_field(battle.get("scenario", "plain"), battle.get("region", home_region()))
-	encounter_id = "custom_battle"
-	_pitched = true
-	Run.in_fight = true
-	_battle_center = field.center
-	_front = field.front
-	_line_gap = field.gap
-	waves.reset()
-	waves.center = field.center
-	waves.spawn_radius = 30.0
-	waves.health_mult = 1.0
-	waves.foe_team = Enemy.Team.HOSTILE
-	_wire_waves()
-	waves.plan_waves = [army_of(battle.get("theirs", {}))]
-	helpers = []
-	for id in army_of(battle.get("ours", {})):
-		helpers.append(waves.spawn(id, Vector3.INF, Enemy.Team.FRIENDLY))
-	_friendlies = helpers.size()
-	var ours: Vector3 = field.center + field.front * field.gap
-	form_line(helpers, ours, -field.front)
-	player.global_position = ours + field.front * 6.0 + Vector3.UP * 2.0
-	player.facing = -field.front
-	camera_rig.yaw = atan2(field.front.x, field.front.z)
-	valley_hud.set_prompt("")
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	hud.show_message("%s: %d against %d. The lines form..." % [SCENARIOS.get(battle.get("scenario", "plain"), "Battle"), helpers.size() + 1, waves.plan_waves[0].size()], 4.0)
-	get_tree().create_timer(GameData.tuning.time_between_waves, false).timeout.connect(_continue_waves)  # the Esc menu holds it
-
-
-## The unit ids of an army: {race, counts: {role: how many}}. A race without a unit for a
-## role sends its first unit instead.
-static func army_of(side: Dictionary) -> Array:
-	var rows := EncounterSystem.army_rows(side.get("race", "human"))
-	var out: Array = []
-	if rows.is_empty():
-		return out
-	for role in ROLES:
-		var of_role: Array = rows.filter(func(u): return GameData.text(u, "role") == role)
-		var id: String = of_role[0].unit_id if not of_role.is_empty() else rows[0].unit_id
-		for k in int(side.get("counts", {}).get(role, 0)):
-			out.append(id)
-	return out
-
-
-## Where a custom battle is fought: {center, front (from the center toward your line), gap
-## (each line's distance from the center)}.
-func battle_field(scenario: String, region: String) -> Dictionary:
-	var c := ValleyTerrain.region_center(region)
-	if scenario == "river" and not terrain.bridges.is_empty():
-		var best: Dictionary = terrain.bridges[0]
-		for b in terrain.bridges:
-			if b.river >= 0 and c.distance_to(b.mid) < c.distance_to(best.mid):
-				best = b
-		var across: Vector2 = (best.b - best.a).normalized()
-		return {"center": _ground3(best.mid), "front": Vector3(across.x, 0.0, across.y), "gap": float(best.reach) + 24.0}
-	if scenario in ["defend", "siege"]:
-		var village: Village = null
-		for v in villages.values():
-			if village == null or c.distance_to(Vector2(v.global_position.x, v.global_position.z)) < c.distance_to(Vector2(village.global_position.x, village.global_position.z)):
-				village = v
-		if village != null:
-			var at := Vector2(village.global_position.x, village.global_position.z)
-			var gates := terrain.road_angles(at)
-			var a: float = gates[0] if not gates.is_empty() else 0.0
-			var out := Vector2.from_angle(a)
-			var inside := at + out * 12.0
-			var outside := at + out * (ValleyWorld.WALL_RING + 45.0)
-			var mine: Vector2 = inside if scenario == "defend" else outside
-			var theirs: Vector2 = outside if scenario == "defend" else inside
-			var front := (mine - theirs).normalized()
-			return {"center": _ground3((mine + theirs) * 0.5), "front": Vector3(front.x, 0.0, front.y), "gap": mine.distance_to(theirs) * 0.5}
-	# Open ground: the flattest dry spot a little way out from the region's middle.
-	var best_spot := c
-	var best_rough := INF
-	for k in 12:
-		var p := c + Vector2.from_angle(TAU * k / 12.0) * 230.0
-		if ValleyTerrain.shape_q(p.x, p.y) > ValleyTerrain.SAFE_Q * 0.95:
-			continue
-		var rough := 0.0
-		for q in [Vector2(40, 0), Vector2(-40, 0), Vector2(0, 40), Vector2(0, -40)]:
-			if terrain.water_surface(p.x + q.x, p.y + q.y) != -INF:
-				rough += 100.0
-			rough += absf(terrain.height(p.x + q.x, p.y + q.y) - terrain.height(p.x, p.y))
-		if rough < best_rough:
-			best_rough = rough
-			best_spot = p
-	var face := (c - best_spot).normalized() if best_spot != c else Vector2(0, 1)
-	return {"center": _ground3(best_spot), "front": Vector3(face.x, 0.0, face.y), "gap": LINE_GAP}
-
-
-func _ground3(p: Vector2) -> Vector3:
-	return Vector3(p.x, terrain.height(p.x, p.y), p.y)
-
-
-## A custom battle gives no XP. Level-ups wait for a shrine (Shrines): no menu stops the fight.
+## Level-ups wait for a shrine (Shrines): no menu stops the fight.
 func give_xp(xp: float) -> void:
-	if not battle.is_empty():
-		return
 	var owed: int = Run.state.pending_level_ups
 	super(xp)
 	if Run.state.pending_level_ups > owed:
@@ -1047,32 +931,17 @@ func drink_potion() -> void:
 		Vfx.burst(player.global_position + Vector3.UP, 1.2, Color(0.9, 0.2, 0.25, 0.7), 0.35)
 
 
-## A custom battle's end: no god, no run to go back to.
-func _finish_encounter(won: bool) -> void:
-	if battle.is_empty():
-		super(won)
-		return
-	hud.show_message("Victory! Their army is broken." if won else "Your army is broken.", 0.0)
-	Run.end(won)
-	hud.show_action("Back to the start screen", Flow.goto_director)
-
-
 ## Falling doesn't end the run (DECISIONS, pivot 2026-11-18): you wake at the last shrine you
 ## rested at, at full health; a fight you were in starts over when you come back to it.
 func _on_player_died() -> void:
 	if encounter_id != "":
 		Playtest.fight_ended(encounter_id, false)  # the log counts the fight you fell in as lost
-	if battle.is_empty():
-		if not wake_at_shrine():
-			super()
-			return
-		Playtest.death()
-		hud.show_message("You fell...", 0.0)
-		get_tree().create_timer(2.0).timeout.connect(Flow.goto_valley)
+	if not wake_at_shrine():
+		super()
 		return
-	hud.show_message("You fell. The battle is lost.", 0.0)
-	Run.end(false)
-	hud.show_action("Back to the start screen", Flow.goto_director)
+	Playtest.death()
+	hud.show_message("You fell...", 0.0)
+	get_tree().create_timer(2.0).timeout.connect(Flow.goto_valley)
 
 
 ## F12 (debug): straight to Count Fuckula's final battle.

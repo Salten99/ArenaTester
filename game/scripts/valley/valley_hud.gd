@@ -48,8 +48,8 @@ func _process(delta: float) -> void:
 	valley.hud.visible = not _map.visible and not valley.cinematic  # the map has the screen to itself; a clip too
 	visible = not valley.cinematic
 	_clock.visible = not _map.visible
-	_goal.visible = Run.active and valley.battle.is_empty() and not _map.visible
-	if not Run.active or not valley.battle.is_empty():  # a custom battle has no run clock
+	_goal.visible = Run.active and not _map.visible
+	if not Run.active:
 		_clock.text = ""
 		return
 	_region_left -= delta

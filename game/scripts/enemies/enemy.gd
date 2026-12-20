@@ -1581,11 +1581,6 @@ func _on_died() -> void:
 	_set_far(false)
 	march.clear()  # a dead man no longer holds his regiment's crossing
 	state = State.DEAD
-	var arena := get_parent()
-	while arena != null and not arena is Arena:
-		arena = arena.get_parent()
-	if arena is EndlessArena and not (arena is TestArena or arena is TutorialArena):
-		Jail.unlock(unit_id)  # defeated in Play: it goes in its cell in the jail
 	if _broken_tag != null:
 		_broken_tag.visible = false
 	if tactics and element_status != "":

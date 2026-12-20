@@ -707,7 +707,7 @@ func test_test_arena_and_start_menu() -> void:
 	# Test mode (user, 2026-11-20): no enemies, switch element at will, no cooldowns, props to smash.
 	var menu: StartMenu = load(StartMenu.SCENE).instantiate()
 	add_child(menu)
-	check(menu.find_children("*", "Button", true, false).size() == 8 + FieldBattle.MAPS.size() + 1, "the start menu has Pantheon Valley, Tutorial, Play, Field Battle, Test, Jail, Controls and Quit, and the map list with Back")
+	check(menu.find_children("*", "Button", true, false).size() == 7 + FieldBattle.MAPS.size() + 1, "the start menu has Pantheon Valley, Tutorial, Play, Field Battle, Test, Controls and Quit, and the map list with Back")
 	var first := ControlsMenu.open(menu)
 	check(ControlsMenu.open(menu) == first and menu.get_children().filter(func(c): return c is ControlsMenu).size() == 1, "opening Controls twice shows one screen")
 	first._start_waiting("jump")
@@ -745,45 +745,6 @@ func test_test_arena_and_start_menu() -> void:
 	b.smash(p.global_position)
 	await _frames(2)
 	check(a._targets.size() == TestArena.TARGETS.size() + TestArena.CLEAVE_TARGETS.size() - 1, "a smashed prop is gone")
-
-## The jail (user, 2026-11-26): a barred cell per enemy Play sends; only the ones you defeated stand inside.
-func test_museum() -> void:
-	DirAccess.remove_absolute(Jail.path)
-	Jail.unlock(EndlessArena.BASIC_ALT)
-	check(Jail.unlocked() == [EndlessArena.BASIC_ALT], "a defeated enemy is saved")
-	_arena.queue_free()
-	await _frames(1)
-	_arena = load(MuseumArena.MUSEUM_SCENE).instantiate()
-	_arena.auto_start = false
-	add_child(_arena)
-	await _frames(2)
-	var a: MuseumArena = _arena
-	a.start_test()
-	await _frames(3)
-	var shown := get_tree().get_nodes_in_group("enemies")
-	check(shown.size() == 1 and shown[0].unit_id == EndlessArena.BASIC_ALT, "only the defeated enemy stands in its cell")
-	check(not shown[0].is_physics_processing() and shown[0].global_position.distance_to(a.player.global_position) > 5.0, "it stands still, away from you")
-	var to_mid := -Vector3(shown[0].global_position.x, 0, shown[0].global_position.z).normalized()
-	check(Vector3(sin(shown[0].rotation.y), 0, cos(shown[0].rotation.y)).dot(to_mid) > 0.99, "it faces the middle of the ring")
-	var mid := Vector3(0, shown[0].global_position.y + 1.0, 0)
-	var ray := PhysicsRayQueryParameters3D.create(mid, shown[0].global_position + Vector3.UP, 0b001)
-	var hit := a.get_world_3d().direct_space_state.intersect_ray(ray)
-	check(not hit.is_empty() and hit.collider is StaticBody3D and hit.position.distance_to(shown[0].global_position) < 2.0, "the bars are solid: the cell door blocks the way in")
-	var signs := a.find_children("*", "Label3D", true, false)
-	check(signs.size() == EndlessArena.HITS_TO_KILL.size() and signs.filter(func(l): return l.text == "?").size() == signs.size() - 1, "every enemy has a cell; the uncaught ones are empty")
-	var e: Enemy = shown[0]
-	DirAccess.remove_absolute(Jail.path)
-	e.health.take(99999.0)
-	check(Jail.unlocked().is_empty(), "a kill outside Play (Test, Tutorial, the jail) doesn't unlock it")
-	_arena.queue_free()
-	await _frames(1)
-	_arena = ENDLESS.instantiate()
-	_arena.auto_start = false
-	add_child(_arena)
-	await _frames(2)
-	_arena.waves.spawn(EndlessArena.BASIC_ALT, _arena.player.global_position + Vector3(6.0, 0.0, 0.0)).health.take(99999.0)
-	check(EndlessArena.BASIC_ALT in Jail.unlocked(), "killing an enemy in Play unlocks it")
-	DirAccess.remove_absolute(Jail.path)
 
 func test_walls_and_ledges() -> void:
 	# User, 2026-11-20: 33% faster, 25% less gravity (then 20% more: 13.5), and walls to run, jump off, climb and chain up.

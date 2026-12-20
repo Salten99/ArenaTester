@@ -43,9 +43,6 @@ var active := false
 var in_fight := false
 
 
-## The Practice arena's throwaway run: it never touches the saved run or the profile.
-var practice := false
-
 
 ## The player node of the current fight (for saving health). Set by fight scenes.
 var player: Node
@@ -60,7 +57,6 @@ func resume() -> bool:
 	var loaded := SaveSystem.load_run()
 	if loaded == null:
 		return false
-	practice = false
 	state = loaded
 	if GameData.weapon(state.weapon_id).is_empty():  # taken off the Weapons sheet since this save
 		state.weapon_id = GameData.weapon_options(state.race_id)[0]
@@ -142,7 +138,7 @@ func finish_encounter(encounter_id: String, won: bool) -> void:
 ## Counts something for the end-of-run recap (user, 2026-11-05): damage dealt and taken, kills,
 ## distance, side quests, caves and towers, strongholds, encounters won. Kept in flags.stats.
 func note(stat: String, amount := 1.0) -> void:
-	if not active or practice or state == null:
+	if not active or state == null:
 		return
 	var stats: Dictionary = state.flags.get("stats", {})
 	stats[stat] = float(stats.get(stat, 0.0)) + amount
@@ -151,7 +147,7 @@ func note(stat: String, amount := 1.0) -> void:
 
 ## Saves for crash protection (checkpoints) or when quitting.
 func checkpoint(label: String) -> void:
-	if not active or practice:
+	if not active:
 		return
 	if player != null and is_instance_valid(player):
 		state.hp = player.health.hp
@@ -165,11 +161,9 @@ func _notification(what: int) -> void:
 		checkpoint("quit")
 
 
-## "Abandon this run" (Esc menu). A custom battle is a throwaway run: the save on disk is your
-## real run's, so it stays (2026-11-11: abandoning a custom battle deleted it).
+## "Abandon this run" (Esc menu).
 func abandon() -> void:
-	if not practice:
-		SaveSystem.delete_run()  # even if the run had already ended, no save of it is left to continue
+	SaveSystem.delete_run()  # even if the run had already ended, no save of it is left to continue
 	end(false, false)
 
 
@@ -180,10 +174,6 @@ func end(victory: bool, record := true) -> Array:
 	if not active:
 		return []
 	active = false
-	if practice:
-		last_result = {"victory": victory, "unlocked": []}
-		run_ended.emit(victory, [])
-		return []
 	SaveSystem.delete_run()
 	var unlocked: Array = Meta.record_run(state, victory) if record else []
 	last_result = {"victory": victory, "unlocked": unlocked, "stats": state.flags.get("stats", {}).duplicate(),
@@ -193,7 +183,6 @@ func end(victory: bool, record := true) -> Array:
 
 ## A Pantheon Valley run: the valley generated, its weapon and sidearm, saved as it goes.
 func start_valley(race_id: String, god_id: String, seed_value := -1, length_scale := 1.0, weapon_id := "", sidearm_id := "") -> RunState:
-	practice = false
 	RunRng.start_run(seed_value)
 	state = RunState.new()
 	state.seed = RunRng.seed_value

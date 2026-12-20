@@ -52,8 +52,7 @@ func discover(unit_id: String) -> void:
 	if unit_id == "" or GameData.row("barbarians_beasts", unit_id).is_empty() or ("creature:" + unit_id) in data.codex:
 		return
 	data.codex.append("creature:" + unit_id)
-	if not Run.practice:
-		save()
+	save()
 
 
 func add_codex(entry: String) -> void:

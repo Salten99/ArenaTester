@@ -1,6 +1,6 @@
 extends Control
 ## The start screen: choose your people (race), class and run length (your god
-## is picked in the game, after the opening: Valley.offer_gods), continue a saved run, or open the practice arena. Runs play out in
+## is picked in the game, after the opening: Valley.offer_gods) or continue a saved run. Runs play out in
 ## the valley scene. Everything is built in code; the look lives in the
 ## constants and the MenuBackdrop below.
 
@@ -128,8 +128,6 @@ func _build() -> void:
 	buttons.add_child(small)
 	if SaveSystem.has_run():
 		_small_button(small, "Continue saved run", _on_continue)
-	_small_button(small, "Practice arena", open_practice_setup)
-	_small_button(small, "Custom battle", open_battle_setup)
 	_small_button(small, "Bestiary", func(): Bestiary.open(self))
 	_small_button(small, "Controls", func(): ControlsMenu.open(self))
 	_small_button(small, "Quit", get_tree().quit)
@@ -280,155 +278,6 @@ func _start_run() -> void:
 func _begin_new_run() -> void:
 	SaveSystem.delete_run()  # a new run replaces the old save at once (user, 2026-11-10), not at its first autosave
 	Run.start_valley(_race, _god, -1, _length, _weapon)
-	Flow.goto_valley()
-
-
-# ---------------------------------------------------------------- practice arena
-
-## Practice arena (user, 2026-11-17): any kept god and any dwarf class, to watch the
-## animations and impact effects. Always a dwarf for now (Arena.START_RACE).
-var practice_choice := {"god": Arena.START_GOD, "weapon": Arena.START_WEAPON}
-
-
-func open_practice_setup() -> void:
-	var dim := ColorRect.new()
-	dim.color = Color(0.02, 0.02, 0.04, 0.92)
-	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(dim)
-	var center := CenterContainer.new()
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
-	dim.add_child(center)
-	var holder := HBoxContainer.new()
-	holder.custom_minimum_size = Vector2(720, 0)
-	center.add_child(holder)
-	var box := _panel(holder, 1.0)
-	box.add_child(_heading("Practice arena  (as a dwarf)"))
-	box.add_child(_line("God", 15, GOLD))
-	var god_row := HFlowContainer.new()
-	box.add_child(god_row)
-	for g in practice_gods():
-		var row := GameData.god(g)
-		var chip := _chip(god_row, "%s  ·  %s" % [GameData.text(row, "display_name", g), GameData.text(row, "element")],
-			GameData.text(row, "short_description"), func(): practice_choice.god = g; _mark(god_row, g))
-		chip.set_meta("value", g)
-	_mark(god_row, practice_choice.god)
-	box.add_child(_line("Class", 15, GOLD))
-	var class_row := HFlowContainer.new()
-	box.add_child(class_row)
-	for w in GameData.weapon_options(Arena.START_RACE):
-		var row := GameData.weapon(w)
-		var chip := _chip(class_row, "%s  ·  %s" % [GameData.text(row, "class_name", w), GameData.text(row, "display_name", w)],
-			GameData.text(row, "class_description"), func(): practice_choice.weapon = w; _mark(class_row, w))
-		chip.set_meta("value", w)
-	_mark(class_row, practice_choice.weapon)
-	var buttons := HBoxContainer.new()
-	buttons.add_theme_constant_override("separation", 8)
-	box.add_child(buttons)
-	_small_button(buttons, "Fight!", func(): Flow.goto_practice(practice_choice.god, practice_choice.weapon))
-	_small_button(buttons, "Back", dim.queue_free)
-
-
-## The gods you can practice with: every god not set aside (GameData.SHELVED_GODS).
-static func practice_gods() -> Array:
-	return GameData.rows("gods").map(func(r): return r.god_id).filter(func(g): return not g in GameData.SHELVED_GODS)
-
-
-# ---------------------------------------------------------------- custom battle
-
-## Custom battle (user, 2026-11-05): skip the run and fight one big battle. Pick how it's
-## fought, where, and both armies' troops; you fight in your own army's line as the race,
-## weapon and god chosen on this screen. Never touches your saved run or profile.
-var battle_setup: Control
-var battle_choice := {"scenario": "plain", "region": "grassland_steppe",
-	"ours": {"race": "human", "counts": {"Melee": 20, "Ranged": 10, "Magic": 4, "Large": 2, "Cavalry": 6}},
-	"theirs": {"race": "orc", "counts": {"Melee": 20, "Ranged": 10, "Magic": 4, "Large": 2, "Cavalry": 6}}}
-const MAX_PER_ROLE := 60
-
-
-func open_battle_setup() -> void:
-	if _race != "":
-		battle_choice.ours.race = _race
-	battle_setup = ColorRect.new()
-	(battle_setup as ColorRect).color = Color(0.02, 0.02, 0.04, 0.92)
-	battle_setup.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(battle_setup)
-	var center := CenterContainer.new()
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
-	battle_setup.add_child(center)
-	var holder := HBoxContainer.new()
-	holder.custom_minimum_size = Vector2(820, 0)
-	center.add_child(holder)
-	var box := _panel(holder, 1.0)
-	box.add_child(_heading("Custom battle"))
-	box.add_child(_label("You fight as the %s you picked, with your weapon and god, in your own army's line." % GameData.text(GameData.race(_race), "display_name", "race"), 14, MUTED))
-	var scenario_row := HFlowContainer.new()
-	box.add_child(scenario_row)
-	for id in Valley.SCENARIOS:
-		var chip := _chip(scenario_row, Valley.SCENARIOS[id], "", func(): battle_choice.scenario = id; _mark(scenario_row, id))
-		chip.set_meta("value", id)
-	_mark(scenario_row, battle_choice.scenario)
-	var where := HBoxContainer.new()
-	box.add_child(where)
-	where.add_child(_line("Where:  ", 15, Color.WHITE))
-	var regions := OptionButton.new()
-	for r in GameData.rows("valley_regions"):
-		regions.add_item(GameData.text(r, "display_name", r.region_id))
-		regions.set_item_metadata(regions.item_count - 1, r.region_id)
-		if r.region_id == battle_choice.region:
-			regions.select(regions.item_count - 1)
-	regions.item_selected.connect(func(i): battle_choice.region = regions.get_item_metadata(i))
-	regions.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	where.add_child(regions)
-	var grid := GridContainer.new()
-	grid.columns = 7
-	grid.add_theme_constant_override("h_separation", 10)
-	box.add_child(grid)
-	for title in ["", "Race"] + Valley.ROLES:
-		grid.add_child(_line(title, 14, GOLD))
-	for side in ["ours", "theirs"]:
-		grid.add_child(_line("Your army" if side == "ours" else "Enemy army", 15, Color.WHITE))
-		var race := OptionButton.new()
-		var races: Array = GameData.rows("races").map(func(r): return [r.race_id, GameData.text(r, "display_name", r.race_id)])
-		races.append([EvilTribe.HORDE, "Count Fuckula's horde"])
-		for entry in races:
-			race.add_item(entry[1])
-			race.set_item_metadata(race.item_count - 1, entry[0])
-			if entry[0] == battle_choice[side].race:
-				race.select(race.item_count - 1)
-		race.item_selected.connect(func(i): battle_choice[side].race = race.get_item_metadata(i))
-		race.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		race.custom_minimum_size.x = 200
-		grid.add_child(race)
-		for role in Valley.ROLES:
-			var count := SpinBox.new()
-			count.min_value = 0
-			count.max_value = MAX_PER_ROLE
-			count.value = battle_choice[side].counts[role]
-			count.value_changed.connect(func(n): battle_choice[side].counts[role] = int(n))
-			count.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-			grid.add_child(count)
-	box.add_child(_label("Big armies are slower: about 150 soldiers in all runs well.", 13, MUTED))
-	var buttons := HBoxContainer.new()
-	buttons.add_theme_constant_override("separation", 8)
-	box.add_child(buttons)
-	_small_button(buttons, "Fight!", start_battle)
-	_small_button(buttons, "Back", func(): battle_setup.queue_free())
-
-
-## A one-line label (the table's headings and names shouldn't wrap).
-func _line(text: String, size: int, color: Color) -> Label:
-	var l := _label(text, size, color)
-	l.autowrap_mode = TextServer.AUTOWRAP_OFF
-	l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	return l
-
-
-func start_battle() -> void:
-	if _race == "" or _god == "" or _weapon == "" or not _playable(_race):
-		return
-	Run.start_valley(_race, _god, -1, 0.34, _weapon)
-	Run.practice = true  # a throwaway run: no save, no profile
-	Run.state.flags["battle"] = battle_choice.duplicate(true)
 	Flow.goto_valley()
 
 

@@ -58,8 +58,6 @@ var _rng := RandomNumberGenerator.new()
 
 func _ready() -> void:
 	_rng.seed = Run.state.seed + 31
-	if not valley.battle.is_empty():
-		return  # a custom battle: no caravans to save or rituals to find
 	var done: Array = Run.state.flags.get("events_done", [])
 	# Every tribe, fallen ones too, so "ritual_1" is the same tribe's rite in every load of the run
 	# (events_done keeps ids); a fallen tribe's events are skipped where they're built.

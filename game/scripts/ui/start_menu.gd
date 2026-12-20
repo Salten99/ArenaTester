@@ -1,6 +1,6 @@
 class_name StartMenu
 extends Control
-## The start screen (user, 2026-11-20): Pantheon Valley (the valley's runs, user 2026-12-18), Tutorial, Play (the endless waves), Test (TestArena) and Jail (the enemies you have defeated, in cells).
+## The start screen (user, 2026-11-20): Pantheon Valley (the valley's runs, user 2026-12-18), Tutorial, Play (the endless waves), Field Battle and Test (TestArena).
 
 const SCENE := "res://scenes/start_menu.tscn"
 
@@ -17,7 +17,7 @@ func _ready() -> void:
 	maps.add_theme_constant_override("separation", 10)
 	maps.visible = false
 	box.add_child(maps)
-	for b in [["Pantheon Valley", Flow.DIRECTOR], ["Tutorial", TutorialArena.SCENE], ["Play", TutorialArena.ENDLESS_SCENE], ["Field Battle", ""], ["Test", TestArena.SCENE], ["Jail", MuseumArena.MUSEUM_SCENE]]:
+	for b in [["Pantheon Valley", Flow.DIRECTOR], ["Tutorial", TutorialArena.SCENE], ["Play", TutorialArena.ENDLESS_SCENE], ["Field Battle", ""], ["Test", TestArena.SCENE]]:
 		var button := _button(b[0], 48, 20)
 		if b[1] == "":
 			button.pressed.connect(_show_maps.bind(main, maps, true))

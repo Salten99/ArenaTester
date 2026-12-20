@@ -89,12 +89,12 @@ func _ready() -> void:
 			add_child(light)
 		if l.kind == "tower":
 			_build_climb(spot, opened)
-		if not opened and valley.battle.is_empty():  # a custom battle's field stays clear
+		if not opened:
 			var guard_at: Vector3 = base + Vector3(0.0, 0.0, GUARD_DISTANCE).rotated(Vector3.UP, l.angle)
 			guard_at.y = valley.terrain.height(guard_at.x, guard_at.z)
 			if l.kind == "tower":
 				valley.wilds.groups.append(_bandits(spot, guard_at))
-		if l.kind == "cave" and valley.battle.is_empty() and not id in Run.state.flags.get("dungeons_cleared", []):
+		if l.kind == "cave" and not id in Run.state.flags.get("dungeons_cleared", []):
 			spot.dungeon = _cave_dwellers(spot)
 			valley.wilds.groups.append(spot.dungeon)
 

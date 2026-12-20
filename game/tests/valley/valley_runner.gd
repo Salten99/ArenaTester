@@ -96,7 +96,6 @@ func _ready() -> void:
 		"test_war_chest",
 		"test_compass_and_crowds",
 		"test_target_search",
-		"test_custom_battle",
 		"test_roads_and_caravans",
 		"test_fog_of_war",
 		"test_stealth",
@@ -1932,55 +1931,6 @@ func test_target_search() -> void:
 		u.queue_free()
 
 
-func test_custom_battle() -> void:
-	_arena.queue_free()
-	await _frames(1)
-	Run.in_fight = false
-	_fresh_run(81, 0.34)
-	Run.practice = true
-	var small := {"Melee": 4, "Ranged": 2, "Magic": 1, "Large": 1, "Cavalry": 1}
-	Run.state.flags["battle"] = {"scenario": "plain", "region": "grassland_steppe",
-		"ours": {"race": "dwarf", "counts": small}, "theirs": {"race": EvilTribe.HORDE, "counts": small}}
-	_arena = VALLEY.instantiate()
-	add_child(_arena)
-	var v: Valley = _arena
-	await _frames(3)
-	check(v.wilds.groups.is_empty(), "a custom battle's field has no wild packs")
-	check(Run.in_fight and v.helpers.size() == 9, "your chosen army stands with you (%d)" % v.helpers.size())
-	check(Valley.army_of({"race": "dwarf", "counts": small}).count("dwarf_ram_rider") == 1, "with the troops you picked")
-	await _frames(int((GameData.tuning.time_between_waves + 1.0) * 60))
-	var foes: Array = v.waves.members.filter(func(e): return is_instance_valid(e) and e.team == Enemy.Team.HOSTILE)
-	check(foes.size() == 9 and foes.all(func(e): return e.unit_id.begins_with("horde_")), "and theirs across the field (%d)" % foes.size())
-	var side := func(units: Array) -> float:
-		return units.map(func(u): return (u.global_position - v._battle_center).dot(v._front)).reduce(func(a, b): return a + b, 0.0) / units.size()
-	check(side.call(v.helpers) > 10.0 and side.call(foes) < -10.0, "two lines facing each other")
-	# The other three ways to fight, on the same valley.
-	var river: Dictionary = v.battle_field("river", "river_farmland")
-	var bridge_near := v.terrain.bridges.any(func(b): return Vector2(river.center.x, river.center.z).distance_to(b.mid) < 1.0)
-	var bank_a: Vector3 = river.center + river.front * river.gap
-	var bank_b: Vector3 = river.center - river.front * river.gap
-	check(bridge_near and v.terrain.water_surface(bank_a.x, bank_a.z) == -INF and v.terrain.water_surface(bank_b.x, bank_b.z) == -INF,
-		"a river battle has a line on each bank of a bridged river")
-	for scenario in ["defend", "siege"]:
-		var f: Dictionary = v.battle_field(scenario, "old_forest")
-		var mine: Vector3 = f.center + f.front * f.gap
-		var theirs: Vector3 = f.center - f.front * f.gap
-		var near_village := func(p: Vector3) -> float:
-			var best := INF
-			for vil in v.villages.values():
-				best = minf(best, Vector2(p.x, p.z).distance_to(Vector2(vil.global_position.x, vil.global_position.z)))
-			return best
-		var inside: Vector3 = mine if scenario == "defend" else theirs
-		var outside: Vector3 = theirs if scenario == "defend" else mine
-		check(near_village.call(inside) < ValleyWorld.WALL_RING * 0.5 and near_village.call(outside) > ValleyWorld.WALL_RING + 20.0,
-			"%s: one army holds the village square, the other comes at it from outside" % Valley.SCENARIOS[scenario])
-	for e in foes:
-		Combat.deal(e, DamageInfo.make(99999.0, "Physical", DamageInfo.Kind.GODLY_GIFT, v.player))
-	await _frames(30)
-	check(not Run.active, "win and the battle is over")
-	Run.practice = false
-
-
 func test_roads_and_caravans() -> void:
 	var v: Valley = await _valley(75)
 	var terrain: ValleyTerrain = v.terrain
@@ -2129,7 +2079,6 @@ func test_saves_survive() -> void:
 	var kept: RunState = Run.state
 	var was_active := Run.active
 	Run.state = RunState.new()
-	Run.practice = false
 	Run.active = true
 	Run.checkpoint("test")
 	Run.active = false
@@ -2148,19 +2097,11 @@ func test_saves_survive() -> void:
 	await _frames(1)
 	# Abandoning keeps nothing (user, 2026-11-10): no save to continue, nothing in the profile.
 	Run.state = RunState.new()
-	Run.practice = false
 	Run.active = true
 	Run.checkpoint("test")
 	var runs: int = Meta.data.runs
 	Run.end(false, false)
 	check(not SaveSystem.has_run() and Meta.data.runs == runs, "abandoning a run leaves no save and nothing in your profile")
-	# Abandoning a custom battle (a practice run) keeps your real run's save.
-	SaveSystem.save_run(_fresh_run(32), "test")
-	Run.practice = true
-	Run.abandon()
-	check(SaveSystem.has_run(), "abandoning a custom battle keeps your saved run")
-	Run.practice = false
-	SaveSystem.delete_run()
 	Run.state = kept
 	Run.active = was_active
 	# A crash in the middle of swapping the files leaves only the temp file: it's still your run.

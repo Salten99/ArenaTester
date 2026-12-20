@@ -91,8 +91,6 @@ var _rng := RandomNumberGenerator.new()
 
 func _ready() -> void:
 	_rng.seed = Run.state.seed + 7
-	if not valley.battle.is_empty():
-		return  # a custom battle: the field stays clear
 	for i in GROUPS:
 		var spot := find_spot(false)
 		if spot != Vector3.INF:

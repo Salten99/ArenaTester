@@ -16,7 +16,6 @@ const DIRECTOR := "res://scenes/run_director.tscn"
 const VALLEY := "res://scenes/valley.tscn"
 
 
-const FIGHT := "res://scenes/main.tscn"
 
 
 ## The encounter the next fight scene should run ("" = practice mode).
@@ -69,16 +68,6 @@ func take_prepared(seed_value: int) -> Dictionary:
 			p.world.free()
 		return {}
 	return p
-
-
-var practice_weapon := ""
-
-
-func goto_practice(god := "", weapon := "") -> void:
-	pending_encounter = ""
-	practice_god = god
-	practice_weapon = weapon
-	_change(FIGHT)
 
 
 func _change(path: String) -> void:
