@@ -77,7 +77,7 @@ From the council ([03-council.md](03-council.md), ranked):
 | Coverage: 419 items, 0 gaps | [02-coverage.md](02-coverage.md) |
 | Links and conflicts | [02-links.md](02-links.md), [map/needs.md](map/needs.md), [map/links-fixes.md](map/links-fixes.md) |
 | Council | [03-council.md](03-council.md) and `council/` |
-| Progress dashboard | https://claude.ai/artifact/Y7cMeyNdh9jQkVqNEXBYKK |
+| Progress dashboard | https://claude.ai/artifact/6YvPuUnmv8sGPN7vBaYmEq |
 | Map tools | `map/make_map.py` (index and frontier), `map/coverage.py`, `map/check_links.py` (0 loops) |
 
 ## Stage 4 changes (what the fold-back did)
