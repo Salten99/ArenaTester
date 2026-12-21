@@ -135,3 +135,7 @@ Read by `coverage.py`. One line per item the text search misses: `- group | item
 - Decisions ledger | D229 Earlier nature decisions kept as built: grainy sand dust for all five  | map/tickets/19-01 | Stage 5 decision
 - Decisions ledger | D230 Earlier character decisions kept as built: D28, D32, D113, D115, and t | map/tickets/21-01 | Stage 5 decision
 - Decisions ledger | D231 Earlier lighting decisions kept as built: D39, D40, WorldEnvironment f | map/tickets/22-01 | Stage 5 decision
+- Decisions ledger | D232 Earlier effects decisions kept as built: D41, D42, D143, Cleave in gol | map/tickets/23-01 | Stage 5 decision
+- Decisions ledger | D233 Earlier sound decisions kept as built: sound is in 2.0 with a full sou | map/tickets/24-01 | Stage 5 decision
+- Decisions ledger | D234 Earlier music decisions kept as built: music is in 2.0, no voices or b | map/tickets/25-01 | Stage 5 decision
+- Decisions ledger | D235 Earlier controls decisions kept: Windows, keyboard and mouse plus full | map/tickets/27-01 | Stage 5 decision

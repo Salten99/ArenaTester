@@ -1,7 +1,7 @@
 # Visual effects: earlier decisions
 Type: grilling
 Branch: 23 Visual effects
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: TICKET-RULES rule 1; ledger D40, D41, D42, D86, D143; ticket 11 resolution (2026-12-18); ticket 08 resolution
@@ -20,4 +20,4 @@ Each earlier decision in this branch, with its date. For each: keep, change or d
 - Ticket 11 resolution: `docs/wayfinder/tickets/11-effects-style.md`.
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D232). "Keep as built". Earlier effects decisions kept as built: D41, D42, D143, Cleave in gold and indigo, D40; D86 is closed (its gate was dropped).

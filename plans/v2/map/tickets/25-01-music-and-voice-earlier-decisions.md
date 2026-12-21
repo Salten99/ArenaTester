@@ -1,7 +1,7 @@
 # Music and voice: earlier decisions
 Type: grilling
 Branch: 25 Music and voice
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: ticket rule 1; 02-breadth.md branch 25 answer ("Yes, music"; "Voices stay out"); 01-brief.md ("Sound and music: not the user's"); 00-state/J-audio.md section 5 (Music row); docs/wayfinder/tickets/30-audio-buses-cues.md (music question, added 2026-12-18)
@@ -19,4 +19,4 @@ Go through each earlier decision about music and voice and keep, change or drop 
 - The generated-music option (ACE-Step 1.5) is named in ticket 30; its licence is unchecked (ticket 30 Question; J-audio.md section 9 question 4).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D234). "Keep as built". Earlier music decisions kept as built: music is in 2.0, no voices or barks; the user does not make the music; its source is its own ticket.

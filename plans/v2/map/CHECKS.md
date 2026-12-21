@@ -45,3 +45,9 @@ One entry after every 10 closed tickets (D165). Each checks that the open count 
 - **Dashboard:** refreshed (D165).
 - **Weapons branch:** only 09-10 (weapon looks) is still open; it waits on the style guide (20-04), who makes assets (28-03) and the Sculta compiler (32-02).
 - **Cut or built later (recorded, D187):** wall weapons pickable (D206), the weakness table (D208), weapon damage rebalanced to equal damage per second (D210), the valley weapon pick (D216), H wired to potions (D217), starting_options.json (D213), the 4 camp types wired (D218).
+
+## Check 7: 2026-12-21
+- **Open count:** 259 → 245 (14 closed: 20-01, 20-02, 01-01, 02-01, 10-01, 11-01, 18-01, 19-01, 21-01, 22-01, 23-01, 24-01, 25-01, 27-01). It dropped.
+- **Tools:** check_links problems 0, cycles 0; coverage 0 gaps (D222-D235 pinned).
+- **Dashboard:** refreshed, now with a Refresh button and a totals row.
+- **Big change:** D224, Pantheon Valley is the main mode; the arena is a mode for quick, dense fights. D168 (Play built first) was left as it is.

@@ -1,7 +1,7 @@
 # Sound effects: earlier decisions
 Type: grilling
 Branch: 24 Sound effects
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: ticket rule 1; 02-breadth.md branch 24 answer (Rebuild); 01-brief.md ("Sound and music: not the user's"); ledger D84, D87, X14; 00-state/J-audio.md section 1
@@ -24,4 +24,4 @@ Keep as built: the decisions above stand as recorded, and the 12 sounds in `scri
 - Sound is in 2.0 already (03-council.md, map fixes: wrong questions). It is not asked again.
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D233). "Keep as built". Earlier sound decisions kept as built: sound is in 2.0 with a full sound plan; the user does not make the sounds; the old Milestone 2 wording (D84, D87) is dropped; the 12 sounds in sfx.gd stay until the plan replaces them.

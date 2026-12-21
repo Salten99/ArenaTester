@@ -1,7 +1,7 @@
 # Controls and input: earlier decisions
 Type: grilling
 Branch: 27 Controls and input
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: ticket rule 1; 02-breadth.md branch 27 answer (Rework); 01-brief.md ("Windows; keyboard and mouse, and full gamepad support"); 00-state/K-ui-controls.md section 3; ledger D39 (O toggles retro); ledger D131 (Windows download first, UNCLEAR)
@@ -21,4 +21,4 @@ Keep as built: the key map, rebinding through the Controls menu, and O for the r
 - Rebinding exists; fixed keys cannot be taken (K-ui-controls.md section 1).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D235). "Keep; drop D131". Earlier controls decisions kept: Windows, keyboard and mouse plus full gamepad (R2-11); the 22-action key map; rebinding in the Controls menu; O toggles the retro look (D39). D131 is dropped.
