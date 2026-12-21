@@ -443,7 +443,7 @@ Date shorthand: "12-18" = 2026-12-18.
 | D426 | Provisional: The retro filter stays on until the look prototype decides. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/22-02` | HOLDS (settled by D481) |
 | D427 | Provisional: Three sky and fog settings, one per mode, as today. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/22-03` | HOLDS (provisional) |
 | D428 | Provisional: Tone mapping stays as today (the Colosseum's curve in its scene, linear in the valley and arena). | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/22-04` | HOLDS (provisional) |
-| D429 | Provisional: The warm grade before-and-after is built with the look prototype. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/22-05` | HOLDS (provisional) |
+| D429 | Provisional: The warm grade before-and-after is built with the look prototype. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/22-05` | HOLDS (done, D482) |
 | D430 | Provisional: All four Colosseum post passes stay. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/22-06` | HOLDS (provisional) |
 | D431 | Provisional: The Fire skin shader stays, cheapened only if it is over budget. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/22-07` | HOLDS (provisional) |
 | D432 | Provisional: Which shaders stay is decided after the look prototype; all stay until then. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/22-08` | HOLDS (provisional) |
@@ -495,7 +495,8 @@ Date shorthand: "12-18" = 2026-12-18.
 | D478 | Provisional: Small Magic phase two comes with the gods' spells. | "Take all thirteen" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/33-10` | HOLDS (provisional) |
 | D479 | Provisional: Claude writes the size estimate when planning ends. | "Take all thirteen" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/33-11` | HOLDS (provisional) |
 | D480 | Provisional: Claude checks how arena deaths reach the profile at build start (D199: they should not). | "Take all thirteen" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/34-04` | HOLDS (provisional) |
-| D481 | 2.0 uses look A, crisp pixel (D35), picked from the look prototype's pictures (`game/prototypes/look/`, commit 984a2e6). The retro filter stays on (settles D426). The warm grade (22-05) and the line count (D223 says 270, the game is set to 324) are still open. | "Look A" | 2026-12-21 | `plans/v2/map/tickets/20-03` | HOLDS |
+| D481 | 2.0 uses look A, crisp pixel (D35), picked from the look prototype's pictures (`game/prototypes/look/`, commit 984a2e6). The retro filter stays on (settles D426). The warm grade is D482. The line count (D223 says 270, the game is set to 324) is still open. | "Look A" | 2026-12-21 | `plans/v2/map/tickets/20-03` | HOLDS |
+| D482 | Look A uses the warm grade as shown in the look prototype: golden sun, blue-purple shadows, light haze, more bloom. The exact numbers are in ticket 22-05. | "Warm grade" | 2026-12-21 | `plans/v2/map/tickets/22-05` | HOLDS |
 
 ---
 
