@@ -1,7 +1,7 @@
 # Production and workflow: earlier decisions
 Type: grilling
 Branch: 33 Production and workflow
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: 00-decisions-ledger.md section 9 (D7-D10, D12, D150-D153) and D11, D14; 02-breadth.md row 33
@@ -22,4 +22,4 @@ Go through each earlier decision about how work is run. Keep, change or drop eac
 - 2.0 has no milestones yet (02-breadth.md row 33; the Stage 2 question text).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D241). "Keep as built". Earlier workflow decisions kept as built: D7, D8, D9, D10, D11, D12, D14, D150-D153.

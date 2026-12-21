@@ -1,7 +1,7 @@
 # Performance budgets: the target machine
 Type: grilling
 Branch: 31 Performance budgets
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: 00-state/I-performance.md "Machine" and "Questions for the user" item 1; 02-breadth.md row 31 ("a target machine")
@@ -15,4 +15,4 @@ Which machine are the 2.0 frame budgets measured on? Choices: this PC (Ryzen 7 7
 - The brief names Windows as the platform (01-brief.md "Scope in").
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D244). "Both". Frame budgets are measured on both: this PC (Ryzen 7 7700X, RTX 5060 Ti, 32 GB) for the numbers, plus a minimum machine friends and family may have, for the promise. The user has not named the minimum machine yet; each number is recorded with its machine.

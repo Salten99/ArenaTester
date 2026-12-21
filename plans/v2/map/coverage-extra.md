@@ -144,3 +144,7 @@ Read by `coverage.py`. One line per item the text search misses: `- group | item
 - Decisions ledger | D238 Performance: the Council X plan (profile, then readability, then the c | map/tickets/31-01 | Stage 5 decision
 - Decisions ledger | D239 Earlier tools decisions kept as built: D22, D23, D24, D25, D143, D144. | map/tickets/32-01 | Stage 5 decision
 - Decisions ledger | D240 Changed 2026-12-21: all generator scripts and all generated models (th | map/tickets/32-01 | Stage 5 decision
+- Decisions ledger | D241 Earlier workflow decisions kept as built: D7, D8, D9, D10, D11, D12, D | map/tickets/33-01 | Stage 5 decision
+- Decisions ledger | D242 Earlier playtest decisions kept as built: every run is logged with its | map/tickets/34-01 | Stage 5 decision
+- Decisions ledger | D243 Exit leak lines: when building, find which come from the game's own co | map/tickets/30-06 | Stage 5 decision
+- Decisions ledger | D244 Frame budgets are measured on both: this PC (Ryzen 7 7700X, RTX 5060 T | map/tickets/31-02 | Stage 5 decision

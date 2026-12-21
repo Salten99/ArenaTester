@@ -1,7 +1,7 @@
 # Playtesting and logging: earlier decisions
 Type: grilling
 Branch: 34 Playtesting and logging
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: 00-decisions-ledger.md D85, D152; 00-state/P1-modes-seen.md; 02-breadth.md row 34
@@ -16,4 +16,4 @@ Go through each earlier decision about playtesting. Keep, change or drop each:
 - The brief drops the Council XI gate (01-brief.md "Consequence").
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D242). "Keep as built". Earlier playtest decisions kept as built: every run is logged with its result (D85's logging part; its freeze and three-run gate stay dropped); the user plays each mode when they choose, after planning (D152, D187).

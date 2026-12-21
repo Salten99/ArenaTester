@@ -1,7 +1,7 @@
 # Testing and quality: the leak lines printed at exit
 Type: grilling
 Branch: 30 Testing and quality
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: 00-state/A-build-tests.md "Questions for the user" item 2 and "Warnings and errors printed while passing"; `tools/run_tests.py` lines 13-19 (EXPECTED list)
@@ -16,4 +16,4 @@ Keep as built: the lines stay hidden by the EXPECTED list, as today.
 - Whether they are a real leak is unchecked (00-state/A-build-tests.md Gaps).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D243). "Chase the game's own". Exit leak lines: when building, find which come from the game's own code and fix the real leaks; engine-side lines stay hidden by the EXPECTED list.
