@@ -1,7 +1,7 @@
 # Asset production plan: master asset list
 Type: task
 Branch: 28 Asset production plan
-Status: open
+Status: closed
 Blocked by: Asset production plan: earlier decisions
 Needs from other branches: 20-04 Style guide: what it must fix (the chosen style guide); 16-03 What each 2.0 map is for, and its size and layout (the levels and map pieces each level needs); 18-15 Drawing and collision of pieces (the destruction piece list); 19-02 Terrain and plants: what stays (nature and plant models); 21-06 Creature clip names and rigs (characters, creatures and clip needs); 23-03 Placeholder effects: which are replaced first (effect needs); 24-04 Which events get a sound in 2.0 (sound effect list); 26-03 One look for every screen (prototype) (UI art)
 Informs: 25-05 Where the music comes from (the master asset list can be decided before where the music comes from)
@@ -17,4 +17,4 @@ Build the master list of every model, modular piece, texture and sound 2.0 needs
 - The asset folders live in `game/models/` (00-state/F-art.md section 2).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D457), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all eleven". Claude builds the master asset list from the decisions when building starts.

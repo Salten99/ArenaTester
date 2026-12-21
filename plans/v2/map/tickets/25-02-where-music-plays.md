@@ -1,7 +1,7 @@
 # Music for four places
 Type: grilling
 Branch: 25 Music and voice
-Status: open
+Status: closed
 Blocked by: Music and voice: earlier decisions
 Needs from other branches: 03-02 which modes stay and what happens to the rest (modes 2.0 keeps); 20-03 Look prototype: the same scene in 2-3 looks (the look the music should match); 20-04 Style guide: what it must fix (art direction); 22-05 Warm grade and arena lighting: before and after (materials and grade)
 Sources: 25-03 Music style for each place (merged here); 02-breadth.md branch 25 answer ("Music for menus and modes"); 01-brief.md scope in and out; 00-state/J-audio.md section 5; 00-state/D-modes.md section 1 (start menu buttons)
@@ -22,4 +22,4 @@ The user also says whether the final battle, the loading screen, and the win and
 - The field battle is meant to feel like a big army battle, played as one soldier on the ground (ledger D92). The look is picked by prototype (brief).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D447), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all ten". For each of the four places, the user picks from 2-3 sample tracks when sound comes in.

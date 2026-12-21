@@ -89,3 +89,10 @@ One entry after every 10 closed tickets (D165). Each checks that the open count 
 - **Tools:** check_links problems 0, cycles 0; coverage 0 gaps.
 - **Dashboard:** refreshed. **Push:** valley-mode pushed (D275).
 - **Changes:** D338 race upgrades plan dropped; D344 release builds drop god mode and cheat keys.
+
+## Check 14: 2026-12-21 (the map is answered)
+- **Open count:** 135 → 0 (round 6: 5 tickets; provisional rounds 1-4: 129 tickets, D352-D480; 25-04 closed on D448). Every ticket on the map is closed.
+- **Tools:** check_links problems 0, cycles 0; coverage 737 items, 0 gaps.
+- **Provisional:** 129 answers (ledger status "HOLDS (provisional)") rest on a prototype or recording that D187 held back: the look prototype, the movement, camera and hit-stop recordings, and the destruction bench. Each is revisited once its evidence exists.
+- **Dashboard:** refreshed. **Push:** valley-mode pushed (D275).
+- **Still to do before building:** the size estimate (33-11, D479), merging valley-mode into main (33-09, D477), and the D168 question left open on 2026-12-20 (D476's build order puts Play first, which D168 already said).

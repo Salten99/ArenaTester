@@ -1,7 +1,7 @@
 # When sound comes in (X14)
 Type: grilling
 Branch: 24 Sound effects
-Status: open
+Status: closed
 Blocked by: Sound effects: earlier decisions
 Needs from other branches: 33-02 2.0 milestones (the build order); 26-04 What the settings screen holds (one volume slider per bus)
 Sources: 24-02 Sound buses and ducking (merged here); 03-council.md (seat 4); 00-state/L-paper-trail.md item X14 (sound: "stays in Milestone 2" vs Council XI "impact sound first"); 01-brief.md "Still open: X14, when sound comes in"
@@ -23,4 +23,4 @@ Buses (merged from 24-02): which buses does 2.0 have (Master, SFX, World, Player
 - No bus layout exists; Master only (J-audio.md section 1). The council's phase 1 is the buses and the fixes; loops and distance delay are phase 2 (ticket 30, cited in 24-02).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D442), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all ten". Each sound lands with the feature it belongs to (X14).

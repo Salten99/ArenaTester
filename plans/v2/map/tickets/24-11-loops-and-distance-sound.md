@@ -1,7 +1,7 @@
 # Looping sounds and distance sound
 Type: grilling
 Branch: 24 Sound effects
-Status: open
+Status: closed
 Blocked by: How many sounds play at once; When sound comes in (X14)
 Needs from other branches: 19-13 Fire in the arena (fire sources); 19-14 Nature and environment: wind sources in the world (wind sources in the world); 25-02 Music for four places (music loops)
 Sources: docs/wayfinder/tickets/30-audio-buses-cues.md (Question bullet 3; council "Phase 1 ... loops and distance delay are Phase 2"); 00-state/J-audio.md section 7 and section 8 (loop flag unchecked)
@@ -19,4 +19,4 @@ Decide:
 - No looping sound exists. The import loop flag of each `.ogg` is unchecked (J-audio.md section 7, 8).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D445), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all ten". Wind sources (D264) loop; distance lowers volume and muffles.

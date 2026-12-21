@@ -1,7 +1,7 @@
 # Tools: the agent harness
 Type: task
 Branch: 32 Tools
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: 30-01 earlier decisions (whether the harness runs the test suites)
 Sources: 00-state/M-branches-tools.md section 4 (`agent-harness/`, depends on `cli-anything-godot`); 00-state/I-performance.md ("Windowed numbers": the harness is a tuning CLI with no frame-time command)
@@ -14,4 +14,4 @@ Does the agent harness run on this PC? Check: is `cli-anything-godot` installed,
 - Its package dependency is not checked (00-state/M-branches-tools.md section 4).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D473), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all thirteen". Claude checks the agent harness at build start.

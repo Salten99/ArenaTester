@@ -1,7 +1,7 @@
 # Testing and quality: a fast smoke set
 Type: grilling
 Branch: 30 Testing and quality
-Status: open
+Status: closed
 Blocked by: Testing and quality: define a major bug
 Needs from other branches: none
 Sources: 00-state/A-build-tests.md "Questions for the user" item 1; 00-state/A-build-tests.md summary item 3; 02-breadth.md row 30 ("a fast smoke set")
@@ -17,4 +17,4 @@ Keep as built: only the full run (about 10 minutes) stays. If a smoke set is add
 - No per-test timing exists (00-state/A-build-tests.md Gaps).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D465), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all eleven". A fast smoke set is added: about 1 minute, loading each mode and one fight.

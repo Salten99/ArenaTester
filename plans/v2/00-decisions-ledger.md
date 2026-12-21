@@ -454,6 +454,47 @@ Date shorthand: "12-18" = 2026-12-18.
 | D437 | Provisional: Damage labels, blood and effects are pooled; enemy bodies are still made new. | "Take all seven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/23-07` | HOLDS (provisional) |
 | D438 | Provisional: Damage numbers and blood get a cap (31-06's numbers), plus a setting to turn damage numbers off. | "Take all seven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/23-08` | HOLDS (provisional) |
 | D439 | Provisional: Every effect is played once off-screen while the arena loads, so the first one does not stall. | "Take all seven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/23-09` | HOLDS (provisional) |
+| D440 | Provisional: Today's sounds stay, and the sound plan adds hits, kills, parries and destruction. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/24-04` | HOLDS (provisional) |
+| D441 | Provisional: The Kenney packs stay as a sound source, plus other CC0 packs. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/24-06` | HOLDS (provisional) |
+| D442 | Provisional: Each sound lands with the feature it belongs to (X14). | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/24-08` | HOLDS (provisional) |
+| D443 | Provisional: Destruction and Cleave get sounds: break, crumble, the cut. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/24-09` | HOLDS (provisional) |
+| D444 | Provisional: Pitch and volume scale with size and charge. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/24-10` | HOLDS (provisional) |
+| D445 | Provisional: Wind sources (D264) loop; distance lowers volume and muffles. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/24-11` | HOLDS (provisional) |
+| D446 | Provisional: Sound files stay .ogg, as today. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/24-13` | HOLDS (provisional) |
+| D447 | Provisional: For each of the four places, the user picks from 2-3 sample tracks when sound comes in. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/25-02` | HOLDS (provisional) |
+| D448 | Provisional: Music comes from a free or CC0 library, licences checked. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/25-05` | HOLDS (provisional) |
+| D449 | Provisional: Music layers rise with the wave and enemy count and drop on death. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/25-06` | HOLDS (provisional) |
+| D450 | Provisional: The menus and HUD look is picked from screenshots built with the look prototype. | "Take all seven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/26-03` | HOLDS (provisional) |
+| D451 | Provisional: Settings holds volume per bus, resolution, fullscreen, vsync, mouse sensitivity, the damage-numbers toggle and the retro filter toggle. | "Take all seven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/26-04` | HOLDS (provisional) |
+| D452 | Provisional: Five accessibility options: captions for sound cues, colour-blind-safe colours, a screen-shake slider, hold-or-toggle for held keys, text size. | "Take all seven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/26-05` | HOLDS (provisional) |
+| D453 | Provisional: The in-fight HUD keeps its rows where they are. | "Take all seven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/26-07` | HOLDS (provisional) |
+| D454 | Provisional: Gamepad: stick and d-pad move focus; prompts follow the last device used. | "Take all seven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/26-08` | HOLDS (provisional) |
+| D455 | Provisional: Claude drafts a standard gamepad layout (left stick move, right stick camera with sensitivity) for the user to tune. | "Take all seven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/27-03` | HOLDS (provisional) |
+| D456 | Provisional: The help screen is rewritten for 2.0's controls and works in release builds. | "Take all seven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/27-06` | HOLDS (provisional) |
+| D457 | Provisional: Claude builds the master asset list from the decisions when building starts. | "Take all eleven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/28-02` | HOLDS (provisional) |
+| D458 | Provisional: The user makes the modular pieces and the player body; Polyfork and free sources supply the rest, sound and music included. | "Take all eleven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/28-03` | HOLDS (provisional) |
+| D459 | Provisional: The Colosseum's modular pieces come first (D392). | "Take all eleven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/28-04` | HOLDS (provisional) |
+| D460 | Provisional: Stand-ins are replaced kind by kind as each system is built. | "Take all eleven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/28-05` | HOLDS (provisional) |
+| D461 | Provisional: Asset folders: own, free, polyfork, kaykit, fx, world; gen goes (D240). | "Take all eleven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/28-11` | HOLDS (provisional) |
+| D462 | Provisional: The Blender-to-Godot route stays as it is. | "Take all eleven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/28-12` | HOLDS (provisional) |
+| D463 | Provisional: Open bugs are fixed with the system they sit in. | "Take all eleven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/29-05` | HOLDS (provisional) |
+| D464 | Provisional: Dead code and duplicates go when their branch is built. | "Take all eleven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/29-06` | HOLDS (provisional) |
+| D465 | Provisional: A fast smoke set is added: about 1 minute, loading each mode and one fight. | "Take all eleven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/30-03` | HOLDS (provisional) |
+| D466 | Provisional: The hands-on check: the user plays 3 runs per mode (D314) against a feel checklist from the pillars (D163). | "Take all eleven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/30-07` | HOLDS (provisional) |
+| D467 | Provisional: TEST-1 to TEST-4 and the hand lists stay. | "Take all eleven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/30-09` | HOLDS (provisional) |
+| D468 | Provisional: Claude sets starting caps for damage numbers, blood, effects and destruction pieces; the user tunes them (D144). | "Take all thirteen" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/31-06` | HOLDS (provisional) |
+| D469 | Provisional: Physics interpolation is tried in a prototype scene at build start. | "Take all thirteen" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/31-08` | HOLDS (provisional) |
+| D470 | Provisional: The Sculta scripts and review scripts go with D248. | "Take all thirteen" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/32-03` | HOLDS (provisional) |
+| D471 | Provisional: The generator tools are deleted at build start (D240). | "Take all thirteen" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/32-04` | HOLDS (provisional) |
+| D472 | Provisional: The level planner stays (D391). | "Take all thirteen" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/32-06` | HOLDS (provisional) |
+| D473 | Provisional: Claude checks the agent harness at build start. | "Take all thirteen" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/32-07` | HOLDS (provisional) |
+| D474 | Provisional: Claude checks the Blender helper scripts at build start. | "Take all thirteen" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/32-08` | HOLDS (provisional) |
+| D475 | Provisional: No feel lab; the hands-on check (30-07) covers it. | "Take all thirteen" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/32-09` | HOLDS (provisional) |
+| D476 | Provisional: Build order: Play with its Tutorial, then the valley, then Field Battle; each ends with a playtest. | "Take all thirteen" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/33-02` | HOLDS (provisional) |
+| D477 | Provisional: valley-mode merges into main right before building starts. | "Take all thirteen" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/33-09` | HOLDS (provisional) |
+| D478 | Provisional: Small Magic phase two comes with the gods' spells. | "Take all thirteen" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/33-10` | HOLDS (provisional) |
+| D479 | Provisional: Claude writes the size estimate when planning ends. | "Take all thirteen" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/33-11` | HOLDS (provisional) |
+| D480 | Provisional: Claude checks how arena deaths reach the profile at build start (D199: they should not). | "Take all thirteen" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/34-04` | HOLDS (provisional) |
 
 ---
 

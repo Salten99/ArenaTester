@@ -1,7 +1,7 @@
 # What the settings screen holds
 Type: grilling
 Branch: 26 UI, HUD and menus
-Status: open
+Status: closed
 Blocked by: Which screens 2.0 has
 Needs from other branches: 27-04 Keep the input map and rebinding (rebinding keys); 22-02 The retro screen filter: default on or off, and kept or not (retro look on/off)
 Informs: 24-08 When sound comes in (X14) (the settings screen can be decided before the sound bus layout)
@@ -25,4 +25,4 @@ Which options does a player-facing settings screen hold in 2.0? For each, yes or
 - Volume: one tuning value, `sfx_volume_db` = -4.0 (`combat_tuning.gd:847-848`), no player control.
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D451), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all seven". Settings holds volume per bus, resolution, fullscreen, vsync, mouse sensitivity, the damage-numbers toggle and the retro filter toggle.

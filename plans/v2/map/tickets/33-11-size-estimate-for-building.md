@@ -1,7 +1,7 @@
 # Size estimate for building
 Type: task
 Branch: 33 Production and workflow
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: 03-council.md (seat 8, Producer: 28-60 weeks of planning at the stated pace; missing tickets: size estimate for building)
@@ -14,4 +14,4 @@ For each mode and for Pantheon Valley, estimate the weeks of building and playte
 - The council's planning estimate: 28 to 60 weeks at 5 to 10 hours a week (03-council.md, seat 8).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D479), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all thirteen". Claude writes the size estimate when planning ends.

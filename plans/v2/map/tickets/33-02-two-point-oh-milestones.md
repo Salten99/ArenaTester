@@ -1,7 +1,7 @@
 # Production and workflow: 2.0 milestones
 Type: grilling
 Branch: 33 Production and workflow
-Status: open
+Status: closed
 Blocked by: Production and workflow: earlier decisions
 Needs from other branches: 01-02 the pillars (the pillars (milestones are checked against them))
 Sources: 02-breadth.md row 33 ("2.0 milestones"); 01-brief.md ("Stop rule: every ticket on the map is closed before 2.0 building starts", replaced by D159); 00-decisions-ledger.md D84 (old milestones, overtaken) and D75
@@ -16,4 +16,4 @@ Which pieces does 2.0 build and playtest, and what does each one end with? Under
 - No deadline; planning has no time limit (01-brief.md "Limits").
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D476), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all thirteen". Build order: Play with its Tutorial, then the valley, then Field Battle; each ends with a playtest.

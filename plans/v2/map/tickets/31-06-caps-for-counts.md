@@ -1,7 +1,7 @@
 # Performance budgets: caps for damage numbers, blood and effects
 Type: grilling
 Branch: 31 Performance budgets
-Status: open
+Status: closed
 Blocked by: Performance budgets: a frame budget for each mode
 Needs from other branches: 23-03 Placeholder effects: which are replaced first (effect rules (what each effect is)); 18-21 Destruction bench: measured budget (destruction piece count limits)
 Sources: 00-state/N-bugs.md SCALE-1, SCALE-2 and Questions for the user item 1 ("is a cap wanted, and what cap"); 00-state/L-paper-trail.md section 2 row 40 (effect warm-up) and row 27 (particle pools)
@@ -15,4 +15,4 @@ Which caps does 2.0 set, and at what numbers? Items: damage numbers on screen (o
 - D144: the user tunes numbers after Claude guesses blanks (00-decisions-ledger.md section 8, row D144).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D468), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all thirteen". Claude sets starting caps for damage numbers, blood, effects and destruction pieces; the user tunes them (D144).

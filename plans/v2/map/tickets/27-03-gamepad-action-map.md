@@ -1,7 +1,7 @@
 # Gamepad action map
 Type: grilling
 Branch: 27 Controls and input
-Status: open
+Status: closed
 Blocked by: Controls and input: earlier decisions; Gamepad button support research
 Needs from other branches: 08-03 Light attack and combo: keep, rework or rebuild (attack); 08-04 Heavy attack and heavy charge (heavy attack); 06-06 Slide: which time stays (slide); 06-05 Dash, dodge and the god dash rows (dash and dodge); 09-07 Sidearms: the bow and the staff on C and the wheel (switch weapon); 06-03 Walk, run, sprint and acceleration: keep, rework or rebuild (sprint); 06-04 Jump, charged jump, fall gravity and double jump (double jump)
 Sources: 01-brief.md (full gamepad support); 00-state/K-ui-controls.md section 3 (the action list); 02-breadth.md branch 27
@@ -20,4 +20,4 @@ Actions to map (from `controls.gd`): move (forward, back, left, right), jump, sp
 - No gamepad binding exists (K-ui-controls.md section 3).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D455), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all seven". Claude drafts a standard gamepad layout (left stick move, right stick camera with sensitivity) for the user to tune.

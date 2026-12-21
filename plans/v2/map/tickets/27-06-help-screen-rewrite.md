@@ -1,7 +1,7 @@
 # Help screen rewrite
 Type: grilling
 Branch: 27 Controls and input
-Status: open
+Status: closed
 Blocked by: Keep the input map and rebinding; Gamepad action map
 Needs from other branches: 26-02 Which screens 2.0 has (where help lives)
 Sources: 02-breadth.md branch 27 ("fix the help"); 00-state/K-ui-controls.md section 6, section 8 items 2 and 4, section 10 questions 2 and 3
@@ -21,4 +21,4 @@ Decide:
 - F1 is gated to debug builds (`arena/debug_tools.gd:15-16`), so a release build has no help (K-ui-controls.md section 4).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D456), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all seven". The help screen is rewritten for 2.0's controls and works in release builds.

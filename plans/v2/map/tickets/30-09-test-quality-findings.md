@@ -1,7 +1,7 @@
 # Testing and quality: the test-quality findings
 Type: grilling
 Branch: 30 Testing and quality
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: 29-05 which open bugs are fixed before building (the open bug list decision)
 Sources: 00-state/N-bugs.md TEST-1, TEST-2, TEST-3, TEST-4; 00-state/A-build-tests.md "Hand list vs test functions"
@@ -19,4 +19,4 @@ Keep as built: TEST-1 to TEST-4 stay as they are, and the hand lists stay.
 - The hand lists match the test functions today: 119 arena, 70 valley, no missing names (00-state/A-build-tests.md "Runner hand lists").
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D467), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all eleven". TEST-1 to TEST-4 and the hand lists stay.

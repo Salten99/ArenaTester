@@ -1,7 +1,7 @@
 # Sound file rules
 Type: grilling
 Branch: 24 Sound effects
-Status: open
+Status: closed
 Blocked by: Where the game's sounds come from
 Needs from other branches: 28-11 Naming and folders (the folder rule for sound files)
 Sources: 03-council.md (seat 4, Audio: missing tickets, sound file rules)
@@ -22,4 +22,4 @@ Decide:
 - Kenney licence files are in `game/sounds/kenney/` (00-state/F-art.md section 5).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D446), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all ten". Sound files stay .ogg, as today.

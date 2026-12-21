@@ -1,7 +1,7 @@
 # Where the music comes from
 Type: grilling
 Branch: 25 Music and voice
-Status: open
+Status: closed
 Blocked by: Music sources and licences
 Needs from other branches: 28-02 master asset list (the music list); 28-08 where credits and licences are kept (music licence entries)
 Sources: 02-breadth.md branch 25 ("source ... [is] a ticket"); 01-brief.md "Who does what" (sound and music not the user's); 00-state/L-paper-trail.md (no-generated-assets memory: generated models stay for now)
@@ -19,4 +19,4 @@ Which source does 2.0's music use? Choices (any mix):
 - The ACE-Step licence and output terms are unchecked (ticket "Music sources and licences").
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D448), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all ten". Music comes from a free or CC0 library, licences checked.

@@ -343,3 +343,44 @@ Read by `coverage.py`. One line per item the text search misses: `- group | item
 - Decisions ledger | D437 Provisional: Damage labels, blood and effects are pooled; enemy bodies | map/tickets/23-07 | Stage 5 decision
 - Decisions ledger | D438 Provisional: Damage numbers and blood get a cap (31-06's numbers), plu | map/tickets/23-08 | Stage 5 decision
 - Decisions ledger | D439 Provisional: Every effect is played once off-screen while the arena lo | map/tickets/23-09 | Stage 5 decision
+- Decisions ledger | D440 Provisional: Today's sounds stay, and the sound plan adds hits, kills, | map/tickets/24-04 | Stage 5 decision
+- Decisions ledger | D441 Provisional: The Kenney packs stay as a sound source, plus other CC0 p | map/tickets/24-06 | Stage 5 decision
+- Decisions ledger | D442 Provisional: Each sound lands with the feature it belongs to (X14). | map/tickets/24-08 | Stage 5 decision
+- Decisions ledger | D443 Provisional: Destruction and Cleave get sounds: break, crumble, the cu | map/tickets/24-09 | Stage 5 decision
+- Decisions ledger | D444 Provisional: Pitch and volume scale with size and charge. | map/tickets/24-10 | Stage 5 decision
+- Decisions ledger | D445 Provisional: Wind sources (D264) loop; distance lowers volume and muff | map/tickets/24-11 | Stage 5 decision
+- Decisions ledger | D446 Provisional: Sound files stay .ogg, as today. | map/tickets/24-13 | Stage 5 decision
+- Decisions ledger | D447 Provisional: For each of the four places, the user picks from 2-3 samp | map/tickets/25-02 | Stage 5 decision
+- Decisions ledger | D448 Provisional: Music comes from a free or CC0 library, licences checked. | map/tickets/25-05 | Stage 5 decision
+- Decisions ledger | D449 Provisional: Music layers rise with the wave and enemy count and drop  | map/tickets/25-06 | Stage 5 decision
+- Decisions ledger | D450 Provisional: The menus and HUD look is picked from screenshots built w | map/tickets/26-03 | Stage 5 decision
+- Decisions ledger | D451 Provisional: Settings holds volume per bus, resolution, fullscreen, vs | map/tickets/26-04 | Stage 5 decision
+- Decisions ledger | D452 Provisional: Five accessibility options: captions for sound cues, colo | map/tickets/26-05 | Stage 5 decision
+- Decisions ledger | D453 Provisional: The in-fight HUD keeps its rows where they are. | map/tickets/26-07 | Stage 5 decision
+- Decisions ledger | D454 Provisional: Gamepad: stick and d-pad move focus; prompts follow the l | map/tickets/26-08 | Stage 5 decision
+- Decisions ledger | D455 Provisional: Claude drafts a standard gamepad layout (left stick move, | map/tickets/27-03 | Stage 5 decision
+- Decisions ledger | D456 Provisional: The help screen is rewritten for 2.0's controls and works | map/tickets/27-06 | Stage 5 decision
+- Decisions ledger | D457 Provisional: Claude builds the master asset list from the decisions wh | map/tickets/28-02 | Stage 5 decision
+- Decisions ledger | D458 Provisional: The user makes the modular pieces and the player body; Po | map/tickets/28-03 | Stage 5 decision
+- Decisions ledger | D459 Provisional: The Colosseum's modular pieces come first (D392). | map/tickets/28-04 | Stage 5 decision
+- Decisions ledger | D460 Provisional: Stand-ins are replaced kind by kind as each system is bui | map/tickets/28-05 | Stage 5 decision
+- Decisions ledger | D461 Provisional: Asset folders: own, free, polyfork, kaykit, fx, world; ge | map/tickets/28-11 | Stage 5 decision
+- Decisions ledger | D462 Provisional: The Blender-to-Godot route stays as it is. | map/tickets/28-12 | Stage 5 decision
+- Decisions ledger | D463 Provisional: Open bugs are fixed with the system they sit in. | map/tickets/29-05 | Stage 5 decision
+- Decisions ledger | D464 Provisional: Dead code and duplicates go when their branch is built. | map/tickets/29-06 | Stage 5 decision
+- Decisions ledger | D465 Provisional: A fast smoke set is added: about 1 minute, loading each m | map/tickets/30-03 | Stage 5 decision
+- Decisions ledger | D466 Provisional: The hands-on check: the user plays 3 runs per mode (D314) | map/tickets/30-07 | Stage 5 decision
+- Decisions ledger | D467 Provisional: TEST-1 to TEST-4 and the hand lists stay. | map/tickets/30-09 | Stage 5 decision
+- Decisions ledger | D468 Provisional: Claude sets starting caps for damage numbers, blood, effe | map/tickets/31-06 | Stage 5 decision
+- Decisions ledger | D469 Provisional: Physics interpolation is tried in a prototype scene at bu | map/tickets/31-08 | Stage 5 decision
+- Decisions ledger | D470 Provisional: The Sculta scripts and review scripts go with D248. | map/tickets/32-03 | Stage 5 decision
+- Decisions ledger | D471 Provisional: The generator tools are deleted at build start (D240). | map/tickets/32-04 | Stage 5 decision
+- Decisions ledger | D472 Provisional: The level planner stays (D391). | map/tickets/32-06 | Stage 5 decision
+- Decisions ledger | D473 Provisional: Claude checks the agent harness at build start. | map/tickets/32-07 | Stage 5 decision
+- Decisions ledger | D474 Provisional: Claude checks the Blender helper scripts at build start.  | map/tickets/32-08 | Stage 5 decision
+- Decisions ledger | D475 Provisional: No feel lab; the hands-on check (30-07) covers it. | map/tickets/32-09 | Stage 5 decision
+- Decisions ledger | D476 Provisional: Build order: Play with its Tutorial, then the valley, the | map/tickets/33-02 | Stage 5 decision
+- Decisions ledger | D477 Provisional: valley-mode merges into main right before building starts | map/tickets/33-09 | Stage 5 decision
+- Decisions ledger | D478 Provisional: Small Magic phase two comes with the gods' spells. | map/tickets/33-10 | Stage 5 decision
+- Decisions ledger | D479 Provisional: Claude writes the size estimate when planning ends. | map/tickets/33-11 | Stage 5 decision
+- Decisions ledger | D480 Provisional: Claude checks how arena deaths reach the profile at build | map/tickets/34-04 | Stage 5 decision

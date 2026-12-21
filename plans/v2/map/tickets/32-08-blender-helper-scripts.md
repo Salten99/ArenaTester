@@ -1,7 +1,7 @@
 # Tools: the Blender helper scripts for the user's own models
 Type: task
 Branch: 32 Tools
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: 28-12 the route from Blender to Godot (the route from Blender to Godot)
 Sources: 00-state/M-branches-tools.md section 4 (`make_player_body.py` needs `models/humanoid_base.glb`, unchecked); 00-state/F-art.md section 6 (`own/` built by tools, which files unchecked)
@@ -14,4 +14,4 @@ Check whether each helper script for the user's own models still runs: `make_pla
 - Which `own/` files came from which script is unchecked (00-state/F-art.md section 6).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D474), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all thirteen". Claude checks the Blender helper scripts at build start.

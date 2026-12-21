@@ -1,7 +1,7 @@
 # How music reacts to combat
 Type: grilling
 Branch: 25 Music and voice
-Status: open
+Status: closed
 Blocked by: Music for four places; Where the music comes from
 Needs from other branches: 24-08 When sound comes in (X14) (the Music bus and ducking, merged from 24-02); 14-03 Arena wave mix and count (wave and enemy counts that drive the layers)
 Sources: docs/wayfinder/tickets/30-audio-buses-cues.md (Question bullet 5, added 2026-12-18); 02-breadth.md branch 25 ("how it reacts to combat is a ticket")
@@ -19,4 +19,4 @@ Also decide: what happens at death (drop all layers, fade, or keep playing), and
 - No music exists today (J-audio.md section 5).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D449), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all ten". Music layers rise with the wave and enemy count and drop on death.

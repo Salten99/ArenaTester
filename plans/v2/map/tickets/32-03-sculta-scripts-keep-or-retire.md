@@ -1,7 +1,7 @@
 # Tools: the Sculta scripts and review scripts
 Type: grilling
 Branch: 32 Tools
-Status: open
+Status: closed
 Blocked by: Tools: the Sculta compiler
 Needs from other branches: 09-10 Weapon look: size, god-colour glow and which models stay (which weapon classes need Sculta restyles)
 Sources: 00-state/M-branches-tools.md section 4 (`tools/sculta/`, `mockups/sculta/scripts/`); 00-state/F-art.md section 8
@@ -15,4 +15,4 @@ Keep as built: every script stays where it is.
 - The `.sculta` files cannot be compiled on this PC (00-state/M-branches-tools.md section 4).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D470), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all thirteen". The Sculta scripts and review scripts go with D248.

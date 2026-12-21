@@ -1,7 +1,7 @@
 # Music sources and licences
 Type: research
 Branch: 25 Music and voice
-Status: findings ready
+Status: closed
 Blocked by: none
 Needs from other branches: 28-08 where credits and licences are kept (licence and credits entry per music file)
 Sources: docs/wayfinder/tickets/30-audio-buses-cues.md (Question bullet 4: ACE-Step 1.5, "check its terms for using its output in a release"); 00-state/J-audio.md section 9 question 4; 00-state/L-paper-trail.md (CREDITS.md licence check per model, D25)
@@ -59,6 +59,7 @@ Checked on 2026-12-19. "Opened" = official page read with WebFetch. "Search" = s
 - Track-level licence of every OpenGameArt entry listed above: search listings only.
 
 ## Resolution
+Closed 2026-12-21: findings kept as the source list; answered by D448 (25-05: music comes from a free or CC0 library, licences checked). Generated music stays out.
 Resolution options (for the user to pick; not an answer):
 - A. Close on "none found" for any gap in the list above, with silence as the fallback.
 - B. Close on "none found" for any gap, with the Kenney packs as the fallback.

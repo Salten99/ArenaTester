@@ -1,7 +1,7 @@
 # Asset production plan: who makes each asset
 Type: grilling
 Branch: 28 Asset production plan
-Status: open
+Status: closed
 Blocked by: Asset production plan: master asset list
 Needs from other branches: none
 Sources: 01-brief.md "Who does what" (the user makes modular pieces, levels, writing and some models; other models come from free sources and Polyfork; sound and music are not the user's); 00-plan-for-the-plan.md section 5.1 branch 28 ("who makes each"); 00-state/L-paper-trail.md row "The user's modelling time"
@@ -15,4 +15,4 @@ For each kind of asset in the master list, who makes it: the user (by hand), Pol
 - The brief says sound and music are not the user's job (01-brief.md).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D458), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all eleven". The user makes the modular pieces and the player body; Polyfork and free sources supply the rest, sound and music included.

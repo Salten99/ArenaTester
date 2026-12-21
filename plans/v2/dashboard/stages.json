@@ -52,9 +52,9 @@
   {
    "order": 8,
    "stage": "Stage 5: work the tickets",
-   "done": 0,
+   "done": 1,
    "total": 1,
-   "note": "135 of 360 open (map check 13: 146 -> 135, tools clean). Tickets asked in bundles. Plan first, then build (D187)"
+   "note": "All 360 tickets closed (map check 14). 129 answers are provisional until their prototype or recording exists"
   }
  ]
 }

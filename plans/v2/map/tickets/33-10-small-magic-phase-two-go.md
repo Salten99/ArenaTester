@@ -1,7 +1,7 @@
 # Production and workflow: Small Magic phase two, go or wait
 Type: grilling
 Branch: 33 Production and workflow
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: 18-21 Destruction bench: measured budget (destruction bench result)
 Informs: 10-06 Dune Keeper's spells on the new systems (the phase two go or stop can be decided before the per-god spell rework tickets)
@@ -21,4 +21,4 @@ Where does Small Magic phase two sit in the 2.0 build order? The old gate (old t
 - The Small Magic phase split is in `plans/small-magic-overhaul/PLAN.md` "Scope by phase" (00-state/L-paper-trail.md section 1.1; not re-read here).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D478), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all thirteen". Small Magic phase two comes with the gods' spells.

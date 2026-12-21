@@ -1,7 +1,7 @@
 # Menus and HUD that work with a gamepad
 Type: grilling
 Branch: 26 UI, HUD and menus
-Status: open
+Status: closed
 Blocked by: Which screens 2.0 has
 Needs from other branches: 27-03 Gamepad action map (the gamepad button layout); 27-02 Gamepad button support research (the research result)
 Sources: 01-brief.md (Windows, keyboard and mouse, full gamepad support); 02-breadth.md branch 26 ("gamepad-ready"); 00-state/K-ui-controls.md section 3 (no gamepad support)
@@ -19,4 +19,4 @@ Decide:
 - The brief requires full gamepad support (01-brief.md).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D454), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all seven". Gamepad: stick and d-pad move focus; prompts follow the last device used.
