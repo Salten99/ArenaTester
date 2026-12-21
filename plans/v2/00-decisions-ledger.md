@@ -473,7 +473,7 @@ Date shorthand: "12-18" = 2026-12-18.
 | D456 | Provisional: The help screen is rewritten for 2.0's controls and works in release builds. | "Take all seven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/27-06` | HOLDS (provisional) |
 | D457 | Provisional: Claude builds the master asset list from the decisions when building starts. | "Take all eleven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/28-02` | HOLDS (provisional) |
 | D458 | Provisional: The user makes the modular pieces and the player body; Polyfork and free sources supply the rest, sound and music included. | "Take all eleven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/28-03` | HOLDS (provisional) |
-| D459 | Provisional: The Colosseum's modular pieces come first (D392). | "Take all eleven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/28-04` | HOLDS (provisional) |
+| D459 | Provisional: The Colosseum's modular pieces come first (D391). | "Take all eleven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/28-04` | HOLDS (provisional) |
 | D460 | Provisional: Stand-ins are replaced kind by kind as each system is built. | "Take all eleven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/28-05` | HOLDS (provisional) |
 | D461 | Provisional: Asset folders: own, free, polyfork, kaykit, fx, world; gen goes (D240). | "Take all eleven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/28-11` | HOLDS (provisional) |
 | D462 | Provisional: The Blender-to-Godot route stays as it is. | "Take all eleven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/28-12` | HOLDS (provisional) |
@@ -486,7 +486,7 @@ Date shorthand: "12-18" = 2026-12-18.
 | D469 | Provisional: Physics interpolation is tried in a prototype scene at build start. | "Take all thirteen" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/31-08` | HOLDS (provisional) |
 | D470 | Provisional: The Sculta scripts and review scripts go with D248. | "Take all thirteen" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/32-03` | HOLDS (provisional) |
 | D471 | Provisional: The generator tools are deleted at build start (D240). | "Take all thirteen" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/32-04` | HOLDS (provisional) |
-| D472 | Provisional: The level planner stays (D391). | "Take all thirteen" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/32-06` | HOLDS (provisional) |
+| D472 | Provisional: The level planner stays (D392). | "Take all thirteen" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/32-06` | HOLDS (provisional) |
 | D473 | Provisional: Claude checks the agent harness at build start. | "Take all thirteen" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/32-07` | HOLDS (provisional) |
 | D474 | Provisional: Claude checks the Blender helper scripts at build start. | "Take all thirteen" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/32-08` | HOLDS (provisional) |
 | D475 | Provisional: No feel lab; the hands-on check (30-07) covers it. | "Take all thirteen" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/32-09` | HOLDS (provisional) |

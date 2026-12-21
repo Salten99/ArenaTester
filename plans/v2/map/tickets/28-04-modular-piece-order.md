@@ -15,4 +15,4 @@ In what order does the user make the modular pieces? Which pieces come first, an
 - The destruction plan's kit list is the source of the piece list; its contents were not re-read for this ticket (unchecked).
 
 ## Resolution
-Closed 2026-12-21 (D459), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all eleven". The Colosseum's modular pieces come first (D392).
+Closed 2026-12-21 (D459), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all eleven". The Colosseum's modular pieces come first (D391).

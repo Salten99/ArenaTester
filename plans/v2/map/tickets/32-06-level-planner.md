@@ -14,4 +14,4 @@ What does the level planner do in 2.0? Keep as built: the planner stays as it is
 - Whether its level data matches the game's format is unchecked (00-state/M-branches-tools.md section 4).
 
 ## Resolution
-Closed 2026-12-21 (D472), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all thirteen". The level planner stays (D391).
+Closed 2026-12-21 (D472), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all thirteen". The level planner stays (D392).

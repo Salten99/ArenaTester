@@ -588,7 +588,7 @@ Items marked **GAP** are covered nowhere yet: each becomes a ticket, fog, or an 
 | D389 Provisional: In Field Battle the player orders fight and banner only. | map/tickets/15-07 (Stage 5 decision) |
 | D390 Provisional: The villagers' cheer, which does nothing today, is droppe | map/tickets/15-10 (Stage 5 decision) |
 | D391 Provisional: The Colosseum is the first map built fully from modular p | map/tickets/16-04 (Stage 5 decision) |
-| D392 Provisional: The level planner stays as it is (D345). / "Take all ten" | 16-06, 28-04 |
+| D392 Provisional: The level planner stays as it is (D345). / "Take all ten" | 16-06, 32-06 |
 | D393 Provisional: The tower climb gap stays 4.3 m. / "Take all ten" (bundle | 17-09 |
 | D394 Provisional: Answered by D276 and D290: about 2-4 hours with no time l | map/tickets/17-11 (Stage 5 decision) |
 | D395 Provisional: Swimming and emotes stay in valley mode. / "Take all ten" | 17-16 |
@@ -655,7 +655,7 @@ Items marked **GAP** are covered nowhere yet: each becomes a ticket, fog, or an 
 | D456 Provisional: The help screen is rewritten for 2.0's controls and works | map/tickets/27-06 (Stage 5 decision) |
 | D457 Provisional: Claude builds the master asset list from the decisions wh | map/tickets/28-02 (Stage 5 decision) |
 | D458 Provisional: The user makes the modular pieces and the player body; Po | map/tickets/28-03 (Stage 5 decision) |
-| D459 Provisional: The Colosseum's modular pieces come first (D392). / "Take | 28-04 |
+| D459 Provisional: The Colosseum's modular pieces come first (D391). / "Take | 28-04 |
 | D460 Provisional: Stand-ins are replaced kind by kind as each system is bui | map/tickets/28-05 (Stage 5 decision) |
 | D461 Provisional: Asset folders: own, free, polyfork, kaykit, fx, world; ge | map/tickets/28-11 (Stage 5 decision) |
 | D462 Provisional: The Blender-to-Godot route stays as it is. / "Take all el | 28-12 |
@@ -668,7 +668,7 @@ Items marked **GAP** are covered nowhere yet: each becomes a ticket, fog, or an 
 | D469 Provisional: Physics interpolation is tried in a prototype scene at bu | map/tickets/31-08 (Stage 5 decision) |
 | D470 Provisional: The Sculta scripts and review scripts go with D248. / "Ta | 32-03 |
 | D471 Provisional: The generator tools are deleted at build start (D240). / | 32-04 |
-| D472 Provisional: The level planner stays (D391). / "Take all thirteen" (bu | 32-06 |
+| D472 Provisional: The level planner stays (D392). / "Take all thirteen" (bu | 32-06 |
 | D473 Provisional: Claude checks the agent harness at build start. / "Take a | 32-07 |
 | D474 Provisional: Claude checks the Blender helper scripts at build start. | map/tickets/32-08 (Stage 5 decision) |
 | D475 Provisional: No feel lab; the hands-on check (30-07) covers it. / "Tak | 32-09 |
