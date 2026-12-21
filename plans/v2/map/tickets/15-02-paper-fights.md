@@ -1,7 +1,7 @@
 # Paper fights
 Type: grilling
 Branch: 15 Allies, factions and armies
-Status: open
+Status: closed
 Blocked by: Allies, factions and armies: earlier decisions
 Needs from other branches: none
 Sources: 00-state/L-paper-trail.md section 1.2 (open, branch 15: "fights decided on paper at range"); 00-state/E2-world.md sections 3 and 9 and question 11.1; git grep read-only on claude/festive-meitner-b5a1be (commit f9bab48)
@@ -16,4 +16,4 @@ Do far clashes fought "on paper" come back into the 2.0 field battle? In paper f
 - The paper fight is the main feature missing from valley-mode (E2 section 9).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D257). "Bring it back, numbers re-fitted". Paper fights come back to Field Battle, ported from claude/festive-meitner-b5a1be (field_battle.gd 280-301), with range, contact and kill rate as tuning numbers re-fitted for the 160 by 700 m field; the user tunes them. Built when Field Battle is built (D187).

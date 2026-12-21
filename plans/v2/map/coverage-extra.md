@@ -160,3 +160,7 @@ Read by `coverage.py`. One line per item the text search misses: `- group | item
 - Decisions ledger | D254 Enemy movement is rebuilt with real navigation when maps and destructi | map/tickets/13-09 | Stage 5 decision
 - Decisions ledger | D255 Play's stalled-wave reserve keeps growing (one token per 12 s, 50% cha | map/tickets/14-04 | Stage 5 decision
 - Decisions ledger | D256 Valley fight shape kept as built: 3 waves, each 1.5 times the last (fi | map/tickets/14-07 | Stage 5 decision
+- Decisions ledger | D257 Paper fights come back to Field Battle, ported from claude/festive-mei | map/tickets/15-02 | Stage 5 decision
+- Decisions ledger | D258 Field battle morale: an army routs when 90% of it has fallen (ROUT_AT  | map/tickets/15-06 | Stage 5 decision
+- Decisions ledger | D259 data/evil_tribe.json keeps its name. | map/tickets/17-08 | Stage 5 decision
+- Decisions ledger | D260 Dungeons kept as built (D98): every valley cave and castle is a dungeo | map/tickets/17-10 | Stage 5 decision

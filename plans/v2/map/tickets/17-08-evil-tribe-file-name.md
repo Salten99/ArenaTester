@@ -1,7 +1,7 @@
 # The name of the evil tribe settings file
 Type: grilling
 Branch: 17 Valley mode content
-Status: open
+Status: closed
 Blocked by: What tribes do in 2.0
 Needs from other branches: none
 Sources: 00-state/E2-world.md lines 15, 186 (evil_tribe.json name mismatch, open item 10); 00-state/L-paper-trail.md line 265 (C3)
@@ -15,4 +15,4 @@ data/evil_tribe.json holds the dark god's settings table (21 rows) and no tribe 
 - The clock and diplomacy code reads this file (world/evil_tribe.gd lines 25-93; E2-world.md line 167).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D259). "Keep the name". data/evil_tribe.json keeps its name.

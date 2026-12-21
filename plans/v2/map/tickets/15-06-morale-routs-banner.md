@@ -1,7 +1,7 @@
 # Morale, routs and the rally banner
 Type: grilling
 Branch: 15 Allies, factions and armies
-Status: open
+Status: closed
 Blocked by: Allies, factions and armies: earlier decisions
 Needs from other branches: none
 Sources: 00-state/E2-world.md section 3; 02-breadth.md (15: battle system)
@@ -16,4 +16,4 @@ How do morale, routs and the rally banner work in a 2.0 field battle? The choice
 - Regiment retarget and break numbers are tuning values present in valley-mode (E2 section 3).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D258). "make it 90%". Field battle morale: an army routs when 90% of it has fallen (ROUT_AT 0.8 -> 0.9, read as the rout threshold); fleeing (6 s) and the rally banner (speed and strength near it, +1%/s enemy rout chance up to 10%) stay as built.

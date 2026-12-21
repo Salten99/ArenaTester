@@ -271,6 +271,10 @@ Date shorthand: "12-18" = 2026-12-18.
 | D254 | Enemy movement is rebuilt with real navigation when maps and destruction are built: pathing that updates as rubble falls and ground is dug (with 18-23). Today enemies steer straight at the player. | "Rebuild with navigation" | 2026-12-21 | `plans/v2/map/tickets/13-09` | HOLDS |
 | D255 | Play's stalled-wave reserve keeps growing (one token per 12 s, 50% chance) up to a cap in combat_tuning.tres that the user tunes. | "Cap the reserve" | 2026-12-21 | `plans/v2/map/tickets/14-04` | HOLDS |
 | D256 | Valley fight shape kept as built: 3 waves, each 1.5 times the last (first 4-12, largest 28), then a mini boss (D89 holds); Play keeps its wave_sizes list for its wave count. | "Keep as built" | 2026-12-21 | `plans/v2/map/tickets/14-07` | HOLDS |
+| D257 | Paper fights come back to Field Battle, ported from claude/festive-meitner-b5a1be (field_battle.gd 280-301), with range, contact and kill rate as tuning numbers re-fitted for the 160 by 700 m field; the user tunes them. Built when Field Battle is built (D187). | "Bring it back, numbers re-fitted" | 2026-12-21 | `plans/v2/map/tickets/15-02` | HOLDS |
+| D258 | Field battle morale: an army routs when 90% of it has fallen (ROUT_AT 0.8 -> 0.9, read as the rout threshold); fleeing (6 s) and the rally banner (speed and strength near it, +1%/s enemy rout chance up to 10%) stay as built. | "make it 90%" | 2026-12-21 | `plans/v2/map/tickets/15-06` | HOLDS |
+| D259 | data/evil_tribe.json keeps its name. | "Keep the name" | 2026-12-21 | `plans/v2/map/tickets/17-08` | HOLDS |
+| D260 | Dungeons kept as built (D98): every valley cave and castle is a dungeon, cleared down to its boss for 60 XP, 50 supplies and a godly gift or a weapon. | "Keep as built" | 2026-12-21 | `plans/v2/map/tickets/17-10` | HOLDS |
 
 ---
 

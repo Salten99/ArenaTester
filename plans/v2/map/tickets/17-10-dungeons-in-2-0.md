@@ -1,7 +1,7 @@
 # Are caves and castles dungeons in 2.0
 Type: grilling
 Branch: 17 Valley mode content
-Status: open
+Status: closed
 Blocked by: Audit what the valley generator builds
 Needs from other branches: none
 Informs: 05-07 Score, failure and endings: what the run recap shows (whether dungeons exist does not need the recap display decided first)
@@ -16,4 +16,4 @@ Does 2.0 keep dungeons: each cave and castle in the valley is one? Choose: Keep 
 - Whether dungeon code or data exists is unchecked; the generator audit ticket will check it.
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D260). "Keep as built". Dungeons kept as built (D98): every valley cave and castle is a dungeon, cleared down to its boss for 60 XP, 50 supplies and a godly gift or a weapon.
