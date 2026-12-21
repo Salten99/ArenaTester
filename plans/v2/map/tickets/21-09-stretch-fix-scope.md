@@ -1,7 +1,7 @@
 # Stretch fix: all clips or only the spawn clips
 Type: grilling
 Branch: 21 Characters, creatures and animation
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: `docs/AUDIT_2026-12-19b.md` item 7; plans/v2/00-state/N-bugs.md row A19b-7 (status LEFT); lane G sections 5, 11 (items 2 and 6), 12 (question 6)
@@ -15,4 +15,4 @@ The zero-scale fix (`_no_zero_scale`) turns zero-size scale keys into full size 
 - Test coverage of `_no_zero_scale`: none found by name (lane G section 5).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D245). "Every clip, add a test". The zero-scale fix stays on every KayKit clip, as built, and a test is added that no clip ends up at zero size (built when building starts, D187).

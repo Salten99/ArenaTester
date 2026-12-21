@@ -148,3 +148,7 @@ Read by `coverage.py`. One line per item the text search misses: `- group | item
 - Decisions ledger | D242 Earlier playtest decisions kept as built: every run is logged with its | map/tickets/34-01 | Stage 5 decision
 - Decisions ledger | D243 Exit leak lines: when building, find which come from the game's own co | map/tickets/30-06 | Stage 5 decision
 - Decisions ledger | D244 Frame budgets are measured on both: this PC (Ryzen 7 7700X, RTX 5060 T | map/tickets/31-02 | Stage 5 decision
+- Decisions ledger | D245 The zero-scale fix stays on every KayKit clip, as built, and a test is | map/tickets/21-09 | Stage 5 decision
+- Decisions ledger | D246 CLAUDE.md's out-of-date lines are fixed now (done 2026-12-21: the vall | map/tickets/29-08 | Stage 5 decision
+- Decisions ledger | D247 Godot's .import files stay tracked; stray rewrites from opening Godot  | map/tickets/33-08 | Stage 5 decision
+- Decisions ledger | D248 Sculta is dropped (fits D240): the 68 .sculta scripts and their 68 mod | map/tickets/32-02 | Stage 5 decision

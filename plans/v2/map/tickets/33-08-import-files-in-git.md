@@ -1,7 +1,7 @@
 # Production and workflow: Godot's import files in git
 Type: grilling
 Branch: 33 Production and workflow
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: 00-state/A-build-tests.md "Git churn from Godot runs" and "Questions for the user" item 4; 00-state/M-branches-tools.md section 3 (78 modified `.import` files in the main working tree)
@@ -15,4 +15,4 @@ Keep as built: the `.import` files stay tracked in git, as they are today.
 - Git prints "LF will be replaced by CRLF" warnings for those files on every diff; the cause is unchecked (00-state/A-build-tests.md).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D247). "Commit only on purpose". Godot's .import files stay tracked; stray rewrites from opening Godot are reverted, and they are committed only when an import is changed on purpose.

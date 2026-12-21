@@ -1,7 +1,7 @@
 # Tools: the Sculta compiler
 Type: grilling
 Branch: 32 Tools
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Informs: 28-10 Asset production plan: the blocked Round 3 weapon rebuild (the Sculta compiler decision can be made before the Round 3 rebuild)
@@ -16,4 +16,4 @@ The Sculta compiler is missing from this PC. Choices: (a) find a copy on the use
 - The Round 3 rebuild is blocked by the missing compiler (00-state/L-paper-trail.md section 1.1).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D248). "Drop Sculta". Sculta is dropped (fits D240): the 68 .sculta scripts and their 68 models go when building starts; weapons come from Polyfork, free models or the user.

@@ -259,6 +259,10 @@ Date shorthand: "12-18" = 2026-12-18.
 | D242 | Earlier playtest decisions kept as built: every run is logged with its result (D85's logging part; its freeze and three-run gate stay dropped); the user plays each mode when they choose, after planning (D152, D187). | "Keep as built" | 2026-12-21 | `plans/v2/map/tickets/34-01` | HOLDS |
 | D243 | Exit leak lines: when building, find which come from the game's own code and fix the real leaks; engine-side lines stay hidden by the EXPECTED list. | "Chase the game's own" | 2026-12-21 | `plans/v2/map/tickets/30-06` | HOLDS |
 | D244 | Frame budgets are measured on both: this PC (Ryzen 7 7700X, RTX 5060 Ti, 32 GB) for the numbers, plus a minimum machine friends and family may have, for the promise. The user has not named the minimum machine yet; each number is recorded with its machine. | "Both" | 2026-12-21 | `plans/v2/map/tickets/31-02` | HOLDS |
+| D245 | The zero-scale fix stays on every KayKit clip, as built, and a test is added that no clip ends up at zero size (built when building starts, D187). | "Every clip, add a test" | 2026-12-21 | `plans/v2/map/tickets/21-09` | HOLDS |
+| D246 | CLAUDE.md's out-of-date lines are fixed now (done 2026-12-21: the valley is back and is the main mode); HANDOFF.md, CODE_MAP.md and ARCHITECTURE.md are each rewritten when their system is built. | "CLAUDE.md now, the rest later" | 2026-12-21 | `plans/v2/map/tickets/29-08` | HOLDS |
+| D247 | Godot's .import files stay tracked; stray rewrites from opening Godot are reverted, and they are committed only when an import is changed on purpose. | "Commit only on purpose" | 2026-12-21 | `plans/v2/map/tickets/33-08` | HOLDS |
+| D248 | Sculta is dropped (fits D240): the 68 .sculta scripts and their 68 models go when building starts; weapons come from Polyfork, free models or the user. | "Drop Sculta" | 2026-12-21 | `plans/v2/map/tickets/32-02` | HOLDS |
 
 ---
 

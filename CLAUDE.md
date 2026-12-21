@@ -3,7 +3,7 @@
 Solo hobby side project: Godot 4.7, a mythical gladiator arena horde fighter. Endless survival in one arena, a close third-person camera. Its purpose is to work out movement, combat feel, animations and effects; what works here goes back to Pantheon Valley (`C:\Users\samue\Desktop\GodsGame`). The user makes the models; Claude writes the code and explains it in plain terms (the user is new to Godot).
 
 ## Origin
-Copied from Pantheon Valley's `game/` folder on 2026-11-19 (Pantheon Valley commit `ed3b96e`). The valley, world, run-flow and save code was removed on 2026-11-19; the arena is the whole game now.
+Copied from Pantheon Valley's `game/` folder on 2026-11-19 (Pantheon Valley commit `ed3b96e`). The valley code was removed on 2026-11-19, then merged back on the `valley-mode` branch for 2.0. Pantheon Valley is the main mode, and the arena (Play) is a mode for quick, dense fights (D224). The 2.0 plan is in `plans/v2/`: planning comes first, then building (D187).
 
 ## Working rules
 - Main scene: `game/scenes/start_menu.tscn` (Tutorial, Play, Test). Play is `game/scenes/endless_arena.tscn` (`scripts/arena/endless_arena.gd`, built on `Arena`); Test is `test_arena.tscn` (`TestArena`, built on `EndlessArena`).
