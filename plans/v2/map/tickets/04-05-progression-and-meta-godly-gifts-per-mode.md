@@ -1,7 +1,7 @@
 # Progression and meta: godly gifts per mode
 Type: grilling
 Branch: 04 Progression and meta
-Status: open
+Status: closed
 Blocked by: Modes and flow: which modes stay and what happens to the rest
 Needs from other branches: 10-01 Gods and magic: earlier decisions (which gods (and so which gifts) exist in 2.0)
 Sources: 00-state/C-data.md section 2 (godly_gifts 94 rows; duo_godly_gifts 20 rows; both read by arena and valley code); ledger D79 (food drops and godly gifts)
@@ -19,4 +19,4 @@ Keep as built (first option): gifts are earned as they are today and all 94 gift
 - Stage 2 answer for branch 4: keep gifts.
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D288). "Take all three". Godly gifts are earned as today; only the gift rows for the five kept gods stay, plus the duo gifts between them; the rest are cut when built (D187).

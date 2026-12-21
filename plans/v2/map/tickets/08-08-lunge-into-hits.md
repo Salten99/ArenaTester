@@ -1,7 +1,7 @@
 # Lunge: keep, rework or drop
 Type: grilling
 Branch: 8 Core combat
-Status: open
+Status: closed
 Blocked by: 08-02 Check which combat feel gaps are built, and whether the Cleave ring is gone
 Needs from other branches: 09-11 Class signature moves: one per class (which classes lunge (Lancer's signature))
 Sources: E1-player.md 2.5 (audit B6 fixed); ticket 05 gap 3 (lunge into hits); ledger D74 (Lancer lunge)
@@ -17,4 +17,4 @@ Does a light swing still carry the player toward the target? Parts: distance (1.
 - Audit B6 (second lunge threw the player) fixed by killing the first tween (docs/council/audit-swarm-2026-12-18.md:69).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D283). "Take all five". A light swing still carries the player toward the target as built (1.6 m, stop 1.3 m short, 0.15 s); the Lancer lunge is gone (D204).

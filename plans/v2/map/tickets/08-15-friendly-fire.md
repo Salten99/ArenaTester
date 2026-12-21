@@ -1,7 +1,7 @@
 # Friendly fire: does your own side get hurt
 Type: grilling
 Branch: 8 Core combat
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: 15-08 Allies in valley fights and in Play (allies, the mount, companions and villagers in a fight)
 Sources: brief item "friendly fire" (plan 5.1 branch 8); E1-player.md 6.4 (mount headbutt and trample)
@@ -17,4 +17,4 @@ Can the player hurt their own side? Parts: the mount's trample and headbutt on a
 - No friendly-fire rule is written in E1 (not checked for allies in code).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D285). "Take all five". Friendly fire stays as the code does it today.

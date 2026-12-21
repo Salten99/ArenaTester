@@ -1,7 +1,7 @@
 # Blocking and parrying: who can parry, and whether blocking exists
 Type: grilling
 Branch: 8 Core combat
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: 09-03 Which classes stay in 2.0 and what each one is (the class list (only Guardian parries today))
 Sources: E1-player.md 1.6 (parry_for_all flag unchecked); ledger D74, D101; brief item "blocking and parrying (if any)" (plan 5.1 branch 8)
@@ -19,4 +19,4 @@ Who can parry, and does blocking exist at all? The user picks one: only the Guar
 - Parry appears in 4 test files.
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D284). "Take all five". Everyone can parry (the parry_for_all flag), since classes are gone (D204); there is no separate block.

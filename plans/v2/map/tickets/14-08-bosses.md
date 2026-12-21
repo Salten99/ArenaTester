@@ -1,7 +1,7 @@
 # Bosses per arena setting and valley
 Type: grilling
 Branch: 14 Waves, encounters and bosses
-Status: open
+Status: closed
 Blocked by: Waves, encounters and bosses: earlier decisions
 Needs from other branches: 16-02 Which maps 2.0 ships + 16-03 What each 2.0 map is for, and its size and layout (which map each arena setting is played on)
 Sources: 02-breadth.md (14: settle the bosses); 00-state/E2-world.md section 2; 00-state/G-animation.md section 10
@@ -16,4 +16,4 @@ Which boss does each arena setting use, does the valley have its own bosses, and
 - The Colossus is covered by its own tickets (below).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D289). "Take all three". The Colosseum keeps its listed boss every 5th wave; valley bosses stay as built.

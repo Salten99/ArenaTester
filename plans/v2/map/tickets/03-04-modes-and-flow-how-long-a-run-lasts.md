@@ -1,7 +1,7 @@
 # Modes and flow: how long a run lasts in each mode
 Type: grilling
 Branch: 03 Modes and flow
-Status: open
+Status: closed
 Blocked by: Modes and flow: which modes stay and what happens to the rest
 Needs from other branches: 14-03 Arena wave mix and count (how many waves a Play run has and what ends the last one)
 Sources: ticket 06 (docs/wayfinder/tickets/06-run-loop.md: "How long a good run should last"); L-paper-trail.md X11 and section 1.4 (pivot memory, status UNCLEAR for 2.0); ledger D75; 00-state/D-modes.md section 3 (run length picker)
@@ -21,4 +21,4 @@ What is the length of a run in each mode?
 - Play ends on death or when all wave_sizes waves are cleared (arena.gd:521-540; D-modes.md section 4; the location of wave_sizes is unchecked).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D276). "I want each run to take about that long but there is no time limit". A valley run is meant to take about 2-4 hours, but there is no time limit. Play stays endless; Field Battle stays one battle.

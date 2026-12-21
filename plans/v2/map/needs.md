@@ -5,14 +5,8 @@ Each open ticket that needs a decision from another branch. Each need names the 
 | Ticket | Needs |
 |---|---|
 | 03-03 Modes and flow: what a first-time player sees | 12-05 The character pick at the start (whether the race is picked at the start in 2.0; ledger D72 says the dwarf only, for now) |
-| 03-04 Modes and flow: how long a run lasts in each mode | 14-03 Arena wave mix and count (how many waves a Play run has and what ends the last one) |
-| 04-05 Progression and meta: godly gifts per mode | 10-01 Gods and magic: earlier decisions (which gods (and so which gifts) exist in 2.0) |
 | 04-08 Progression and meta: race upgrades plan | 12-04 Race stats and race columns: keep or remove (whether races have stats, passives or actives in 2.0) |
-| 05-03 Score, failure and endings: a valley death before any shrine | 17-06 Is there a home base in 2.0, and what is it for (whether the valley start has a shrine or a home base where the player wakes) |
-| 05-04 Score, failure and endings: how Play and Tutorial end | 14-03 Arena wave mix and count (count of waves, what ends the last wave, wave_sizes setting (location unchecked)) |
-| 05-05 Score, failure and endings: how Field Battle ends | 15-06 Morale, routs and the rally banner (what a field battle wins and loses on (the army rout; paper fights are not in valley-mode)) |
 | 05-06 Score, failure and endings: shrine wake in the playtest log | 34-02 Playtesting and logging: what each run writes to the log (how the playtest log records a wake) |
-| 05-07 Score, failure and endings: what the run recap shows | 17-05 What barbarian camps are for in 2.0 (whether dungeons and camps exist in 2.0 (the recap counts them)); 17-10 Are caves and castles dungeons in 2.0 (whether dungeons exist in 2.0 (the recap counts them)) |
 | 05-09 Score, failure and endings: the 2026-12-18 left endings | 34-03 Playtesting and logging: the result kinds for a run (whether the playtest log's "left" line is changed after this answer) |
 | 06-05 Dash, dodge and the god dash rows | 10-09 Abilities per god and how often you cast (which god dash rows exist (Forge, Ice, Storm, Earth, Sand)) |
 | 06-07 Wall run, wall jump and wall grace | 16-03 What each 2.0 map is for, and its size and layout (which levels have walls to run on) |
@@ -25,20 +19,13 @@ Each open ticket that needs a decision from another branch. Each need names the 
 | 07-06 Lock-on: wanted in 2.0 or not | 08-13 The chain (grapple hook): keep, rework or drop (the chain and the combat aim rules) |
 | 07-07 Camera shake and kick | 23-10 Feedback kit: hit-stop, squash, shake and jolt (separate shake and jolt channels (the feedback kit decision)); 08-07 Hit-stop: keep, change or drop (hit-stop) |
 | 07-08 Spyglass (Z): keep, rework or drop | 04-03 Progression and meta: what counts across modes (whether the bestiary fills from arena kills and runs); 06-13 The mount: keep, rework or rebuild in the arena (mount orders through the spyglass) |
-| 08-03 Light attack and combo: keep, rework or rebuild | 09-05 Weapon moves per class (weapon_moveset.gd): keep, rework or rebuild (combo length per weapon class) |
-| 08-04 Heavy attack and heavy charge | 09-05 Weapon moves per class (weapon_moveset.gd): keep, rework or rebuild (what each class's heavy does) |
 | 08-05 Stamina: one pool, its costs and its regeneration | 06-03 Walk, run, sprint and acceleration: keep, rework or rebuild (sprint costs); 06-05 Dash, dodge and the god dash rows (dodge costs); 06-11 Swimming: keep, rework or rebuild (swim costs); 10-09 Abilities per god and how often you cast (spell costs); 04-04 Progression and meta: level-ups and healing per mode (any stamina upgrades) |
 | 08-06 Record a hit in a horde to judge the hit-stop freeze | 13-05 Crowd touch limit: how many can reach you (horde size in the test scene) |
 | 08-07 Hit-stop: keep, change or drop | 23-10 Feedback kit: hit-stop, squash, shake and jolt (hit feel as one kit); 13-05 Crowd touch limit: how many can reach you (horde size) |
-| 08-08 Lunge: keep, rework or drop | 09-11 Class signature moves: one per class (which classes lunge (Lancer's signature)) |
 | 08-09 Knockback, knockdown and enemy launches | 21-05 Enemy hit, stagger, knockdown and get-up clips (knockdown, get-up and stagger clips (the branch 21 answer says none exist yet)); 13-07 Enemy reactions to hits (enemy weight rules) |
 | 08-10 Cleave: keep the freeze and clip-plane split, rebuild the ring question | 09-03 Which classes stay in 2.0 and what each one is (which weapon can cleave (blade only?)); 23-04 Three screen effects: shockwave, cut line, flash (the cut effect) |
 | 08-11 Grab, crush and hurl: keep, rework or rebuild | 13-07 Enemy reactions to hits (which enemies can be grabbed (enemy weights)); 21-13 Characters, creatures and animation: grab, carry and chain animations (grab and carry animations) |
 | 08-13 The chain (grapple hook): keep, rework or drop | 21-13 Characters, creatures and animation: grab, carry and chain animations (chain animations; none in the clip list, unchecked) |
-| 08-14 Blocking and parrying: who can parry, and whether blocking exists | 09-03 Which classes stay in 2.0 and what each one is (the class list (only Guardian parries today)) |
-| 08-15 Friendly fire: does your own side get hurt | 15-08 Allies in valley fights and in Play (allies, the mount, companions and villagers in a fight) |
-| 08-17 Health and damage taken: the base number and the held-minion rule | 04-04 Progression and meta: level-ups and healing per mode (health upgrades); 13-03 Enemy roles in a fight (enemy damage per enemy type (enemy_damage_scale)) |
-| 08-18 Where the combat numbers live: the tuning file or the code | 29-04 Code architecture and health: feel numbers into the tuning file (the code health rules (the file layout)) |
 | 08-19 One pace for the world: time control | 18-19 Debris settling, freezing and fading (how slowed debris behaves) |
 | 09-10 Weapon look: size, god-colour glow and which models stay | 20-04 Style guide: what it must fix (the style guide (look of weapons)); 28-03 Asset production plan: who makes each asset (who makes each weapon model); 32-02 Tools: the Sculta compiler (the compiler for the Sculta tools (Round 3 weapon rebuild blocked)) |
 | 10-02 Lord of the Forge's spells on the new systems | 18-20 World verbs spells call (the world verbs every spell calls); 23-10 Feedback kit: hit-stop, squash, shake and jolt (the feedback kit: charge, shake, jolt, FOV) |
@@ -55,9 +42,7 @@ Each open ticket that needs a decision from another branch. Each need names the 
 | 13-07 Enemy reactions to hits | 21-05 Enemy hit, stagger, knockdown and get-up clips (which reaction clips exist or are made for stagger, knockdown and get-up) |
 | 13-08 Cleave and enemies: can an enemy be cut | 08-10 Cleave: keep the freeze and clip-plane split, rebuild the ring question (Cleave's rules as a whole) |
 | 13-10 Enemies and AI: which branch owns enemy navigation | 18: Navigation rebuild after digging and rubble (18-23) |
-| 14-08 Bosses per arena setting and valley | 16-02 Which maps 2.0 ships + 16-03 What each 2.0 map is for, and its size and layout (which map each arena setting is played on) |
 | 14-10 Colossus: role and model | 20-03 Look prototype: the same scene in 2-3 looks (the chosen look, for the boss model); 21-06 Creature clip names and rigs (the rig it uses (stone humanoid)); 28-02 Asset production plan: master asset list (whether a model for it is on the asset list (generated models stay until replaced, D24)); 16: Which maps 2.0 ships (16-02) |
-| 14-12 Final battle of a valley run | 05-02 Score, failure and endings: does a death end a valley run (what ends a valley run); 15-08 Allies in valley fights and in Play (which allies join the final battle) |
 | 14-13 Waves, encounters and bosses: monster and encounter mix per valley region | 17: Which of the 11 valley regions stay in 2.0 (17-04) |
 | 15-04 Army composition in a field battle | 13-03 Enemy roles in a fight (the enemy roles, so each army type has a role) |
 | 15-05 Ally formation layout | 16-02 Which maps 2.0 ships + 16-03 What each 2.0 map is for, and its size and layout (which field battle map or maps 2.0 has) |

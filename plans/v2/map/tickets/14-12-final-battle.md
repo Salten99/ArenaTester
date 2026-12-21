@@ -1,7 +1,7 @@
 # Final battle of a valley run
 Type: grilling
 Branch: 14 Waves, encounters and bosses
-Status: open
+Status: closed
 Blocked by: Valley fight shape
 Needs from other branches: 05-02 Score, failure and endings: does a death end a valley run (what ends a valley run); 15-08 Allies in valley fights and in Play (which allies join the final battle)
 Sources: 00-state/E2-world.md section 2; 00-decisions-ledger.md D75, D80, D94
@@ -16,4 +16,4 @@ Does a valley run end in a final battle in 2.0, and if so, how big is it? The ch
 - D94: the war chest buys a veteran and a giant champion for the final battle (ledger D94, UNCLEAR).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D290). "Take all three". A valley run ends in the final battle, at today's size (500 on the field), fitting D224.

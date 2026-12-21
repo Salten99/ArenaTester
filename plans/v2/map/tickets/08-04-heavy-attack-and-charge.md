@@ -1,7 +1,7 @@
 # Heavy attack and heavy charge
 Type: grilling
 Branch: 8 Core combat
-Status: open
+Status: closed
 Blocked by: 08-02 Check which combat feel gaps are built, and whether the Cleave ring is gone
 Needs from other branches: 09-05 Weapon moves per class (weapon_moveset.gd): keep, rework or rebuild (what each class's heavy does)
 Sources: E1-player.md 2.2; ledger D41, D55; ticket 05 ("heavies root you" changed 2026-11-25)
@@ -17,4 +17,4 @@ Which heavy parts stay, change or go? Parts: windup 0.42 s and recovery 0.35 s, 
 - Heavy for the sword is a dash-slash (weapon_moveset.gd:135-141).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D282). "Take all five". Heavy attacks and the charge stay with today's numbers: windup 0.42 s, recovery 0.35 s, the damage multiplier, the 1.0 s charge (30 stamina), 0.35 move factor, full-charge knockback.

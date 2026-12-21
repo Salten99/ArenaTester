@@ -1,7 +1,7 @@
 # Light attack and combo: keep, rework or rebuild
 Type: grilling
 Branch: 8 Core combat
-Status: open
+Status: closed
 Blocked by: 08-02 Check which combat feel gaps are built, and whether the Cleave ring is gone; 08-21 Core combat: the feel target (council fix: a feel target comes before 08-03)
 Needs from other branches: 09-05 Weapon moves per class (weapon_moveset.gd): keep, rework or rebuild (combo length per weapon class)
 Sources: E1-player.md 2.1; ledger D41 (25% faster light attacks per class); ticket 05
@@ -18,4 +18,4 @@ Which light attack parts stay, change or go? Parts: the combo chain (length per 
 - Combo appears in 4 test files (names not read).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D281). "Take all five". Light attacks and combos stay as built: combo length per weapon, queued taps, the combo window, arc, reach bonus, speed, move factor, the 0.3 s windup.

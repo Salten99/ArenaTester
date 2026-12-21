@@ -179,3 +179,18 @@ Read by `coverage.py`. One line per item the text search misses: `- group | item
 - Decisions ledger | D273 Feel numbers move into combat_tuning.tres one system at a time as each | map/tickets/29-04 | Stage 5 decision
 - Decisions ledger | D274 Session habits kept: one session per task, a worktree per writing sess | map/tickets/33-05 | Stage 5 decision
 - Decisions ledger | D275 valley-mode is pushed to GitHub at every map check (about every 10 clo | map/tickets/33-07 | Stage 5 decision
+- Decisions ledger | D276 A valley run is meant to take about 2-4 hours, but there is no time li | map/tickets/03-04 | Stage 5 decision
+- Decisions ledger | D277 A shrine is a random-chance event, not part of every run: when a run h | map/tickets/05-03 | Stage 5 decision
+- Decisions ledger | D278 Play ends at death and then offers Try again; Tutorial ends with 'Figh | map/tickets/05-04 | Stage 5 decision
+- Decisions ledger | D279 Field Battle's end screen stays as built: Fight again or the menu. | map/tickets/05-05 | Stage 5 decision
+- Decisions ledger | D280 The valley recap keeps the numbers it shows today. | map/tickets/05-07 | Stage 5 decision
+- Decisions ledger | D281 Light attacks and combos stay as built: combo length per weapon, queue | map/tickets/08-03 | Stage 5 decision
+- Decisions ledger | D282 Heavy attacks and the charge stay with today's numbers: windup 0.42 s, | map/tickets/08-04 | Stage 5 decision
+- Decisions ledger | D283 A light swing still carries the player toward the target as built (1.6 | map/tickets/08-08 | Stage 5 decision
+- Decisions ledger | D284 Everyone can parry (the parry_for_all flag), since classes are gone (D | map/tickets/08-14 | Stage 5 decision
+- Decisions ledger | D285 Friendly fire stays as the code does it today. | map/tickets/08-15 | Stage 5 decision
+- Decisions ledger | D286 The player's base health stays 400 (combat_tuning.gd), and the damage- | map/tickets/08-17 | Stage 5 decision
+- Decisions ledger | D287 Answered by D273 (duplicate): numbers move into combat_tuning.tres one | map/tickets/08-18 | Stage 5 decision
+- Decisions ledger | D288 Godly gifts are earned as today; only the gift rows for the five kept  | map/tickets/04-05 | Stage 5 decision
+- Decisions ledger | D289 The Colosseum keeps its listed boss every 5th wave; valley bosses stay | map/tickets/14-08 | Stage 5 decision
+- Decisions ledger | D290 A valley run ends in the final battle, at today's size (500 on the fie | map/tickets/14-12 | Stage 5 decision

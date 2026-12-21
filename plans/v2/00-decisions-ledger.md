@@ -290,6 +290,21 @@ Date shorthand: "12-18" = 2026-12-18.
 | D273 | Feel numbers move into combat_tuning.tres one system at a time as each is built; the element reaction radii and multipliers move with the elements system. | "Take all four" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/29-04` | HOLDS |
 | D274 | Session habits kept: one session per task, a worktree per writing session, commit after each step. | "Take all four" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/33-05` | HOLDS |
 | D275 | valley-mode is pushed to GitHub at every map check (about every 10 closed tickets). | "Take all four" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/33-07` | HOLDS |
+| D276 | A valley run is meant to take about 2-4 hours, but there is no time limit. Play stays endless; Field Battle stays one battle. | "I want each run to take about that long but there is no time limit" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/03-04` | HOLDS |
+| D277 | A shrine is a random-chance event, not part of every run: when a run has one, the player can respawn from it after a death; without one, a death ends the run (D170 otherwise holds). Refines D170 and D212. | "A shrine will be a random chance event that would allow players to respawn from the shrine but it is not inherent every run" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/05-03` | HOLDS |
+| D278 | Play ends at death and then offers Try again; Tutorial ends with 'Fight the waves'; end-screen reason lines stay as they read today. | "Take all five" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/05-04` | HOLDS |
+| D279 | Field Battle's end screen stays as built: Fight again or the menu. | "Take all five" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/05-05` | HOLDS |
+| D280 | The valley recap keeps the numbers it shows today. | "Take all five" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/05-07` | HOLDS |
+| D281 | Light attacks and combos stay as built: combo length per weapon, queued taps, the combo window, arc, reach bonus, speed, move factor, the 0.3 s windup. | "Take all five" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/08-03` | HOLDS |
+| D282 | Heavy attacks and the charge stay with today's numbers: windup 0.42 s, recovery 0.35 s, the damage multiplier, the 1.0 s charge (30 stamina), 0.35 move factor, full-charge knockback. | "Take all five" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/08-04` | HOLDS |
+| D283 | A light swing still carries the player toward the target as built (1.6 m, stop 1.3 m short, 0.15 s); the Lancer lunge is gone (D204). | "Take all five" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/08-08` | HOLDS |
+| D284 | Everyone can parry (the parry_for_all flag), since classes are gone (D204); there is no separate block. | "Take all five" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/08-14` | HOLDS |
+| D285 | Friendly fire stays as the code does it today. | "Take all five" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/08-15` | HOLDS |
+| D286 | The player's base health stays 400 (combat_tuning.gd), and the damage-taken rules stay: humanoid health x1.5, enemy damage x0.7, fall damage, the held-minion rule. | "Take both" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/08-17` | HOLDS |
+| D287 | Answered by D273 (duplicate): numbers move into combat_tuning.tres one system at a time as each is built. | "Take both" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/08-18` | HOLDS |
+| D288 | Godly gifts are earned as today; only the gift rows for the five kept gods stay, plus the duo gifts between them; the rest are cut when built (D187). | "Take all three" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/04-05` | HOLDS |
+| D289 | The Colosseum keeps its listed boss every 5th wave; valley bosses stay as built. | "Take all three" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/14-08` | HOLDS |
+| D290 | A valley run ends in the final battle, at today's size (500 on the field), fitting D224. | "Take all three" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/14-12` | HOLDS |
 
 ---
 

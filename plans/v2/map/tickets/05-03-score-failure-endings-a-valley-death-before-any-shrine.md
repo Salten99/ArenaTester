@@ -1,7 +1,7 @@
 # Score, failure and endings: a valley death before any shrine
 Type: grilling
 Branch: 05 Score, failure and endings
-Status: open
+Status: closed
 Blocked by: Score, failure and endings: does a death end a valley run
 Needs from other branches: 17-06 Is there a home base in 2.0, and what is it for (whether the valley start has a shrine or a home base where the player wakes)
 Sources: 00-state/D-modes.md Q2 and section 8 (no-shrine death reload); arena.gd:249-253; valley.gd:1062-1073
@@ -20,4 +20,4 @@ If the player dies in the valley before any shrine exists, where do they go? Cho
 - The run state after that reload is unchecked (D-modes.md section 8).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D277). "A shrine will be a random chance event that would allow players to respawn from the shrine but it is not inherent every run". A shrine is a random-chance event, not part of every run: when a run has one, the player can respawn from it after a death; without one, a death ends the run (D170 otherwise holds). Refines D170 and D212.
