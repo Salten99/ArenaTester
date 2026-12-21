@@ -156,3 +156,7 @@ Read by `coverage.py`. One line per item the text search misses: `- group | item
 - Decisions ledger | D250 The valley's opening clip (the 18-second walk through the burning vill | map/tickets/02-02 | Stage 5 decision
 - Decisions ledger | D251 Warden of Winter, Storm Caller and Lord of Beasts are not kept: until  | map/tickets/02-03 | Stage 5 decision
 - Decisions ledger | D252 The start screen keeps its buttons and order as built: Pantheon Valley | map/tickets/03-05 | Stage 5 decision
+- Decisions ledger | D253 Saving kept as built: only the valley saves (at checkpoints and when t | map/tickets/04-02 | Stage 5 decision
+- Decisions ledger | D254 Enemy movement is rebuilt with real navigation when maps and destructi | map/tickets/13-09 | Stage 5 decision
+- Decisions ledger | D255 Play's stalled-wave reserve keeps growing (one token per 12 s, 50% cha | map/tickets/14-04 | Stage 5 decision
+- Decisions ledger | D256 Valley fight shape kept as built: 3 waves, each 1.5 times the last (fi | map/tickets/14-07 | Stage 5 decision

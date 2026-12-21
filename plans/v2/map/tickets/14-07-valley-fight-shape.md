@@ -1,7 +1,7 @@
 # Valley fight shape
 Type: grilling
 Branch: 14 Waves, encounters and bosses
-Status: open
+Status: closed
 Blocked by: Waves, encounters and bosses: earlier decisions; Wave tuning: check the readers and the stall path; Encounter families and their modes
 Needs from other branches: none
 Sources: 00-state/E2-world.md section 2 (`encounter_system.gd:16-56`); 00-decisions-ledger.md D89; 00-state/N-bugs.md row B1
@@ -15,4 +15,4 @@ What shape does a valley fight take in 2.0: how many waves, how each wave grows,
 - D89 (ledger): 3 waves, each 1.5 times the one before, then a mini boss. Status UNCLEAR for 2.0.
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D256). "Keep as built". Valley fight shape kept as built: 3 waves, each 1.5 times the last (first 4-12, largest 28), then a mini boss (D89 holds); Play keeps its wave_sizes list for its wave count.

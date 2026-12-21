@@ -1,7 +1,7 @@
 # Progression and meta: save system and Quit
 Type: grilling
 Branch: 04 Progression and meta
-Status: open
+Status: closed
 Blocked by: Modes and flow: which modes stay and what happens to the rest
 Needs from other branches: none
 Informs: 18-10 Destroyed things across save and reload (the save system can be decided before what survives a save)
@@ -23,4 +23,4 @@ Keep as built (first option): the valley saves at checkpoints, the arena modes n
 - The save state is listed as "to be decided" in the destruction plan (PLAN.md, branch 4).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D253). "Keep as built". Saving kept as built: only the valley saves (at checkpoints and when the window closes) plus the profile at a run's end; arena modes do not save; the menu Quit does not save.

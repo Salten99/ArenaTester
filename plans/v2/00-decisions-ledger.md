@@ -267,6 +267,10 @@ Date shorthand: "12-18" = 2026-12-18.
 | D250 | The valley's opening clip (the 18-second walk through the burning village) is removed: the run starts straight away. Removed when the valley is built (D187). | "Remove it" | 2026-12-21 | `plans/v2/map/tickets/02-02` | HOLDS |
 | D251 | Warden of Winter, Storm Caller and Lord of Beasts are not kept: until the user thinks of titles, those gods go by their element (the Ice god, the Lightning god, the Stone god). Lord of the Forge and Dune Keeper (the user's) stay; the dark god's name, evil_tribe.json and the naming rule D16 stay as they are. | "\"element\" god; until names are thought of" | 2026-12-21 | `plans/v2/map/tickets/02-03` | HOLDS |
 | D252 | The start screen keeps its buttons and order as built: Pantheon Valley, Tutorial, Play, Field Battle, Test, then Controls and Quit. | "Keep as built" | 2026-12-21 | `plans/v2/map/tickets/03-05` | HOLDS |
+| D253 | Saving kept as built: only the valley saves (at checkpoints and when the window closes) plus the profile at a run's end; arena modes do not save; the menu Quit does not save. | "Keep as built" | 2026-12-21 | `plans/v2/map/tickets/04-02` | HOLDS |
+| D254 | Enemy movement is rebuilt with real navigation when maps and destruction are built: pathing that updates as rubble falls and ground is dug (with 18-23). Today enemies steer straight at the player. | "Rebuild with navigation" | 2026-12-21 | `plans/v2/map/tickets/13-09` | HOLDS |
+| D255 | Play's stalled-wave reserve keeps growing (one token per 12 s, 50% chance) up to a cap in combat_tuning.tres that the user tunes. | "Cap the reserve" | 2026-12-21 | `plans/v2/map/tickets/14-04` | HOLDS |
+| D256 | Valley fight shape kept as built: 3 waves, each 1.5 times the last (first 4-12, largest 28), then a mini boss (D89 holds); Play keeps its wave_sizes list for its wave count. | "Keep as built" | 2026-12-21 | `plans/v2/map/tickets/14-07` | HOLDS |
 
 ---
 
