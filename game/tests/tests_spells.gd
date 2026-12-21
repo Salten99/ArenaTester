@@ -508,13 +508,14 @@ func test_own_effects() -> void:
 	ElementFx.OWN_FX = saved_path
 	ElementFx._own = {}
 
-## The pixelfx sprite-sheet effects (user, 2026-11-20; Stone removed 2026-11-21): three elements, four weapons, and landing.
+## The pixelfx sprite-sheet effects (user, 2026-11-20; Stone removed 2026-11-21): two elements, four weapons, and landing.
+## Fire's blast is flames built in code since 2026-12-21 (build hub 0.4).
 func test_pixelfx_effects() -> void:
 	var p: Player = _arena.player
 	var at := p.global_position + Vector3(0, 0, -5)
 	var played := func(file: String) -> int:
 		return Combat.effects_root.get_children().filter(func(n): return n.scene_file_path.ends_with("/" + file + ".tscn")).size()
-	for file in ["fire_blast", "water_hit", "air_blast", "hammer_slam", "sword_slash", "khopesh_spin", "naginata_sweep", "landing"]:
+	for file in ["water_hit", "air_blast", "hammer_slam", "sword_slash", "khopesh_spin", "naginata_sweep", "landing"]:
 		var scene := ElementFx.own_scene(file)
 		var sprite: AnimatedSprite3D = scene.instantiate().find_child("Sprite") if scene != null else null
 		check(sprite != null and sprite.sprite_frames.get_frame_count("default") > 10, "%s is a sprite-sheet effect" % file)
@@ -524,10 +525,18 @@ func test_pixelfx_effects() -> void:
 			sprite.free()
 	for element in ["Fire", "Air"]:
 		ElementFx.area(element, at, 3.0)
-		check(played.call(element.to_lower() + "_blast") == 1, "a %s blast plays its pixelfx effect" % element)
+		check(played.call(element.to_lower() + "_blast") == 1, "a %s blast plays its own effect" % element)
+	var blast: Node = Combat.effects_root.get_children().filter(func(n): return n.scene_file_path.ends_with("/fire_blast.tscn"))[0]
+	check(blast.find_children("*", "CPUParticles3D", true, false).size() == 4 and blast.find_children("*", "AnimatedSprite3D", true, false).is_empty(),
+		"the fire blast is a flash, flames, embers and smoke, no pixel pictures (user, 2026-12-21)")
 	ElementFx._budget_left = 99
 	ElementFx.hit("Water", at + Vector3.UP)
 	check(played.call("water_hit") == 1, "a Water hit splashes")
+	var god := p.god_id
+	p.setup("dwarf", "forge_god", "warhammer")
+	p.moveset.heavy_hit(p)
+	check(played.call("hammer_slam") == 0 and played.call("fire_blast") == 2, "a fire warhammer's heavy is the fire blast alone")
+	p.setup("dwarf", "storm_god" if god == "forge_god" else god, "warhammer")
 	for weapon in [["warhammer", "hammer_slam"], ["twin_khopesh", "khopesh_spin"], ["naginata", "naginata_sweep"]]:
 		p.setup("dwarf", p.god_id, weapon[0])
 		p.moveset.heavy_hit(p)

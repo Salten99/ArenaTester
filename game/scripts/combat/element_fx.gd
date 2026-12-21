@@ -11,11 +11,11 @@ extends RefCounted
 ## for hand-made effects later: change the STYLES table, not the callers.
 
 ## element: [main color, second color, particle shape, motion]
-##   shapes: spark (thin streak), cube, shard (spike), orb (round), drop (small round), puff (soft dust, grows; grains fall from it)
+##   shapes: spark (thin streak), cube, flame (chunky fire tongue), shard (spike), orb (round), drop (small round), puff (soft dust, grows; grains fall from it)
 ##   motions: spray (out and falling), rise, swirl, implode, flash (fast out), splash (up then down), billow (slow spreading cloud)
 const STYLES := {
 	"Physical": [Color(1.0, 0.95, 0.8), Color(1.0, 0.8, 0.4), "spark", "spray"],
-	"Fire": [Color(1.0, 0.45, 0.08), Color(1.0, 0.85, 0.3), "cube", "rise"],
+	"Fire": [Color(1.0, 0.45, 0.08), Color(1.0, 0.85, 0.3), "flame", "rise"],
 	"Thorns": [Color(0.4, 0.7, 0.2), Color(0.5, 0.35, 0.18), "shard", "spray"],
 	"Blood": [Color(0.8, 0.05, 0.08), Color(0.35, 0.0, 0.02), "drop", "spray"],
 	"Poison": [Color(0.5, 0.95, 0.2), Color(0.2, 0.45, 0.08), "orb", "rise"],
@@ -553,6 +553,9 @@ static func _motion(p: CPUParticles3D, element: String, strength: float) -> void
 static func _mesh(shape: String) -> Mesh:
 	if _meshes.has(shape):
 		return _meshes[shape]
+	if shape in ["flame", "fireball", "smoke"]:
+		_meshes[shape] = _fire_mesh(shape)
+		return _meshes[shape]
 	var m: PrimitiveMesh
 	match shape:
 		"spark":
@@ -604,6 +607,33 @@ static func _mesh(shape: String) -> Mesh:
 		mat.albedo_texture = tex
 	m.material = mat
 	_meshes[shape] = m
+	return m
+
+
+## Fire's solid shapes (shaders/flame.gdshader): a tongue, a ball, and a dark ball of smoke.
+static func _fire_mesh(shape: String) -> Mesh:
+	var m: Mesh = UltimateFx._sphere(0.25)
+	if shape == "flame":  # a fat drop drawn out to a point, six-sided
+		var rings := [Vector2(0.0, -0.16), Vector2(0.1, -0.08), Vector2(0.12, 0.03), Vector2(0.06, 0.2), Vector2(0.0, 0.42)]  # radius, height
+		var st := SurfaceTool.new()
+		st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		for r in rings.size() - 1:
+			for k in 6:
+				for corner in [[r, k], [r, k + 1], [r + 1, k], [r + 1, k], [r, k + 1], [r + 1, k + 1]]:
+					var v: Vector2 = rings[corner[0]]
+					var turn := TAU * (int(corner[1]) % 6) / 6.0
+					st.add_vertex(Vector3(cos(turn) * v.x, v.y, sin(turn) * v.x))
+		st.index()
+		st.generate_normals()
+		m = st.commit()
+	var mat := ShaderMaterial.new()
+	mat.shader = preload("res://shaders/flame.gdshader")
+	if shape == "smoke":
+		mat.set_shader_parameter("core", Color(0.36, 0.27, 0.29))
+		mat.set_shader_parameter("middle", Color(0.31, 0.23, 0.25))
+		mat.set_shader_parameter("edge", Color(0.26, 0.18, 0.21))
+		mat.set_shader_parameter("core_glow", 1.0)
+	m.surface_set_material(0, mat)
 	return m
 
 

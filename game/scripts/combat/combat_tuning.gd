@@ -660,6 +660,11 @@ extends Resource
 ## white flash where a heavy blow lands (m; was 0.9).
 @export_range(0.1, 2.0, 0.05) var hit_fx_size := 0.4
 @export_range(0.0, 2.0, 0.05) var heavy_flash_radius := 0.4
+## A fire explosion: how many flames it throws, how long they burn (s), and how many puffs of dark
+## smoke stand behind them (0 = none).
+@export_range(4, 60) var fire_flames := 26
+@export_range(0.2, 2.0, 0.05) var fire_time := 0.55
+@export_range(0, 40) var fire_smoke := 18
 @export_range(0, 60) var armor_pieces_max := 20
 ## Melee light attacks are this much faster than the sheet's attacks per second (user: 25%).
 @export_range(0.5, 2.0, 0.05) var light_speed_mult := 1.25

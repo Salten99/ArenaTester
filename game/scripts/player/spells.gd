@@ -184,10 +184,7 @@ func _magma(a: Dictionary, player: Node, spot: Vector3) -> void:
 		ElementFx.area("Fire", ground, 0.6)  # the ground bubbles where your hand goes in
 	var ball := Vfx._spawn(UltimateFx._sphere(t.magma_ball_size), Color(1.0, 0.45, 0.08), ground - Vector3.UP * 0.4) if not _own(a) else null
 	if ball != null:
-		var core := MeshInstance3D.new()  # the white-hot middle showing through
-		core.mesh = UltimateFx._sphere(t.magma_ball_size * 0.7)
-		core.material_override = Vfx.material(Color(1.0, 0.9, 0.5))
-		ball.add_child(core)
+		ball.material_override = ElementFx._mesh("fireball").surface_get_material(0)  # white-hot middle, red edge
 		var flames := ElementFx.trail("Fire")
 		if flames != null:
 			ball.add_child(flames)
@@ -262,7 +259,7 @@ func _magma_burst(a: Dictionary, player: Node, spot: Vector3) -> void:
 	if not _own(a):
 		UltimateFx._cracks(spot, Vector3.UP, radius)
 		for k in 6:
-			Vfx.chunk(spot + UltimateFx._in_disc(radius * 0.4), Vector3(randf_range(-4, 4), randf_range(4, 8), randf_range(-4, 4)), Color(1.0, 0.4, 0.05), 0.3)
+			Vfx.chunk(spot + UltimateFx._in_disc(radius * 0.4), Vector3(randf_range(-4, 4), randf_range(4, 8), randf_range(-4, 4)), Color(0.2, 0.09, 0.07), 0.18)  # charred rock
 	ElementFx.quiet = _own(a)
 	_runner()._blast(a, player, spot, radius)  # damage, the throw outward, shake, hit-stop
 	_runner()._burn_ground(a, player, spot, radius * 0.6)
