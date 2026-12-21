@@ -236,6 +236,8 @@ Date shorthand: "12-18" = 2026-12-18.
 | D219 | All 20 race rows stay in their groups as built: owl, elephant, dragon, fennec stay shelved; gnome, gnoll, centaur, treekin, ratfolk, cat stay hidden from the start screen; the dwarf is playable; the rest are tribe peoples. | "Keep as built" | 2026-12-20 | `plans/v2/map/tickets/12-03` | HOLDS |
 | D220 | Unlocks between runs kept as built: the profile keeps gods, races, codex and bestiary entries across runs. | "Keep as built" | 2026-12-20 | `plans/v2/map/tickets/04-06` | HOLDS |
 | D221 | Sidearms: bow and staff only (found like any weapon, D204; C switches to one you carry; numbers per D210). Guns stay out (D132 holds; the valley revolver, D99, is not in 2.0). | "Bow and staff only" | 2026-12-20 | `plans/v2/map/tickets/09-07` | HOLDS |
+| D222 | Earlier art rules kept as built: D23, D24, D25, D31, D32, D30, D38; D35 and D37 are settled by 20-02. | "Keep as built" | 2026-12-20 | `plans/v2/map/tickets/20-01` | HOLDS |
+| D223 | The look prototype (20-03, built after planning, D187) builds the same scene in two looks: A, crisp pixel as today (270 lines, square pixels, 48 shades, D35), and B, realistic PS1 era like an Elder Scrolls game (D37). Stylized low-poly (C) is not built. | "A: crisp pixel (today)", "B: realistic PS1 era" | 2026-12-20 | `plans/v2/map/tickets/20-02` | HOLDS |
 
 ---
 

@@ -1,7 +1,7 @@
 # Art direction: earlier decisions
 Type: grilling
 Branch: 20 Art direction and style guide
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: TICKET-RULES rule 1; ledger rows D23-D32, D35-D38 (and overtaken D26, D27, D29, D36); ticket 08 resolution (2026-11-24)
@@ -25,4 +25,4 @@ Decisions listed:
 - Ticket 08 resolution (2026-11-24): the four element avatars share the user's `player_body.glb` on Rig_Medium. This belongs to branch 12 too; listed here for the art look only.
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-20 (D222). "Keep as built". Earlier art rules kept as built: D23, D24, D25, D31, D32, D30, D38; D35 and D37 are settled by 20-02.

@@ -1,7 +1,7 @@
 # Which looks the look prototype builds
 Type: grilling
 Branch: 20 Art direction and style guide
-Status: open
+Status: closed
 Blocked by: 20-01 Art direction: earlier decisions
 Needs from other branches: none
 Sources: 01-stage1-answers.md R2-9; plans/v2/00-state/L-paper-trail.md X5 (the look contradiction; "Needs the user (D37)"); ledger D35, D37, D38
@@ -21,4 +21,4 @@ The user decided the look is picked from a prototype: the same scene in 2-3 look
 - Lane H section 4 and ledger contradiction X-D35/D37/D39: UNCLEAR, needs the user.
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-20 (D223). "A: crisp pixel (today)", "B: realistic PS1 era". The look prototype (20-03, built after planning, D187) builds the same scene in two looks: A, crisp pixel as today (270 lines, square pixels, 48 shades, D35), and B, realistic PS1 era like an Elder Scrolls game (D37). Stylized low-poly (C) is not built.

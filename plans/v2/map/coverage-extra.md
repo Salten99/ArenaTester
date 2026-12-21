@@ -125,3 +125,5 @@ Read by `coverage.py`. One line per item the text search misses: `- group | item
 - Decisions ledger | D219 All 20 race rows stay in their groups as built: owl, elephant, dragon, | map/tickets/12-03 | Stage 5 decision
 - Decisions ledger | D220 Unlocks between runs kept as built: the profile keeps gods, races, cod | map/tickets/04-06 | Stage 5 decision
 - Decisions ledger | D221 Sidearms: bow and staff only (found like any weapon, D204; C switches  | map/tickets/09-07 | Stage 5 decision
+- Decisions ledger | D222 Earlier art rules kept as built: D23, D24, D25, D31, D32, D30, D38; D3 | map/tickets/20-01 | Stage 5 decision
+- Decisions ledger | D223 The look prototype (20-03, built after planning, D187) builds the same | map/tickets/20-02 | Stage 5 decision
