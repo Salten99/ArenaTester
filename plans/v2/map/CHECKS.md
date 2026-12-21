@@ -83,3 +83,9 @@ One entry after every 10 closed tickets (D165). Each checks that the open count 
 - **Tools:** check_links problems 0, cycles 0; coverage 0 gaps.
 - **Dashboard:** refreshed. **Push:** valley-mode pushed (D275).
 - **Changes:** D328 race stat columns removed; D329 Field Battle HUD adds army numbers, morale and rout; D325 crowd split approved once profiled.
+
+## Check 13: 2026-12-21
+- **Open count:** 146 → 135 (11 closed in bundled round 5, D336-D346). It dropped.
+- **Tools:** check_links problems 0, cycles 0; coverage 0 gaps.
+- **Dashboard:** refreshed. **Push:** valley-mode pushed (D275).
+- **Changes:** D338 race upgrades plan dropped; D344 release builds drop god mode and cheat keys.
