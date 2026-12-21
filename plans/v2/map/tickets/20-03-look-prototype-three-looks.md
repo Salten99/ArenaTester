@@ -21,7 +21,8 @@ Build the same scene in 2-3 looks, made from real free and Polyfork models, for 
 - Style references: `mockups/sculta/style_ref/STYLE.md` names the three pictures and a 60-400 face budget for most weapons.
 
 ## Resolution
-Correction 2026-12-21: the game does not have the pixel filter today. It was removed on purpose on 2026-11-19 (commit 07ed4f9, "full-resolution, smooth textures"); `retro_look.gd` came back with the valley code but nothing loads it, and `test_arena_look` checks it stays out. The prototype's look A turned it on, and its "today" label was wrong. Whether the filter goes in the game is open again.
+Final 2026-12-21 (D483): "Keep it smooth". Look A's colours and the warm grade, without the pixel filter.
+Correction 2026-12-21: the game does not have the pixel filter today. It was removed on purpose on 2026-11-19 (commit 07ed4f9, "full-resolution, smooth textures"); `retro_look.gd` came back with the valley code but nothing loads it, and `test_arena_look` checks it stays out. The prototype's look A turned it on, and its "today" label was wrong. It stays out (D483).
 Settled 2026-12-21 (D481): "Look A", crisp pixel, picked from `shots/look/compare_looks.png` and `compare_warm.png` (local only; remake them with the command at the top of `game/prototypes/look/look_prototype.gd`).
 Closed 2026-12-21 (D416), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all seven". The look prototype builds looks A and B (D223) from Polyfork and free models, first when building starts.
  The user's pick, with the date and the screenshots chosen.

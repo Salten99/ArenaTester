@@ -25,4 +25,5 @@ Which options does a player-facing settings screen hold in 2.0? For each, yes or
 - Volume: one tuning value, `sfx_volume_db` = -4.0 (`combat_tuning.gd:847-848`), no player control.
 
 ## Resolution
+Changed 2026-12-21 (D483): no retro filter toggle, since the filter stays out.
 Closed 2026-12-21 (D451), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all seven". Settings holds volume per bus, resolution, fullscreen, vsync, mouse sensitivity, the damage-numbers toggle and the retro filter toggle.

@@ -56,7 +56,7 @@ Date shorthand: "12-18" = 2026-12-18.
 
 | # | Decision | The user's words | Date | Source | Status |
 |---|---|---|---|---|---|
-| D35 | Crisp pixel graphics: 3D drawn at 270 lines, square pixels, 48 shades, light dot pattern. | "Crisp pixel graphics (user, 2026-11-09, like the Fire Lance's pixel art; replaces the soft PS2 look above)" | 2026-11-09 | GodsGame `DECISIONS.md` line 362 | OVERTAKEN the PS2 look (2026-11-05). Its own status: CONTRADICTED by the 12-18 HANDOFF below (see X5). |
+| D35 | Crisp pixel graphics: 3D drawn at 270 lines, square pixels, 48 shades, light dot pattern. | "Crisp pixel graphics (user, 2026-11-09, like the Fire Lance's pixel art; replaces the soft PS2 look above)" | 2026-11-09 | GodsGame `DECISIONS.md` line 362 | OVERTAKEN (D483) |
 | D36 | PS2-style graphics (tried PS1 first, then PS2). | "PS2-style graphics (user, 2026-11-05 ...)" | 2026-11-05 | GodsGame `DECISIONS.md` line 361 | OVERTAKEN by D35 |
 | D37 | The target look is "more realistic, like an Elder Scrolls game, PS1 era" (the PS1 dwarf mockup). | "This is the user's target style: 'more realistic, like an Elder Scrolls game', PS1 era." | undated (GodsGame HANDOFF, between 2026-11-25 and 12-18) | GodsGame `HANDOFF.md` lines 41-43 | UNCLEAR (undated; the user's words are quoted by Claude, not a recorded decision line). Conflicts with D35. |
 | D38 | Art direction: low-poly shapes with retro-but-realistic textures ("Breath of the Wild meets Queen's Domain"). | "Art direction (user, 2026-11-10): low-poly shapes with retro-but-realistic textures and materials, 'Breath of the Wild meets Queen's Domain'" | 2026-11-10 | GodsGame `DECISIONS.md` line 445 | HOLDS (no later art-direction decision is recorded; D35 and D37 are the look-level ones; treat as UNCLEAR with them). |
@@ -440,7 +440,7 @@ Date shorthand: "12-18" = 2026-12-18.
 | D423 | Provisional: One pose for all of air time (Jump_Idle), as today. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/21-10` | HOLDS (provisional) |
 | D424 | Provisional: The arena clips are used everywhere, the valley too. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/21-11` | HOLDS (provisional) |
 | D425 | Provisional: God specials and casts use today's Ranged_Magic clips. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/21-12` | HOLDS (provisional) |
-| D426 | Provisional: The retro filter stays on until the look prototype decides. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/22-02` | OPEN AGAIN (the filter is not in the game, see D481) |
+| D426 | Provisional: The retro filter stays on until the look prototype decides. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/22-02` | OVERTAKEN (D483) |
 | D427 | Provisional: Three sky and fog settings, one per mode, as today. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/22-03` | HOLDS (provisional) |
 | D428 | Provisional: Tone mapping stays as today (the Colosseum's curve in its scene, linear in the valley and arena). | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/22-04` | HOLDS (provisional) |
 | D429 | Provisional: The warm grade before-and-after is built with the look prototype. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/22-05` | HOLDS (done, D482) |
@@ -465,7 +465,7 @@ Date shorthand: "12-18" = 2026-12-18.
 | D448 | Provisional: Music comes from a free or CC0 library, licences checked. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/25-05` | HOLDS (provisional) |
 | D449 | Provisional: Music layers rise with the wave and enemy count and drop on death. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/25-06` | HOLDS (provisional) |
 | D450 | Provisional: The menus and HUD look is picked from screenshots built with the look prototype. | "Take all seven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/26-03` | HOLDS (provisional) |
-| D451 | Provisional: Settings holds volume per bus, resolution, fullscreen, vsync, mouse sensitivity, the damage-numbers toggle and the retro filter toggle. | "Take all seven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/26-04` | HOLDS (provisional) |
+| D451 | Provisional: Settings holds volume per bus, resolution, fullscreen, vsync, mouse sensitivity, the damage-numbers toggle and the retro filter toggle. | "Take all seven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/26-04` | HOLDS (provisional), without the retro filter toggle (D483) |
 | D452 | Provisional: Five accessibility options: captions for sound cues, colour-blind-safe colours, a screen-shake slider, hold-or-toggle for held keys, text size. | "Take all seven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/26-05` | HOLDS (provisional) |
 | D453 | Provisional: The in-fight HUD keeps its rows where they are. | "Take all seven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/26-07` | HOLDS (provisional) |
 | D454 | Provisional: Gamepad: stick and d-pad move focus; prompts follow the last device used. | "Take all seven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/26-08` | HOLDS (provisional) |
@@ -495,8 +495,9 @@ Date shorthand: "12-18" = 2026-12-18.
 | D478 | Provisional: Small Magic phase two comes with the gods' spells. | "Take all thirteen" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/33-10` | HOLDS (provisional) |
 | D479 | Provisional: Claude writes the size estimate when planning ends. | "Take all thirteen" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/33-11` | HOLDS (provisional) |
 | D480 | Provisional: Claude checks how arena deaths reach the profile at build start (D199: they should not). | "Take all thirteen" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/34-04` | HOLDS (provisional) |
-| D481 | 2.0 uses look A, crisp pixel (D35), picked from the look prototype's pictures (`game/prototypes/look/`, commit 984a2e6). Correction: the game has had no pixel filter since 2026-11-19 (07ed4f9), so whether to add it is open (22-02). The warm grade is D482. The line count (D223 says 270, the game is set to 324) is still open. | "Look A" | 2026-12-21 | `plans/v2/map/tickets/20-03` | HOLDS |
+| D481 | 2.0 uses look A, crisp pixel (D35), picked from the look prototype's pictures (`game/prototypes/look/`, commit 984a2e6). Correction: the game has had no pixel filter since 2026-11-19 (07ed4f9), and it stays out (D483). The warm grade is D482. | "Look A" | 2026-12-21 | `plans/v2/map/tickets/20-03` | HOLDS, without the pixel filter (D483) |
 | D482 | Look A uses the warm grade as shown in the look prototype: golden sun, blue-purple shadows, light haze, more bloom. The exact numbers are in ticket 22-05. | "Warm grade" | 2026-12-21 | `plans/v2/map/tickets/22-05` | HOLDS |
+| D483 | 2.0 stays smooth: full resolution, no pixel filter, with look A's painted colours and the warm grade (D482). Cancels the filter part of D481, the 270 or 324 lines question (D35, D223) and the retro filter toggle in Settings (D451). | "Keep it smooth" | 2026-12-21 | `plans/v2/map/tickets/22-02` | HOLDS |
 
 ---
 
