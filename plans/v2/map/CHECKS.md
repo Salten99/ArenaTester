@@ -51,3 +51,9 @@ One entry after every 10 closed tickets (D165). Each checks that the open count 
 - **Tools:** check_links problems 0, cycles 0; coverage 0 gaps (D222-D235 pinned).
 - **Dashboard:** refreshed, now with a Refresh button and a totals row.
 - **Big change:** D224, Pantheon Valley is the main mode; the arena is a mode for quick, dense fights. D168 (Play built first) was left as it is.
+
+## Check 8: 2026-12-21
+- **Open count:** 245 → 229 (16 closed: 28-01, 30-01, 31-01, 32-01, 33-01, 34-01, 30-06, 31-02, 21-09, 29-08, 33-08, 32-02, 01-03, 02-02, 02-03, 03-05). It dropped.
+- **Tools:** check_links problems 0, cycles 0; coverage 0 gaps (D236-D252 pinned).
+- **Dashboard:** refreshed.
+- **Changes:** D240 (all generated models and their scripts are deleted when building starts; the user chose to wait); D251 (three god titles were Claude's, so those gods go by their element until named).

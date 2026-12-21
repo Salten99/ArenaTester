@@ -263,6 +263,10 @@ Date shorthand: "12-18" = 2026-12-18.
 | D246 | CLAUDE.md's out-of-date lines are fixed now (done 2026-12-21: the valley is back and is the main mode); HANDOFF.md, CODE_MAP.md and ARCHITECTURE.md are each rewritten when their system is built. | "CLAUDE.md now, the rest later" | 2026-12-21 | `plans/v2/map/tickets/29-08` | HOLDS |
 | D247 | Godot's .import files stay tracked; stray rewrites from opening Godot are reverted, and they are committed only when an import is changed on purpose. | "Commit only on purpose" | 2026-12-21 | `plans/v2/map/tickets/33-08` | HOLDS |
 | D248 | Sculta is dropped (fits D240): the 68 .sculta scripts and their 68 models go when building starts; weapons come from Polyfork, free models or the user. | "Drop Sculta" | 2026-12-21 | `plans/v2/map/tickets/32-02` | HOLDS |
+| D249 | The pitch: 'Short rogue-lite runs as a god's champion, fighting hordes on the ground, building up magic and strength for one huge pitched or siege battle.' No comparison games and no extra 'is not' list were named; the brief's scope-out stands. | "Use this draft" | 2026-12-21 | `plans/v2/map/tickets/01-03` | HOLDS |
+| D250 | The valley's opening clip (the 18-second walk through the burning village) is removed: the run starts straight away. Removed when the valley is built (D187). | "Remove it" | 2026-12-21 | `plans/v2/map/tickets/02-02` | HOLDS |
+| D251 | Warden of Winter, Storm Caller and Lord of Beasts are not kept: until the user thinks of titles, those gods go by their element (the Ice god, the Lightning god, the Stone god). Lord of the Forge and Dune Keeper (the user's) stay; the dark god's name, evil_tribe.json and the naming rule D16 stay as they are. | "\"element\" god; until names are thought of" | 2026-12-21 | `plans/v2/map/tickets/02-03` | HOLDS |
+| D252 | The start screen keeps its buttons and order as built: Pantheon Valley, Tutorial, Play, Field Battle, Test, then Controls and Quit. | "Keep as built" | 2026-12-21 | `plans/v2/map/tickets/03-05` | HOLDS |
 
 ---
 

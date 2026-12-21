@@ -1,7 +1,7 @@
 # World, setting and tone: where lore text appears and the opening clip
 Type: grilling
 Branch: 02 World, setting and tone
-Status: open
+Status: closed
 Blocked by: World, setting and tone: earlier decisions
 Needs from other branches: none
 Sources: 02-breadth.md (branch 2: "Light: text only. Lore in menus, descriptions and short in-game text; no cutscenes."); 00-state/E2-world.md section 2 (opening_clip.gd); 00-state/C-data.md section 4 (free text with no reader)
@@ -19,4 +19,4 @@ Keep as built (first option): lore text appears where it does today, and the val
 - Breadth answer for branch 2: "Light: text only" (02-breadth.md).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D250). "Remove it". The valley's opening clip (the 18-second walk through the burning village) is removed: the run starts straight away. Removed when the valley is built (D187).

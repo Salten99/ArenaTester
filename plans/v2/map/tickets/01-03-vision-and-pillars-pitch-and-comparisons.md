@@ -1,7 +1,7 @@
 # Vision and pillars: pitch and comparisons
 Type: grilling
 Branch: 01 Vision and pillars
-Status: open
+Status: closed
 Blocked by: Vision and pillars: the pillars
 Needs from other branches: none
 Sources: 00-plan-for-the-plan.md 5.1 branch 1 ("the one-line pitch, the games it's compared to"); 01-brief.md (Destination, Scope out)
@@ -16,4 +16,4 @@ Sources: 00-plan-for-the-plan.md 5.1 branch 1 ("the one-line pitch, the games it
 - Field battle reference: Total War-style army scale, played from the ground (memory field-battle-vision.md, ledger D92).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D249). "Use this draft". The pitch: 'Short rogue-lite runs as a god's champion, fighting hordes on the ground, building up magic and strength for one huge pitched or siege battle.' No comparison games and no extra 'is not' list were named; the brief's scope-out stands.

@@ -1,7 +1,7 @@
 # World, setting and tone: names and titles
 Type: grilling
 Branch: 02 World, setting and tone
-Status: open
+Status: closed
 Blocked by: World, setting and tone: earlier decisions
 Needs from other branches: none
 Sources: C-data.md section 7 item 1 and question Q2; E2-world.md question 10 (evil tribe name); ledger D16, D17, D70, D114; ledger "Not counted" list (titles other than the user's three)
@@ -22,4 +22,4 @@ Keep as built (first option): the three god titles, the dark god's name and the 
 - The three non-user titles are listed in the ledger's "Not counted as user decisions" section.
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D251). "\"element\" god; until names are thought of". Warden of Winter, Storm Caller and Lord of Beasts are not kept: until the user thinks of titles, those gods go by their element (the Ice god, the Lightning god, the Stone god). Lord of the Forge and Dune Keeper (the user's) stay; the dark god's name, evil_tribe.json and the naming rule D16 stay as they are.

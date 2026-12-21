@@ -152,3 +152,7 @@ Read by `coverage.py`. One line per item the text search misses: `- group | item
 - Decisions ledger | D246 CLAUDE.md's out-of-date lines are fixed now (done 2026-12-21: the vall | map/tickets/29-08 | Stage 5 decision
 - Decisions ledger | D247 Godot's .import files stay tracked; stray rewrites from opening Godot  | map/tickets/33-08 | Stage 5 decision
 - Decisions ledger | D248 Sculta is dropped (fits D240): the 68 .sculta scripts and their 68 mod | map/tickets/32-02 | Stage 5 decision
+- Decisions ledger | D249 The pitch: 'Short rogue-lite runs as a god's champion, fighting hordes | map/tickets/01-03 | Stage 5 decision
+- Decisions ledger | D250 The valley's opening clip (the 18-second walk through the burning vill | map/tickets/02-02 | Stage 5 decision
+- Decisions ledger | D251 Warden of Winter, Storm Caller and Lord of Beasts are not kept: until  | map/tickets/02-03 | Stage 5 decision
+- Decisions ledger | D252 The start screen keeps its buttons and order as built: Pantheon Valley | map/tickets/03-05 | Stage 5 decision

@@ -1,7 +1,7 @@
 # Modes and flow: the button list
 Type: grilling
 Branch: 03 Modes and flow
-Status: open
+Status: closed
 Blocked by: Modes and flow: which modes stay and what happens to the rest
 Needs from other branches: none
 Sources: 03-council.md (fix: split 03-03 into what a first-time player sees and the button list); 00-state/D-modes.md section 1; 00-state/K-ui-controls.md (help and menus; unchecked here)
@@ -16,4 +16,4 @@ Choose the buttons and their order: Pantheon Valley, Play, Tutorial (as a button
 - Test is reached from the start menu (test_arena.tscn; D-modes.md section 2). Whether Test stays on the list is in 03-03.
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D252). "Keep as built". The start screen keeps its buttons and order as built: Pantheon Valley, Tutorial, Play, Field Battle, Test, then Controls and Quit.
