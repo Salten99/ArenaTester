@@ -18,6 +18,6 @@ Build a before and after of the Colosseum with the warm grade, plus one fire spe
 - Ticket 26 decision (2026-12-18), `docs/wayfinder/tickets/26-warm-grade.md`.
 
 ## Resolution
-Settled 2026-12-21 (D482): "Warm grade", on look A, as pictured. Numbers, from `apply()` in `game/prototypes/look/look_prototype.gd`: sun colour (1, 0.78, 0.5) at energy 2.0 (1.6 x 1.25); ambient light a flat colour (0.5, 0.47, 0.72); fog colour (0.9, 0.66, 0.42), density 0.008, sun scatter 0.5; glow bloom 0.12. The tone curve is unchanged. Not in the game yet.
+Settled 2026-12-21 (D482): "Warm grade", on look A, as pictured. Numbers, from `apply()` in `game/prototypes/look/look_prototype.gd`: sun colour (1, 0.78, 0.5) at energy 2.0 (1.6 x 1.25); ambient light a flat colour (0.5, 0.47, 0.72); fog colour (0.9, 0.66, 0.42), density 0.008, sun scatter 0.5; glow bloom 0.12. The tone curve is unchanged. In the game since 2026-12-21, on the Colosseum only (`SETTINGS` in `endless_arena.gd`).
 Still open: whether the grade follows each god's colours, the sample fire spell and hit, and the effects' share of the screen in a crowd of 40.
 Closed 2026-12-21 (D429), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all ten". The warm grade before-and-after is built with the look prototype.

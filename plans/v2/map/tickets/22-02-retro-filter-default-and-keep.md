@@ -23,5 +23,5 @@ Also: the valley ground still uses grit textures made for the filter (HANDOFF op
 - Whether the user's `profile.json` has `retro_look` set is unchecked (lane H section 4).
 
 ## Resolution
-Settled 2026-12-21 (D481): look A was picked, so the retro filter stays on.
+Correction 2026-12-21: the game does not have the pixel filter today. It was removed on purpose on 2026-11-19 (commit 07ed4f9, "full-resolution, smooth textures"); `retro_look.gd` came back with the valley code but nothing loads it, and `test_arena_look` checks it stays out. The prototype's look A turned it on, and its "today" label was wrong. Whether the filter goes in the game is open again.
 Closed 2026-12-21 (D426), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all ten". The retro filter stays on until the look prototype decides.

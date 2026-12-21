@@ -57,9 +57,10 @@ const ROSTER := {"basic": WaveDirector.BASIC_UNIT, "basic_alt": BASIC_ALT, "shoo
 	"tough": WaveDirector.TOUGH_UNIT, "darter": DARTER, "large": WaveDirector.LARGE_UNIT, "large_alt": LARGE_ALT, "boss": "barb_warlord"}
 ## The arenas (level planner, 2026-11-23): one is picked each run. Each has its light, fog, obstacles and traps.
 ## "model": the round arena model at that scale (the Colosseum only); the rest get "ground", a floor that wide.
-## "spawn": how far out enemies appear; "ring": how far out the traps stand.
+## "env": other Environment settings to change. "spawn": how far out enemies appear; "ring": how far out the traps stand.
 const SETTINGS := [
-	{"name": "The Colosseum", "light": Color(1.0, 0.95, 0.85), "energy": 1.0, "fog": Color(0.8, 0.68, 0.5), "fog_density": 0.0012,
+	{"name": "The Colosseum", "light": Color(1.0, 0.78, 0.5), "energy": 1.25, "fog": Color(0.9, 0.66, 0.42), "fog_density": 0.008,
+		"env": {"ambient_light_source": Environment.AMBIENT_SOURCE_COLOR, "ambient_light_color": Color(0.5, 0.47, 0.72), "fog_sun_scatter": 0.5, "glow_bloom": 0.12},  # the warm grade (D482)
 		"obstacles": "colosseum", "model": 1.5, "spawn": 13.0, "ring": 11.0, "stone": Color(0.78, 0.7, 0.56),
 		"roster": {"boss": "human_hired_ogre"},
 		"hazards": [["fire", 45.0], ["spikes", 135.0], ["fire", 225.0], ["spikes", 315.0]]},
@@ -226,6 +227,8 @@ func _build_level() -> void:
 		var e: Environment = (w as WorldEnvironment).environment.duplicate()
 		e.fog_light_color = look.fog
 		e.fog_density = look.fog_density
+		for key in look.get("env", {}):
+			e.set(key, look.env[key])
 		(w as WorldEnvironment).environment = e
 	match look.obstacles:
 		"colosseum":

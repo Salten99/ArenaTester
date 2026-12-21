@@ -22,7 +22,7 @@ Items marked **GAP** are covered nowhere yet: each becomes a ticket, fog, or an 
 | scripts/visual/ | 14-09, 17-03, 20-05, 21-04, 21-06, 21-09, 29-09, 29-11 (+1) |
 | scripts/world/ | 12-02, 14-02, 14-05, 15-03, 15-09, 17-02, 17-03, 17-08 (+2) |
 | arena/arena.gd (554 lines) | 01-01, 01-02, 03-01, 03-02, 03-04, 04-01, 04-02, 04-03 (+115) |
-| arena/endless_arena.gd (772 lines) | 05-04, 05-08, 06-08, 06-10, 07-02, 13-02, 13-03, 13-04 (+16) |
+| arena/endless_arena.gd (775 lines) | 05-04, 05-08, 06-08, 06-10, 07-02, 13-02, 13-03, 13-04 (+17) |
 | arena/field_battle.gd (516 lines) | 05-05, 06-10, 13-02, 15-01, 15-02, 15-03, 15-04, 15-05 (+7) |
 | combat/breakable.gd (340 lines) | 18-08, 18-18, 18-19, 29-03 |
 | combat/combat_tuning.gd (1251 lines) | 06-02, 06-03, 06-04, 06-05, 06-06, 06-07, 06-08, 06-09 (+51) |
@@ -41,7 +41,7 @@ Items marked **GAP** are covered nowhere yet: each becomes a ticket, fog, or an 
 | player/spells.gd (1393 lines) | 07-01, 07-05, 07-06, 08-05, 10-02, 10-03, 10-04, 10-05 (+35) |
 | ui/hud.gd (587 lines) | 13-06, 14-05, 17-02, 17-03, 26-05, 26-06, 26-07, 26-10 (+6) |
 | valley/loot_spots.gd (419 lines) | 17-02 (part of the valley generation audit) |
-| valley/valley.gd (985 lines) | 01-01, 02-01, 02-02, 03-01, 03-02, 03-04, 04-01, 04-02 (+127) |
+| valley/valley.gd (985 lines) | 01-01, 02-01, 02-02, 03-01, 03-02, 03-04, 04-01, 04-02 (+128) |
 | valley/valley_terrain.gd (1149 lines) | 17-01, 17-02, 17-03, 17-12, 29-02, 29-09, 29-11 |
 | valley/valley_world.gd (1268 lines) | 17-01, 17-02, 17-03, 18-24, 19-02, 22-03, 22-04, 29-02 (+1) |
 | valley/world_events.gd (686 lines) | 13-06, 15-03, 17-01, 17-02, 17-03, 29-11 |
@@ -52,7 +52,7 @@ Items marked **GAP** are covered nowhere yet: each becomes a ticket, fog, or an 
 
 | Item | Covered by |
 |---|---|
-| scenes/endless_arena.tscn | 05-04, 05-08, 06-08, 06-10, 07-02, 13-02, 13-03, 13-04 (+17) |
+| scenes/endless_arena.tscn | 05-04, 05-08, 06-08, 06-10, 07-02, 13-02, 13-03, 13-04 (+18) |
 | scenes/field_battle.tscn | 05-05, 06-10, 13-02, 15-01, 15-02, 15-03, 15-04, 15-05 (+8) |
 | scenes/gladiator_arena.tscn | 22-03, 22-06 |
 | scenes/main.tscn | 01-01, 01-02, 03-02, 09-02, 11-06, 12-08, 15-02, 16-02 (+15) |
@@ -60,7 +60,7 @@ Items marked **GAP** are covered nowhere yet: each becomes a ticket, fog, or an 
 | scenes/start_menu.tscn | 03-01, 03-03, 03-05, 25-02, 26-01, 26-06, 26-12, 34-07 (+1) |
 | scenes/test_arena.tscn | 03-03, 03-05, 07-02, 07-04, 14-09, 34-08 |
 | scenes/tutorial_arena.tscn | 26-07, 26-12, 30-04, 34-08, fog/26 |
-| scenes/valley.tscn | 01-01, 02-01, 02-02, 03-01, 03-02, 03-04, 04-01, 04-02 (+140) |
+| scenes/valley.tscn | 01-01, 02-01, 02-02, 03-01, 03-02, 03-04, 04-01, 04-02 (+141) |
 
 ## Data tables (20 items, 0 gaps)
 
@@ -148,7 +148,7 @@ Items marked **GAP** are covered nowhere yet: each becomes a ticket, fog, or an 
 | action interact | 09-09, 27-03, 27-06 |
 | action mount | 06-01, 06-11, 06-13, 07-01, 07-02, 07-08, 08-15, 15-07 (+9) |
 | action valley_map | 14-05, 17-02, 17-03, 29-11 |
-| action retro_look | 20-02, 22-02, 26-01 |
+| action retro_look | 20-02, 20-03, 22-02, 26-01 |
 | action debug_help | 27-06, 27-07 (debug keys in release builds) |
 | action debug_spawn | 27-07 (debug keys in release builds) |
 | action debug_spawn_large | 27-07 (as above) |

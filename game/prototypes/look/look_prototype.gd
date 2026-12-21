@@ -1,6 +1,6 @@
 extends Node3D
 ## Look prototype (ticket 20-03, D223): one corner of the Colosseum in two looks, so the user can pick.
-## A: crisp pixel, as the arena looks today. B: realistic PS1 era, like an old Elder Scrolls game.
+## A: crisp pixel (the arena's light before the warm grade, plus the pixel filter the game dropped on 2026-11-19). B: realistic PS1 era, like an old Elder Scrolls game.
 ## Open look_prototype.tscn and press F6. Keys: 1 = A, 2 = B, G = warm grade (22-05), mouse = look around.
 ## Pictures: <godot_console.exe> --path game res://prototypes/look/look_prototype.tscn -- --out=<folder>
 

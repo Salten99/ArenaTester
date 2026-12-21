@@ -844,6 +844,8 @@ func test_rework_settings_and_guns() -> void:
 		add_child(_arena)
 		await _frames(2)
 		check(_arena.player != null and _arena.get_tree().get_nodes_in_group("ledge_anchors").size() > 0, "%s builds" % EndlessArena.SETTINGS[i].name)
+		var env: Environment = (_arena.find_children("*", "WorldEnvironment", true, false)[0] as WorldEnvironment).environment
+		check((env.ambient_light_source == Environment.AMBIENT_SOURCE_COLOR) == (i == 0), "only the Colosseum has the warm grade's shadows (%s)" % EndlessArena.SETTINGS[i].name)
 		# Level planner layouts: solid ground where enemies come in, and the setting's own spawn ring.
 		var look: Dictionary = EndlessArena.SETTINGS[i]
 		var edge: float = look.spawn * 0.75
