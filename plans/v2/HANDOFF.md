@@ -57,7 +57,7 @@ Written 2026-12-20. Repo `C:\Users\samue\Desktop\ArenaGame`, branch `valley-mode
 - **Updating the dashboard** (see [dashboard/README.md](dashboard/README.md)):
   1. Edit the stage list in `dashboard/make.py` and run it, then run `make_map.py`.
   2. Upload `dashboard/stages.json` and `dashboard/branches.json` with `upload_asset` to artifact `2cf2a7ec-84c2-49e6-b5eb-4f0a8b2f0eba`.
-  3. Use `db_write update` on `datasets/stages` and `datasets/branches` (version 6 after map check 6; read with `db_get` if unsure), with the new `/_blob` url and a fresh `updated.at`. `ifVersion` must match; read with `db_get` if unsure.
+  3. Use `db_write update` on `datasets/stages` and `datasets/branches` (version 7, 2026-12-20; read with `db_get` if unsure), with the new `/_blob` url and a fresh `updated.at`. `ifVersion` must match; read with `db_get` if unsure.
 
 ## Open items outside the work order
 - **H2:** rewrite CLAUDE.md after Stage 0. That is now ticket 29-08 (doc rewrites).
