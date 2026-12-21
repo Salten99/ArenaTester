@@ -1,7 +1,7 @@
 # Production and workflow: when to push
 Type: grilling
 Branch: 33 Production and workflow
-Status: open
+Status: closed
 Blocked by: Production and workflow: earlier decisions
 Needs from other branches: none
 Sources: 00-state/L-paper-trail.md section 4 row X1 (origin/valley-mode is 0ec2280, local is 8fdcb77); 00-plan-for-the-plan.md Part 2 H1 and Part 6 (the open question: whether to push after every planning step); 00-state/STATE.md section 5
@@ -14,4 +14,4 @@ When does `valley-mode` get pushed to GitHub: after every planning step, after e
 - D7 (push as backup) is recorded; the remote does not yet match (00-decisions-ledger.md row D7).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D275). "Take all four". valley-mode is pushed to GitHub at every map check (about every 10 closed tickets).

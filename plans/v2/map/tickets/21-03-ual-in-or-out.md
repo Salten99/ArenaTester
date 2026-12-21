@@ -1,7 +1,7 @@
 # UAL clips: in the game, or dropped
 Type: grilling
 Branch: 21 Characters, creatures and animation
-Status: open
+Status: closed
 Blocked by: 21-02 Where the UAL animation packs are, and their licence
 Needs from other branches: none
 Sources: lane G sections 3, 10, 12 (question 2); ticket 12 (animation sources); ticket 13 and 14 (blocked by 12)
@@ -20,4 +20,4 @@ The UAL library is baked as `game/models/quaternius/ual_rig_medium.res` but only
 - The missing clips: no stagger, knockdown, get-up; one unarmed punch and one kick (lane G section 9).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D266). "Take all four". The baked UAL library stays as it is (only tests load it); whether it is wired in or dropped is decided when animation work starts.

@@ -1,7 +1,7 @@
 # One hit: whole building or steps
 Type: grilling
 Branch: 18 Destruction and modular building
-Status: open
+Status: closed
 Blocked by: Destruction and modular building: earlier decisions
 Needs from other branches: none
 Sources: modular-destruction PLAN.md section 9 #1; section 1 point 5 (one hit does not level everything)
@@ -18,4 +18,4 @@ The plan's suggested start is steps with hold-then-rearm (PLAN section 9 #1, sug
 - The hold time is an open question (ticket "Hold-then-rearm time").
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D261). "Take all four". A building always falls in steps: hit, the blocks around the break hold for a few seconds, then the next part can fall.

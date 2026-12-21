@@ -1,7 +1,7 @@
 # Script-made models: which files count as generated
 Type: grilling
 Branch: 20 Art direction and style guide
-Status: open
+Status: closed
 Blocked by: 20-01 Art direction: earlier decisions
 Needs from other branches: none
 Sources: lane F sections 6, 8, 12 (question 8); ledger D23, D24; `mockups/sculta/scripts/` (68 `.sculta` sources)
@@ -19,4 +19,4 @@ The rule is fixed: no generated assets of any kind in the finished game (2c conf
 - Sculta `.glb` outputs exist, but the compiler from `.sculta` is not in this repo (lane F section 8).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D265). "Take all four". All three groups count as generated and are replaced: the gen/ stand-ins, the 68 Sculta models, and the own/ files a script built (such as player_body.glb and barb_berserker.glb).

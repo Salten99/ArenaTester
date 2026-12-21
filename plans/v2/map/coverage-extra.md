@@ -164,3 +164,18 @@ Read by `coverage.py`. One line per item the text search misses: `- group | item
 - Decisions ledger | D258 Field battle morale: an army routs when 90% of it has fallen (ROUT_AT  | map/tickets/15-06 | Stage 5 decision
 - Decisions ledger | D259 data/evil_tribe.json keeps its name. | map/tickets/17-08 | Stage 5 decision
 - Decisions ledger | D260 Dungeons kept as built (D98): every valley cave and castle is a dungeo | map/tickets/17-10 | Stage 5 decision
+- Decisions ledger | D261 A building always falls in steps: hit, the blocks around the break hol | map/tickets/18-02 | Stage 5 decision
+- Decisions ledger | D262 Destruction pieces use their own material, not the ground shaders. | map/tickets/18-27 | Stage 5 decision
+- Decisions ledger | D263 Terrain and plants kept as built: tiled valley ground, chunked trees a | map/tickets/19-02 | Stage 5 decision
+- Decisions ledger | D264 Wind sources (looping sounds): trees and bushes, and open high ground  | map/tickets/19-14 | Stage 5 decision
+- Decisions ledger | D265 All three groups count as generated and are replaced: the gen/ stand-i | map/tickets/20-06 | Stage 5 decision
+- Decisions ledger | D266 The baked UAL library stays as it is (only tests load it); whether it  | map/tickets/21-03 | Stage 5 decision
+- Decisions ledger | D267 Grab, carry, hurl and the chain keep the clips they play today. | map/tickets/21-13 | Stage 5 decision
+- Decisions ledger | D268 The gods share one body model, as today. | map/tickets/21-14 | Stage 5 decision
+- Decisions ledger | D269 At most 6 new sounds start per frame, as today; dropped sounds are cou | map/tickets/24-03 | Stage 5 decision
+- Decisions ledger | D270 Sounds for menu and HUD actions: button presses, menus opening and clo | map/tickets/26-09 | Stage 5 decision
+- Decisions ledger | D271 The valley HUD keeps every row where it is today, including the M and  | map/tickets/26-10 | Stage 5 decision
+- Decisions ledger | D272 A CREDITS.md file in the repo holds credits and licences, kept up to d | map/tickets/28-08 | Stage 5 decision
+- Decisions ledger | D273 Feel numbers move into combat_tuning.tres one system at a time as each | map/tickets/29-04 | Stage 5 decision
+- Decisions ledger | D274 Session habits kept: one session per task, a worktree per writing sess | map/tickets/33-05 | Stage 5 decision
+- Decisions ledger | D275 valley-mode is pushed to GitHub at every map check (about every 10 clo | map/tickets/33-07 | Stage 5 decision

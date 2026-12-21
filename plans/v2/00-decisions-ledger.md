@@ -275,6 +275,21 @@ Date shorthand: "12-18" = 2026-12-18.
 | D258 | Field battle morale: an army routs when 90% of it has fallen (ROUT_AT 0.8 -> 0.9, read as the rout threshold); fleeing (6 s) and the rally banner (speed and strength near it, +1%/s enemy rout chance up to 10%) stay as built. | "make it 90%" | 2026-12-21 | `plans/v2/map/tickets/15-06` | HOLDS |
 | D259 | data/evil_tribe.json keeps its name. | "Keep the name" | 2026-12-21 | `plans/v2/map/tickets/17-08` | HOLDS |
 | D260 | Dungeons kept as built (D98): every valley cave and castle is a dungeon, cleared down to its boss for 60 XP, 50 supplies and a godly gift or a weapon. | "Keep as built" | 2026-12-21 | `plans/v2/map/tickets/17-10` | HOLDS |
+| D261 | A building always falls in steps: hit, the blocks around the break hold for a few seconds, then the next part can fall. | "Take all four" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/18-02` | HOLDS |
+| D262 | Destruction pieces use their own material, not the ground shaders. | "Take all four" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/18-27` | HOLDS |
+| D263 | Terrain and plants kept as built: tiled valley ground, chunked trees and bushes, Cleave-cut trees and rocks, grass fields, the Field Battle height grid, river, fords and the valley lake; map-tool scatter is built with the map tool. | "Take all four" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/19-02` | HOLDS |
+| D264 | Wind sources (looping sounds): trees and bushes, and open high ground (hilltops, cliffs, the Colosseum's top). | "Take all four" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/19-14` | HOLDS |
+| D265 | All three groups count as generated and are replaced: the gen/ stand-ins, the 68 Sculta models, and the own/ files a script built (such as player_body.glb and barb_berserker.glb). | "Take all four" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/20-06` | HOLDS |
+| D266 | The baked UAL library stays as it is (only tests load it); whether it is wired in or dropped is decided when animation work starts. | "Take all four" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/21-03` | HOLDS |
+| D267 | Grab, carry, hurl and the chain keep the clips they play today. | "Take all four" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/21-13` | HOLDS |
+| D268 | The gods share one body model, as today. | "Take all four" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/21-14` | HOLDS |
+| D269 | At most 6 new sounds start per frame, as today; dropped sounds are counted so tests and the playtest log can see them; priority classes come with the sound plan (24-04, 24-08). | "Take all three" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/24-03` | HOLDS |
+| D270 | Sounds for menu and HUD actions: button presses, menus opening and closing, level-ups and pickups. | "Take all three" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/26-09` | HOLDS |
+| D271 | The valley HUD keeps every row where it is today, including the M and Tab map buttons. | "Take all three" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/26-10` | HOLDS |
+| D272 | A CREDITS.md file in the repo holds credits and licences, kept up to date as each free asset comes in. | "Take all four" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/28-08` | HOLDS |
+| D273 | Feel numbers move into combat_tuning.tres one system at a time as each is built; the element reaction radii and multipliers move with the elements system. | "Take all four" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/29-04` | HOLDS |
+| D274 | Session habits kept: one session per task, a worktree per writing session, commit after each step. | "Take all four" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/33-05` | HOLDS |
+| D275 | valley-mode is pushed to GitHub at every map check (about every 10 closed tickets). | "Take all four" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/33-07` | HOLDS |
 
 ---
 

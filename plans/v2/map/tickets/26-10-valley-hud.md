@@ -1,7 +1,7 @@
 # Valley HUD: what it shows
 Type: grilling
 Branch: 26 UI, HUD and menus
-Status: open
+Status: closed
 Blocked by: Which screens 2.0 has
 Needs from other branches: none
 Sources: 03-council.md (seat 6, UI: add HUD tickets for the valley and Field Battle)
@@ -16,4 +16,4 @@ Decide also: whether the valley map buttons (M and Tab) keep their place in the 
 - The valley HUD's rows are not listed in the state report (unchecked).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D271). "Take all three". The valley HUD keeps every row where it is today, including the M and Tab map buttons.

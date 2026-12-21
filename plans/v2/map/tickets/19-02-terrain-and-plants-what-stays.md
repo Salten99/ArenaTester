@@ -1,7 +1,7 @@
 # Terrain and plants: what stays
 Type: grilling
 Branch: 19 Nature and environment
-Status: open
+Status: closed
 Blocked by: Nature and environment: earlier decisions
 Needs from other branches: none
 Sources: modular-destruction PLAN.md section 7 (trees), section 6 (terrain), section 4.7 (scatter, water); 00-state/E2-world.md lines 138-140 (props, Cleave, trees and rocks), 292 (destruction facts)
@@ -23,4 +23,4 @@ Which of today's terrain and plants stay in 2.0, and which change? Keep as built
 - Valley ground is already tiled with concave collision (PLAN section 2).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D263). "Take all four". Terrain and plants kept as built: tiled valley ground, chunked trees and bushes, Cleave-cut trees and rocks, grass fields, the Field Battle height grid, river, fords and the valley lake; map-tool scatter is built with the map tool.

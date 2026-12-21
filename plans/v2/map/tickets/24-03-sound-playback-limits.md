@@ -1,7 +1,7 @@
 # How many sounds play at once
 Type: grilling
 Branch: 24 Sound effects
-Status: open
+Status: closed
 Blocked by: Sound effects: earlier decisions
 Needs from other branches: none
 Sources: ticket 30 "From the council" (pool players, count only sounds that play, priority, voice budget per cue class); 00-state/J-audio.md section 3 and section 7; 00-state/L-paper-trail.md council finding on Sfx
@@ -20,4 +20,4 @@ Decide:
 - Council asks: pool the players, count only sounds that play, give cues a priority, set a voice budget per cue class (ticket 30).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D269). "Take all three". At most 6 new sounds start per frame, as today; dropped sounds are counted so tests and the playtest log can see them; priority classes come with the sound plan (24-04, 24-08).

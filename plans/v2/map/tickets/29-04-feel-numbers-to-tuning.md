@@ -1,7 +1,7 @@
 # Code architecture and health: feel numbers into the tuning file
 Type: grilling
 Branch: 29 Code architecture and health
-Status: open
+Status: closed
 Blocked by: Code architecture and health: earlier decisions
 Needs from other branches: none
 Sources: 00-state/N-bugs.md row RULE-1; 00-state/B-code.md "Hard-coded feel numbers"; 00-decisions-ledger.md D15; 02-breadth.md row 29 ("numbers into tuning")
@@ -20,4 +20,4 @@ The count is not settled: the 2026-12-18 council said about 80; the 2026-12-19 l
 - `combat_tuning.gd` is 1,251 lines. `combat_tuning.tres` holds no values: it is six lines, a script link only (checked 2026-12-19).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D273). "Take all four". Feel numbers move into combat_tuning.tres one system at a time as each is built; the element reaction radii and multipliers move with the elements system.

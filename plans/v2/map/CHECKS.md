@@ -57,3 +57,10 @@ One entry after every 10 closed tickets (D165). Each checks that the open count 
 - **Tools:** check_links problems 0, cycles 0; coverage 0 gaps (D236-D252 pinned).
 - **Dashboard:** refreshed.
 - **Changes:** D240 (all generated models and their scripts are deleted when building starts; the user chose to wait); D251 (three god titles were Claude's, so those gods go by their element until named).
+
+## Check 9: 2026-12-21
+- **Open count:** 229 → 206 (23 closed: 04-02, 13-09, 14-04, 14-07, 15-02, 15-06, 17-08, 17-10, and a bundled round of 15: 18-02, 18-27, 19-02, 19-14, 20-06, 21-03, 21-13, 21-14, 24-03, 26-09, 26-10, 28-08, 29-04, 33-05, 33-07). It dropped.
+- **Tools:** check_links problems 0, cycles 0; coverage 0 gaps (D253-D275 pinned).
+- **Dashboard:** refreshed. **Push:** valley-mode pushed to GitHub (D275, the first push under the new rule).
+- **Way of working:** tickets are now asked in bundles, about 15 a round (user, 2026-12-21).
+- **Frontier:** only 4 left (06-02, 07-04, 08-19, 33-11), all held by D187 or needing the plan first; the rest wait on tickets in other branches.
