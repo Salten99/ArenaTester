@@ -430,7 +430,7 @@ Date shorthand: "12-18" = 2026-12-18.
 | D413 | Provisional: The arena pit stays dug for the whole run (like D304). | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/19-11` | HOLDS (provisional) |
 | D414 | Provisional: Enemies slow a little in dug sand; quicksand stays as built. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/19-12` | HOLDS (provisional) |
 | D415 | Provisional: Timber, awnings and props burn; frost and sand put fire out; burning weakens timber supports. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/19-13` | HOLDS (provisional) |
-| D416 | Provisional: The look prototype builds looks A and B (D223) from Polyfork and free models, first when building starts. | "Take all seven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/20-03` | HOLDS (provisional) |
+| D416 | Provisional: The look prototype builds looks A and B (D223) from Polyfork and free models, first when building starts. | "Take all seven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/20-03` | HOLDS (done, D481) |
 | D417 | Provisional: STYLE.md stays as it is and is rewritten once the prototype picks a look. | "Take all seven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/20-04` | HOLDS (provisional) |
 | D418 | Provisional: The user makes the modular pieces and the player body; everything else comes from Polyfork or free sources (D240). | "Take all seven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/20-08` | HOLDS (provisional) |
 | D419 | Provisional: The stand-ins are deleted at build start (D240) and replaced kind by kind as each system is built. | "Take all seven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/20-09` | HOLDS (provisional) |
@@ -440,7 +440,7 @@ Date shorthand: "12-18" = 2026-12-18.
 | D423 | Provisional: One pose for all of air time (Jump_Idle), as today. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/21-10` | HOLDS (provisional) |
 | D424 | Provisional: The arena clips are used everywhere, the valley too. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/21-11` | HOLDS (provisional) |
 | D425 | Provisional: God specials and casts use today's Ranged_Magic clips. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/21-12` | HOLDS (provisional) |
-| D426 | Provisional: The retro filter stays on until the look prototype decides. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/22-02` | HOLDS (provisional) |
+| D426 | Provisional: The retro filter stays on until the look prototype decides. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/22-02` | HOLDS (settled by D481) |
 | D427 | Provisional: Three sky and fog settings, one per mode, as today. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/22-03` | HOLDS (provisional) |
 | D428 | Provisional: Tone mapping stays as today (the Colosseum's curve in its scene, linear in the valley and arena). | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/22-04` | HOLDS (provisional) |
 | D429 | Provisional: The warm grade before-and-after is built with the look prototype. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/22-05` | HOLDS (provisional) |
@@ -495,6 +495,7 @@ Date shorthand: "12-18" = 2026-12-18.
 | D478 | Provisional: Small Magic phase two comes with the gods' spells. | "Take all thirteen" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/33-10` | HOLDS (provisional) |
 | D479 | Provisional: Claude writes the size estimate when planning ends. | "Take all thirteen" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/33-11` | HOLDS (provisional) |
 | D480 | Provisional: Claude checks how arena deaths reach the profile at build start (D199: they should not). | "Take all thirteen" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/34-04` | HOLDS (provisional) |
+| D481 | 2.0 uses look A, crisp pixel (D35), picked from the look prototype's pictures (`game/prototypes/look/`, commit 984a2e6). The retro filter stays on (settles D426). The warm grade (22-05) and the line count (D223 says 270, the game is set to 324) are still open. | "Look A" | 2026-12-21 | `plans/v2/map/tickets/20-03` | HOLDS |
 
 ---
 

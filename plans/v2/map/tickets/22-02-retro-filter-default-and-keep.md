@@ -23,4 +23,5 @@ Also: the valley ground still uses grit textures made for the filter (HANDOFF op
 - Whether the user's `profile.json` has `retro_look` set is unchecked (lane H section 4).
 
 ## Resolution
+Settled 2026-12-21 (D481): look A was picked, so the retro filter stays on.
 Closed 2026-12-21 (D426), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all ten". The retro filter stays on until the look prototype decides.

@@ -384,3 +384,4 @@ Read by `coverage.py`. One line per item the text search misses: `- group | item
 - Decisions ledger | D478 Provisional: Small Magic phase two comes with the gods' spells. | map/tickets/33-10 | Stage 5 decision
 - Decisions ledger | D479 Provisional: Claude writes the size estimate when planning ends. | map/tickets/33-11 | Stage 5 decision
 - Decisions ledger | D480 Provisional: Claude checks how arena deaths reach the profile at build | map/tickets/34-04 | Stage 5 decision
+- Decisions ledger | D481 2.0 uses look A, crisp pixel (D35), picked from the look prototype's p | map/tickets/20-03 | Look prototype decision

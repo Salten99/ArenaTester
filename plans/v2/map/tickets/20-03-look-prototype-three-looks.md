@@ -21,5 +21,6 @@ Build the same scene in 2-3 looks, made from real free and Polyfork models, for 
 - Style references: `mockups/sculta/style_ref/STYLE.md` names the three pictures and a 60-400 face budget for most weapons.
 
 ## Resolution
+Settled 2026-12-21 (D481): "Look A", crisp pixel, picked from `shots/look/compare_looks.png` and `compare_warm.png` (local only; remake them with the command at the top of `game/prototypes/look/look_prototype.gd`).
 Closed 2026-12-21 (D416), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all seven". The look prototype builds looks A and B (D223) from Polyfork and free models, first when building starts.
  The user's pick, with the date and the screenshots chosen.
