@@ -1,7 +1,7 @@
 # Materials, shaders, lighting and atmosphere: earlier decisions
 Type: grilling
 Branch: 22 Materials, shaders, lighting and atmosphere
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: TICKET-RULES rule 1; ledger D35, D37, D39, D40; ticket 26 council decision (2026-12-18); ticket 11 resolution (2026-12-18)
@@ -20,4 +20,4 @@ Each earlier decision in this branch, with its date. For each: keep, change or d
 - `docs/wayfinder/tickets/26-warm-grade.md` and `11-effects-style.md`, resolution text.
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D231). "Keep as built". Earlier lighting decisions kept as built: D39, D40, WorldEnvironment first with a custom tone pass only if needed, a warm grade with each god's colours (gold and indigo for Cleave); D35 and D37 go to the look prototype (D223).

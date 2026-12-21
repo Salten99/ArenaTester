@@ -131,3 +131,7 @@ Read by `coverage.py`. One line per item the text search misses: `- group | item
 - Decisions ledger | D225 Earlier world decisions kept as built: D16, D17, D70, D111, D114, D113 | map/tickets/02-01 | Stage 5 decision
 - Decisions ledger | D226 Earlier gods-and-magic decisions kept as built: the five gods are the  | map/tickets/10-01 | Stage 5 decision
 - Decisions ledger | D227 Earlier element decisions kept as built: five elements (Fire, Ice, Lig | map/tickets/11-01 | Stage 5 decision
+- Decisions ledger | D228 Earlier destruction decisions kept as built: D20, D21, D22, D23, the s | map/tickets/18-01 | Stage 5 decision
+- Decisions ledger | D229 Earlier nature decisions kept as built: grainy sand dust for all five  | map/tickets/19-01 | Stage 5 decision
+- Decisions ledger | D230 Earlier character decisions kept as built: D28, D32, D113, D115, and t | map/tickets/21-01 | Stage 5 decision
+- Decisions ledger | D231 Earlier lighting decisions kept as built: D39, D40, WorldEnvironment f | map/tickets/22-01 | Stage 5 decision

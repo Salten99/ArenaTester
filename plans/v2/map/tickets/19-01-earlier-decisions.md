@@ -1,7 +1,7 @@
 # Nature and environment: earlier decisions
 Type: grilling
 Branch: 19 Nature and environment
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: docs/SAND_FX_PLAN.md 'Decided with the user'; 00-decisions-ledger.md D20, D23, D31; modular-destruction PLAN.md 'End goal' and section 7; 02-breadth.md (19: Rework)
@@ -23,4 +23,4 @@ Decisions to confirm:
 - The sand effects plan is dated 2026-12-05 and lists its steps 1 to 9 (docs/SAND_FX_PLAN.md).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D229). "Keep as built". Earlier nature decisions kept as built: grainy sand dust for all five sand moves, Sand Special as a travelling wave, code-built sand effects until the user's files replace them, D20 (trees fall, props smash, rubble stays), D23, D31.

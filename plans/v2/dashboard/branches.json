@@ -159,7 +159,7 @@
    "group": "The world",
    "breadth": "Keep the plan",
    "asked": 1,
-   "tickets_closed": 1,
+   "tickets_closed": 2,
    "tickets_total": 27
   },
   {
@@ -168,7 +168,7 @@
    "group": "The world",
    "breadth": "Rework",
    "asked": 1,
-   "tickets_closed": 0,
+   "tickets_closed": 1,
    "tickets_total": 14
   },
   {
@@ -186,7 +186,7 @@
    "group": "Look and sound",
    "breadth": "Rework",
    "asked": 1,
-   "tickets_closed": 3,
+   "tickets_closed": 4,
    "tickets_total": 14
   },
   {
@@ -195,7 +195,7 @@
    "group": "Look and sound",
    "breadth": "Rework",
    "asked": 1,
-   "tickets_closed": 0,
+   "tickets_closed": 1,
    "tickets_total": 8
   },
   {

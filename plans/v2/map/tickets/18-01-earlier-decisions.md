@@ -1,7 +1,7 @@
 # Destruction and modular building: earlier decisions
 Type: grilling
 Branch: 18 Destruction and modular building
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: modular-destruction PLAN.md 'End goal' and section 9 #10, #11, #12; 00-decisions-ledger.md D20, D21, D22, D23, D85, D86, D134; 01-brief.md 'Scope in' and 'Scope out'; 02-breadth.md (18: Keep the plan); 00-state/L-paper-trail.md (fixed-point rows)
@@ -24,4 +24,4 @@ Fixed points to re-confirm here:
 - Support graph chosen because Jolt joints do not report forces (ticket 16, closed; docs/wayfinder/tickets/16-jolt-destruction-facts.md "Joint forces").
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D228). "Keep as built". Earlier destruction decisions kept as built: D20, D21, D22, D23, the support graph instead of joint forces, the Small Magic gate stays dropped, and the destructible Colosseum is part of 2.0.

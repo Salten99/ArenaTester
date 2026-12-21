@@ -242,6 +242,10 @@ Date shorthand: "12-18" = 2026-12-18.
 | D225 | Earlier world decisions kept as built: D16, D17, D70, D111, D114, D113, D117, D118, R2-10's five gods, and text only with no cutscenes. | "Keep as built" | 2026-12-20 | `plans/v2/map/tickets/02-01` | HOLDS |
 | D226 | Earlier gods-and-magic decisions kept as built: the five gods are the only gods (Lord of the Forge, Warden of Winter, Storm Caller, Lord of Beasts, Dune Keeper); D50, D55, D56, D140, the Dune Keeper stays, D134. | "Keep as built" | 2026-12-20 | `plans/v2/map/tickets/10-01` | HOLDS |
 | D227 | Earlier element decisions kept as built: five elements (Fire, Ice, Lightning, Stone, Sand), five reactions (Shatter, Ignite, Arc, Freeze, Eruption), numbers in tuning (D15), Ice freezes at 3 stacks, element-tinged blood and trails (D41); the weakness table stays dropped (D208). | "Keep as built" | 2026-12-20 | `plans/v2/map/tickets/11-01` | HOLDS |
+| D228 | Earlier destruction decisions kept as built: D20, D21, D22, D23, the support graph instead of joint forces, the Small Magic gate stays dropped, and the destructible Colosseum is part of 2.0. | "Keep as built" | 2026-12-21 | `plans/v2/map/tickets/18-01` | HOLDS |
+| D229 | Earlier nature decisions kept as built: grainy sand dust for all five sand moves, Sand Special as a travelling wave, code-built sand effects until the user's files replace them, D20 (trees fall, props smash, rubble stays), D23, D31. | "Keep as built" | 2026-12-21 | `plans/v2/map/tickets/19-01` | HOLDS |
+| D230 | Earlier character decisions kept as built: D28, D32, D113, D115, and the gods' avatars share player_body.glb with a body_<god> slot; D74 and D102 stay overtaken by D204. | "Keep as built" | 2026-12-21 | `plans/v2/map/tickets/21-01` | HOLDS |
+| D231 | Earlier lighting decisions kept as built: D39, D40, WorldEnvironment first with a custom tone pass only if needed, a warm grade with each god's colours (gold and indigo for Cleave); D35 and D37 go to the look prototype (D223). | "Keep as built" | 2026-12-21 | `plans/v2/map/tickets/22-01` | HOLDS |
 
 ---
 
