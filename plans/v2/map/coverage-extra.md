@@ -239,3 +239,14 @@ Read by `coverage.py`. One line per item the text search misses: `- group | item
 - Decisions ledger | D333 The JSON data formats and the save and profile formats stay as they ar | map/tickets/29-10 | Stage 5 decision
 - Decisions ledger | D334 Each logged run records mode, seed, start and end time, result, and th | map/tickets/34-02 | Stage 5 decision
 - Decisions ledger | D335 Run result kinds: died, won, quit, left the area; 'left' is kept separ | map/tickets/34-03 | Stage 5 decision
+- Decisions ledger | D336 Knockback stays as built: light 5.5, heavy 14.5, explosions 7, frictio | map/tickets/08-09 | Stage 5 decision
+- Decisions ledger | D337 Grab, squeeze, slam, crush, hurl and drop stay as built, with the shie | map/tickets/08-11 | Stage 5 decision
+- Decisions ledger | D338 The race upgrades plan (32 passives and actives, never built) is dropp | map/tickets/04-08 | Stage 5 decision
+- Decisions ledger | D339 A shrine respawn (D277) is logged as a death. | map/tickets/05-06 | Stage 5 decision
+- Decisions ledger | D340 The three 'left' runs from 2026-12-18 cannot be checked now and stay a | map/tickets/05-09 | Stage 5 decision
+- Decisions ledger | D341 Destroyed structures and craters reset with the area and are not kept  | map/tickets/18-10 | Stage 5 decision
+- Decisions ledger | D342 Destructible structures are stored as JSON in game/data/structures/. | map/tickets/18-12 | Stage 5 decision
+- Decisions ledger | D343 Loose pieces settle and freeze once they stop moving; small rubble fad | map/tickets/18-19 | Stage 5 decision
+- Decisions ledger | D344 Release builds drop god mode (P) and the cheat keys; F11 gets a build  | map/tickets/27-07 | Stage 5 decision
+- Decisions ledger | D345 Every tool stays: the agent harness, the map and sketch tools, the lev | map/tickets/32-05 | Stage 5 decision
+- Decisions ledger | D346 Play notes go in one file per session under plans/v2/playtests/; Claud | map/tickets/34-05 | Stage 5 decision

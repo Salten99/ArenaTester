@@ -350,6 +350,17 @@ Date shorthand: "12-18" = 2026-12-18.
 | D333 | The JSON data formats and the save and profile formats stay as they are. | "Take all four" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/29-10` | HOLDS |
 | D334 | Each logged run records mode, seed, start and end time, result, and the area or level reached. | "Take all four" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/34-02` | HOLDS |
 | D335 | Run result kinds: died, won, quit, left the area; 'left' is kept separate from deaths. | "Take all four" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/34-03` | HOLDS |
+| D336 | Knockback stays as built: light 5.5, heavy 14.5, explosions 7, friction 9, knockdown 1.0 s, launches; bosses and champions stand firm (D55). | "Take all five" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/08-09` | HOLDS |
+| D337 | Grab, squeeze, slam, crush, hurl and drop stay as built, with the shields and the finisher. | "Take all five" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/08-11` | HOLDS |
+| D338 | The race upgrades plan (32 passives and actives, never built) is dropped, since a race is a look only (D203). | "Take all five" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/04-08` | HOLDS |
+| D339 | A shrine respawn (D277) is logged as a death. | "Take all five" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/05-06` | HOLDS |
+| D340 | The three 'left' runs from 2026-12-18 cannot be checked now and stay as logged; D335 keeps 'left' apart from deaths from now on. | "Take all five" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/05-09` | HOLDS |
+| D341 | Destroyed structures and craters reset with the area and are not kept across a save and reload (first version). | "Take all three" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/18-10` | HOLDS |
+| D342 | Destructible structures are stored as JSON in game/data/structures/. | "Take all three" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/18-12` | HOLDS |
+| D343 | Loose pieces settle and freeze once they stop moving; small rubble fades; one rubble cap, oldest fades first. Claude sets starting numbers and the user tunes them (D144). | "Take all three" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/18-19` | HOLDS |
+| D344 | Release builds drop god mode (P) and the cheat keys; F11 gets a build check; --perf stays a developer switch. | "Take all three" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/27-07` | HOLDS |
+| D345 | Every tool stays: the agent harness, the map and sketch tools, the level planner, the feel lab, the test runner. | "Take all three" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/32-05` | HOLDS |
+| D346 | Play notes go in one file per session under plans/v2/playtests/; Claude turns them into tickets after the user has read them. | "Take all three" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/34-05` | HOLDS |
 
 ---
 

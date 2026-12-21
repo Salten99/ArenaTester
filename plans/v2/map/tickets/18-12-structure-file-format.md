@@ -1,7 +1,7 @@
 # Structure file format
 Type: grilling
 Branch: 18 Destruction and modular building
-Status: open
+Status: closed
 Blocked by: Destruction and modular building: earlier decisions
 Needs from other branches: 29: Code architecture and health: data formats for 2.0 (29-10)
 Sources: modular-destruction PLAN.md section 9 #11 and section 4.3; docs/wayfinder/tickets/18-structure-format.md (old ticket 18, data or code builders); 00-state/L-paper-trail.md (ticket 18 open)
@@ -15,4 +15,4 @@ How are destructible structures stored: JSON in game/data (like the rest of the 
 - The plan puts the materials file at game/data/materials.json (PLAN "Gives other systems").
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D342). "Take all three". Destructible structures are stored as JSON in game/data/structures/.

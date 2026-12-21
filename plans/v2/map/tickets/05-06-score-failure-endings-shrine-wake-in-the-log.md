@@ -1,7 +1,7 @@
 # Score, failure and endings: shrine wake in the playtest log
 Type: grilling
 Branch: 05 Score, failure and endings
-Status: open
+Status: closed
 Blocked by: Score, failure and endings: does a death end a valley run
 Needs from other branches: 34-02 Playtesting and logging: what each run writes to the log (how the playtest log records a wake)
 Sources: docs/AUDIT_2026-12-19b.md item 8 (open, branch 5 per L-paper-trail.md 1.1); 00-state/E2-world.md question 7 and section 10
@@ -19,4 +19,4 @@ A shrine wake is logged as a death today. Choose one:
 - valley.gd:1069 writes the death line (E2-world.md section 10).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D339). "Take all five". A shrine respawn (D277) is logged as a death.

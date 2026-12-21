@@ -1,7 +1,7 @@
 # Destroyed things across save and reload
 Type: grilling
 Branch: 18 Destruction and modular building
-Status: open
+Status: closed
 Blocked by: Craters and broken buildings inside a run
 Needs from other branches: 04-02 Progression and meta: save system and Quit (the 2.0 save system)
 Sources: modular-destruction PLAN.md section 9 #15; 'For the 2.0 plan' (Save, to be decided)
@@ -14,4 +14,4 @@ Are destroyed structures and craters kept across a save and reload? The plan's s
 - The council found save state missing from the destruction plan (modular-destruction 01-council.md, via PLAN header).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D341). "Take all three". Destroyed structures and craters reset with the area and are not kept across a save and reload (first version).

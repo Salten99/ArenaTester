@@ -1,7 +1,7 @@
 # Grab, crush and hurl: keep, rework or rebuild
 Type: grilling
 Branch: 8 Core combat
-Status: open
+Status: closed
 Blocked by: 08-02 Check which combat feel gaps are built, and whether the Cleave ring is gone
 Needs from other branches: 13-07 Enemy reactions to hits (which enemies can be grabbed (enemy weights)); 21-13 Characters, creatures and animation: grab, carry and chain animations (grab and carry animations)
 Sources: E1-player.md 2.8; audit B5 (held minion takes unscaled blows, UNVERIFIED: audit line 15, 82); council hard-coded list (audit-swarm.md:103)
@@ -18,4 +18,4 @@ Which grab parts stay? Parts: the grab (hold Mouse left 0.3 s), squeeze, slam, c
 - Grab appears in 7 test files.
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D337). "Take all five". Grab, squeeze, slam, crush, hurl and drop stay as built, with the shields and the finisher.

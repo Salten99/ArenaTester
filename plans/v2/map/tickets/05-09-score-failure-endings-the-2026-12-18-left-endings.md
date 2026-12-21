@@ -1,7 +1,7 @@
 # Score, failure and endings: the 2026-12-18 left endings
 Type: grilling
 Branch: 05 Score, failure and endings
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: 34-03 Playtesting and logging: the result kinds for a run (whether the playtest log's "left" line is changed after this answer)
 Sources: 00-state/E2-world.md question 3 and section 10 (playtest log: two endless runs and one field battle ended "left" on 2026-12-18); 00-state/D-modes.md section 7
@@ -15,4 +15,4 @@ Three runs from 2026-12-18 ended "left" in the log, not "died": an endless run a
 - The log's died line is written from arena.gd:250 and valley.gd:1069; no death line appears in either log (E2-world.md section 10).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D340). "Take all five". The three 'left' runs from 2026-12-18 cannot be checked now and stay as logged; D335 keeps 'left' apart from deaths from now on.

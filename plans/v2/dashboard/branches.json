@@ -33,7 +33,7 @@
    "group": "Structure",
    "breadth": "Rework",
    "asked": 1,
-   "tickets_closed": 7,
+   "tickets_closed": 8,
    "tickets_total": 8
   },
   {
@@ -42,7 +42,7 @@
    "group": "Structure",
    "breadth": "Rework",
    "asked": 1,
-   "tickets_closed": 7,
+   "tickets_closed": 9,
    "tickets_total": 9
   },
   {
@@ -69,7 +69,7 @@
    "group": "The player",
    "breadth": "Decide in its tickets",
    "asked": 1,
-   "tickets_closed": 13,
+   "tickets_closed": 15,
    "tickets_total": 21
   },
   {
@@ -159,7 +159,7 @@
    "group": "The world",
    "breadth": "Keep the plan",
    "asked": 1,
-   "tickets_closed": 11,
+   "tickets_closed": 14,
    "tickets_total": 27
   },
   {
@@ -240,7 +240,7 @@
    "group": "Look and sound",
    "breadth": "Rework",
    "asked": 1,
-   "tickets_closed": 5,
+   "tickets_closed": 6,
    "tickets_total": 8
   },
   {
@@ -285,7 +285,7 @@
    "group": "Making it",
    "breadth": "Rework",
    "asked": 1,
-   "tickets_closed": 2,
+   "tickets_closed": 3,
    "tickets_total": 9
   },
   {
@@ -303,7 +303,7 @@
    "group": "Making it",
    "breadth": "Rework",
    "asked": 1,
-   "tickets_closed": 6,
+   "tickets_closed": 7,
    "tickets_total": 8
   }
  ]

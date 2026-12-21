@@ -5,9 +5,6 @@ Each open ticket that needs a decision from another branch. Each need names the 
 | Ticket | Needs |
 |---|---|
 | 03-03 Modes and flow: what a first-time player sees | 12-05 The character pick at the start (whether the race is picked at the start in 2.0; ledger D72 says the dwarf only, for now) |
-| 04-08 Progression and meta: race upgrades plan | 12-04 Race stats and race columns: keep or remove (whether races have stats, passives or actives in 2.0) |
-| 05-06 Score, failure and endings: shrine wake in the playtest log | 34-02 Playtesting and logging: what each run writes to the log (how the playtest log records a wake) |
-| 05-09 Score, failure and endings: the 2026-12-18 left endings | 34-03 Playtesting and logging: the result kinds for a run (whether the playtest log's "left" line is changed after this answer) |
 | 06-05 Dash, dodge and the god dash rows | 10-09 Abilities per god and how often you cast (which god dash rows exist (Forge, Ice, Storm, Earth, Sand)) |
 | 06-07 Wall run, wall jump and wall grace | 16-03 What each 2.0 map is for, and its size and layout (which levels have walls to run on) |
 | 06-10 Ledges: check how the ledge grab works, then decide | 16-03 What each 2.0 map is for, and its size and layout (whether levels place ledge anchors) |
@@ -17,9 +14,7 @@ Each open ticket that needs a decision from another branch. Each need names the 
 | 08-05 Stamina: one pool, its costs and its regeneration | 06-03 Walk, run, sprint and acceleration: keep, rework or rebuild (sprint costs); 06-05 Dash, dodge and the god dash rows (dodge costs); 06-11 Swimming: keep, rework or rebuild (swim costs); 10-09 Abilities per god and how often you cast (spell costs); 04-04 Progression and meta: level-ups and healing per mode (any stamina upgrades) |
 | 08-06 Record a hit in a horde to judge the hit-stop freeze | 13-05 Crowd touch limit: how many can reach you (horde size in the test scene) |
 | 08-07 Hit-stop: keep, change or drop | 23-10 Feedback kit: hit-stop, squash, shake and jolt (hit feel as one kit); 13-05 Crowd touch limit: how many can reach you (horde size) |
-| 08-09 Knockback, knockdown and enemy launches | 21-05 Enemy hit, stagger, knockdown and get-up clips (knockdown, get-up and stagger clips (the branch 21 answer says none exist yet)); 13-07 Enemy reactions to hits (enemy weight rules) |
 | 08-10 Cleave: keep the freeze and clip-plane split, rebuild the ring question | 09-03 Which classes stay in 2.0 and what each one is (which weapon can cleave (blade only?)); 23-04 Three screen effects: shockwave, cut line, flash (the cut effect) |
-| 08-11 Grab, crush and hurl: keep, rework or rebuild | 13-07 Enemy reactions to hits (which enemies can be grabbed (enemy weights)); 21-13 Characters, creatures and animation: grab, carry and chain animations (grab and carry animations) |
 | 08-13 The chain (grapple hook): keep, rework or drop | 21-13 Characters, creatures and animation: grab, carry and chain animations (chain animations; none in the clip list, unchecked) |
 | 08-19 One pace for the world: time control | 18-19 Debris settling, freezing and fading (how slowed debris behaves) |
 | 09-10 Weapon look: size, god-colour glow and which models stay | 20-04 Style guide: what it must fix (the style guide (look of weapons)); 28-03 Asset production plan: who makes each asset (who makes each weapon model); 32-02 Tools: the Sculta compiler (the compiler for the Sculta tools (Round 3 weapon rebuild blocked)) |
@@ -43,8 +38,6 @@ Each open ticket that needs a decision from another branch. Each need names the 
 | 17-09 Height of the tower climb gap | 06-04 Jump, charged jump, fall gravity and double jump (the jump height the arena uses (traversal)); 06-08 Climbing mossy walls and tower climbs (the climb rule for towers); 06: Jump, charged jump, fall gravity and double jump (06-04) |
 | 17-11 How long a valley run is, and what ends it | 03-03 Modes and flow: the front door (the modes and their front door); 05-04 Score, failure and endings: how Play and Tutorial end + 05-05 Score, failure and endings: how Field Battle ends (how every mode ends and the recap) |
 | 17-16 Valley mode content: swimming and emotes in valley mode, stay or go | 06: Swimming: keep, rework or rebuild (06-11) |
-| 18-10 Destroyed things across save and reload | 04-02 Progression and meta: save system and Quit (the 2.0 save system) |
-| 18-12 Structure file format | 29: Code architecture and health: data formats for 2.0 (29-10) |
 | 18-15 Drawing and collision of pieces | 31-03 Performance budgets: a frame budget for each mode (the piece count and draw budget) |
 | 18-20 World verbs spells call | 08-19 One pace for the world: time control (the world clock and pace (debris runs on world time)) |
 | 18-21 Destruction bench: measured budget | 31: Performance budgets: the target machine (31-02); Performance budgets: a frame budget for each mode (31-03) |
@@ -98,7 +91,6 @@ Each open ticket that needs a decision from another branch. Each need names the 
 | 26-08 Menus and HUD that work with a gamepad | 27-03 Gamepad action map (the gamepad button layout); 27-02 Gamepad button support research (the research result) |
 | 27-03 Gamepad action map | 08-03 Light attack and combo: keep, rework or rebuild (attack); 08-04 Heavy attack and heavy charge (heavy attack); 06-06 Slide: which time stays (slide); 06-05 Dash, dodge and the god dash rows (dash and dodge); 09-07 Sidearms: the bow and the staff on C and the wheel (switch weapon); 06-03 Walk, run, sprint and acceleration: keep, rework or rebuild (sprint); 06-04 Jump, charged jump, fall gravity and double jump (double jump) |
 | 27-06 Help screen rewrite | 26-02 Which screens 2.0 has (where help lives) |
-| 27-07 Debug keys in release builds | 34-02 what each run writes to the log (whether the playtest log and overlay stay in the shipped game) |
 | 28-02 Asset production plan: master asset list | 20-04 Style guide: what it must fix (the chosen style guide); 16-03 What each 2.0 map is for, and its size and layout (the levels and map pieces each level needs); 18-15 Drawing and collision of pieces (the destruction piece list); 19-02 Terrain and plants: what stays (nature and plant models); 21-06 Creature clip names and rigs (characters, creatures and clip needs); 23-03 Placeholder effects: which are replaced first (effect needs); 24-04 Which events get a sound in 2.0 (sound effect list); 26-03 One look for every screen (prototype) (UI art) |
 | 28-04 Asset production plan: order of the user's modular pieces | 18-15 Drawing and collision of pieces (the full list of modular pieces); 16-03 What each 2.0 map is for, and its size and layout (which maps need which pieces) |
 | 28-05 Asset production plan: order for replacing stand-in models | 20-03 Look prototype: the same scene in 2-3 looks (the chosen look (which stand-ins fail it)) |
@@ -113,7 +105,6 @@ Each open ticket that needs a decision from another branch. Each need names the 
 | 31-08 Performance budgets: physics interpolation | 06-01 earlier decisions (movement feel the change must keep) |
 | 32-03 Tools: the Sculta scripts and review scripts | 09-10 Weapon look: size, god-colour glow and which models stay (which weapon classes need Sculta restyles) |
 | 32-04 Tools: the generator tools | 28-05 order for replacing stand-in models (which stand-in models are replaced, and in what order) |
-| 32-05 Tools: which tools 2.0 keeps | 34-02 what each run writes to the log (the logging tool) |
 | 32-06 Tools: the level planner | 16-04 Which map is the first built fully from pieces (how levels are built from modular pieces) |
 | 32-07 Tools: the agent harness | 30-01 earlier decisions (whether the harness runs the test suites) |
 | 32-08 Tools: the Blender helper scripts for the user's own models | 28-12 the route from Blender to Godot (the route from Blender to Godot) |
@@ -121,4 +112,3 @@ Each open ticket that needs a decision from another branch. Each need names the 
 | 33-02 Production and workflow: 2.0 milestones | 01-02 the pillars (the pillars (milestones are checked against them)) |
 | 33-10 Production and workflow: Small Magic phase two, go or wait | 18-21 Destruction bench: measured budget (destruction bench result) |
 | 34-04 Playtesting and logging: arena deaths and the profile | 04-02 save system and Quit (the profile and save design) |
-| 34-05 Playtesting and logging: how notes from play become tickets | 33-03 a weekly rhythm for 5 to 10 hours (the rhythm and the review after each 10 tickets) |

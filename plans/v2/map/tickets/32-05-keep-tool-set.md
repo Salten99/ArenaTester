@@ -1,7 +1,7 @@
 # Tools: which tools 2.0 keeps
 Type: grilling
 Branch: 32 Tools
-Status: open
+Status: closed
 Blocked by: Tools: earlier decisions
 Needs from other branches: 34-02 what each run writes to the log (the logging tool)
 Informs: 30-05 Testing and quality: the hand-run scenes (which tools stay can be decided before which hand-run scenes stay)
@@ -16,4 +16,4 @@ Keep as built: every tool in the list stays. The map tool's open questions are i
 - The map tool stays in the plan (D22, 00-decisions-ledger.md).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D345). "Take all three". Every tool stays: the agent harness, the map and sketch tools, the level planner, the feel lab, the test runner.
