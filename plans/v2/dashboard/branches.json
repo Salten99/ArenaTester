@@ -42,7 +42,7 @@
    "group": "Structure",
    "breadth": "Rework",
    "asked": 1,
-   "tickets_closed": 6,
+   "tickets_closed": 7,
    "tickets_total": 9
   },
   {
@@ -60,7 +60,7 @@
    "group": "The player",
    "breadth": "Decide in its tickets",
    "asked": 1,
-   "tickets_closed": 4,
+   "tickets_closed": 5,
    "tickets_total": 9
   },
   {
@@ -105,7 +105,7 @@
    "group": "The player",
    "breadth": "Decide in its tickets",
    "asked": 1,
-   "tickets_closed": 5,
+   "tickets_closed": 6,
    "tickets_total": 8
   },
   {
@@ -114,7 +114,7 @@
    "group": "Opposition and allies",
    "breadth": "Rework",
    "asked": 1,
-   "tickets_closed": 7,
+   "tickets_closed": 8,
    "tickets_total": 10
   },
   {
@@ -123,7 +123,7 @@
    "group": "Opposition and allies",
    "breadth": "Rework",
    "asked": 1,
-   "tickets_closed": 10,
+   "tickets_closed": 12,
    "tickets_total": 13
   },
   {
@@ -141,7 +141,7 @@
    "group": "The world",
    "breadth": "Rebuild",
    "asked": 1,
-   "tickets_closed": 4,
+   "tickets_closed": 5,
    "tickets_total": 7
   },
   {
@@ -150,7 +150,7 @@
    "group": "The world",
    "breadth": "Rework",
    "asked": 1,
-   "tickets_closed": 12,
+   "tickets_closed": 13,
    "tickets_total": 16
   },
   {
@@ -159,7 +159,7 @@
    "group": "The world",
    "breadth": "Keep the plan",
    "asked": 1,
-   "tickets_closed": 7,
+   "tickets_closed": 11,
    "tickets_total": 27
   },
   {
@@ -168,7 +168,7 @@
    "group": "The world",
    "breadth": "Rework",
    "asked": 1,
-   "tickets_closed": 3,
+   "tickets_closed": 4,
    "tickets_total": 14
   },
   {
@@ -231,7 +231,7 @@
    "group": "Look and sound",
    "breadth": "Rebuild",
    "asked": 1,
-   "tickets_closed": 6,
+   "tickets_closed": 7,
    "tickets_total": 12
   },
   {
@@ -258,7 +258,7 @@
    "group": "Making it",
    "breadth": "Rework",
    "asked": 1,
-   "tickets_closed": 7,
+   "tickets_closed": 9,
    "tickets_total": 11
   },
   {
@@ -276,7 +276,7 @@
    "group": "Making it",
    "breadth": "Rework",
    "asked": 1,
-   "tickets_closed": 7,
+   "tickets_closed": 9,
    "tickets_total": 11
   },
   {
@@ -303,7 +303,7 @@
    "group": "Making it",
    "breadth": "Rework",
    "asked": 1,
-   "tickets_closed": 3,
+   "tickets_closed": 6,
    "tickets_total": 8
   }
  ]

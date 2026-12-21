@@ -1,7 +1,7 @@
 # Race stats and race columns: keep or remove
 Type: grilling
 Branch: 12 Races and the player's look
-Status: open
+Status: closed
 Blocked by: Do races exist in 2.0, and what do they do
 Needs from other branches: 29-07 Code architecture and health: unread data columns and tables (the clear-out of unread tables); 29-04 Code architecture and health: feel numbers into the tuning file (the numbers-in-tuning rule)
 Sources: plans/v2/00-state/C-data.md (races stat columns, section 3 items 2 and 5; race active columns); plans/v2/00-decisions-ledger.md D4, D106
@@ -21,4 +21,4 @@ The race rows carry stat columns and active-skill columns that the code shows bu
 - The same stat columns on the weapons table have no reader for weapon rows (C-data.md item 3).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D328). "Take all six". The race stat and active-skill columns are removed, since a race is a look only (D203); removed when the valley is built.

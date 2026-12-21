@@ -1,7 +1,7 @@
 # Performance budgets: a windowed frame-time test
 Type: grilling
 Branch: 31 Performance budgets
-Status: open
+Status: closed
 Blocked by: Performance budgets: a frame budget for each mode
 Needs from other branches: 30-01 earlier decisions (the test suite's rules)
 Sources: 00-state/I-performance.md "Questions for the user" items 2 and 3 and "Gaps"
@@ -14,4 +14,4 @@ Does 2.0 add a windowed frame-time check for Pantheon Valley (none exists today)
 - The harness has no windowed frame-time command (00-state/I-performance.md "Windowed numbers").
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D331). "Take all six". A windowed frame-time check for the valley lives as a hand-run scene.

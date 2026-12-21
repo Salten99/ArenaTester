@@ -1,7 +1,7 @@
 # Playtesting and logging: what each run writes to the log
 Type: grilling
 Branch: 34 Playtesting and logging
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: 05-07 what the run recap shows (the run recap and the result kinds); 03-04 how long a run lasts in each mode (the run structure in each mode)
 Sources: 02-breadth.md row 34 ("every run logged with a result"); 00-state/N-bugs.md A19b-2, A19b-4, A19b-8, A19b-9; 00-state/STATE.md section 6 (Quit saving; shrine wakes in the log); the Stage 2 question text for branch 34 (55 run starts and 0 deaths in the log, many runs with no end line; not checked against the log file here)
@@ -17,4 +17,4 @@ Keep as built: the log writes run starts and ends to `user://playtest_log.txt`, 
 - The log has 55 starts and 0 deaths, and many runs have no end line (the Stage 2 question text for branch 34; not checked against the log file).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D334). "Take all four". Each logged run records mode, seed, start and end time, result, and the area or level reached.

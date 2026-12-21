@@ -329,6 +329,27 @@ Date shorthand: "12-18" = 2026-12-18.
 | D312 | Frame target: 60 fps on screen, measured rendered on this PC (D244). | "Take all six" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/31-03` | HOLDS |
 | D313 | Old branches and worktrees stay until paper fights are ported (D257); then the user picks from the list. | "Take all six" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/33-06` | HOLDS |
 | D314 | The user plays first, then friends and family after the first build; 3 runs per mode before a result counts. | "Take all six" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/34-06` | HOLDS |
+| D315 | Each enemy keeps the hit reactions it has today; bosses and champions stand firm (D55). | "Take all six" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/13-07` | HOLDS |
+| D316 | Giant animals stay the mini bosses, about one pack in six (D115). | "Take all six" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/14-11` | HOLDS |
+| D317 | Each of the 11 regions keeps today's monster and encounter mix. | "Take all six" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/14-13` | HOLDS |
+| D318 | Field Battle keeps the 160 by 700 m map with its river and fords. | "Take all six" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/16-05` | HOLDS |
+| D319 | Every valley keeps its giant lake and floating islands, with a castle and bands (D117). | "Take all six" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/17-12` | HOLDS |
+| D320 | Trees fall in 2.0 with Small Magic's scripted fall: tip with an eased fall and bounce, dust where it lands, then one or two log bodies. | "Take all six" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/19-09` | HOLDS |
+| D321 | Debris hurts the player only when it is a big piece. | "Take all five" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/18-04` | HOLDS |
+| D322 | Small enemies walk around rubble; large enemies push through timber. | "Take all five" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/18-07` | HOLDS |
+| D323 | Within a run, craters stay; broken buildings reset when their area unloads (for now). | "Take all five" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/18-09` | HOLDS |
+| D324 | The council's collision-layer matrix is adopted: a DEBRIS layer whose mask is ground, enemies and the player. | "Take all five" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/18-18` | HOLDS |
+| D325 | The crowd split (Council X phase 2) is approved, built once profiling shows the cause. | "Take all five" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/31-07` | HOLDS |
+| D326 | Play shows wave and kills, as today; no best score is kept. | "Take all six" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/05-08` | HOLDS |
+| D327 | The spyglass (hold Z) stays as built: 12-degree zoom, 450 m identify, bestiary link, mount orders; arena sightings stay out of the bestiary (D199). | "Take all six" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/07-08` | HOLDS |
+| D328 | The race stat and active-skill columns are removed, since a race is a look only (D203); removed when the valley is built. | "Take all six" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/12-04` | HOLDS |
+| D329 | The Field Battle HUD stays as it is and also shows army numbers, morale and a rout signal. | "Take all six" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/26-11` | HOLDS |
+| D330 | A friend's first 15 minutes start from the start screen as D252 has it (Test stays). | "Take all six" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/34-07` | HOLDS |
+| D331 | A windowed frame-time check for the valley lives as a hand-run scene. | "Take all six" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/31-10` | HOLDS |
+| D332 | The 17 'from Pantheon Valley' code sections are merged into the shared code when each system is built (D191). | "Take all four" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/29-03` | HOLDS |
+| D333 | The JSON data formats and the save and profile formats stay as they are. | "Take all four" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/29-10` | HOLDS |
+| D334 | Each logged run records mode, seed, start and end time, result, and the area or level reached. | "Take all four" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/34-02` | HOLDS |
+| D335 | Run result kinds: died, won, quit, left the area; 'left' is kept separate from deaths. | "Take all four" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/34-03` | HOLDS |
 
 ---
 

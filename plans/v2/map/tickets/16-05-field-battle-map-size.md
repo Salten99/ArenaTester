@@ -1,7 +1,7 @@
 # Field battle map size for 2.0
 Type: grilling
 Branch: 16 Levels and maps
-Status: open
+Status: closed
 Blocked by: Which maps 2.0 ships
 Needs from other branches: 31-03 Performance budgets: a frame budget for each mode (frame budget for 400 soldiers on one map); 15: Paper fights (15-02)
 Sources: 00-state/E2-world.md lines 84-91 and 208-223 (valley-mode 160 x 700 vs festive 400 square); ledger D91; modular-destruction PLAN.md Milestone C ("the field battle maps at 400 soldiers"); 00-state/L-paper-trail.md (festive branch, "paper fights" and "your regiments" not in valley-mode)
@@ -16,4 +16,4 @@ Which size is the 2.0 field battle map: Keep as built: the 160 m by 700 m valley
 - Decision D91: 400 enemy soldiers in the arena field battle.
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D318). "Take all six". Field Battle keeps the 160 by 700 m map with its river and fords.

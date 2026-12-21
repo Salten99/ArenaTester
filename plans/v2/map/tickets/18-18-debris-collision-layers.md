@@ -1,7 +1,7 @@
 # Debris collision layers
 Type: grilling
 Branch: 18 Destruction and modular building
-Status: open
+Status: closed
 Blocked by: Falling debris: what it does to enemies
 Needs from other branches: 29: Code architecture and health: when to split the big files (29-02)
 Sources: 03-council findings (debris layer matrix); docs/wayfinder/tickets/19-breaking-rules.md (council requirement); modular-destruction PLAN.md section 2
@@ -14,4 +14,4 @@ Keep as built: the layers as they are today (chunks on layer 0, breakable pieces
 - The council's requirement (docs/wayfinder/tickets/19-breaking-rules.md, "From the council").
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D324). "Take all five". The council's collision-layer matrix is adopted: a DEBRIS layer whose mask is ground, enemies and the player.

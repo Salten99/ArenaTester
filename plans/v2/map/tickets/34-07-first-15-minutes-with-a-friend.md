@@ -1,7 +1,7 @@
 # First 15 minutes with a friend
 Type: grilling
 Branch: 34 Playtesting and logging
-Status: open
+Status: closed
 Blocked by: Playtesting and logging: who plays, how many runs, and when
 Needs from other branches: 26-02 Which screens 2.0 has (the menu a friend meets first); 03-02 which modes stay and what happens to the rest (what a friend can reach)
 Sources: 03-council.md (seat 7, Player; missing tickets: first 15 minutes with a friend)
@@ -20,4 +20,4 @@ Also decide: whether the first mode a friend meets says what its goal and its en
 - Test stays developer-only in the brief (01-brief.md, "Scope in").
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D330). "Take all six". A friend's first 15 minutes start from the start screen as D252 has it (Test stays).

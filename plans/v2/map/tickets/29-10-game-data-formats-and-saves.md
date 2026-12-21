@@ -1,7 +1,7 @@
 # Code architecture and health: data formats for 2.0
 Type: grilling
 Branch: 29 Code architecture and health
-Status: open
+Status: closed
 Blocked by: Code architecture and health: unread data columns and tables
 Needs from other branches: 04-02 save system and Quit (the save system's shape)
 Sources: 00-state/L-paper-trail.md section 1.1 (save state "to be decided", branch 4); 00-state/B-code.md "Autoloads" (Meta, Run, GameData); 02-breadth.md row 29
@@ -15,4 +15,4 @@ Keep as built: the JSON formats and the save and profile formats stay as they ar
 - The save state for 2.0 is "to be decided" (00-state/L-paper-trail.md section 1.1).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D333). "Take all four". The JSON data formats and the save and profile formats stay as they are.

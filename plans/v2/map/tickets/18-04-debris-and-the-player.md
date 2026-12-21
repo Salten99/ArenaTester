@@ -1,7 +1,7 @@
 # Debris and the player
 Type: grilling
 Branch: 18 Destruction and modular building
-Status: open
+Status: closed
 Blocked by: Falling debris: what it does to enemies
 Needs from other branches: none
 Sources: modular-destruction PLAN.md section 9 #3 (council rule: debris you cannot see should not hurt you)
@@ -14,4 +14,4 @@ Does debris ever hurt the player? Choose: never; only big pieces; or always, as 
 - The player's collision layer is excluded from the debris mask in the council's proposed matrix (ticket "Debris collision layers").
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D321). "Take all five". Debris hurts the player only when it is a big piece.

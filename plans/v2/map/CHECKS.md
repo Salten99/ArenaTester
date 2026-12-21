@@ -77,3 +77,9 @@ One entry after every 10 closed tickets (D165). Each checks that the open count 
 - **Dashboard:** refreshed. **Push:** valley-mode pushed (D275).
 - **Way of working:** rounds now carry 6-7 tickets per question, about 25 a round (user, 2026-12-21).
 - **Changes:** D292 gliding dropped; D298 Field Battle enemy army gets archers, mages and large units; D304 the Colosseum stays wrecked all run.
+
+## Check 12: 2026-12-21
+- **Open count:** 167 → 146 (21 closed in bundled round 4, D315-D335). It dropped.
+- **Tools:** check_links problems 0, cycles 0; coverage 0 gaps.
+- **Dashboard:** refreshed. **Push:** valley-mode pushed (D275).
+- **Changes:** D328 race stat columns removed; D329 Field Battle HUD adds army numbers, morale and rout; D325 crowd split approved once profiled.

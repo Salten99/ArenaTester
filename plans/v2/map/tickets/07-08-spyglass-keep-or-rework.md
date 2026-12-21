@@ -1,7 +1,7 @@
 # Spyglass (Z): keep, rework or drop
 Type: grilling
 Branch: 7 Camera
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: 04-03 Progression and meta: what counts across modes (whether the bestiary fills from arena kills and runs); 06-13 The mount: keep, rework or rebuild in the arena (mount orders through the spyglass)
 Sources: E1-player.md 6.5 and audit item 16 (play kills do not fill the bestiary); ledger D2, D54, D97
@@ -17,4 +17,4 @@ Does the spyglass stay? Parts: the narrow view (hold Z), its zoom (12 degrees), 
 - D97: bestiary of every creature discovered across runs (valley).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D327). "Take all six". The spyglass (hold Z) stays as built: 12-degree zoom, 450 m identify, bestiary link, mount orders; arena sightings stay out of the bestiary (D199).

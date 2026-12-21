@@ -1,7 +1,7 @@
 # Are the giant lake and floating islands in 2.0
 Type: grilling
 Branch: 17 Valley mode content
-Status: open
+Status: closed
 Blocked by: Which of the 11 valley regions stay in 2.0
 Needs from other branches: none
 Informs: 19-10 Water and craters (whether a lake exists can be decided before its water level)
@@ -16,4 +16,4 @@ Keep as built: a giant lake and floating islands in every valley (D117). . Does 
 - The water plan in the destruction plan is per area: river, lake, sea (PLAN.md section 4.7).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D319). "Take all six". Every valley keeps its giant lake and floating islands, with a castle and bands (D117).

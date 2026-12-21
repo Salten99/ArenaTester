@@ -1,7 +1,7 @@
 # Mini bosses and giant animals
 Type: grilling
 Branch: 14 Waves, encounters and bosses
-Status: open
+Status: closed
 Blocked by: Waves, encounters and bosses: earlier decisions; Bosses per arena setting and valley
 Needs from other branches: none
 Sources: 00-decisions-ledger.md D89, D115; 00-state/E2-world.md section 2
@@ -15,4 +15,4 @@ Which enemies are mini bosses in 2.0, and what makes one? The choices are: Keep 
 - `giant_xp_mult := 10.0` multiplies a giant's XP reward (`combat_tuning.gd:1188`, `enemy.gd:1783`) (E2 section 2).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D316). "Take all six". Giant animals stay the mini bosses, about one pack in six (D115).

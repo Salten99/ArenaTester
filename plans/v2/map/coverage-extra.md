@@ -218,3 +218,24 @@ Read by `coverage.py`. One line per item the text search misses: `- group | item
 - Decisions ledger | D312 Frame target: 60 fps on screen, measured rendered on this PC (D244). | map/tickets/31-03 | Stage 5 decision
 - Decisions ledger | D313 Old branches and worktrees stay until paper fights are ported (D257);  | map/tickets/33-06 | Stage 5 decision
 - Decisions ledger | D314 The user plays first, then friends and family after the first build; 3 | map/tickets/34-06 | Stage 5 decision
+- Decisions ledger | D315 Each enemy keeps the hit reactions it has today; bosses and champions  | map/tickets/13-07 | Stage 5 decision
+- Decisions ledger | D316 Giant animals stay the mini bosses, about one pack in six (D115). | map/tickets/14-11 | Stage 5 decision
+- Decisions ledger | D317 Each of the 11 regions keeps today's monster and encounter mix. | map/tickets/14-13 | Stage 5 decision
+- Decisions ledger | D318 Field Battle keeps the 160 by 700 m map with its river and fords. | map/tickets/16-05 | Stage 5 decision
+- Decisions ledger | D319 Every valley keeps its giant lake and floating islands, with a castle  | map/tickets/17-12 | Stage 5 decision
+- Decisions ledger | D320 Trees fall in 2.0 with Small Magic's scripted fall: tip with an eased  | map/tickets/19-09 | Stage 5 decision
+- Decisions ledger | D321 Debris hurts the player only when it is a big piece. | map/tickets/18-04 | Stage 5 decision
+- Decisions ledger | D322 Small enemies walk around rubble; large enemies push through timber. | map/tickets/18-07 | Stage 5 decision
+- Decisions ledger | D323 Within a run, craters stay; broken buildings reset when their area unl | map/tickets/18-09 | Stage 5 decision
+- Decisions ledger | D324 The council's collision-layer matrix is adopted: a DEBRIS layer whose  | map/tickets/18-18 | Stage 5 decision
+- Decisions ledger | D325 The crowd split (Council X phase 2) is approved, built once profiling  | map/tickets/31-07 | Stage 5 decision
+- Decisions ledger | D326 Play shows wave and kills, as today; no best score is kept. | map/tickets/05-08 | Stage 5 decision
+- Decisions ledger | D327 The spyglass (hold Z) stays as built: 12-degree zoom, 450 m identify,  | map/tickets/07-08 | Stage 5 decision
+- Decisions ledger | D328 The race stat and active-skill columns are removed, since a race is a  | map/tickets/12-04 | Stage 5 decision
+- Decisions ledger | D329 The Field Battle HUD stays as it is and also shows army numbers, moral | map/tickets/26-11 | Stage 5 decision
+- Decisions ledger | D330 A friend's first 15 minutes start from the start screen as D252 has it | map/tickets/34-07 | Stage 5 decision
+- Decisions ledger | D331 A windowed frame-time check for the valley lives as a hand-run scene.  | map/tickets/31-10 | Stage 5 decision
+- Decisions ledger | D332 The 17 'from Pantheon Valley' code sections are merged into the shared | map/tickets/29-03 | Stage 5 decision
+- Decisions ledger | D333 The JSON data formats and the save and profile formats stay as they ar | map/tickets/29-10 | Stage 5 decision
+- Decisions ledger | D334 Each logged run records mode, seed, start and end time, result, and th | map/tickets/34-02 | Stage 5 decision
+- Decisions ledger | D335 Run result kinds: died, won, quit, left the area; 'left' is kept separ | map/tickets/34-03 | Stage 5 decision

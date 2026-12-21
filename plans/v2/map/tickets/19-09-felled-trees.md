@@ -1,7 +1,7 @@
 # Felled trees: the scripted fall
 Type: grilling
 Branch: 19 Nature and environment
-Status: open
+Status: closed
 Blocked by: Terrain and plants: what stays
 Needs from other branches: 21-06 Creature clip names and rigs (the tree's fall animation is a prop, not a rig)
 Sources: modular-destruction PLAN.md section 7 (scripted fall, bounce, dust, log bodies, MultiMesh copy hidden); 00-state/E2-world.md line 140 (Cleave trees)
@@ -15,4 +15,4 @@ Do trees fall in 2.0? If yes, use the scripted fall from Small Magic: a hit or b
 - Trees in the valley are MultiMesh copies by chunk (PLAN section 7).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D320). "Take all six". Trees fall in 2.0 with Small Magic's scripted fall: tip with an eased fall and bounce, dust where it lands, then one or two log bodies.

@@ -1,7 +1,7 @@
 # Enemy paths around rubble
 Type: grilling
 Branch: 18 Destruction and modular building
-Status: open
+Status: closed
 Blocked by: Arena structures after a wave
 Needs from other branches: 13-09 Enemies and AI: enemy pathing and movement (enemy pathing and how enemies choose a route)
 Sources: modular-destruction PLAN.md section 9 #6
@@ -14,4 +14,4 @@ When enemies meet rubble, do they walk around it, climb it, or smash through it?
 - Navigation data is not owned by any plan (PLAN "For the 2.0 plan", Needs).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D322). "Take all five". Small enemies walk around rubble; large enemies push through timber.

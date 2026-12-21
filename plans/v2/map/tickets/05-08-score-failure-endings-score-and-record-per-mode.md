@@ -1,7 +1,7 @@
 # Score, failure and endings: score and record per mode
 Type: grilling
 Branch: 05 Score, failure and endings
-Status: open
+Status: closed
 Blocked by: Progression and meta: what counts across modes; Score, failure and endings: how Play and Tutorial end
 Needs from other branches: none
 Sources: 02-breadth.md (branch 5: "a record of how you did"); 00-state/D-modes.md Q4 and section 5 (Play shows wave and kills, no best score, no high-score logic found, unchecked); plans/v2/00-plan-for-the-plan.md 5.1 branch 5 (score, high scores, achievements)
@@ -19,4 +19,4 @@ Keep as built (first option): Play shows wave and kills, nothing else scores, an
 - Arena results do not reach the profile (run.gd end() returns early when inactive; D-modes.md section 4).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D326). "Take all six". Play shows wave and kills, as today; no best score is kept.
