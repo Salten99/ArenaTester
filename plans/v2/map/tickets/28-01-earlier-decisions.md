@@ -25,4 +25,5 @@ Overtaken and shown for reference only: D26 (generated art replaces free assets)
 - 1,208 `.glb` files exist: 1,092 in `gen/` (script-made stand-ins), 78 `free/`, 30 `own/`, 5 `kaykit/`, 3 `fx/` (00-state/F-art.md section 1).
 
 ## Resolution
+Changed 2026-12-21 (D240): "delete all scripts and all generated models. when building the assets comes into play i will find from online free use sources or make them. i would like to use a lot of polyfork their style and animations work well". Generator scripts and generated models are deleted; Polyfork and free-use models or the user's own replace them.
 Closed 2026-12-21 (D236). "Keep as built". Earlier asset decisions kept as built: D20, D22, D23, D24, D25, D28, D31, D32; the 1,092 stand-ins in gen/ stay until each is replaced; D26, D27, D29 stay overtaken.

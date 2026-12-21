@@ -20,4 +20,5 @@ Go through each earlier decision about tools. Keep, change or drop each:
 - Tool inventory and status: 00-state/M-branches-tools.md section 4.
 
 ## Resolution
+Changed 2026-12-21 (D240): "delete all scripts and all generated models. when building the assets comes into play i will find from online free use sources or make them. i would like to use a lot of polyfork their style and animations work well". Generator scripts and generated models are deleted; Polyfork and free-use models or the user's own replace them.
 Closed 2026-12-21 (D239). "Keep as built". Earlier tools decisions kept as built: D22, D23, D24, D25, D143, D144.

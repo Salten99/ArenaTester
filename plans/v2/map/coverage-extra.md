@@ -143,3 +143,4 @@ Read by `coverage.py`. One line per item the text search misses: `- group | item
 - Decisions ledger | D237 Earlier testing decisions kept as built: D14, D11, the arena and valle | map/tickets/30-01 | Stage 5 decision
 - Decisions ledger | D238 Performance: the Council X plan (profile, then readability, then the c | map/tickets/31-01 | Stage 5 decision
 - Decisions ledger | D239 Earlier tools decisions kept as built: D22, D23, D24, D25, D143, D144. | map/tickets/32-01 | Stage 5 decision
+- Decisions ledger | D240 Changed 2026-12-21: all generator scripts and all generated models (th | map/tickets/32-01 | Stage 5 decision
