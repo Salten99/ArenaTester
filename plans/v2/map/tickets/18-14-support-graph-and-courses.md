@@ -1,7 +1,7 @@
 # Support graph and course patterns
 Type: grilling
 Branch: 18 Destruction and modular building
-Status: open
+Status: closed
 Blocked by: Structure file format
 Needs from other branches: none
 Sources: docs/wayfinder/tickets/18-structure-format.md (course and offset patterns, support graph detection, ground); modular-destruction PLAN.md section 5.2; docs/wayfinder/tickets/16-jolt-destruction-facts.md
@@ -18,4 +18,4 @@ How is the support graph found, and how are the blocks laid out?
 - The plan's block size is 0.5 m on a 0.25 m grid (PLAN section 9 #10, decided).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D348). "Take all three". Support graph: blocks join when faces touch within 0.01 m; any floor contact counts as ground (the plan's numbers, tunable).

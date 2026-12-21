@@ -361,6 +361,11 @@ Date shorthand: "12-18" = 2026-12-18.
 | D344 | Release builds drop god mode (P) and the cheat keys; F11 gets a build check; --perf stays a developer switch. | "Take all three" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/27-07` | HOLDS |
 | D345 | Every tool stays: the agent harness, the map and sketch tools, the level planner, the feel lab, the test runner. | "Take all three" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/32-05` | HOLDS |
 | D346 | Play notes go in one file per session under plans/v2/playtests/; Claude turns them into tickets after the user has read them. | "Take all three" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/34-05` | HOLDS |
+| D347 | Materials: stone, brick, timber, plaster and tile, each with density, toughness, sound and dust colour, in game/data/materials.json; Claude sets starting numbers and the user tunes them (D144). | "Take all three" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/18-13` | HOLDS |
+| D348 | Support graph: blocks join when faces touch within 0.01 m; any floor contact counts as ground (the plan's numbers, tunable). | "Take all three" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/18-14` | HOLDS |
+| D349 | The sketch tool and the map tool are one editor plugin with two panels. | "Take all three" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/18-22` | HOLDS |
+| D350 | A major bug is: a crash, a soft-lock (a screen with no way out), a lost save or profile, a wrong result in a mode, input that stops working, or frame time over budget (the 60 fps target, 31-03). | "Take both" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/30-02` | HOLDS |
+| D351 | All nine hand-run scenes stay (D237); the two that write into the repo (retarget_human, retarget_ual) are run once to check them. | "Take both" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/30-05` | HOLDS |
 
 ---
 

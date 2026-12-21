@@ -250,3 +250,8 @@ Read by `coverage.py`. One line per item the text search misses: `- group | item
 - Decisions ledger | D344 Release builds drop god mode (P) and the cheat keys; F11 gets a build  | map/tickets/27-07 | Stage 5 decision
 - Decisions ledger | D345 Every tool stays: the agent harness, the map and sketch tools, the lev | map/tickets/32-05 | Stage 5 decision
 - Decisions ledger | D346 Play notes go in one file per session under plans/v2/playtests/; Claud | map/tickets/34-05 | Stage 5 decision
+- Decisions ledger | D347 Materials: stone, brick, timber, plaster and tile, each with density,  | map/tickets/18-13 | Stage 5 decision
+- Decisions ledger | D348 Support graph: blocks join when faces touch within 0.01 m; any floor c | map/tickets/18-14 | Stage 5 decision
+- Decisions ledger | D349 The sketch tool and the map tool are one editor plugin with two panels | map/tickets/18-22 | Stage 5 decision
+- Decisions ledger | D350 A major bug is: a crash, a soft-lock (a screen with no way out), a los | map/tickets/30-02 | Stage 5 decision
+- Decisions ledger | D351 All nine hand-run scenes stay (D237); the two that write into the repo | map/tickets/30-05 | Stage 5 decision

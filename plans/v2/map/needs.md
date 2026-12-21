@@ -41,7 +41,6 @@ Each open ticket that needs a decision from another branch. Each need names the 
 | 18-15 Drawing and collision of pieces | 31-03 Performance budgets: a frame budget for each mode (the piece count and draw budget) |
 | 18-20 World verbs spells call | 08-19 One pace for the world: time control (the world clock and pace (debris runs on world time)) |
 | 18-21 Destruction bench: measured budget | 31: Performance budgets: the target machine (31-02); Performance budgets: a frame budget for each mode (31-03) |
-| 18-22 Sketch tool and map tool: one editor plugin or two | 32-05 Tools: which tools 2.0 keeps + 32-06 Tools: the level planner (the tools branch (one editor, the harness and feel lab)) |
 | 18-23 Navigation rebuild after digging and rubble | 13-09 Enemies and AI: enemy pathing and movement (enemy pathing; the navigation owner is not in any plan) |
 | 18-24 Valley digging: collision now or cosmetic first | 19-05 Valley ground determinism check (Valley ground determinism check (a task; no edit code before it passes)) |
 | 18-25 Milestones A to D and the first playable moment | 08-04 Heavy attack and heavy charge (the charged Cleave heavy); 10-02 Lord of the Forge's spells on the new systems (the Lord of the Forge spells (the first spells that must break a structure)) |
@@ -97,8 +96,6 @@ Each open ticket that needs a decision from another branch. Each need names the 
 | 28-11 Asset production plan: naming and folder rules for assets | 20-04 Style guide: what it must fix (the style guide's naming needs) |
 | 29-05 Code architecture and health: which open bugs are fixed before building | 11-02 Statuses of the shelved gods: drop or park (status rules for shelved gods); 30-02 define a major bug (the definition of a major bug) |
 | 29-06 Code architecture and health: dead code and duplicates | 21-10 Air jump pose (the jump clips decision (_air_clip)); 11-02 Statuses of the shelved gods: drop or park (the shelved gods' statuses) |
-| 30-02 Testing and quality: define a major bug | 27-07 Debug keys in release builds (which debug keys ship); 34-02 what each run writes to the log (how runs are logged) |
-| 30-05 Testing and quality: the hand-run scenes | 32-05 which tools 2.0 keeps (which tools the 2.0 tool set keeps) |
 | 30-07 Testing and quality: the hands-on feel check | 34-06 who plays, how many runs, and when (how the runs are logged and who plays); 08-01 earlier decisions (combat feel rules); 06-01 earlier decisions (movement feel rules) |
 | 30-09 Testing and quality: the test-quality findings | 29-05 which open bugs are fixed before building (the open bug list decision) |
 | 31-06 Performance budgets: caps for damage numbers, blood and effects | 23-03 Placeholder effects: which are replaced first (effect rules (what each effect is)); 18-21 Destruction bench: measured budget (destruction piece count limits) |
