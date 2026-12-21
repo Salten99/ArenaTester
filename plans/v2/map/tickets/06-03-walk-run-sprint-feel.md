@@ -1,7 +1,7 @@
 # Walk, run, sprint and acceleration: keep, rework or rebuild
 Type: grilling
 Branch: 6 Movement and traversal
-Status: open
+Status: closed
 Blocked by: 06-02 Record a movement feel session to react to
 Needs from other branches: none
 Sources: E1-player.md section 1.1; L-paper-trail ticket 31; 00-decisions-ledger D15 (feel numbers in the tuning file)
@@ -20,4 +20,4 @@ For each part the user picks keep, rework or rebuild.
 - Council swarm lists hard-coded feel numbers in player.gd as a risk (docs/council/audit-swarm-2026-12-18.md:61). Not checked which numbers.
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D354), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all ten". Walk, sprint and stamina keep today's numbers.

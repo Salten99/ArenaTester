@@ -1,7 +1,7 @@
 # The other three elemental skins: colours and bodies
 Type: prototype
 Branch: 12 Races and the player's look
-Status: open
+Status: closed
 Blocked by: The elemental avatar: the Fire skin in play
 Needs from other branches: 20-04 Style guide: what it must fix (the style guide (colours and materials)); 21-14 Characters, creatures and animation: god body models (whether each god has its own body model, the body_<god>.glb slot)
 Sources: docs/wayfinder/tickets/08-elemental-avatars.md ("the other three skins (ice, storm, stone) need the user's reaction"); plans/v2/00-state/L-paper-trail.md row 08
@@ -18,4 +18,4 @@ Ice (Warden of Winter), Lightning (Storm Caller) and Stone (Lord of Beasts) have
 - Each god's theme colour is in game/data/gods.json (theme_color_hex): Forge #E0622B, and the others in the same file.
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D385), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all five". The Ice, Lightning and Stone gods use the shared body with a skin in their element's colours, designed after the look prototype.

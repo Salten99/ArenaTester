@@ -1,7 +1,7 @@
 # Modes and flow: what a first-time player sees
 Type: grilling
 Branch: 03 Modes and flow
-Status: open
+Status: closed
 Blocked by: Modes and flow: which modes stay and what happens to the rest
 Needs from other branches: 12-05 The character pick at the start (whether the race is picked at the start in 2.0; ledger D72 says the dwarf only, for now)
 Sources: 03-council.md (fix: split 03-03 into what a first-time player sees and the button list; player seat: a first-time friend meets Test and Jail on the menu); 02-breadth.md (branch 3: "one clear front door"); 00-state/D-modes.md sections 1 and 6; 00-state/K-ui-controls.md (help and menus; unchecked here)
@@ -19,4 +19,4 @@ Keep as built (first option): the first screen shows the same buttons, in the or
 - Test is reached from the start menu (test_arena.tscn; D-modes.md section 2).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D352), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all ten". A first-time player sees the start screen as D252 has it.

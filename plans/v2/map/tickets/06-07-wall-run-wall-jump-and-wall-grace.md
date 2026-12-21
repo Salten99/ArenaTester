@@ -1,7 +1,7 @@
 # Wall run, wall jump and wall grace
 Type: grilling
 Branch: 6 Movement and traversal
-Status: open
+Status: closed
 Blocked by: 06-02 Record a movement feel session to react to
 Needs from other branches: 16-03 What each 2.0 map is for, and its size and layout (which levels have walls to run on)
 Sources: E1-player.md 1.8
@@ -19,4 +19,4 @@ Keep, rework or rebuild wall run, wall jump and wall grace? Parts: wall run (spe
 - Not in the moveset sheet (no old ticket mentions it).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D358), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all ten". Wall run, wall jump and wall grace stay with today's numbers.

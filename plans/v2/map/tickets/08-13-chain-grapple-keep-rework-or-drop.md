@@ -1,7 +1,7 @@
 # The chain (grapple hook): keep, rework or drop
 Type: grilling
 Branch: 8 Core combat
-Status: open
+Status: closed
 Blocked by: 08-02 Check which combat feel gaps are built, and whether the Cleave ring is gone
 Needs from other branches: 21-13 Characters, creatures and animation: grab, carry and chain animations (chain animations; none in the clip list, unchecked)
 Sources: E1-player.md 2.11; audit B8 (wheel carries over on respawn, UNVERIFIED); ledger D2 (kept from valley? chain not named)
@@ -17,4 +17,4 @@ Which chain parts stay? Parts: the fire (light hold with no enemy in reach), tar
 - Chain appears in 4 test files. Valley vs arena status unchecked.
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D370), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all ten". The chain (grapple hook) stays as built.

@@ -1,7 +1,7 @@
 # Warden of Winter's spells on the new systems
 Type: grilling
 Branch: 10 Gods and magic
-Status: open
+Status: closed
 Blocked by: Lord of the Forge's spells on the new systems
 Needs from other branches: 18-20 World verbs spells call (the world verbs); 23-10 Feedback kit: hit-stop, squash, shake and jolt (the feedback kit); 11-04 Stacking, removal and chaining rules (frost and fire rules, whether Ice puts out Fire)
 Sources: docs/wayfinder/tickets/33-winter-spells.md (Phase 2); docs/wayfinder/tickets/10-magic-redesign.md candidate list and "Built"; docs/wayfinder/movesets/tickets/04-dash-specs.md, 05-double-jump-specs.md, 06-special-specs.md; docs/wayfinder/movesets/tickets/08-ride-ultimates.md
@@ -26,4 +26,4 @@ The candidate ideas are the starting list: Frost Dash (chills everything on the 
 - Ice Rail was not built (docs/wayfinder/tickets/10-magic-redesign.md "Not built").
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D374), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all nine". The Ice god (Warden of Winter in data, D251) keeps the five spells it has today.

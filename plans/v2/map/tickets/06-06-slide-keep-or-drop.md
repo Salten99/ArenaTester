@@ -1,7 +1,7 @@
 # Slide: which time stays
 Type: grilling
 Branch: 6 Movement and traversal
-Status: open
+Status: closed
 Blocked by: 06-02 Record a movement feel session to react to
 Needs from other branches: none
 Sources: E1-player.md 1.7 (contradiction 5); L-paper-trail (slide is movement, branch 6)
@@ -18,4 +18,4 @@ Slide stays, changes or goes? If it stays, which duration is used: slide_duratio
 - Slide appears in 8 test files (names not read).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D357), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all ten". Slide stays at 0.6 s.

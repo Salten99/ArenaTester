@@ -1,7 +1,7 @@
 # Lord of the Forge's spells on the new systems
 Type: grilling
 Branch: 10 Gods and magic
-Status: open
+Status: closed
 Blocked by: Gods and magic: earlier decisions
 Needs from other branches: 18-20 World verbs spells call (the world verbs every spell calls); 23-10 Feedback kit: hit-stop, squash, shake and jolt (the feedback kit: charge, shake, jolt, FOV)
 Sources: docs/wayfinder/tickets/32-forge-spells.md (the template ticket); docs/wayfinder/tickets/10-magic-redesign.md candidate list and "Built"; docs/wayfinder/movesets/tickets/05-double-jump-specs.md, 06-special-specs.md; plans/small-magic-overhaul/02-map.md
@@ -26,4 +26,4 @@ For each slot, also decide which world verbs it calls, its charge and phases, it
 - The Fire status: 3 s, up to 5 stacks, 4 damage per tick (game/data/status_effects.json).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D373), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all nine". The Lord of the Forge keeps the five spells it has today.

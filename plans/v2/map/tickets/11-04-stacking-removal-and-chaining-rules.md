@@ -1,7 +1,7 @@
 # Stacking, removal and chaining rules
 Type: grilling
 Branch: 11 Elements and status effects
-Status: open
+Status: closed
 Blocked by: Statuses of the shelved gods: drop or park
 Needs from other branches: none
 Informs: 10-03 Warden of Winter's spells on the new systems (the stacking rules can be decided before each god spell rule)
@@ -23,4 +23,4 @@ Decide the rules for how statuses stack, how they are removed by other elements,
 - Reaction damage never sets off another reaction (E1-player.md 5.3, file header of element_reactions.gd).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D383), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all five". Stacking, removal and no-chaining rules stay as built.

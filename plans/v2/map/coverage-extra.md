@@ -255,3 +255,37 @@ Read by `coverage.py`. One line per item the text search misses: `- group | item
 - Decisions ledger | D349 The sketch tool and the map tool are one editor plugin with two panels | map/tickets/18-22 | Stage 5 decision
 - Decisions ledger | D350 A major bug is: a crash, a soft-lock (a screen with no way out), a los | map/tickets/30-02 | Stage 5 decision
 - Decisions ledger | D351 All nine hand-run scenes stay (D237); the two that write into the repo | map/tickets/30-05 | Stage 5 decision
+- Decisions ledger | D352 Provisional: A first-time player sees the start screen as D252 has it. | map/tickets/03-03 | Stage 5 decision
+- Decisions ledger | D353 Provisional: The movement recording waits for building; until then tod | map/tickets/06-02 | Stage 5 decision
+- Decisions ledger | D354 Provisional: Walk, sprint and stamina keep today's numbers. | map/tickets/06-03 | Stage 5 decision
+- Decisions ledger | D355 Provisional: The jump family stays as built (double jump 13.0). | map/tickets/06-04 | Stage 5 decision
+- Decisions ledger | D356 Provisional: Dash, dodge i-frames, the perfect dodge window and the go | map/tickets/06-05 | Stage 5 decision
+- Decisions ledger | D357 Provisional: Slide stays at 0.6 s. | map/tickets/06-06 | Stage 5 decision
+- Decisions ledger | D358 Provisional: Wall run, wall jump and wall grace stay with today's numb | map/tickets/06-07 | Stage 5 decision
+- Decisions ledger | D359 Provisional: Vault stays as built. | map/tickets/06-09 | Stage 5 decision
+- Decisions ledger | D360 Provisional: The ledge grab stays; Claude checks how it works when mov | map/tickets/06-10 | Stage 5 decision
+- Decisions ledger | D361 Provisional: Swimming stays with all its parts. | map/tickets/06-11 | Stage 5 decision
+- Decisions ledger | D362 Provisional: The camera recording waits for building. | map/tickets/07-04 | Stage 5 decision
+- Decisions ledger | D363 Provisional: The third-person camera keeps today's distance, shoulder, | map/tickets/07-05 | Stage 5 decision
+- Decisions ledger | D364 Provisional: No lock-on in 2.0 (none exists today). | map/tickets/07-06 | Stage 5 decision
+- Decisions ledger | D365 Provisional: Camera shake and kick keep today's values. | map/tickets/07-07 | Stage 5 decision
+- Decisions ledger | D366 Provisional: One stamina pool with today's costs and regeneration. | map/tickets/08-05 | Stage 5 decision
+- Decisions ledger | D367 Provisional: The hit-stop recording waits for building. | map/tickets/08-06 | Stage 5 decision
+- Decisions ledger | D368 Provisional: Hit-stop stays as built. | map/tickets/08-07 | Stage 5 decision
+- Decisions ledger | D369 Provisional: Cleave stays as built, ring included. | map/tickets/08-10 | Stage 5 decision
+- Decisions ledger | D370 Provisional: The chain (grapple hook) stays as built. | map/tickets/08-13 | Stage 5 decision
+- Decisions ledger | D371 Provisional: No shared world pace for now; hit-stop and Cleave's slow- | map/tickets/08-19 | Stage 5 decision
+- Decisions ledger | D372 Provisional: Weapon looks, the 30% size and the god-colour glow stay ( | map/tickets/09-10 | Stage 5 decision
+- Decisions ledger | D373 Provisional: The Lord of the Forge keeps the five spells it has today. | map/tickets/10-02 | Stage 5 decision
+- Decisions ledger | D374 Provisional: The Ice god (Warden of Winter in data, D251) keeps the fi | map/tickets/10-03 | Stage 5 decision
+- Decisions ledger | D375 Provisional: The Lightning god (Storm Caller in data, D251) keeps the  | map/tickets/10-04 | Stage 5 decision
+- Decisions ledger | D376 Provisional: The Stone god (Lord of Beasts in data, D251) keeps the fi | map/tickets/10-05 | Stage 5 decision
+- Decisions ledger | D377 Provisional: The Dune Keeper keeps the five spells it has today. | map/tickets/10-06 | Stage 5 decision
+- Decisions ledger | D378 Provisional: The five ultimates stay unchanged. | map/tickets/10-07 | Stage 5 decision
+- Decisions ledger | D379 Provisional: No hit-charged meter; ultimates keep their cooldown. | map/tickets/10-08 | Stage 5 decision
+- Decisions ledger | D380 Provisional: Five abilities per god, today's cooldowns, one press per  | map/tickets/10-09 | Stage 5 decision
+- Decisions ledger | D381 Provisional: The eleven status rows of the shelved gods stay in the da | map/tickets/11-02 | Stage 5 decision
+- Decisions ledger | D382 Provisional: Water and Poison stay as the statuses Freeze, Arc and Ign | map/tickets/11-03 | Stage 5 decision
+- Decisions ledger | D383 Provisional: Stacking, removal and no-chaining rules stay as built. | map/tickets/11-04 | Stage 5 decision
+- Decisions ledger | D384 Provisional: The Fire skin stays (a dark crust with pulsing cracks). | map/tickets/12-06 | Stage 5 decision
+- Decisions ledger | D385 Provisional: The Ice, Lightning and Stone gods use the shared body wit | map/tickets/12-07 | Stage 5 decision

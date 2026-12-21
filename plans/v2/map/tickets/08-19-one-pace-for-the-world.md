@@ -1,7 +1,7 @@
 # One pace for the world: time control
 Type: prototype
 Branch: 8 Core combat
-Status: open
+Status: closed
 Blocked by: 08-02 Check which combat feel gaps are built, and whether the Cleave ring is gone
 Needs from other branches: 18-19 Debris settling, freezing and fading (how slowed debris behaves)
 Informs: 24-10 Does a sound change with size, charge and phase? (the world pace can be decided before which sounds follow it)
@@ -21,4 +21,4 @@ Hit-stop, Cleave's aim and big blasts all slow or freeze the world while the pla
 - 08-07 (hit-stop) and 08-10 (Cleave) both depend on how the pace works.
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D371), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all ten". No shared world pace for now; hit-stop and Cleave's slow-down stay separate.

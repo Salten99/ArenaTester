@@ -1,7 +1,7 @@
 # Abilities per god and how often you cast
 Type: grilling
 Branch: 10 Gods and magic
-Status: open
+Status: closed
 Blocked by: Lord of the Forge's spells on the new systems
 Needs from other branches: none
 Informs: 27-03 Gamepad action map (the abilities per god can be decided before the gamepad layout of the ability slots)
@@ -22,4 +22,4 @@ Each god has up to five abilities today (Signature Q, Special E, Double Jump, Da
 - The built cooldowns: Magma Ball 8 to 5.5 s, Thunder Crash 7 to 5 s, Ring of Ice 7 to 5 s, Stone Special 8 to 5.5 s (docs/wayfinder/tickets/10-magic-redesign.md "Built").
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D380), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all nine". Five abilities per god, today's cooldowns, one press per cast.

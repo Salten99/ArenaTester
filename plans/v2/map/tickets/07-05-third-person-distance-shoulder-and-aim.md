@@ -1,7 +1,7 @@
 # Third person: distance, shoulder, side, field of view and aim pitch
 Type: grilling
 Branch: 7 Camera
-Status: open
+Status: closed
 Blocked by: 07-04 Record the camera in first and third person, then react; 07-06 Lock-on: wanted in 2.0 or not (council fix: 07-06 comes before 07-05)
 Needs from other branches: none
 Sources: E1-player.md 1.13; ledger D50, D51
@@ -18,4 +18,4 @@ The user picks keep, rework or rebuild for each.
 - Aim anywhere, no homing spells (D50).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D363), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all ten". The third-person camera keeps today's distance, shoulder, side, FOV and aim pitch.

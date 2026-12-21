@@ -1,7 +1,7 @@
 # Stamina: one pool, its costs and its regeneration
 Type: grilling
 Branch: 8 Core combat
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: 06-03 Walk, run, sprint and acceleration: keep, rework or rebuild (sprint costs); 06-05 Dash, dodge and the god dash rows (dodge costs); 06-11 Swimming: keep, rework or rebuild (swim costs); 10-09 Abilities per god and how often you cast (spell costs); 04-04 Progression and meta: level-ups and healing per mode (any stamina upgrades)
 Sources: E1-player.md 1.11
@@ -19,4 +19,4 @@ Does one stamina pool stay for dodge, sprint, swim sprint, spells, parry and hea
 - spend_stamina at player.gd:1007. Stamina appears in 6 test files.
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D366), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all ten". One stamina pool with today's costs and regeneration.

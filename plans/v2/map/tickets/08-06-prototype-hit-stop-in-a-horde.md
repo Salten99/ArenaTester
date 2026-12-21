@@ -1,7 +1,7 @@
 # Record a hit in a horde to judge the hit-stop freeze
 Type: prototype
 Branch: 8 Core combat
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: 13-05 Crowd touch limit: how many can reach you (horde size in the test scene)
 Sources: E1-player.md 2.6; L-paper-trail ticket 22 (whether a 0.1 s freeze reads as lag in a horde)
@@ -15,4 +15,4 @@ Record the arena test scene with a horde of 40 enemies and the player doing ligh
 - Performance: 40 enemies about 2.5 ms headless (CLAUDE and branch 31 inputs).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D367), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all ten". The hit-stop recording waits for building.

@@ -1,7 +1,7 @@
 # Lock-on: wanted in 2.0 or not
 Type: grilling
 Branch: 7 Camera
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: 08-13 The chain (grapple hook): keep, rework or drop (the chain and the combat aim rules)
 Sources: E1-player.md 1.13 "Lock-on: NOT FOUND" and question 1; the 2.0 request that listed lock-on
@@ -15,4 +15,4 @@ The 2.0 request lists lock-on for the camera, but no lock-on exists in the code 
 - Chain has a target cone (chain_cone_deg 20, chain_range 25; combat_tuning.gd 688-689).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D364), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all ten". No lock-on in 2.0 (none exists today).

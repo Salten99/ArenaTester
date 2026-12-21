@@ -1,7 +1,7 @@
 # The ultimates: keep unchanged or rework
 Type: grilling
 Branch: 10 Gods and magic
-Status: open
+Status: closed
 Blocked by: Lord of the Forge's spells on the new systems
 Needs from other branches: 21-12 Clip names for each god's specials and casts (the cast and ride animations); 23-05 What a great fire spell and a great hit look like (the ultimate's visual effects)
 Sources: docs/wayfinder/tickets/10-magic-redesign.md "Rules" (ultimates unchanged); plans/v2/00-state/E1-player.md 4.3 (ultimate tuning) and 4.2; docs/wayfinder/movesets/tickets/08-ride-ultimates.md; plans/v2/02-breadth.md row 10 ("reshape spells")
@@ -27,4 +27,4 @@ Also (moved from 06-14, closed as filing): do the ride ultimates keep WASD steer
 - The 2026-11-25 rule and the breadth answer for branch 10 disagree on whether the ultimates change; this ticket decides it.
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D378), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all nine". The five ultimates stay unchanged.

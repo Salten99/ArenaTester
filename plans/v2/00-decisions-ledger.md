@@ -366,6 +366,40 @@ Date shorthand: "12-18" = 2026-12-18.
 | D349 | The sketch tool and the map tool are one editor plugin with two panels. | "Take all three" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/18-22` | HOLDS |
 | D350 | A major bug is: a crash, a soft-lock (a screen with no way out), a lost save or profile, a wrong result in a mode, input that stops working, or frame time over budget (the 60 fps target, 31-03). | "Take both" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/30-02` | HOLDS |
 | D351 | All nine hand-run scenes stay (D237); the two that write into the repo (retarget_human, retarget_ual) are run once to check them. | "Take both" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/30-05` | HOLDS |
+| D352 | Provisional: A first-time player sees the start screen as D252 has it. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/03-03` | HOLDS (provisional) |
+| D353 | Provisional: The movement recording waits for building; until then today's movement numbers stand. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/06-02` | HOLDS (provisional) |
+| D354 | Provisional: Walk, sprint and stamina keep today's numbers. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/06-03` | HOLDS (provisional) |
+| D355 | Provisional: The jump family stays as built (double jump 13.0). | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/06-04` | HOLDS (provisional) |
+| D356 | Provisional: Dash, dodge i-frames, the perfect dodge window and the god dash rows stay as built. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/06-05` | HOLDS (provisional) |
+| D357 | Provisional: Slide stays at 0.6 s. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/06-06` | HOLDS (provisional) |
+| D358 | Provisional: Wall run, wall jump and wall grace stay with today's numbers. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/06-07` | HOLDS (provisional) |
+| D359 | Provisional: Vault stays as built. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/06-09` | HOLDS (provisional) |
+| D360 | Provisional: The ledge grab stays; Claude checks how it works when movement is built. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/06-10` | HOLDS (provisional) |
+| D361 | Provisional: Swimming stays with all its parts. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/06-11` | HOLDS (provisional) |
+| D362 | Provisional: The camera recording waits for building. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/07-04` | HOLDS (provisional) |
+| D363 | Provisional: The third-person camera keeps today's distance, shoulder, side, FOV and aim pitch. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/07-05` | HOLDS (provisional) |
+| D364 | Provisional: No lock-on in 2.0 (none exists today). | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/07-06` | HOLDS (provisional) |
+| D365 | Provisional: Camera shake and kick keep today's values. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/07-07` | HOLDS (provisional) |
+| D366 | Provisional: One stamina pool with today's costs and regeneration. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/08-05` | HOLDS (provisional) |
+| D367 | Provisional: The hit-stop recording waits for building. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/08-06` | HOLDS (provisional) |
+| D368 | Provisional: Hit-stop stays as built. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/08-07` | HOLDS (provisional) |
+| D369 | Provisional: Cleave stays as built, ring included. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/08-10` | HOLDS (provisional) |
+| D370 | Provisional: The chain (grapple hook) stays as built. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/08-13` | HOLDS (provisional) |
+| D371 | Provisional: No shared world pace for now; hit-stop and Cleave's slow-down stay separate. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/08-19` | HOLDS (provisional) |
+| D372 | Provisional: Weapon looks, the 30% size and the god-colour glow stay (D56) until the look prototype. | "Take all nine" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/09-10` | HOLDS (provisional) |
+| D373 | Provisional: The Lord of the Forge keeps the five spells it has today. | "Take all nine" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/10-02` | HOLDS (provisional) |
+| D374 | Provisional: The Ice god (Warden of Winter in data, D251) keeps the five spells it has today. | "Take all nine" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/10-03` | HOLDS (provisional) |
+| D375 | Provisional: The Lightning god (Storm Caller in data, D251) keeps the five spells it has today. | "Take all nine" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/10-04` | HOLDS (provisional) |
+| D376 | Provisional: The Stone god (Lord of Beasts in data, D251) keeps the five spells it has today. | "Take all nine" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/10-05` | HOLDS (provisional) |
+| D377 | Provisional: The Dune Keeper keeps the five spells it has today. | "Take all nine" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/10-06` | HOLDS (provisional) |
+| D378 | Provisional: The five ultimates stay unchanged. | "Take all nine" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/10-07` | HOLDS (provisional) |
+| D379 | Provisional: No hit-charged meter; ultimates keep their cooldown. | "Take all nine" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/10-08` | HOLDS (provisional) |
+| D380 | Provisional: Five abilities per god, today's cooldowns, one press per cast. | "Take all nine" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/10-09` | HOLDS (provisional) |
+| D381 | Provisional: The eleven status rows of the shelved gods stay in the data, unused. | "Take all five" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/11-02` | HOLDS (provisional) |
+| D382 | Provisional: Water and Poison stay as the statuses Freeze, Arc and Ignite use. | "Take all five" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/11-03` | HOLDS (provisional) |
+| D383 | Provisional: Stacking, removal and no-chaining rules stay as built. | "Take all five" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/11-04` | HOLDS (provisional) |
+| D384 | Provisional: The Fire skin stays (a dark crust with pulsing cracks). | "Take all five" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/12-06` | HOLDS (provisional) |
+| D385 | Provisional: The Ice, Lightning and Stone gods use the shared body with a skin in their element's colours, designed after the look prototype. | "Take all five" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/12-07` | HOLDS (provisional) |
 
 ---
 

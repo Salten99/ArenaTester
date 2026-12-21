@@ -4,30 +4,6 @@ Each open ticket that needs a decision from another branch. Each need names the 
 
 | Ticket | Needs |
 |---|---|
-| 03-03 Modes and flow: what a first-time player sees | 12-05 The character pick at the start (whether the race is picked at the start in 2.0; ledger D72 says the dwarf only, for now) |
-| 06-05 Dash, dodge and the god dash rows | 10-09 Abilities per god and how often you cast (which god dash rows exist (Forge, Ice, Storm, Earth, Sand)) |
-| 06-07 Wall run, wall jump and wall grace | 16-03 What each 2.0 map is for, and its size and layout (which levels have walls to run on) |
-| 06-10 Ledges: check how the ledge grab works, then decide | 16-03 What each 2.0 map is for, and its size and layout (whether levels place ledge anchors) |
-| 06-11 Swimming: keep, rework or rebuild | 19-10 Water and craters (where deep water goes in 2.0 terrain); 16-02 Which maps 2.0 ships (which maps have water) |
-| 07-06 Lock-on: wanted in 2.0 or not | 08-13 The chain (grapple hook): keep, rework or drop (the chain and the combat aim rules) |
-| 07-07 Camera shake and kick | 23-10 Feedback kit: hit-stop, squash, shake and jolt (separate shake and jolt channels (the feedback kit decision)); 08-07 Hit-stop: keep, change or drop (hit-stop) |
-| 08-05 Stamina: one pool, its costs and its regeneration | 06-03 Walk, run, sprint and acceleration: keep, rework or rebuild (sprint costs); 06-05 Dash, dodge and the god dash rows (dodge costs); 06-11 Swimming: keep, rework or rebuild (swim costs); 10-09 Abilities per god and how often you cast (spell costs); 04-04 Progression and meta: level-ups and healing per mode (any stamina upgrades) |
-| 08-06 Record a hit in a horde to judge the hit-stop freeze | 13-05 Crowd touch limit: how many can reach you (horde size in the test scene) |
-| 08-07 Hit-stop: keep, change or drop | 23-10 Feedback kit: hit-stop, squash, shake and jolt (hit feel as one kit); 13-05 Crowd touch limit: how many can reach you (horde size) |
-| 08-10 Cleave: keep the freeze and clip-plane split, rebuild the ring question | 09-03 Which classes stay in 2.0 and what each one is (which weapon can cleave (blade only?)); 23-04 Three screen effects: shockwave, cut line, flash (the cut effect) |
-| 08-13 The chain (grapple hook): keep, rework or drop | 21-13 Characters, creatures and animation: grab, carry and chain animations (chain animations; none in the clip list, unchecked) |
-| 08-19 One pace for the world: time control | 18-19 Debris settling, freezing and fading (how slowed debris behaves) |
-| 09-10 Weapon look: size, god-colour glow and which models stay | 20-04 Style guide: what it must fix (the style guide (look of weapons)); 28-03 Asset production plan: who makes each asset (who makes each weapon model); 32-02 Tools: the Sculta compiler (the compiler for the Sculta tools (Round 3 weapon rebuild blocked)) |
-| 10-02 Lord of the Forge's spells on the new systems | 18-20 World verbs spells call (the world verbs every spell calls); 23-10 Feedback kit: hit-stop, squash, shake and jolt (the feedback kit: charge, shake, jolt, FOV) |
-| 10-03 Warden of Winter's spells on the new systems | 18-20 World verbs spells call (the world verbs); 23-10 Feedback kit: hit-stop, squash, shake and jolt (the feedback kit); 11-04 Stacking, removal and chaining rules (frost and fire rules, whether Ice puts out Fire) |
-| 10-04 Storm Caller's spells on the new systems | 18-20 World verbs spells call (the world verbs); 23-10 Feedback kit: hit-stop, squash, shake and jolt (the feedback kit) |
-| 10-05 Lord of Beasts' spells on the new systems | 18-20 World verbs spells call (the world verbs, incl. the stone fissure and the pillar); 19-07 Ground types and how each digs (the terrain and digging the spells cut into) |
-| 10-06 Dune Keeper's spells on the new systems | 19-04 The arena pit as a height grid (the sand floor as a height grid); 19-12 Dug sand and quicksand: effects on enemies (quicksand); 11-04 Stacking, removal and chaining rules (the Sand status rules) |
-| 10-07 The ultimates: keep unchanged or rework | 21-12 Clip names for each god's specials and casts (the cast and ride animations); 23-05 What a great fire spell and a great hit look like (the ultimate's visual effects) |
-| 10-08 A hit-charged meter that feeds the ultimate | 23-10 Feedback kit: hit-stop, squash, shake and jolt (the charge bar) |
-| 11-02 Statuses of the shelved gods: drop or park | 10-01 Gods and magic: earlier decisions (the ten shelved gods stay out of 2.0 (the brief); this ticket asks what happens to their statuses) |
-| 12-06 The elemental avatar: the Fire skin in play | 20-04 Style guide: what it must fix (the style guide's colours and materials for the skin) |
-| 12-07 The other three elemental skins: colours and bodies | 20-04 Style guide: what it must fix (the style guide (colours and materials)); 21-14 Characters, creatures and animation: god body models (whether each god has its own body model, the body_<god>.glb slot) |
 | 13-08 Cleave and enemies: can an enemy be cut | 08-10 Cleave: keep the freeze and clip-plane split, rebuild the ring question (Cleave's rules as a whole) |
 | 13-10 Enemies and AI: which branch owns enemy navigation | 18: Navigation rebuild after digging and rubble (18-23) |
 | 14-10 Colossus: role and model | 20-03 Look prototype: the same scene in 2-3 looks (the chosen look, for the boss model); 21-06 Creature clip names and rigs (the rig it uses (stone humanoid)); 28-02 Asset production plan: master asset list (whether a model for it is on the asset list (generated models stay until replaced, D24)); 16: Which maps 2.0 ships (16-02) |

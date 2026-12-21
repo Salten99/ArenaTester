@@ -1,7 +1,7 @@
 # Record the camera in first and third person, then react
 Type: prototype
 Branch: 7 Camera
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: E1-player.md 1.13; nothing has been played for 2.0 yet
@@ -14,4 +14,4 @@ Make a short recording in the arena test scene: third person idle, third person 
 - The test scene is test_arena.tscn (CLAUDE.md).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D362), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all ten". The camera recording waits for building.

@@ -1,7 +1,7 @@
 # Dash, dodge and the god dash rows
 Type: grilling
 Branch: 6 Movement and traversal
-Status: open
+Status: closed
 Blocked by: 06-02 Record a movement feel session to react to
 Needs from other branches: 10-09 Abilities per god and how often you cast (which god dash rows exist (Forge, Ice, Storm, Earth, Sand))
 Sources: E1-player.md 1.4, 1.5; ledger D59 (dash is the dodge); movesets MAP and ticket 04 (dash specs); docs/council (Ember Dash trail bug, ticket 01)
@@ -23,4 +23,4 @@ The user decides whether the god dash row effects stay in 2.0 at all, and which 
 - Whether the valley uses the god dash rows is unchecked (E1 1.4).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D356), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all ten". Dash, dodge i-frames, the perfect dodge window and the god dash rows stay as built.

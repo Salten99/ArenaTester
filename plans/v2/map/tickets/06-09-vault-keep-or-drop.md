@@ -1,7 +1,7 @@
 # Vault over low obstacles
 Type: grilling
 Branch: 6 Movement and traversal
-Status: open
+Status: closed
 Blocked by: 06-02 Record a movement feel session to react to
 Needs from other branches: none
 Sources: E1-player.md 1.10
@@ -16,4 +16,4 @@ Keep, rework, or drop the vault (sprint into a low obstacle and go over it)? If 
 - No test file mentions vault (grep of game/tests and tests/valley found none).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D359), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all ten". Vault stays as built.

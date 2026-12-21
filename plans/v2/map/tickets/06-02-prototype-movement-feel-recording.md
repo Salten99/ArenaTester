@@ -1,7 +1,7 @@
 # Record a movement feel session to react to
 Type: prototype
 Branch: 6 Movement and traversal
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: 00-state/L-paper-trail.md ticket 31 (movement feel, OPEN, branch 6); docs/AUDIT_2026-12-19b.md item 6 (air jump pose)
@@ -15,4 +15,4 @@ Nobody has played 2.0 and the movement feel is an open question. Before the feel
 - Nothing in this ticket has been run. Godot was not run while drafting.
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D353), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all ten". The movement recording waits for building; until then today's movement numbers stand.

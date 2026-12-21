@@ -1,7 +1,7 @@
 # Storm Caller's spells on the new systems
 Type: grilling
 Branch: 10 Gods and magic
-Status: open
+Status: closed
 Blocked by: Lord of the Forge's spells on the new systems
 Needs from other branches: 18-20 World verbs spells call (the world verbs); 23-10 Feedback kit: hit-stop, squash, shake and jolt (the feedback kit)
 Sources: docs/wayfinder/tickets/34-storm-spells.md (Phase 2); docs/wayfinder/tickets/10-magic-redesign.md candidate list and "Built"; docs/wayfinder/movesets/tickets/04-dash-specs.md, 06-special-specs.md; plans/v2/00-state/E1-player.md 4.2
@@ -24,4 +24,4 @@ The candidate ideas are the starting list: Bolt Step (a short teleport that dama
 - Bolt Step and Static Charge are listed as built in the 2026-11-25 build (docs/wayfinder/tickets/10-magic-redesign.md "Built"), with the dodge at 1.6x.
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D375), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all nine". The Lightning god (Storm Caller in data, D251) keeps the five spells it has today.

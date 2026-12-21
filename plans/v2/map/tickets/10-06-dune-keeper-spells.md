@@ -1,7 +1,7 @@
 # Dune Keeper's spells on the new systems
 Type: grilling
 Branch: 10 Gods and magic
-Status: open
+Status: closed
 Blocked by: Lord of the Forge's spells on the new systems
 Needs from other branches: 19-04 The arena pit as a height grid (the sand floor as a height grid); 19-12 Dug sand and quicksand: effects on enemies (quicksand); 11-04 Stacking, removal and chaining rules (the Sand status rules)
 Sources: no Small Magic ticket exists for this god (the breadth answer asks for one ticket per god); docs/wayfinder/movesets/MAP.md (Sand); docs/wayfinder/movesets/tickets/01-infrastructure-inventory.md and 04, 05, 06, 08; plans/v2/00-state/E1-player.md items 3 and 8 in section 9; plans/v2/00-state/L-paper-trail.md (D62 contradicted by D70)
@@ -25,4 +25,4 @@ The passive is "after dodging, you leave a decoy that enemies attack for 2 s" (g
 - Sand is in the phase-two list of the Small Magic map (docs/wayfinder/tickets/36-phase-two-go.md: the sand floor and the other three gods' spells).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D377), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all nine". The Dune Keeper keeps the five spells it has today.

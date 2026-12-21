@@ -1,7 +1,7 @@
 # Cleave: keep the freeze and clip-plane split, rebuild the ring question
 Type: prototype
 Branch: 8 Core combat
-Status: open
+Status: closed
 Blocked by: 08-19 One pace for the world: time control, 08-02 Check which combat feel gaps are built, and whether the Cleave ring is gone; 08-07 Hit-stop: keep, change or drop
 Needs from other branches: 09-03 Which classes stay in 2.0 and what each one is (which weapon can cleave (blade only?)); 23-04 Three screen effects: shockwave, cut line, flash (the cut effect)
 Sources: L-paper-trail ticket 22 (Cleave, OPEN, gate lifted D86); ticket 15 (pace, OPEN, D85 gate); small-magic 03-council (Cleave collides with the rebuilt heavy); E1-player.md 2.4
@@ -18,4 +18,4 @@ First a prototype: a cleave in the test arena with the current values (aim scale
 - Cleave appears in 3 test files.
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D369), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all ten". Cleave stays as built, ring included.

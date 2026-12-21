@@ -1,7 +1,7 @@
 # Reactions that need Water or Poison
 Type: grilling
 Branch: 11 Elements and status effects
-Status: open
+Status: closed
 Blocked by: Statuses of the shelved gods: drop or park
 Needs from other branches: none
 Sources: plans/v2/00-state/E1-player.md 5.3 (reactions); plans/v2/02-breadth.md row 11 ("keep the 5 elements and reactions"); plans/v2/00-state/N-bugs.md B2 question 2
@@ -26,4 +26,4 @@ The breadth answer keeps the five reactions. Decide how the three work in 2.0:
 - Reaction damage uses the chain kind, so it never sets off another reaction (E1-player.md 5.3).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D382), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all five". Water and Poison stay as the statuses Freeze, Arc and Ignite use.

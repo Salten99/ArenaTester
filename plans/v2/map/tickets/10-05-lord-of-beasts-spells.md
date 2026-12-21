@@ -1,7 +1,7 @@
 # Lord of Beasts' spells on the new systems
 Type: grilling
 Branch: 10 Gods and magic
-Status: open
+Status: closed
 Blocked by: Lord of the Forge's spells on the new systems
 Needs from other branches: 18-20 World verbs spells call (the world verbs, incl. the stone fissure and the pillar); 19-07 Ground types and how each digs (the terrain and digging the spells cut into)
 Sources: docs/wayfinder/tickets/35-beasts-spells.md (Phase 2); docs/wayfinder/tickets/10-magic-redesign.md candidate list and "Built"; docs/wayfinder/movesets/tickets/05-double-jump-specs.md, 06-special-specs.md; plans/v2/00-state/E1-player.md 4.4
@@ -25,4 +25,4 @@ The candidate ideas are the starting list: Earth Surf (ride a slab across the gr
 - Decision D118 (2026-11-06): the Stone status knocks the enemy down (GodsGame, valley).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D376), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all nine". The Stone god (Lord of Beasts in data, D251) keeps the five spells it has today.

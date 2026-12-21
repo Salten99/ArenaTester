@@ -1,7 +1,7 @@
 # Camera shake and kick
 Type: grilling
 Branch: 7 Camera
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: 23-10 Feedback kit: hit-stop, squash, shake and jolt (separate shake and jolt channels (the feedback kit decision)); 08-07 Hit-stop: keep, change or drop (hit-stop)
 Sources: E1-player.md 1.13; L-paper-trail ticket 24 (feedback kit, branches 23 and 8); small-magic-overhaul brief (separate shake and jolt channels)
@@ -16,4 +16,4 @@ Which shake parts stay, change or go? Parts: light, heavy, explosion, player-hit
 - Small Magic brief asks for separate shake and jolt channels (L-paper-trail).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D365), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all ten". Camera shake and kick keep today's values.

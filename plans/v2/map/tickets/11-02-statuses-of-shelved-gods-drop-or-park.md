@@ -1,7 +1,7 @@
 # Statuses of the shelved gods: drop or park
 Type: grilling
 Branch: 11 Elements and status effects
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: 10-01 Gods and magic: earlier decisions (the ten shelved gods stay out of 2.0 (the brief); this ticket asks what happens to their statuses)
 Sources: plans/v2/02-breadth.md row 11 ("drop or park the shelved gods' statuses"); plans/v2/00-state/N-bugs.md B2 and its question 2 (line 130: whether the shelved gods come back in 2.0); plans/v2/00-state/E1-player.md 5.2; plans/v2/01-brief.md (the ten shelved gods are out of scope)
@@ -22,4 +22,4 @@ Water and Poison are also used by reactions (Freeze, Arc, Ignite). They are the 
 - The brief puts the ten shelved gods out of scope (plans/v2/01-brief.md).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D381), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all five". The eleven status rows of the shelved gods stay in the data, unused.

@@ -1,7 +1,7 @@
 # Jump, charged jump, fall gravity and double jump
 Type: grilling
 Branch: 6 Movement and traversal
-Status: open
+Status: closed
 Blocked by: 06-02 Record a movement feel session to react to
 Needs from other branches: none
 Sources: E1-player.md 1.2, 1.3; ledger D53, D58, D60; L-paper-trail ticket 31 and docs/AUDIT_2026-12-19b.md item 6 (air jump pose); movesets tickets 03 and 05
@@ -20,4 +20,4 @@ Double jump height: 13.0 (combat_tuning.gd 276, code name double_jump_up) or the
 - Jump buffer and early-release hop: planned in old ticket 31; not confirmed in code (E1 1.2, unchecked).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D355), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all ten". The jump family stays as built (double jump 13.0).
