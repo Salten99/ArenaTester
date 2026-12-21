@@ -64,3 +64,9 @@ One entry after every 10 closed tickets (D165). Each checks that the open count 
 - **Dashboard:** refreshed. **Push:** valley-mode pushed to GitHub (D275, the first push under the new rule).
 - **Way of working:** tickets are now asked in bundles, about 15 a round (user, 2026-12-21).
 - **Frontier:** only 4 left (06-02, 07-04, 08-19, 33-11), all held by D187 or needing the plan first; the rest wait on tickets in other branches.
+
+## Check 10: 2026-12-21
+- **Open count:** 206 → 191 (15 closed in bundled round 2: 03-04, 05-03, 05-04, 05-05, 05-07, 08-03, 08-04, 08-08, 08-14, 08-15, 08-17, 08-18, 04-05, 14-08, 14-12). It dropped.
+- **Tools:** check_links problems 0, cycles 0; coverage 0 gaps (D276-D290 pinned).
+- **Dashboard:** refreshed. **Push:** valley-mode pushed (D275).
+- **Changes:** D276 (a valley run aims at 2-4 hours, with no time limit); D277 (a shrine is a random-chance event that lets you respawn; without one a death ends the run); D284 (everyone can parry).
