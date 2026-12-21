@@ -1,0 +1,88 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://prototypes/look/look_prototype.gd" id="1"]
+[ext_resource type="Shader" path="res://shaders/retro_screen.gdshader" id="2"]
+[ext_resource type="Material" path="res://tuning/retro_screen.tres" id="3"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMatA"]
+sky_top_color = Color(0.1, 0.16, 0.42, 1)
+sky_horizon_color = Color(0.92, 0.62, 0.5, 1)
+sky_curve = 0.25
+ground_bottom_color = Color(0.16, 0.12, 0.1, 1)
+ground_horizon_color = Color(0.96, 0.66, 0.42, 1)
+sun_angle_max = 20.0
+sun_curve = 0.08
+
+[sub_resource type="Sky" id="SkyA"]
+sky_material = SubResource("SkyMatA")
+
+[sub_resource type="Environment" id="EnvA"]
+background_mode = 2
+sky = SubResource("SkyA")
+ambient_light_source = 3
+ambient_light_energy = 0.9
+reflected_light_source = 2
+tonemap_mode = 4
+tonemap_white = 6.0
+ssao_enabled = true
+ssao_radius = 1.5
+ssao_intensity = 1.6
+glow_enabled = true
+glow_intensity = 0.7
+glow_bloom = 0.06
+glow_blend_mode = 1
+glow_hdr_threshold = 1.1
+fog_enabled = true
+fog_light_color = Color(0.8, 0.68, 0.5, 1)
+fog_light_energy = 0.6
+fog_sun_scatter = 0.25
+fog_density = 0.0012
+fog_sky_affect = 0.0
+adjustment_enabled = true
+adjustment_contrast = 1.1
+adjustment_saturation = 1.05
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMatB"]
+sky_top_color = Color(0.3, 0.34, 0.38, 1)
+sky_horizon_color = Color(0.6, 0.57, 0.5, 1)
+ground_bottom_color = Color(0.14, 0.12, 0.1, 1)
+ground_horizon_color = Color(0.5, 0.46, 0.4, 1)
+
+[sub_resource type="Sky" id="SkyB"]
+sky_material = SubResource("SkyMatB")
+
+[sub_resource type="Environment" id="EnvB"]
+background_mode = 2
+sky = SubResource("SkyB")
+ambient_light_source = 3
+ambient_light_energy = 0.75
+tonemap_mode = 2
+fog_enabled = true
+fog_light_color = Color(0.5, 0.47, 0.41, 1)
+fog_density = 0.022
+fog_sky_affect = 0.5
+adjustment_enabled = true
+adjustment_contrast = 1.12
+adjustment_saturation = 0.9
+
+[sub_resource type="ShaderMaterial" id="ScreenB"]
+shader = ExtResource("2")
+shader_parameter/pixel_height = 240.0
+shader_parameter/softness = 0.0
+shader_parameter/color_levels = 32.0
+shader_parameter/dither = 1.0
+
+[node name="LookPrototype" type="Node3D"]
+script = ExtResource("1")
+env_a = SubResource("EnvA")
+env_b = SubResource("EnvB")
+screen_a = ExtResource("3")
+screen_b = SubResource("ScreenB")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.819152, 0.303949, -0.48642, 0, 0.848048, 0.529919, 0.573576, -0.434084, 0.69468, 0, 0, 0)
+shadow_enabled = true
+shadow_blur = 1.5
+directional_shadow_max_distance = 140.0
+
+[node name="World" type="WorldEnvironment" parent="."]
