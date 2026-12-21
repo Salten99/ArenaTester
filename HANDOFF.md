@@ -8,12 +8,10 @@ Kept from the valley (user): Mount (X), Spyglass (Z), homing knife (V; G throws 
 switch (C, wheel). Race active skills dropped. Plan: `PANTHEON_MERGE_PLAN.md`.
 
 ## Where it is
-- Branch **`valley-mode`** (not merged into main; merge only with the user's OK). Everything is committed.
+- Branches `valley-mode` and `main` were the same commit (`1bd3ccd`) on 2026-12-20.
 - Two test runners, both run by `tools\run_tests.bat`: the arena's `tests/test_main.tscn` and the valley's
   `tests/valley/valley_main.tscn` (69 valley tests, `tests/valley/valley_runner.gd`). `ONLY=a,b` runs just those.
-- Last known results: every previously failing arena test passed when run on its own after the final fixes;
-  all 38 failing valley tests were fixed by 8 agents (each passed its own tests). **A full run of both suites
-  together was started but not finished**: run `tools\run_tests.bat` first and fix what's left.
+- Last full run, 2026-12-20 on `1bd3ccd`: arena 1126 checks and valley 991 checks passed, 0 failed.
 
 ## How the valley sits on the arena
 - Valley-only code is in `scripts/valley`, `world`, `flow`, `run`, `progression`, plus sections marked
@@ -27,8 +25,8 @@ switch (C, wheel). Race active skills dropped. Plan: `PANTHEON_MERGE_PLAN.md`.
   classes give no stats (arena rule since 2026-11-24).
 
 ## Open questions for the user
-- Fists show up in the valley's starting-weapon pick (5 choices). Drop them there?
-- The tower climb gap was raised from 3.6 m to 4.3 m because the arena's higher jump skipped the lever puzzle.
+- Answered: the valley drops its start-screen weapon pick (D216, to be built); the tower climb gap stays 4.3 m
+  (D393, provisional).
 - The valley's own animation picks (`models/picked`, POOLS in character_model) were removed: the arena's clips
   win. Swimming and emotes may now show plain clips; check in play.
 - The retro screen filter is off (arena dropped it); the valley ground still uses its grit texture.
