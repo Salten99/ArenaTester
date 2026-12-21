@@ -127,3 +127,7 @@ Read by `coverage.py`. One line per item the text search misses: `- group | item
 - Decisions ledger | D221 Sidearms: bow and staff only (found like any weapon, D204; C switches  | map/tickets/09-07 | Stage 5 decision
 - Decisions ledger | D222 Earlier art rules kept as built: D23, D24, D25, D31, D32, D30, D38; D3 | map/tickets/20-01 | Stage 5 decision
 - Decisions ledger | D223 The look prototype (20-03, built after planning, D187) builds the same | map/tickets/20-02 | Stage 5 decision
+- Decisions ledger | D224 Pantheon Valley is the main game mode: rogue-lite, short RPG-lite hord | map/tickets/01-01 | Stage 5 decision
+- Decisions ledger | D225 Earlier world decisions kept as built: D16, D17, D70, D111, D114, D113 | map/tickets/02-01 | Stage 5 decision
+- Decisions ledger | D226 Earlier gods-and-magic decisions kept as built: the five gods are the  | map/tickets/10-01 | Stage 5 decision
+- Decisions ledger | D227 Earlier element decisions kept as built: five elements (Fire, Ice, Lig | map/tickets/11-01 | Stage 5 decision

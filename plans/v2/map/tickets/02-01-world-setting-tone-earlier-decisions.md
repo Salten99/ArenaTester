@@ -1,7 +1,7 @@
 # World, setting and tone: earlier decisions
 Type: grilling
 Branch: 02 World, setting and tone
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: 02-breadth.md (branch 2: "Light: text only"); 00-decisions-ledger.md rows below; 00-state/C-data.md sections 4 and 7; 00-state/E2-world.md section 2 (valley world)
@@ -31,4 +31,4 @@ Stage 1 and Stage 2 answers (not ledger rows):
 - evil_tribe.json: 20 of 21 rows are never read by code; the text is typed in code instead (C-data.md section 3, item 5).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-20 (D225). "Keep as built". Earlier world decisions kept as built: D16, D17, D70, D111, D114, D113, D117, D118, R2-10's five gods, and text only with no cutscenes.

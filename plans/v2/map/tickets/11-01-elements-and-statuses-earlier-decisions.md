@@ -1,7 +1,7 @@
 # Elements and status effects: earlier decisions
 Type: grilling
 Branch: 11 Elements and status effects
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: plans/v2/00-decisions-ledger.md D15, D41, D118; plans/v2/02-breadth.md row 11; plans/v2/00-state/N-bugs.md B2, B3, B4; plans/v2/00-state/E1-player.md 5.1-5.3 and 2.12; plans/v2/00-state/L-paper-trail.md
@@ -24,4 +24,4 @@ Decisions to re-confirm:
 - Audit B3 (Ignite splash hits the target twice) is refuted: the target is hit once (N-bugs B3).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-20 (D227). "Keep as built". Earlier element decisions kept as built: five elements (Fire, Ice, Lightning, Stone, Sand), five reactions (Shatter, Ignite, Arc, Freeze, Eruption), numbers in tuning (D15), Ice freezes at 3 stacks, element-tinged blood and trails (D41); the weakness table stays dropped (D208).

@@ -1,7 +1,7 @@
 # Gods and magic: earlier decisions
 Type: grilling
 Branch: 10 Gods and magic
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: plans/v2/00-decisions-ledger.md rows D4, D16, D50, D55, D56, D62, D70, D71, D85, D86, D134, D140; plans/v2/02-breadth.md row 10; docs/wayfinder/tickets/10-magic-redesign.md "Built" and "Resolution"; plans/v2/00-state/E1-player.md section 4; plans/v2/00-state/L-paper-trail.md (open items for branches 10 and 11)
@@ -28,4 +28,4 @@ Decisions to re-confirm:
 - The moveset map says all five slots are built for five gods; movesets ticket 01 says Sand moves still need work. The map is treated as the newer claim, unchecked (E1-player.md item 8).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-20 (D226). "Keep as built". Earlier gods-and-magic decisions kept as built: the five gods are the only gods (Lord of the Forge, Warden of Winter, Storm Caller, Lord of Beasts, Dune Keeper); D50, D55, D56, D140, the Dune Keeper stays, D134.

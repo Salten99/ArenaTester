@@ -1,7 +1,7 @@
 # Vision and pillars: earlier decisions
 Type: grilling
 Branch: 01 Vision and pillars
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: 02-breadth.md (branch 1 answer); 00-decisions-ledger.md rows listed below; 01-stage1-answers.md (Round 1 to 3); L-paper-trail.md sections 1.1, 1.4 and 4 (X12, X13)
@@ -41,4 +41,4 @@ Stage 1 answers (from 01-stage1-answers.md, not ledger rows):
 - The Council XI gate was not met: 0 deaths in either playtest log (E2-world.md section 10).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-20 (D224). "pantheon valley is the main game mode made where the player has a rogue/short rpg lite horde puncher runs culminating in a large pitch or siege battle where the player can unleash the full magic and strength power ups acheived through the game. The arena should be another game mode where the player can focus on quick more dense fights. the rest is correct". Pantheon Valley is the main game mode: rogue-lite, short RPG-lite horde-fighter runs that end in a large pitched or siege battle, where the player unleashes the full magic and strength power-ups earned during the run. The arena (Play) is another mode, for quick, denser fights. The rest holds as the ledger says (D5, D10, D13, D20, D23, D92, the Stage 1 answers); D130 stays history. Overtakes D1's 'the arena is the one game'; the name Pantheon Valley 2.0 holds.

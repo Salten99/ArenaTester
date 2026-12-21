@@ -6,7 +6,7 @@
    "group": "Direction",
    "breadth": "Grill pillars first",
    "asked": 1,
-   "tickets_closed": 2,
+   "tickets_closed": 3,
    "tickets_total": 4
   },
   {
@@ -15,7 +15,7 @@
    "group": "Direction",
    "breadth": "Light: text only",
    "asked": 1,
-   "tickets_closed": 0,
+   "tickets_closed": 1,
    "tickets_total": 3
   },
   {
@@ -87,7 +87,7 @@
    "group": "The player",
    "breadth": "Rework",
    "asked": 1,
-   "tickets_closed": 0,
+   "tickets_closed": 1,
    "tickets_total": 9
   },
   {
@@ -96,7 +96,7 @@
    "group": "The player",
    "breadth": "Rework",
    "asked": 1,
-   "tickets_closed": 2,
+   "tickets_closed": 3,
    "tickets_total": 6
   },
   {
