@@ -1,7 +1,7 @@
 # Which map is the first built fully from pieces
 Type: grilling
 Branch: 16 Levels and maps
-Status: open
+Status: closed
 Blocked by: What each 2.0 map is for, and its size and layout
 Needs from other branches: 18-12 Structure file format (the structure format and the first kit (pieces made by the user)); 18-25 Milestones A to D and the first playable moment (the first playable moment (Colosseum pillar in the Test arena))
 Sources: modular-destruction PLAN.md section 9 #12 (first map built fully from pieces; its suggestion: the Colosseum, then a field battle map); section 9 #17; 00-state/L-paper-trail.md (destruction questions, branch 18)
@@ -18,4 +18,4 @@ Confirm the choice, and whether the other one follows directly after it.
 - The user's modelling time is the critical path for real buildings (PLAN.md "For the 2.0 plan" needs).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D391), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all ten". The Colosseum is the first map built fully from modular pieces.

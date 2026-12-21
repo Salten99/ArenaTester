@@ -1,7 +1,7 @@
 # Dug sand and quicksand: effects on enemies
 Type: grilling
 Branch: 19 Nature and environment
-Status: open
+Status: closed
 Blocked by: The arena pit as a height grid
 Needs from other branches: 13-09 Enemies and AI: enemy pathing and movement (enemy movement on soft ground)
 Sources: docs/wayfinder/tickets/28-sand-floor.md (effects on enemy movement, quicksand, hazards); docs/SAND_FX_PLAN.md step 9 (quicksand: enemies caught sink a little)
@@ -15,4 +15,4 @@ What does a dug pit do to enemies and to the existing quicksand and hazards? Cho
 - The old ticket 28 asks the same question (docs/wayfinder/tickets/28-sand-floor.md).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D414), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all ten". Enemies slow a little in dug sand; quicksand stays as built.

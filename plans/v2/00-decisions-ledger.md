@@ -400,6 +400,36 @@ Date shorthand: "12-18" = 2026-12-18.
 | D383 | Provisional: Stacking, removal and no-chaining rules stay as built. | "Take all five" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/11-04` | HOLDS (provisional) |
 | D384 | Provisional: The Fire skin stays (a dark crust with pulsing cracks). | "Take all five" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/12-06` | HOLDS (provisional) |
 | D385 | Provisional: The Ice, Lightning and Stone gods use the shared body with a skin in their element's colours, designed after the look prototype. | "Take all five" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/12-07` | HOLDS (provisional) |
+| D386 | Provisional: Cleave does to enemies what the code does today; Claude checks it when Cleave is built. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/13-08` | HOLDS (provisional) |
+| D387 | Provisional: Enemy route choice belongs to branch 13; rebuilding the walk data after rubble and digging belongs to branch 18. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/13-10` | HOLDS (provisional) |
+| D388 | Provisional: The Colossus moves from the cut Medieval Castle setting to the valley's final battle; its model is replaced (D240). | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/14-10` | HOLDS (provisional) |
+| D389 | Provisional: In Field Battle the player orders fight and banner only. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/15-07` | HOLDS (provisional) |
+| D390 | Provisional: The villagers' cheer, which does nothing today, is dropped. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/15-10` | HOLDS (provisional) |
+| D391 | Provisional: The Colosseum is the first map built fully from modular pieces. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/16-04` | HOLDS (provisional) |
+| D392 | Provisional: The level planner stays as it is (D345). | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/16-06` | HOLDS (provisional) |
+| D393 | Provisional: The tower climb gap stays 4.3 m. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/17-09` | HOLDS (provisional) |
+| D394 | Provisional: Answered by D276 and D290: about 2-4 hours with no time limit; a run ends at the final battle. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/17-11` | HOLDS (provisional) |
+| D395 | Provisional: Swimming and emotes stay in valley mode. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/17-16` | HOLDS (provisional) |
+| D396 | Provisional: Light swings break timber and tile; heavy swings, spells and thrown enemies also break stone and brick. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/18-06` | HOLDS (provisional) |
+| D397 | Provisional: The Colosseum set pieces and pit structures are decided when it is rebuilt, starting with one breakable pillar. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/18-08` | HOLDS (provisional) |
+| D398 | Provisional: Starting guess: one MultiMesh per material and one box per piece, confirmed by the bench. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/18-15` | HOLDS (provisional) |
+| D399 | Provisional: A piece breaks on an impulse threshold per material; force falls off linearly with distance. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/18-16` | HOLDS (provisional) |
+| D400 | Provisional: Only the pieces that lost support fall; the cascade stops at the 3 s hold (18-11). | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/18-17` | HOLDS (provisional) |
+| D401 | Provisional: Spells touch the world through seven verbs: blast, fling, heave, hang, cleave, orbit, twist; parameters are detailed when spells are built. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/18-20` | HOLDS (provisional) |
+| D402 | Provisional: The destruction bench is built first when building starts. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/18-21` | HOLDS (provisional) |
+| D403 | Provisional: Enemies re-path after rubble settles; only the changed patch of walk data is rebuilt. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/18-23` | HOLDS (provisional) |
+| D404 | Provisional: Valley digging is cosmetic first; real collision only in the arena and Field Battle. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/18-24` | HOLDS (provisional) |
+| D405 | Provisional: The destruction plan's milestones A to D go in the plan's own order. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/18-25` | HOLDS (provisional) |
+| D406 | Provisional: The sand effects plan goes ahead as written, in its order. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/19-03` | HOLDS (provisional) |
+| D407 | Provisional: The arena pit gets one 0.5 m height grid (about 121 by 121 cells). | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/19-04` | HOLDS (provisional) |
+| D408 | Provisional: Claude runs the valley ground determinism check before any valley edit code is written. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/19-05` | HOLDS (provisional) |
+| D409 | Provisional: Dug ground lasts for the run, in the arena, on maps and in the valley. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/19-06` | HOLDS (provisional) |
+| D410 | Provisional: Grass, sand and earth dig into craters; stone and road do not dig. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/19-07` | HOLDS (provisional) |
+| D411 | Provisional: Craters slow movement a little on the rim only. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/19-08` | HOLDS (provisional) |
+| D412 | Provisional: Craters do not fill with water in 2.0. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/19-10` | HOLDS (provisional) |
+| D413 | Provisional: The arena pit stays dug for the whole run (like D304). | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/19-11` | HOLDS (provisional) |
+| D414 | Provisional: Enemies slow a little in dug sand; quicksand stays as built. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/19-12` | HOLDS (provisional) |
+| D415 | Provisional: Timber, awnings and props burn; frost and sand put fire out; burning weakens timber supports. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/19-13` | HOLDS (provisional) |
 
 ---
 

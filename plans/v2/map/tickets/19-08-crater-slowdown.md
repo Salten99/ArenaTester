@@ -1,7 +1,7 @@
 # Dug ground and crater slowdown
 Type: grilling
 Branch: 19 Nature and environment
-Status: open
+Status: closed
 Blocked by: How long dug ground lasts
 Needs from other branches: none
 Sources: modular-destruction PLAN.md section 9 #9 (craters slow movement: a little on the rim, not in the bowl), section 6.3 (crater edges slow you a little)
@@ -14,4 +14,4 @@ Do craters slow movement? The plan's suggestion: a little on the rim, not in the
 - Enemies and the player walk on the new shape (PLAN section 6.3).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D411), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all ten". Craters slow movement a little on the rim only.

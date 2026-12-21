@@ -1,7 +1,7 @@
 # Water and craters
 Type: grilling
 Branch: 19 Nature and environment
-Status: open
+Status: closed
 Blocked by: How long dug ground lasts
 Needs from other branches: 17-12 Are the giant lake and floating islands in 2.0 (whether valleys have a lake and islands)
 Sources: modular-destruction PLAN.md section 4.7 (water level per area: river, lake, sea) and section 6.3 (crater next to the river could fill; later, if wanted)
@@ -15,4 +15,4 @@ Does a dug crater next to water fill with water? Choose: not in 2.0; yes, on the
 - Whether the valley has a lake is its own ticket (branch 17).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D412), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all ten". Craters do not fill with water in 2.0.

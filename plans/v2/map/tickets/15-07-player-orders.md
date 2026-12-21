@@ -1,7 +1,7 @@
 # What the player can order in a field battle
 Type: grilling
 Branch: 15 Allies, factions and armies
-Status: open
+Status: closed
 Blocked by: Allies, factions and armies: earlier decisions
 Needs from other branches: 27-03 Gamepad action map (the input map for any order key)
 Sources: memory field-battle-vision.md ("avoid RTS-style top-down control unless asked"); 00-decisions-ledger.md D54, D2; 00-state/E2-world.md section 3
@@ -15,4 +15,4 @@ In a 2.0 field battle, does the player only fight and carry a banner, or can the
 - A rally banner exists in the field battle (E2 section 3); whether the player can place or command it is not checked.
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D389), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all ten". In Field Battle the player orders fight and banner only.

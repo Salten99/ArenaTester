@@ -1,7 +1,7 @@
 # Cleave and enemies: can an enemy be cut
 Type: grilling
 Branch: 13 Enemies and AI
-Status: open
+Status: closed
 Blocked by: Enemies and AI: earlier decisions
 Needs from other branches: 08-10 Cleave: keep the freeze and clip-plane split, rebuild the ring question (Cleave's rules as a whole)
 Sources: L-paper-trail.md section 2.1 (old ticket 23 "cutting enemies", open, blocked by 22); 00-state/E2-world.md section 5 (`cleave.gd` header lines 3-8); 00-decisions-ledger.md D55
@@ -16,4 +16,4 @@ When Cleave's line passes through an enemy, what happens to that enemy? The choi
 - D55: heavy attacks launch enemies (ledger D55).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D386), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all ten". Cleave does to enemies what the code does today; Claude checks it when Cleave is built.

@@ -1,7 +1,7 @@
 # Valley ground determinism check
 Type: task
 Branch: 19 Nature and environment
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: 31-05 Performance budgets: measure the known per-frame hot spots (the valley height cost (performance, if it fails the check))
 Sources: modular-destruction PLAN.md section 6.2 (valley edits only, needs deterministic flats and lakes from the seed); 00-state/E2-world.md line 173 (valley terrain not audited)
@@ -15,4 +15,4 @@ Test that the valley height is the same each time from the same seed: generate o
 - The valley's terrain code is not in any audit yet (E2-world.md line 173); the generator audit is the valley branch's ticket "Audit what the valley generator builds".
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D408), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all ten". Claude runs the valley ground determinism check before any valley edit code is written.

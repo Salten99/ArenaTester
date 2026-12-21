@@ -1,7 +1,7 @@
 # Drawing and collision of pieces
 Type: grilling
 Branch: 18 Destruction and modular building
-Status: open
+Status: closed
 Blocked by: Support graph and course patterns
 Needs from other branches: 31-03 Performance budgets: a frame budget for each mode (the piece count and draw budget)
 Sources: docs/wayfinder/tickets/18-structure-format.md (drawing: one MultiMesh per material?; collision: one box per piece?); docs/wayfinder/tickets/16-jolt-destruction-facts.md (MultiMesh vs nodes); docs/wayfinder/tickets/17-destruction-bench.md
@@ -18,4 +18,4 @@ Both choices are measured in the destruction bench (ticket "Destruction bench: m
 - Each released piece is a Jolt body with a MultiMesh for its visuals is the research's recommendation, unverified (ticket 16).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D398), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all ten". Starting guess: one MultiMesh per material and one box per piece, confirmed by the bench.

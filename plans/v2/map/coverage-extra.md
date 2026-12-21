@@ -289,3 +289,33 @@ Read by `coverage.py`. One line per item the text search misses: `- group | item
 - Decisions ledger | D383 Provisional: Stacking, removal and no-chaining rules stay as built. | map/tickets/11-04 | Stage 5 decision
 - Decisions ledger | D384 Provisional: The Fire skin stays (a dark crust with pulsing cracks). | map/tickets/12-06 | Stage 5 decision
 - Decisions ledger | D385 Provisional: The Ice, Lightning and Stone gods use the shared body wit | map/tickets/12-07 | Stage 5 decision
+- Decisions ledger | D386 Provisional: Cleave does to enemies what the code does today; Claude c | map/tickets/13-08 | Stage 5 decision
+- Decisions ledger | D387 Provisional: Enemy route choice belongs to branch 13; rebuilding the w | map/tickets/13-10 | Stage 5 decision
+- Decisions ledger | D388 Provisional: The Colossus moves from the cut Medieval Castle setting t | map/tickets/14-10 | Stage 5 decision
+- Decisions ledger | D389 Provisional: In Field Battle the player orders fight and banner only.  | map/tickets/15-07 | Stage 5 decision
+- Decisions ledger | D390 Provisional: The villagers' cheer, which does nothing today, is droppe | map/tickets/15-10 | Stage 5 decision
+- Decisions ledger | D391 Provisional: The Colosseum is the first map built fully from modular p | map/tickets/16-04 | Stage 5 decision
+- Decisions ledger | D392 Provisional: The level planner stays as it is (D345). | map/tickets/16-06 | Stage 5 decision
+- Decisions ledger | D393 Provisional: The tower climb gap stays 4.3 m. | map/tickets/17-09 | Stage 5 decision
+- Decisions ledger | D394 Provisional: Answered by D276 and D290: about 2-4 hours with no time l | map/tickets/17-11 | Stage 5 decision
+- Decisions ledger | D395 Provisional: Swimming and emotes stay in valley mode. | map/tickets/17-16 | Stage 5 decision
+- Decisions ledger | D396 Provisional: Light swings break timber and tile; heavy swings, spells  | map/tickets/18-06 | Stage 5 decision
+- Decisions ledger | D397 Provisional: The Colosseum set pieces and pit structures are decided w | map/tickets/18-08 | Stage 5 decision
+- Decisions ledger | D398 Provisional: Starting guess: one MultiMesh per material and one box pe | map/tickets/18-15 | Stage 5 decision
+- Decisions ledger | D399 Provisional: A piece breaks on an impulse threshold per material; forc | map/tickets/18-16 | Stage 5 decision
+- Decisions ledger | D400 Provisional: Only the pieces that lost support fall; the cascade stops | map/tickets/18-17 | Stage 5 decision
+- Decisions ledger | D401 Provisional: Spells touch the world through seven verbs: blast, fling, | map/tickets/18-20 | Stage 5 decision
+- Decisions ledger | D402 Provisional: The destruction bench is built first when building starts | map/tickets/18-21 | Stage 5 decision
+- Decisions ledger | D403 Provisional: Enemies re-path after rubble settles; only the changed pa | map/tickets/18-23 | Stage 5 decision
+- Decisions ledger | D404 Provisional: Valley digging is cosmetic first; real collision only in  | map/tickets/18-24 | Stage 5 decision
+- Decisions ledger | D405 Provisional: The destruction plan's milestones A to D go in the plan's | map/tickets/18-25 | Stage 5 decision
+- Decisions ledger | D406 Provisional: The sand effects plan goes ahead as written, in its order | map/tickets/19-03 | Stage 5 decision
+- Decisions ledger | D407 Provisional: The arena pit gets one 0.5 m height grid (about 121 by 12 | map/tickets/19-04 | Stage 5 decision
+- Decisions ledger | D408 Provisional: Claude runs the valley ground determinism check before an | map/tickets/19-05 | Stage 5 decision
+- Decisions ledger | D409 Provisional: Dug ground lasts for the run, in the arena, on maps and i | map/tickets/19-06 | Stage 5 decision
+- Decisions ledger | D410 Provisional: Grass, sand and earth dig into craters; stone and road do | map/tickets/19-07 | Stage 5 decision
+- Decisions ledger | D411 Provisional: Craters slow movement a little on the rim only. | map/tickets/19-08 | Stage 5 decision
+- Decisions ledger | D412 Provisional: Craters do not fill with water in 2.0. | map/tickets/19-10 | Stage 5 decision
+- Decisions ledger | D413 Provisional: The arena pit stays dug for the whole run (like D304). | map/tickets/19-11 | Stage 5 decision
+- Decisions ledger | D414 Provisional: Enemies slow a little in dug sand; quicksand stays as bui | map/tickets/19-12 | Stage 5 decision
+- Decisions ledger | D415 Provisional: Timber, awnings and props burn; frost and sand put fire o | map/tickets/19-13 | Stage 5 decision

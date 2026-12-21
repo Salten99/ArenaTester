@@ -1,7 +1,7 @@
 # Sand effects plan: go ahead as written
 Type: prototype
 Branch: 19 Nature and environment
-Status: open
+Status: closed
 Blocked by: Nature and environment: earlier decisions
 Needs from other branches: 10-06 Dune Keeper's spells on the new systems (the Dune Keeper's five sand moves (the god's kit)); 23-07 Pools for effects, labels, sounds and enemy bodies (the effect budgets for puffs and grains)
 Sources: docs/SAND_FX_PLAN.md (steps 1 to 9); docs/wayfinder/tickets/28-sand-floor.md; 00-state/L-paper-trail.md (SAND_FX_PLAN open, branch 19)
@@ -15,4 +15,4 @@ Does the sand effects plan (docs/SAND_FX_PLAN.md) go ahead as written, in its or
 - Sound and screen effects are not in this plan (SAND_FX_PLAN "Not in this plan").
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D406), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all ten". The sand effects plan goes ahead as written, in its order.

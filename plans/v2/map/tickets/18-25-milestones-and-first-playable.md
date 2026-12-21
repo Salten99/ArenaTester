@@ -1,7 +1,7 @@
 # Milestones A to D and the first playable moment
 Type: grilling
 Branch: 18 Destruction and modular building
-Status: open
+Status: closed
 Blocked by: Destruction bench: measured budget
 Needs from other branches: 08-04 Heavy attack and heavy charge (the charged Cleave heavy); 10-02 Lord of the Forge's spells on the new systems (the Lord of the Forge spells (the first spells that must break a structure))
 Sources: modular-destruction PLAN.md 'For the 2.0 plan' (milestones A-D; first playable moment: the Colosseum pillar in the Test arena, section 9 #17); section 8 (build order)
@@ -16,4 +16,4 @@ Does the user accept the milestone order: A core (steps 1-5), B kit and pit (ste
 - The user's modelling time is the critical path for real buildings (PLAN "For the 2.0 plan", needs).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D405), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all ten". The destruction plan's milestones A to D go in the plan's own order.

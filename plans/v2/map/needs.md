@@ -4,31 +4,6 @@ Each open ticket that needs a decision from another branch. Each need names the 
 
 | Ticket | Needs |
 |---|---|
-| 13-08 Cleave and enemies: can an enemy be cut | 08-10 Cleave: keep the freeze and clip-plane split, rebuild the ring question (Cleave's rules as a whole) |
-| 13-10 Enemies and AI: which branch owns enemy navigation | 18: Navigation rebuild after digging and rubble (18-23) |
-| 14-10 Colossus: role and model | 20-03 Look prototype: the same scene in 2-3 looks (the chosen look, for the boss model); 21-06 Creature clip names and rigs (the rig it uses (stone humanoid)); 28-02 Asset production plan: master asset list (whether a model for it is on the asset list (generated models stay until replaced, D24)); 16: Which maps 2.0 ships (16-02) |
-| 15-07 What the player can order in a field battle | 27-03 Gamepad action map (the input map for any order key) |
-| 15-10 Villagers' cheer | 21-11 Valley animation picks: restore or drop (which clip set the villagers use; the cheer clip is missing today) |
-| 16-04 Which map is the first built fully from pieces | 18-12 Structure file format (the structure format and the first kit (pieces made by the user)); 18-25 Milestones A to D and the first playable moment (the first playable moment (Colosseum pillar in the Test arena)) |
-| 16-06 The level planner: keep it, replace it, or retire it | 32-06 Tools: the level planner + 18-22 Sketch tool and map tool: one editor plugin or two (the map tool's save format and the one-editor-plugin question) |
-| 17-09 Height of the tower climb gap | 06-04 Jump, charged jump, fall gravity and double jump (the jump height the arena uses (traversal)); 06-08 Climbing mossy walls and tower climbs (the climb rule for towers); 06: Jump, charged jump, fall gravity and double jump (06-04) |
-| 17-11 How long a valley run is, and what ends it | 03-03 Modes and flow: the front door (the modes and their front door); 05-04 Score, failure and endings: how Play and Tutorial end + 05-05 Score, failure and endings: how Field Battle ends (how every mode ends and the recap) |
-| 17-16 Valley mode content: swimming and emotes in valley mode, stay or go | 06: Swimming: keep, rework or rebuild (06-11) |
-| 18-15 Drawing and collision of pieces | 31-03 Performance budgets: a frame budget for each mode (the piece count and draw budget) |
-| 18-20 World verbs spells call | 08-19 One pace for the world: time control (the world clock and pace (debris runs on world time)) |
-| 18-21 Destruction bench: measured budget | 31: Performance budgets: the target machine (31-02); Performance budgets: a frame budget for each mode (31-03) |
-| 18-23 Navigation rebuild after digging and rubble | 13-09 Enemies and AI: enemy pathing and movement (enemy pathing; the navigation owner is not in any plan) |
-| 18-24 Valley digging: collision now or cosmetic first | 19-05 Valley ground determinism check (Valley ground determinism check (a task; no edit code before it passes)) |
-| 18-25 Milestones A to D and the first playable moment | 08-04 Heavy attack and heavy charge (the charged Cleave heavy); 10-02 Lord of the Forge's spells on the new systems (the Lord of the Forge spells (the first spells that must break a structure)) |
-| 19-03 Sand effects plan: go ahead as written | 10-06 Dune Keeper's spells on the new systems (the Dune Keeper's five sand moves (the god's kit)); 23-07 Pools for effects, labels, sounds and enemy bodies (the effect budgets for puffs and grains) |
-| 19-04 The arena pit as a height grid | 33-10 Production and workflow: Small Magic phase two, go or wait (Phase two go or stop (this pit is Phase 2 work)); 31-05 Performance budgets: measure the known per-frame hot spots (the budget for batched height updates) |
-| 19-05 Valley ground determinism check | 31-05 Performance budgets: measure the known per-frame hot spots (the valley height cost (performance, if it fails the check)) |
-| 19-06 How long dug ground lasts | 17-11 How long a valley run is, and what ends it (whether craters are part of the valley run) |
-| 19-07 Ground types and how each digs | 22-08 Which shaders stay under the chosen look (the look of dug earth and wet sand (the floor shader)) |
-| 19-10 Water and craters | 17-12 Are the giant lake and floating islands in 2.0 (whether valleys have a lake and islands) |
-| 19-11 Arena pit: smooth back between waves or stay dug | 14-02 Wave tuning: check the readers and the stall path + 14-04 Reinforcements while a wave stalls (the wave gap (5 s today) and how waves start) |
-| 19-12 Dug sand and quicksand: effects on enemies | 13-09 Enemies and AI: enemy pathing and movement (enemy movement on soft ground) |
-| 19-13 Fire in the arena | 18-16 Breaking rules per piece and material + 33-10 Production and workflow: Small Magic phase two, go or wait (breaking rules per piece and material, and Phase two go or stop); 10-02 Lord of the Forge's spells on the new systems (which spells set things on fire); 23-05 What a great fire spell and a great hit look like (fire effects) |
 | 20-03 Look prototype: the same scene in 2-3 looks | 28: Asset production plan: licence check for models already on disk (28-06); Asset production plan: licence check for Polyfork picks and new sources (28-07) |
 | 20-08 Which models the user makes by hand | 28-02 Asset production plan: master asset list (the asset list the user's time is planned against) |
 | 20-09 Replacing the stand-in models: order and who | 28-05 Asset production plan: order for replacing stand-in models + 28-03 Asset production plan: who makes each asset (who makes each replacement and when) |

@@ -1,7 +1,7 @@
 # The level planner: keep it, replace it, or retire it
 Type: grilling
 Branch: 16 Levels and maps
-Status: open
+Status: closed
 Blocked by: What each 2.0 map is for, and its size and layout
 Needs from other branches: 32-06 Tools: the level planner + 18-22 Sketch tool and map tool: one editor plugin or two (the map tool's save format and the one-editor-plugin question)
 Sources: 00-state/M-branches-tools.md line 84 and docs/level_planner.html (tool, 2026-11-22); 00-plan-for-the-plan.md Part 5.1 item 32 (tools); 00-state/L-paper-trail.md line 49 (level planner, branches 16 and 32)
@@ -19,4 +19,4 @@ docs/level_planner.html is a browser sheet with one set of labelled fields per a
 - The tools list in M-branches-tools.md is the source for what exists (M-branches-tools.md line 84).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D392), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all ten". The level planner stays as it is (D345).

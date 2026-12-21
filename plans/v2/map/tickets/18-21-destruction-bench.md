@@ -1,7 +1,7 @@
 # Destruction bench: measured budget
 Type: task
 Branch: 18 Destruction and modular building
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: 31: Performance budgets: the target machine (31-02); Performance budgets: a frame budget for each mode (31-03)
 Sources: docs/wayfinder/tickets/17-destruction-bench.md (old ticket 17, open); 00-state/L-paper-trail.md (ticket 17, branches 31 and 18); docs/wayfinder/tickets/16-jolt-destruction-facts.md (no published numbers)
@@ -15,4 +15,4 @@ Build the bench scene: bring down a test structure of N pieces with 8 enemies fi
 - If 60 fps fails at the smallest size, the overhaul shrinks, not the budget (old ticket 17, council).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D402), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all ten". The destruction bench is built first when building starts.

@@ -1,7 +1,7 @@
 # Breaking rules per piece and material
 Type: grilling
 Branch: 18 Destruction and modular building
-Status: open
+Status: closed
 Blocked by: Materials and their numbers
 Needs from other branches: none
 Sources: docs/wayfinder/tickets/19-breaking-rules.md (per-piece health or impulse per material; force falloff with distance); 00-state/L-paper-trail.md (ticket 19, open)
@@ -14,4 +14,4 @@ What knocks a piece loose, per material: a per-piece health, or an impulse thres
 - The verbs take parameters and caps (ticket "World verbs spells call").
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D399), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all ten". A piece breaks on an impulse threshold per material; force falls off linearly with distance.

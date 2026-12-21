@@ -1,7 +1,7 @@
 # The pit and the Colosseum set pieces
 Type: prototype
 Branch: 18 Destruction and modular building
-Status: open
+Status: closed
 Blocked by: Structure file format
 Needs from other branches: none
 Sources: modular-destruction PLAN.md section 9 #7; docs/wayfinder/tickets/20-colosseum-breakables.md (old ticket 20: which parts are rebuilt from pieces, what goes in the pit); 00-state/L-paper-trail.md (ticket 20, branches 16 and 18)
@@ -15,4 +15,4 @@ Which Colosseum parts are rebuilt from pieces (podium wall, pillars, gates, prop
 - Climbable walls, the chain's catch points and hazards depend on what can break (old ticket 20).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D397), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all ten". The Colosseum set pieces and pit structures are decided when it is rebuilt, starting with one breakable pillar.

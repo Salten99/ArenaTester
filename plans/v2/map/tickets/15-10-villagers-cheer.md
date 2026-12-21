@@ -1,7 +1,7 @@
 # Villagers' cheer
 Type: grilling
 Branch: 15 Allies, factions and armies
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: 21-11 Valley animation picks: restore or drop (which clip set the villagers use; the cheer clip is missing today)
 Sources: 00-state/N-bugs.md row A19-15 (LEFT) and question 3; 00-state/E2-world.md section 1 and section 11 item 5; 00-state/G-animation.md section 3
@@ -16,4 +16,4 @@ The villagers' cheer does nothing today, because no cheer, wave or fold-arms cli
 - The Quaternius UAL clips are not used at runtime; the UAL library is loaded only by tests (G section 3). The example named by N question 3 (UAL2_Idle_FoldArms_Loop) is therefore not in the game.
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D390), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all ten". The villagers' cheer, which does nothing today, is dropped.

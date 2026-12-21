@@ -1,7 +1,7 @@
 # Cascade when a support breaks
 Type: grilling
 Branch: 18 Destruction and modular building
-Status: open
+Status: closed
 Blocked by: Breaking rules per piece and material
 Needs from other branches: none
 Sources: docs/wayfinder/tickets/19-breaking-rules.md (the cascade and hold-then-rearm); modular-destruction PLAN.md section 5.2 and 5.3
@@ -15,4 +15,4 @@ When a support breaks, how much comes down: only the pieces that lost their supp
 - Hold time is an open question (ticket "Hold-then-rearm time").
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D400), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all ten". Only the pieces that lost support fall; the cascade stops at the 3 s hold (18-11).

@@ -1,7 +1,7 @@
 # Height of the tower climb gap
 Type: grilling
 Branch: 17 Valley mode content
-Status: open
+Status: closed
 Blocked by: Valley mode content: earlier decisions
 Needs from other branches: 06-04 Jump, charged jump, fall gravity and double jump (the jump height the arena uses (traversal)); 06-08 Climbing mossy walls and tower climbs (the climb rule for towers); 06: Jump, charged jump, fall gravity and double jump (06-04)
 Sources: 00-state/L-paper-trail.md line 40 and X15 (tower climb gap, unresolved); ledger D95; ArenaGame HANDOFF.md lines 18-20; GodsGame DECISIONS.md line 363
@@ -20,4 +20,4 @@ The user's rule that towers are climbs with a lever and a plank (D95) is not in 
 - Ledger D95: towers are climbs, no stairs; lever and plank (2026-11-05).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D393), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all ten". The tower climb gap stays 4.3 m.

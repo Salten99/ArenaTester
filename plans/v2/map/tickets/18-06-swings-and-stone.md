@@ -1,7 +1,7 @@
 # Swings and stone
 Type: grilling
 Branch: 18 Destruction and modular building
-Status: open
+Status: closed
 Blocked by: Materials and their numbers
 Needs from other branches: none
 Sources: modular-destruction PLAN.md section 9 #5; section 2 (Cleave splits trees and props today)
@@ -14,4 +14,4 @@ Can the player's swings break stone, or only spells, heavy weapons and thrown en
 - Cleave cuts props, trees and rocks today (E2-world.md line 140; scripts/combat/cleave.gd).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D396), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all ten". Light swings break timber and tile; heavy swings, spells and thrown enemies also break stone and brick.

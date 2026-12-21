@@ -1,7 +1,7 @@
 # The arena pit as a height grid
 Type: prototype
 Branch: 19 Nature and environment
-Status: open
+Status: closed
 Blocked by: Nature and environment: earlier decisions
 Needs from other branches: 33-10 Production and workflow: Small Magic phase two, go or wait (Phase two go or stop (this pit is Phase 2 work)); 31-05 Performance budgets: measure the known per-frame hot spots (the budget for batched height updates)
 Sources: docs/wayfinder/tickets/28-sand-floor.md (cell size, collision update, shader, crater and trench shapes); docs/wayfinder/tickets/16-jolt-destruction-facts.md (60 m pit at 0.5 m is 121 x 121 vertices); modular-destruction PLAN.md section 6.2
@@ -15,4 +15,4 @@ How is the Colosseum sand made diggable? Choose the cell size and area (the pit 
 - The floor shader reads a height image and a bared image; no new mesh per dig (PLAN section 6.1).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D407), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all ten". The arena pit gets one 0.5 m height grid (about 121 by 121 cells).
