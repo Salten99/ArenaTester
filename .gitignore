@@ -32,3 +32,6 @@ build/
 
 # Screenshots for checking looks (not part of the game)
 shots/
+
+# Written by Claude Code when it loads the build hub panel
+.claude/skills/*/.claude-plugin/types/

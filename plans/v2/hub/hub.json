@@ -1,0 +1,1083 @@
+{
+ "pieces": [
+  {
+   "id": "0",
+   "name": "Before building",
+   "weeks": "3-6 weeks",
+   "items": [
+    {
+     "id": "0.1",
+     "title": "Merge valley-mode into main",
+     "who": "Claude",
+     "what": "One branch to build from.",
+     "areas": [
+      33
+     ],
+     "decisions": [
+      "D477"
+     ],
+     "status": "done"
+    },
+    {
+     "id": "0.2",
+     "title": "Look prototype",
+     "who": "Both",
+     "what": "Pick the look of 2.0 from pictures: smooth, painted colours.",
+     "areas": [
+      20
+     ],
+     "decisions": [
+      "D416",
+      "D481",
+      "D483"
+     ],
+     "status": "done"
+    },
+    {
+     "id": "0.3",
+     "title": "Warm grade in the Colosseum",
+     "who": "Claude",
+     "what": "Golden sun and blue-purple shadows in the real arena.",
+     "areas": [
+      22
+     ],
+     "decisions": [
+      "D482"
+     ],
+     "status": "done"
+    },
+    {
+     "id": "0.4",
+     "title": "Sample fire spell and hit",
+     "who": "Both",
+     "what": "One great fire spell and one great hit, made for the warm light. Also shows whether the haze is too strong and whether the light should follow each god's colours.",
+     "areas": [
+      23,
+      10
+     ],
+     "decisions": [
+      "D436",
+      "D432"
+     ],
+     "status": "todo"
+    },
+    {
+     "id": "0.5",
+     "title": "Menu and HUD look",
+     "who": "Both",
+     "what": "Pictures of the menus and HUD in the chosen look, for you to pick from.",
+     "areas": [
+      26
+     ],
+     "decisions": [
+      "D450"
+     ],
+     "status": "todo"
+    },
+    {
+     "id": "0.6",
+     "title": "Destruction bench",
+     "who": "Claude",
+     "what": "A test scene that measures how many breaking pieces the game can handle.",
+     "areas": [
+      18,
+      31
+     ],
+     "decisions": [
+      "D402",
+      "D398"
+     ],
+     "status": "todo"
+    },
+    {
+     "id": "0.7",
+     "title": "Smoother movement test",
+     "who": "Claude",
+     "what": "Try physics interpolation in a small scene.",
+     "areas": [
+      31
+     ],
+     "decisions": [
+      "D469"
+     ],
+     "status": "todo"
+    },
+    {
+     "id": "0.8",
+     "title": "Three recordings",
+     "who": "You",
+     "what": "Record movement, the camera and hit-stop in a horde. Claude sets it up and turns your notes into tasks.",
+     "areas": [
+      6,
+      7,
+      8
+     ],
+     "decisions": [
+      "D353",
+      "D362",
+      "D367"
+     ],
+     "status": "todo"
+    },
+    {
+     "id": "0.9",
+     "title": "Revisit the provisional answers",
+     "who": "Both",
+     "what": "Go back over the answers that waited on the prototypes and recordings.",
+     "areas": [
+      33
+     ],
+     "decisions": [
+      "D187"
+     ],
+     "status": "todo"
+    },
+    {
+     "id": "0.10",
+     "title": "Master asset list",
+     "who": "Claude",
+     "what": "Every model, sound and track 2.0 needs, and where each comes from.",
+     "areas": [
+      28
+     ],
+     "decisions": [
+      "D457",
+      "D458",
+      "D461"
+     ],
+     "status": "todo"
+    },
+    {
+     "id": "0.11",
+     "title": "Import rules and a checker",
+     "who": "Claude",
+     "what": "Size, face count and texture rules, tested on every import.",
+     "areas": [
+      20,
+      28
+     ],
+     "decisions": [
+      "D421",
+      "D422"
+     ],
+     "status": "todo"
+    },
+    {
+     "id": "0.12",
+     "title": "One-minute smoke test",
+     "who": "Claude",
+     "what": "Loads each mode and plays one fight.",
+     "areas": [
+      30
+     ],
+     "decisions": [
+      "D465"
+     ],
+     "status": "todo"
+    },
+    {
+     "id": "0.13",
+     "title": "Code and tool checks",
+     "who": "Claude",
+     "what": "The agent harness, the Blender helper scripts, and how arena deaths reach the profile.",
+     "areas": [
+      32,
+      34
+     ],
+     "decisions": [
+      "D473",
+      "D474",
+      "D480"
+     ],
+     "status": "todo"
+    },
+    {
+     "id": "0.14",
+     "title": "Delete the generated models",
+     "who": "Both",
+     "what": "Removes 1,092 stand-in models and the scripts that made them. Things will look broken until each is replaced, so Claude shows you the list and asks first.",
+     "areas": [
+      28,
+      32
+     ],
+     "decisions": [
+      "D240",
+      "D248",
+      "D470",
+      "D471"
+     ],
+     "status": "todo"
+    }
+   ]
+  },
+  {
+   "id": "1",
+   "name": "Play and its Tutorial",
+   "weeks": "12-24 weeks",
+   "items": [
+    {
+     "id": "1.1",
+     "title": "Weapons without classes",
+     "who": "Claude",
+     "what": "Fists and every weapon do the same damage per second, everyone can parry, and gods have no weaknesses.",
+     "areas": [
+      9,
+      8
+     ],
+     "decisions": [
+      "D204",
+      "D205",
+      "D208",
+      "D210",
+      "D284"
+     ],
+     "status": "todo"
+    },
+    {
+     "id": "1.2",
+     "title": "Finding and throwing weapons",
+     "who": "Claude",
+     "what": "Pick weapons up from the ground, from enemies and out of walls; throw them; the homing knife, bow and staff.",
+     "areas": [
+      9
+     ],
+     "decisions": [
+      "D206",
+      "D207",
+      "D216",
+      "D217",
+      "D221"
+     ],
+     "status": "todo"
+    },
+    {
+     "id": "1.3",
+     "title": "Movement",
+     "who": "Both",
+     "what": "Run, jump, dash, slide, wall run, climb and vault, tuned from your recording.",
+     "areas": [
+      6
+     ],
+     "decisions": [
+      "D354",
+      "D355",
+      "D356",
+      "D357",
+      "D358",
+      "D359",
+      "D360"
+     ],
+     "status": "todo"
+    },
+    {
+     "id": "1.4",
+     "title": "Camera",
+     "who": "Both",
+     "what": "Third and first person, shake and kick, tuned from your recording.",
+     "areas": [
+      7
+     ],
+     "decisions": [
+      "D294",
+      "D363",
+      "D364",
+      "D365"
+     ],
+     "status": "todo"
+    },
+    {
+     "id": "1.5",
+     "title": "Combat feel",
+     "who": "Both",
+     "what": "Light and heavy attacks, hit-stop, knockback, grabs, the chain and Cleave.",
+     "areas": [
+      8
+     ],
+     "decisions": [
+      "D281",
+      "D282",
+      "D336",
+      "D337",
+      "D366",
+      "D368",
+      "D369",
+      "D370"
+     ],
+     "status": "todo"
+    },
+    {
+     "id": "1.6",
+     "title": "Colosseum pieces",
+     "who": "You",
+     "what": "Make the modular pieces the Colosseum is built from.",
+     "areas": [
+      16,
+      28
+     ],
+     "decisions": [
+      "D391",
+      "D458",
+      "D459"
+     ],
+     "status": "todo"
+    },
+    {
+     "id": "1.7",
+     "title": "Rebuild the Colosseum",
+     "who": "Both",
+     "what": "Built from your pieces, starting with one breakable pillar. It is the only arena setting in 2.0.",
+     "areas": [
+      16
+     ],
+     "decisions": [
+      "D177",
+      "D391",
+      "D397"
+     ],
+     "status": "todo"
+    },
+    {
+     "id": "1.8",
+     "title": "Destruction",
+     "who": "Claude",
+     "what": "Walls, floors and pillars break and fall in steps: milestones A to D of the destruction plan.",
+     "areas": [
+      18
+     ],
+     "decisions": [
+      "D405",
+      "D261",
+      "D304",
+      "D347",
+      "D396",
+      "D399",
+      "D400"
+     ],
+     "status": "todo"
+    },
+    {
+     "id": "1.9",
+     "title": "Digging, sand and fire",
+     "who": "Claude",
+     "what": "Craters in the pit, sand effects, and timber that burns.",
+     "areas": [
+      19
+     ],
+     "decisions": [
+      "D406",
+      "D407",
+      "D410",
+      "D411",
+      "D413",
+      "D414",
+      "D415"
+     ],
+     "status": "todo"
+    },
+    {
+     "id": "1.10",
+     "title": "Enemies that find their way",
+     "who": "Claude",
+     "what": "Real path-finding around rubble and craters.",
+     "areas": [
+      13
+     ],
+     "decisions": [
+      "D254",
+      "D387",
+      "D403",
+      "D322"
+     ],
+     "status": "todo"
+    },
+    {
+     "id": "1.11",
+     "title": "Waves and bosses",
+     "who": "Both",
+     "what": "Wave sizes, the capped reserve, and a boss every 5th wave.",
+     "areas": [
+      14
+     ],
+     "decisions": [
+      "D255",
+      "D256",
+      "D289"
+     ],
+     "status": "todo"
+    },
+    {
+     "id": "1.12",
+     "title": "Gods and spells",
+     "who": "Both",
+     "what": "Five gods with five spells and an ultimate each, and Small Magic phase two.",
+     "areas": [
+      10
+     ],
+     "decisions": [
+      "D251",
+      "D373",
+      "D374",
+      "D375",
+      "D376",
+      "D377",
+      "D378",
+      "D379",
+      "D401",
+      "D478"
+     ],
+     "status": "todo"
+    },
+    {
+     "id": "1.13",
+     "title": "Elements and reactions",
+     "who": "Claude",
+     "what": "Fire, Ice, Lightning, Stone and Sand, and how they react together.",
+     "areas": [
+      11
+     ],
+     "decisions": [
+      "D227",
+      "D273"
+     ],
+     "status": "todo"
+    },
+    {
+     "id": "1.14",
+     "title": "Player body and god looks",
+     "who": "You",
+     "what": "Your player body, then a skin per god in its element's colours.",
+     "areas": [
+      12,
+      21
+     ],
+     "decisions": [
+      "D268",
+      "D385",
+      "D458"
+     ],
+     "status": "todo"
+    },
+    {
+     "id": "1.15",
+     "title": "Enemy, weapon and prop models",
+     "who": "Both",
+     "what": "Replace the stand-ins from Polyfork, free sources or your own models, kind by kind.",
+     "areas": [
+      28,
+      20
+     ],
+     "decisions": [
+      "D306",
+      "D372",
+      "D419",
+      "D420",
+      "D460"
+     ],
+     "status": "todo"
+    },
+    {
+     "id": "1.16",
+     "title": "Animations",
+     "who": "Claude",
+     "what": "The clips for moves, casts and hits, and Polyfork fighters fitted to them.",
+     "areas": [
+      21
+     ],
+     "decisions": [
+      "D245",
+      "D266",
+      "D423",
+      "D424",
+      "D425"
+     ],
+     "status": "todo"
+    },
+    {
+     "id": "1.17",
+     "title": "Effects",
+     "who": "Both",
+     "what": "Replace the placeholder hit and Cleave effects first, then the spells.",
+     "areas": [
+      23
+     ],
+     "decisions": [
+      "D433",
+      "D434",
+      "D435",
+      "D437",
+      "D438",
+      "D439"
+     ],
+     "status": "todo"
+    },
+    {
+     "id": "1.18",
+     "title": "Sounds",
+     "who": "Claude",
+     "what": "Hits, kills, parries, breaking stone, spells, wind and menus.",
+     "areas": [
+      24
+     ],
+     "decisions": [
+      "D440",
+      "D441",
+      "D442",
+      "D443",
+      "D444",
+      "D445",
+      "D270"
+     ],
+     "status": "todo"
+    },
+    {
+     "id": "1.19",
+     "title": "Settings screen",
+     "who": "Claude",
+     "what": "Volume, resolution, fullscreen, vsync, mouse sensitivity and damage numbers.",
+     "areas": [
+      26
+     ],
+     "decisions": [
+      "D451"
+     ],
+     "status": "todo"
+    },
+    {
+     "id": "1.20",
+     "title": "HUD, start screen and help",
+     "who": "Both",
+     "what": "The in-fight HUD, the start screen, and a help screen for 2.0's controls.",
+     "areas": [
+      26,
+      27
+     ],
+     "decisions": [
+      "D252",
+      "D453",
+      "D456"
+     ],
+     "status": "todo"
+    },
+    {
+     "id": "1.21",
+     "title": "Tutorial",
+     "who": "Both",
+     "what": "Teaches 2.0's moves and ends with 'Fight the waves'.",
+     "areas": [
+      3,
+      27
+     ],
+     "decisions": [
+      "D278",
+      "D352"
+     ],
+     "status": "todo"
+    },
+    {
+     "id": "1.22",
+     "title": "Death, score and end screens",
+     "who": "Claude",
+     "what": "Play ends at death with Try again. Every run is logged with its result.",
+     "areas": [
+      5,
+      34
+     ],
+     "decisions": [
+      "D278",
+      "D326",
+      "D334",
+      "D335"
+     ],
+     "status": "todo"
+    },
+    {
+     "id": "1.23",
+     "title": "Speed: 60 fps",
+     "who": "Claude",
+     "what": "Measure with a full horde, set caps, and split the crowd's work if needed.",
+     "areas": [
+      31
+     ],
+     "decisions": [
+      "D312",
+      "D325",
+      "D468"
+     ],
+     "status": "todo"
+    },
+    {
+     "id": "1.24",
+     "title": "Clean up Play's code",
+     "who": "Claude",
+     "what": "Remove unread data and duplicates, fix this mode's bugs, and rewrite its docs.",
+     "areas": [
+      29
+     ],
+     "decisions": [
+      "D246",
+      "D308",
+      "D332",
+      "D463",
+      "D464"
+     ],
+     "status": "todo"
+    },
+    {
+     "id": "1.25",
+     "title": "Playtest Play",
+     "who": "You",
+     "what": "Three runs, checked against the feel list.",
+     "areas": [
+      34,
+      1
+     ],
+     "decisions": [
+      "D314",
+      "D466"
+     ],
+     "status": "todo"
+    }
+   ]
+  },
+  {
+   "id": "2",
+   "name": "Pantheon Valley",
+   "weeks": "14-30 weeks",
+   "items": [
+    {
+     "id": "2.1",
+     "title": "A straight start",
+     "who": "Claude",
+     "what": "No opening clip and no home base. Pick a race, which is a look only.",
+     "areas": [
+      2,
+      4,
+      12
+     ],
+     "decisions": [
+      "D200",
+      "D203",
+      "D213",
+      "D214",
+      "D250",
+      "D328"
+     ],
+     "status": "todo"
+    },
+    {
+     "id": "2.2",
+     "title": "Shrines and death",
+     "who": "Claude",
+     "what": "A shrine is a chance event you can respawn from. Without one, a death ends the run.",
+     "areas": [
+      5,
+      17
+     ],
+     "decisions": [
+      "D212",
+      "D277",
+      "D339"
+     ],
+     "status": "todo"
+    },
+    {
+     "id": "2.3",
+     "title": "Levels, gifts and potions",
+     "who": "Claude",
+     "what": "Level at shrines, gifts for the five gods, and H drinks a potion.",
+     "areas": [
+      4
+     ],
+     "decisions": [
+      "D215",
+      "D217",
+      "D288"
+     ],
+     "status": "todo"
+    },
+    {
+     "id": "2.4",
+     "title": "The valley's world",
+     "who": "Both",
+     "what": "11 regions, villages, the lake, floating islands and dungeons.",
+     "areas": [
+      17,
+      2
+     ],
+     "decisions": [
+      "D260",
+      "D301",
+      "D302",
+      "D319"
+     ],
+     "status": "todo"
+    },
+    {
+     "id": "2.5",
+     "title": "Barbarian camps",
+     "who": "Claude",
+     "what": "Four real camp types: outpost, war camp, beast den and stronghold.",
+     "areas": [
+      17
+     ],
+     "decisions": [
+      "D218"
+     ],
+     "status": "todo"
+    },
+    {
+     "id": "2.6",
+     "title": "Tribes, trade and events",
+     "who": "Both",
+     "what": "Tribes fight beside you, trade with you, and like you more or less.",
+     "areas": [
+      17
+     ],
+     "decisions": [
+      "D201",
+      "D202",
+      "D300"
+     ],
+     "status": "todo"
+    },
+    {
+     "id": "2.7",
+     "title": "Monsters and encounters",
+     "who": "Both",
+     "what": "Each region's mix, giant animals as mini bosses, and three-wave fights.",
+     "areas": [
+      14,
+      13
+     ],
+     "decisions": [
+      "D256",
+      "D316",
+      "D317"
+     ],
+     "status": "todo"
+    },
+    {
+     "id": "2.8",
+     "title": "Mount and swimming",
+     "who": "Claude",
+     "what": "Keep the mount and swimming, and remove gliding.",
+     "areas": [
+      6
+     ],
+     "decisions": [
+      "D292",
+      "D293",
+      "D361",
+      "D395"
+     ],
+     "status": "todo"
+    },
+    {
+     "id": "2.9",
+     "title": "Valley digging",
+     "who": "Claude",
+     "what": "For looks only at first, after a check that the ground always builds the same.",
+     "areas": [
+      19
+     ],
+     "decisions": [
+      "D404",
+      "D408",
+      "D409"
+     ],
+     "status": "todo"
+    },
+    {
+     "id": "2.10",
+     "title": "The final battle",
+     "who": "Both",
+     "what": "The run ends in one huge battle, 500 on the field, with the Colossus.",
+     "areas": [
+      14,
+      15
+     ],
+     "decisions": [
+      "D290",
+      "D388"
+     ],
+     "status": "todo"
+    },
+    {
+     "id": "2.11",
+     "title": "Valley HUD, map and recap",
+     "who": "Claude",
+     "what": "The HUD rows, the map keys, the end recap and saving.",
+     "areas": [
+      26,
+      4
+     ],
+     "decisions": [
+      "D253",
+      "D271",
+      "D280"
+     ],
+     "status": "todo"
+    },
+    {
+     "id": "2.12",
+     "title": "Clean up the valley's code",
+     "who": "Claude",
+     "what": "Remove unread data, fix this mode's bugs, and rewrite its docs.",
+     "areas": [
+      29
+     ],
+     "decisions": [
+      "D246",
+      "D308",
+      "D463",
+      "D464"
+     ],
+     "status": "todo"
+    },
+    {
+     "id": "2.13",
+     "title": "Playtest the valley",
+     "who": "You",
+     "what": "Three runs, aiming for 2 to 4 hours each.",
+     "areas": [
+      34
+     ],
+     "decisions": [
+      "D276",
+      "D314",
+      "D466"
+     ],
+     "status": "todo"
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "name": "Field Battle",
+   "weeks": "6-14 weeks",
+   "items": [
+    {
+     "id": "3.1",
+     "title": "Paper fights",
+     "who": "Claude",
+     "what": "Far-off soldiers fight simply, so whole armies can clash.",
+     "areas": [
+      15
+     ],
+     "decisions": [
+      "D257"
+     ],
+     "status": "todo"
+    },
+    {
+     "id": "3.2",
+     "title": "The enemy army",
+     "who": "Claude",
+     "what": "Adds archers, mages and large units.",
+     "areas": [
+      15
+     ],
+     "decisions": [
+      "D298"
+     ],
+     "status": "todo"
+    },
+    {
+     "id": "3.3",
+     "title": "Morale and rout",
+     "who": "Both",
+     "what": "An army runs when 90% of it has fallen. Banners rally it.",
+     "areas": [
+      15
+     ],
+     "decisions": [
+      "D258"
+     ],
+     "status": "todo"
+    },
+    {
+     "id": "3.4",
+     "title": "Your side",
+     "who": "Claude",
+     "what": "Five line blocks follow you, with fight and banner orders.",
+     "areas": [
+      15
+     ],
+     "decisions": [
+      "D299",
+      "D389",
+      "D390"
+     ],
+     "status": "todo"
+    },
+    {
+     "id": "3.5",
+     "title": "Five battle maps",
+     "who": "Both",
+     "what": "River Valley, Open Plain, Mountain Pass, Burning Village and Beach, using your pieces.",
+     "areas": [
+      16
+     ],
+     "decisions": [
+      "D177",
+      "D318"
+     ],
+     "status": "todo"
+    },
+    {
+     "id": "3.6",
+     "title": "Battle HUD and end screen",
+     "who": "Claude",
+     "what": "Army numbers, morale, a rout signal and Fight again.",
+     "areas": [
+      26,
+      5
+     ],
+     "decisions": [
+      "D279",
+      "D329"
+     ],
+     "status": "todo"
+    },
+    {
+     "id": "3.7",
+     "title": "Clean up old branches",
+     "who": "Both",
+     "what": "Once paper fights are in, you pick which old branches go.",
+     "areas": [
+      33,
+      29
+     ],
+     "decisions": [
+      "D313",
+      "D463",
+      "D464"
+     ],
+     "status": "todo"
+    },
+    {
+     "id": "3.8",
+     "title": "Playtest Field Battle",
+     "who": "You",
+     "what": "Three battles.",
+     "areas": [
+      34
+     ],
+     "decisions": [
+      "D314",
+      "D466"
+     ],
+     "status": "todo"
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "name": "Finish",
+   "weeks": "4-8 weeks",
+   "items": [
+    {
+     "id": "4.1",
+     "title": "Music",
+     "who": "Both",
+     "what": "You pick from 2-3 tracks for each of the four places. Layers rise with the fight.",
+     "areas": [
+      25
+     ],
+     "decisions": [
+      "D447",
+      "D448",
+      "D449"
+     ],
+     "status": "todo"
+    },
+    {
+     "id": "4.2",
+     "title": "Gamepad",
+     "who": "Both",
+     "what": "Claude drafts the layout and you tune it on a real pad.",
+     "areas": [
+      27
+     ],
+     "decisions": [
+      "D454",
+      "D455"
+     ],
+     "status": "todo"
+    },
+    {
+     "id": "4.3",
+     "title": "Accessibility",
+     "who": "Claude",
+     "what": "Captions, colour-blind colours, a shake slider, hold or toggle, and text size.",
+     "areas": [
+      26
+     ],
+     "decisions": [
+      "D452"
+     ],
+     "status": "todo"
+    },
+    {
+     "id": "4.4",
+     "title": "Lore and names",
+     "who": "You",
+     "what": "Titles for the Ice, Lightning and Stone gods, and any story text.",
+     "areas": [
+      2,
+      10
+     ],
+     "decisions": [
+      "D251"
+     ],
+     "status": "todo"
+    },
+    {
+     "id": "4.5",
+     "title": "Bug sweep",
+     "who": "Claude",
+     "what": "No major bugs left in any mode.",
+     "areas": [
+      29,
+      30
+     ],
+     "decisions": [
+      "D350"
+     ],
+     "status": "todo"
+    },
+    {
+     "id": "4.6",
+     "title": "Release build and credits",
+     "who": "Claude",
+     "what": "No cheat keys, and credits for every free asset.",
+     "areas": [
+      32,
+      28
+     ],
+     "decisions": [
+      "D272",
+      "D344"
+     ],
+     "status": "todo"
+    },
+    {
+     "id": "4.7",
+     "title": "Friends and family playtest",
+     "who": "You",
+     "what": "Their first 15 minutes, then three runs per mode.",
+     "areas": [
+      34,
+      1,
+      3
+     ],
+     "decisions": [
+      "D314",
+      "D330"
+     ],
+     "status": "todo"
+    }
+   ]
+  }
+ ]
+}

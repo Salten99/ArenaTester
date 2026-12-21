@@ -1,0 +1,6 @@
+{
+  "name": "build-hub",
+  "version": "0.1.0",
+  "description": "Pantheon Valley 2.0 build hub: every part of the game in build order. Click one to work on it.",
+  "types": "./types/index.d.ts"
+}
