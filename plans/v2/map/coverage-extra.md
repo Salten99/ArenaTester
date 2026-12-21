@@ -139,3 +139,7 @@ Read by `coverage.py`. One line per item the text search misses: `- group | item
 - Decisions ledger | D233 Earlier sound decisions kept as built: sound is in 2.0 with a full sou | map/tickets/24-01 | Stage 5 decision
 - Decisions ledger | D234 Earlier music decisions kept as built: music is in 2.0, no voices or b | map/tickets/25-01 | Stage 5 decision
 - Decisions ledger | D235 Earlier controls decisions kept: Windows, keyboard and mouse plus full | map/tickets/27-01 | Stage 5 decision
+- Decisions ledger | D236 Earlier asset decisions kept as built: D20, D22, D23, D24, D25, D28, D | map/tickets/28-01 | Stage 5 decision
+- Decisions ledger | D237 Earlier testing decisions kept as built: D14, D11, the arena and valle | map/tickets/30-01 | Stage 5 decision
+- Decisions ledger | D238 Performance: the Council X plan (profile, then readability, then the c | map/tickets/31-01 | Stage 5 decision
+- Decisions ledger | D239 Earlier tools decisions kept as built: D22, D23, D24, D25, D143, D144. | map/tickets/32-01 | Stage 5 decision

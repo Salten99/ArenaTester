@@ -1,7 +1,7 @@
 # Asset production plan: earlier decisions
 Type: grilling
 Branch: 28 Asset production plan
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: 00-decisions-ledger.md section 2 (D20, D22-D25, D28, D31, D32) and section 9; 01-brief.md "Who does what"; 02-breadth.md row 28
@@ -25,4 +25,4 @@ Overtaken and shown for reference only: D26 (generated art replaces free assets)
 - 1,208 `.glb` files exist: 1,092 in `gen/` (script-made stand-ins), 78 `free/`, 30 `own/`, 5 `kaykit/`, 3 `fx/` (00-state/F-art.md section 1).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D236). "Keep as built". Earlier asset decisions kept as built: D20, D22, D23, D24, D25, D28, D31, D32; the 1,092 stand-ins in gen/ stay until each is replaced; D26, D27, D29 stay overtaken.

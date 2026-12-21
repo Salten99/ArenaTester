@@ -1,7 +1,7 @@
 # Tools: earlier decisions
 Type: grilling
 Branch: 32 Tools
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: 00-decisions-ledger.md D15, D22, D23, D24, D25, D143, D144; 02-breadth.md row 32; 00-state/M-branches-tools.md section 4
@@ -20,4 +20,4 @@ Go through each earlier decision about tools. Keep, change or drop each:
 - Tool inventory and status: 00-state/M-branches-tools.md section 4.
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D239). "Keep as built". Earlier tools decisions kept as built: D22, D23, D24, D25, D143, D144.

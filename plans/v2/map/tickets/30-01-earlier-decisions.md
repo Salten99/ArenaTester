@@ -1,7 +1,7 @@
 # Testing and quality: earlier decisions
 Type: grilling
 Branch: 30 Testing and quality
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: none
 Sources: 00-decisions-ledger.md D11, D14; 00-state/A-build-tests.md; 02-breadth.md row 30 ("keep the suites")
@@ -20,4 +20,4 @@ Keep as built: both suites and the nine hand-run scenes stay as they are.
 - LEAN-4: the user kept all nine tool scenes (00-state/N-bugs.md LEAN-4).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D237). "Keep as built". Earlier testing decisions kept as built: D14, D11, the arena and valley suites run by tools/run_tests.bat, and all nine hand-run scenes.

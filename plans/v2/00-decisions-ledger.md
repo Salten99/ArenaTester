@@ -250,6 +250,10 @@ Date shorthand: "12-18" = 2026-12-18.
 | D233 | Earlier sound decisions kept as built: sound is in 2.0 with a full sound plan; the user does not make the sounds; the old Milestone 2 wording (D84, D87) is dropped; the 12 sounds in sfx.gd stay until the plan replaces them. | "Keep as built" | 2026-12-21 | `plans/v2/map/tickets/24-01` | HOLDS |
 | D234 | Earlier music decisions kept as built: music is in 2.0, no voices or barks; the user does not make the music; its source is its own ticket. | "Keep as built" | 2026-12-21 | `plans/v2/map/tickets/25-01` | HOLDS |
 | D235 | Earlier controls decisions kept: Windows, keyboard and mouse plus full gamepad (R2-11); the 22-action key map; rebinding in the Controls menu; O toggles the retro look (D39). D131 is dropped. | "Keep; drop D131" | 2026-12-21 | `plans/v2/map/tickets/27-01` | HOLDS |
+| D236 | Earlier asset decisions kept as built: D20, D22, D23, D24, D25, D28, D31, D32; the 1,092 stand-ins in gen/ stay until each is replaced; D26, D27, D29 stay overtaken. | "Keep as built" | 2026-12-21 | `plans/v2/map/tickets/28-01` | HOLDS |
+| D237 | Earlier testing decisions kept as built: D14, D11, the arena and valley suites run by tools/run_tests.bat, and all nine hand-run scenes. | "Keep as built" | 2026-12-21 | `plans/v2/map/tickets/30-01` | HOLDS |
+| D238 | Performance: the Council X plan (profile, then readability, then the crowd split) and the 2026-12-18 baseline frame numbers are kept; the crowd split (phase 2) still needs the user's OK. | "Keep both; phase 2 still needs your OK" | 2026-12-21 | `plans/v2/map/tickets/31-01` | HOLDS |
+| D239 | Earlier tools decisions kept as built: D22, D23, D24, D25, D143, D144. | "Keep as built" | 2026-12-21 | `plans/v2/map/tickets/32-01` | HOLDS |
 
 ---
 
