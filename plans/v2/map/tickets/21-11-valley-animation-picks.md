@@ -1,7 +1,7 @@
 # Valley animation picks: restore or drop
 Type: grilling
 Branch: 21 Characters, creatures and animation
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: 17-16 Valley mode content: swimming and emotes in valley mode, stay or go (whether swimming and emotes stay in valley mode)
 Sources: ArenaGame `HANDOFF.md` line 32 (picks removed); lane N HO-3 (LEFT, play-test needed); lane M line 136
@@ -19,4 +19,4 @@ Also (from 15-10): which clip set the villagers use; the cheer clip is missing t
 - `game/models/picked` was not checked against the valley picks (lane M line 136, unchecked).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D424), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all ten". The arena clips are used everywhere, the valley too.

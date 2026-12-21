@@ -1,7 +1,7 @@
 # Which models the user makes by hand
 Type: grilling
 Branch: 20 Art direction and style guide
-Status: open
+Status: closed
 Blocked by: 20-04 Style guide: what it must fix
 Needs from other branches: 28-02 Asset production plan: master asset list (the asset list the user's time is planned against)
 Sources: plans/v2/01-brief.md ("some models (which ones is a ticket)"); ledger D31; lane F section 12 (question 7)
@@ -16,4 +16,4 @@ Cap the list by hours: the user states how many hours a week go to hand-made mod
 - The user's modelling time is the critical path (`plans/modular-destruction/PLAN.md`, OPEN item, branch 28). Time available: 5-10 hours a week (`plans/v2/01-brief.md`, Limits).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D418), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all seven". The user makes the modular pieces and the player body; everything else comes from Polyfork or free sources (D240).

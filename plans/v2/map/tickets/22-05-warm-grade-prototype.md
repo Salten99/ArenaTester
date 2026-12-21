@@ -1,7 +1,7 @@
 # Warm grade and arena lighting: before and after
 Type: prototype
 Branch: 22 Materials, shaders, lighting and atmosphere
-Status: open
+Status: closed
 Blocked by: 22-03 The sky and fog: one set for all modes, or three
 Needs from other branches: 20-03 Look prototype: the same scene in 2-3 looks (the look chosen in 20-03); 23-02 Effect look: follows the style guide (the readability rule (the cut glow and the hit flash must read with 40 enemies and the grade on))
 Sources: old ticket 26 (warm grade and arena lighting, open, phase 1); small-magic PLAN; lane H section 6
@@ -18,4 +18,4 @@ Build a before and after of the Colosseum with the warm grade, plus one fire spe
 - Ticket 26 decision (2026-12-18), `docs/wayfinder/tickets/26-warm-grade.md`.
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D429), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all ten". The warm grade before-and-after is built with the look prototype.

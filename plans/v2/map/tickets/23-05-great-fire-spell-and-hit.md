@@ -1,7 +1,7 @@
 # What a great fire spell and a great hit look like
 Type: prototype
 Branch: 23 Visual effects
-Status: open
+Status: closed
 Blocked by: 23-02 Effect look follows the style guide; 23-04 Three screen effects: shockwave, cut line, flash
 Needs from other branches: 10-02 Lord of the Forge's spells on the new systems (the fire spell (Lord of the Forge) and its kit)
 Sources: old ticket 11 (effects look, what a great fire spell and a great hit look like); old ticket 26 (before and after of one fire spell and one hit); ticket 26 readability rule
@@ -17,4 +17,4 @@ Make one fire spell and one hit, in the chosen look, for the user to react to. T
 - Rendered frame cost is not measured (lane I, headless only).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D436), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all seven". One great fire spell and one great hit are made after the look prototype.

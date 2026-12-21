@@ -1,7 +1,7 @@
 # Colosseum post stack: which passes stay
 Type: grilling
 Branch: 22 Materials, shaders, lighting and atmosphere
-Status: open
+Status: closed
 Blocked by: 22-05 Warm grade and arena lighting: before and after
 Needs from other branches: 31-03 Performance budgets: a frame budget for each mode (the frame budget for each mode)
 Sources: lane H section 3 (cost notes); lane I (frame times, headless only); ticket 25 and 26
@@ -15,4 +15,4 @@ In the Colosseum, SSAO, glow, fog, colour adjustment and the shadowed sun are al
 - Headless frame times only, no rendered numbers. The figures 40 enemies about 2.5 ms and 498 soldiers about 6.3 ms come from the branch 31 question text; they are not found in `plans/v2/00-state/I-performance.md` (unchecked).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D430), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all ten". All four Colosseum post passes stay.

@@ -1,7 +1,7 @@
 # Damage numbers and blood: cap, pool, setting, or none
 Type: grilling
 Branch: 23 Visual effects
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: 26-04 What the settings screen holds (the player controls for effects (a setting for gore or effect density, if any))
 Sources: lane H section 5 and section 10 (question 3); lane N SCALE-1 (CONFIRMED), SCALE-2 (UNCHECKED); ledger D41, D42; 2026-12-18 audit
@@ -21,4 +21,4 @@ Damage numbers have no cap (one Label3D and one tween per hit). Blood has no per
 - No player setting exists for gore or effect density (lane H section 7).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D438), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all seven". Damage numbers and blood get a cap (31-06's numbers), plus a setting to turn damage numbers off.

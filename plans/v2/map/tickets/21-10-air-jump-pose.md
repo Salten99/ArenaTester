@@ -1,7 +1,7 @@
 # Air jump pose
 Type: grilling
 Branch: 21 Characters, creatures and animation
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: 06-04 Jump, charged jump, fall gravity and double jump + 06-05 Dash, dodge and the god dash rows (whether double jump and air dash exist in 2.0)
 Sources: `docs/AUDIT_2026-12-19b.md` item 6; lane N (2026-12-19b item 6); lane G section 6
@@ -18,4 +18,4 @@ In the air the player always shows `Jump_Idle`. The `_air_clip()` pick still run
 - The clip names in `Rig_Medium_MovementBasic.glb`: `Jump_Full_Long`, `Jump_Full_Short`, `Jump_Idle`, `Jump_Land`, `Jump_Start` (lane G section 3).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D423), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all ten". One pose for all of air time (Jump_Idle), as today.

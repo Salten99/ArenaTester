@@ -1,7 +1,7 @@
 # Style guide: what it must fix
 Type: grilling
 Branch: 20 Art direction and style guide
-Status: open
+Status: closed
 Blocked by: 20-03 Look prototype: the same scene in 2-3 looks
 Needs from other branches: none
 Sources: old ticket 11 (look); lane F sections 1, 7, 8, 11 (unchecked items 7 and 12); `mockups/sculta/style_ref/STYLE.md`; brief ("the assets and art are at a stable point"); rebuild answer for branch 20 (02-breadth.md)
@@ -22,4 +22,4 @@ Also (from 26-03): the fonts for the one UI look (font choice for the one UI loo
 - The 2.0 brief says the look is set before any asset is made to it (brief, "How the plan is worked").
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D417), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all seven". STYLE.md stays as it is and is rewritten once the prototype picks a look.

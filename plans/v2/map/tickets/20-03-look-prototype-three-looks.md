@@ -1,7 +1,7 @@
 # Look prototype: the same scene in 2-3 looks
 Type: prototype
 Branch: 20 Art direction and style guide
-Status: open
+Status: closed
 Blocked by: 20-02 Which looks the look prototype builds
 Needs from other branches: 28: Asset production plan: licence check for models already on disk (28-06); Asset production plan: licence check for Polyfork picks and new sources (28-07)
 Sources: 2026-12-19 brief ("the look is picked from a prototype"); lane F sections 7 and 8; lane H; old ticket 11 (effects look, closed, taken over); plans/v2/01-brief.md
@@ -21,4 +21,5 @@ Build the same scene in 2-3 looks, made from real free and Polyfork models, for 
 - Style references: `mockups/sculta/style_ref/STYLE.md` names the three pictures and a 60-400 face budget for most weapons.
 
 ## Resolution
-(empty until closed) The user's pick, with the date and the screenshots chosen.
+Closed 2026-12-21 (D416), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all seven". The look prototype builds looks A and B (D223) from Polyfork and free models, first when building starts.
+ The user's pick, with the date and the screenshots chosen.

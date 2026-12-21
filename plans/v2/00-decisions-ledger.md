@@ -430,6 +430,30 @@ Date shorthand: "12-18" = 2026-12-18.
 | D413 | Provisional: The arena pit stays dug for the whole run (like D304). | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/19-11` | HOLDS (provisional) |
 | D414 | Provisional: Enemies slow a little in dug sand; quicksand stays as built. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/19-12` | HOLDS (provisional) |
 | D415 | Provisional: Timber, awnings and props burn; frost and sand put fire out; burning weakens timber supports. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/19-13` | HOLDS (provisional) |
+| D416 | Provisional: The look prototype builds looks A and B (D223) from Polyfork and free models, first when building starts. | "Take all seven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/20-03` | HOLDS (provisional) |
+| D417 | Provisional: STYLE.md stays as it is and is rewritten once the prototype picks a look. | "Take all seven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/20-04` | HOLDS (provisional) |
+| D418 | Provisional: The user makes the modular pieces and the player body; everything else comes from Polyfork or free sources (D240). | "Take all seven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/20-08` | HOLDS (provisional) |
+| D419 | Provisional: The stand-ins are deleted at build start (D240) and replaced kind by kind as each system is built. | "Take all seven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/20-09` | HOLDS (provisional) |
+| D420 | Provisional: The 18 data names with no model are filled from Polyfork or free sources when their system is built. | "Take all seven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/20-10` | HOLDS (provisional) |
+| D421 | Provisional: Claude sets import rules (scale, face count, texture size), a checker tests every import, and the user tunes the values. | "Take all seven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/20-11` | HOLDS (provisional) |
+| D422 | Provisional: One texture size cap, PNG files, kept beside each model. | "Take all seven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/20-12` | HOLDS (provisional) |
+| D423 | Provisional: One pose for all of air time (Jump_Idle), as today. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/21-10` | HOLDS (provisional) |
+| D424 | Provisional: The arena clips are used everywhere, the valley too. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/21-11` | HOLDS (provisional) |
+| D425 | Provisional: God specials and casts use today's Ranged_Magic clips. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/21-12` | HOLDS (provisional) |
+| D426 | Provisional: The retro filter stays on until the look prototype decides. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/22-02` | HOLDS (provisional) |
+| D427 | Provisional: Three sky and fog settings, one per mode, as today. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/22-03` | HOLDS (provisional) |
+| D428 | Provisional: Tone mapping stays as today (the Colosseum's curve in its scene, linear in the valley and arena). | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/22-04` | HOLDS (provisional) |
+| D429 | Provisional: The warm grade before-and-after is built with the look prototype. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/22-05` | HOLDS (provisional) |
+| D430 | Provisional: All four Colosseum post passes stay. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/22-06` | HOLDS (provisional) |
+| D431 | Provisional: The Fire skin shader stays, cheapened only if it is over budget. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/22-07` | HOLDS (provisional) |
+| D432 | Provisional: Which shaders stay is decided after the look prototype; all stay until then. | "Take all ten" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/22-08` | HOLDS (provisional) |
+| D433 | Provisional: Effects follow the style guide once the look is chosen. | "Take all seven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/23-02` | HOLDS (provisional) |
+| D434 | Provisional: Hit and Cleave placeholder effects are replaced first, then spells. | "Take all seven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/23-03` | HOLDS (provisional) |
+| D435 | Provisional: The three screen effects (shockwave, Cleave's cut line, flash) are built and measured at 1080p as written. | "Take all seven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/23-04` | HOLDS (provisional) |
+| D436 | Provisional: One great fire spell and one great hit are made after the look prototype. | "Take all seven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/23-05` | HOLDS (provisional) |
+| D437 | Provisional: Damage labels, blood and effects are pooled; enemy bodies are still made new. | "Take all seven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/23-07` | HOLDS (provisional) |
+| D438 | Provisional: Damage numbers and blood get a cap (31-06's numbers), plus a setting to turn damage numbers off. | "Take all seven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/23-08` | HOLDS (provisional) |
+| D439 | Provisional: Every effect is played once off-screen while the arena loads, so the first one does not stall. | "Take all seven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/23-09` | HOLDS (provisional) |
 
 ---
 

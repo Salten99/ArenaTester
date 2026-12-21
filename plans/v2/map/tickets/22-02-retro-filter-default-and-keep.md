@@ -1,7 +1,7 @@
 # The retro screen filter: default on or off, and kept or not
 Type: grilling
 Branch: 22 Materials, shaders, lighting and atmosphere
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: 27-04 Keep the input map and rebinding (the control keys (the O toggle is in the controls)); 20: Look prototype: the same scene in 2-3 looks (20-03)
 Sources: L-paper-trail X10 (Not resolved, needs the user, D39); ArenaGame `HANDOFF.md` lines 25-27; GodsGame `HANDOFF.md` lines 33-35; lane H section 4 and 8 (contradiction 1); lane N
@@ -23,4 +23,4 @@ Also: the valley ground still uses grit textures made for the filter (HANDOFF op
 - Whether the user's `profile.json` has `retro_look` set is unchecked (lane H section 4).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D426), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all ten". The retro filter stays on until the look prototype decides.

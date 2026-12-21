@@ -1,7 +1,7 @@
 # Tone mapping: which curve for 2.0
 Type: grilling
 Branch: 22 Materials, shaders, lighting and atmosphere
-Status: open
+Status: closed
 Blocked by: 22-03 The sky and fog: one set for all modes, or three
 Needs from other branches: none
 Sources: lane H section 3 and section 8 (contradiction 3); ticket 26 council (custom curve pass only if the look falls short)
@@ -20,4 +20,4 @@ Which tone curve does 2.0 use? The Colosseum scene uses tone mode 4 with white 6
 - The valley comment "Retro look: plain colors, no film curve" (lane H section 8).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D428), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all ten". Tone mapping stays as today (the Colosseum's curve in its scene, linear in the valley and arena).

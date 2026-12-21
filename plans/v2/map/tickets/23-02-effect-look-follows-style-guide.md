@@ -1,7 +1,7 @@
 # Effect look: follows the style guide
 Type: grilling
 Branch: 23 Visual effects
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: 20-03 Look prototype: the same scene in 2-3 looks + 20-04 Style guide: what it must fix (the chosen look (20-03) and the style guide (20-04)); 20: Style guide: what it must fix (20-04)
 Sources: old ticket 11 (effects look, closed, taken over by the Small Magic overhaul); lane H section 5; plans/small-magic-overhaul/PLAN.md
@@ -19,4 +19,4 @@ Effects are placeholders built from simple meshes (`game/scripts/combat/vfx.gd`)
 - Ticket 11 was closed and taken over by the Small Magic overhaul (2026-12-18).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D433), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all seven". Effects follow the style guide once the look is chosen.

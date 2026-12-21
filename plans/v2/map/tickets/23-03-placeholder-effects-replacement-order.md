@@ -1,7 +1,7 @@
 # Placeholder effects: which are replaced first
 Type: grilling
 Branch: 23 Visual effects
-Status: open
+Status: closed
 Blocked by: 23-02 Effect look follows the style guide
 Needs from other branches: 10-02 Lord of the Forge's spells on the new systems + 10-03 Warden of Winter's spells on the new systems + 10-04 Storm Caller's spells on the new systems + 10-05 Lord of Beasts' spells on the new systems + 10-06 Dune Keeper's spells on the new systems (which spells each god has (the spells with the most effect work))
 Sources: lane H section 5 (effects file table); lane H section 7 (gaps)
@@ -14,4 +14,4 @@ Keep as built: the placeholders in vfx.gd stay as they are today. . Which placeh
 - No effect pool exists (lane H section 7).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D434), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all seven". Hit and Cleave placeholder effects are replaced first, then spells.
