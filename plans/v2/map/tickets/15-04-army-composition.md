@@ -1,7 +1,7 @@
 # Army composition in a field battle
 Type: grilling
 Branch: 15 Allies, factions and armies
-Status: open
+Status: closed
 Blocked by: Allies, factions and armies: earlier decisions; Army and villager rows in use: check at runtime
 Needs from other branches: 13-03 Enemy roles in a fight (the enemy roles, so each army type has a role)
 Sources: 00-state/E2-world.md section 3; 00-decisions-ledger.md D91; 02-breadth.md (15)
@@ -16,4 +16,4 @@ Which soldiers make up the enemy army in a 2.0 field battle, and which make up y
 - `army_units.json` has Ranged, Magic and Boss roles (E2 section 3).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D298). "Take all five". The Field Battle enemy army gets archers, mages and large units (D91), not only today's two foe types.

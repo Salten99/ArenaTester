@@ -1,7 +1,7 @@
 # Playtesting and logging: who plays, how many runs, and when
 Type: grilling
 Branch: 34 Playtesting and logging
-Status: open
+Status: closed
 Blocked by: Playtesting and logging: earlier decisions
 Needs from other branches: 33-03 a weekly rhythm for 5 to 10 hours (the user's play time)
 Informs: 30-07 Testing and quality: the hands-on feel check (the playtest plan can be decided before one hands-on feel check)
@@ -17,4 +17,4 @@ Who plays 2.0, and how many runs does each person play? Choices: the user only, 
 - Council XI asked for three runs to death (00-decisions-ledger.md D85).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D314). "Take all six". The user plays first, then friends and family after the first build; 3 runs per mode before a result counts.

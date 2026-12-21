@@ -305,6 +305,30 @@ Date shorthand: "12-18" = 2026-12-18.
 | D288 | Godly gifts are earned as today; only the gift rows for the five kept gods stay, plus the duo gifts between them; the rest are cut when built (D187). | "Take all three" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/04-05` | HOLDS |
 | D289 | The Colosseum keeps its listed boss every 5th wave; valley bosses stay as built. | "Take all three" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/14-08` | HOLDS |
 | D290 | A valley run ends in the final battle, at today's size (500 on the field), fitting D224. | "Take all three" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/14-12` | HOLDS |
+| D291 | Climbing stays as built: climbable walls at the climb speed, pop up at the top; the tower gap height is 17-09's. | "Take all seven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/06-08` | HOLDS |
+| D292 | Gliding (angel and bird races) is dropped, since a race is a look only (D203). | "Take all seven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/06-12` | HOLDS |
+| D293 | The mount keeps every part as built: riding, double jump, attack force, absorb, headbutt, trample, companion, send away and come back (X), the mark, the road speed bonus (D116). | "Take all seven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/06-13` | HOLDS |
+| D294 | Runs start in third person; T still toggles first person. | "Take all seven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/07-03` | HOLDS |
+| D295 | Each weapon keeps the attack clips it plays today. | "Take all seven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/21-04` | HOLDS |
+| D296 | Enemies keep their hit, stagger, knockdown, launch and get-up clips as built. | "Take all seven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/21-05` | HOLDS |
+| D297 | Creatures keep their own clip names, mapped to roles as today. | "Take all seven" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/21-06` | HOLDS |
+| D298 | The Field Battle enemy army gets archers, mages and large units (D91), not only today's two foe types. | "Take all five" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/15-04` | HOLDS |
+| D299 | Your side keeps the valley's five line blocks that follow you. | "Take all five" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/15-05` | HOLDS |
+| D300 | Factions join through events (D81); reputation decides which events and trade open (D202). | "Take all five" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/15-09` | HOLDS |
+| D301 | All 11 valley regions stay, each with its own animals, monster and myths (D113). | "Take all five" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/17-04` | HOLDS |
+| D302 | Villages keep the D112 layout: double size, walls built by each race, three roads. | "Take all five" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/17-13` | HOLDS |
+| D303 | Falling debris hurts an enemy by mass times speed over a threshold; heavy blocks knock enemies down; light rubble does nothing. | "Take all six" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/18-03` | HOLDS |
+| D304 | The Colosseum stays wrecked for the whole run; rubble stays (D20). | "Take all six" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/18-05` | HOLDS |
+| D305 | Hold-then-rearm: neighbouring blocks hold firm for 3 s after a break, in combat_tuning.tres. | "Take all six" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/18-11` | HOLDS |
+| D306 | The four Polyfork picks (sword, chakram, wand, battle axe) stay outside the game until the look prototype picks a look (D223). | "Take all six" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/20-07` | HOLDS |
+| D307 | The Sculta Round 3 weapon rebuild is dropped (D248); the Polyfork picks are used instead. | "Take all six" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/28-10` | HOLDS |
+| D308 | Unread data columns and tables are cleared when each system is built. | "Take all six" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/29-07` | HOLDS |
+| D309 | Quit and save stay as D253: only closing the window saves a valley run. | "Take all six" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/26-06` | HOLDS |
+| D310 | The key map stays; rebinding a used key unbinds the other action with a note; a reserved key is refused with a message (today it is silent). | "Take all six" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/27-04` | HOLDS |
+| D311 | HUD timers, status rules, the Ignite and Ice reactions, the ranged token and wing mutation all get tests. | "Take all six" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/30-08` | HOLDS |
+| D312 | Frame target: 60 fps on screen, measured rendered on this PC (D244). | "Take all six" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/31-03` | HOLDS |
+| D313 | Old branches and worktrees stay until paper fights are ported (D257); then the user picks from the list. | "Take all six" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/33-06` | HOLDS |
+| D314 | The user plays first, then friends and family after the first build; 3 runs per mode before a result counts. | "Take all six" (bundled round) | 2026-12-21 | `plans/v2/map/tickets/34-06` | HOLDS |
 
 ---
 

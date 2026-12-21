@@ -1,7 +1,7 @@
 # Arena structures after a wave
 Type: grilling
 Branch: 18 Destruction and modular building
-Status: open
+Status: closed
 Blocked by: One hit: whole building or steps
 Needs from other branches: 14-02 Wave tuning: check the readers and the stall path (the wave gap length (WAVE_GAP, 5 s today))
 Sources: modular-destruction PLAN.md section 9 #4; docs/wayfinder/tickets/19-breaking-rules.md (rebuild in the wave gap); 00-state/L-paper-trail.md
@@ -15,4 +15,4 @@ Do arena structures rebuild between waves, or does the arena stay wrecked for th
 - The council's rebuild rule: skip cells with a body inside, a few cells per tick of the wave gap (same ticket, council notes).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D304). "Take all six". The Colosseum stays wrecked for the whole run; rubble stays (D20).

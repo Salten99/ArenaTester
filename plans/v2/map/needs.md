@@ -10,12 +10,8 @@ Each open ticket that needs a decision from another branch. Each need names the 
 | 05-09 Score, failure and endings: the 2026-12-18 left endings | 34-03 Playtesting and logging: the result kinds for a run (whether the playtest log's "left" line is changed after this answer) |
 | 06-05 Dash, dodge and the god dash rows | 10-09 Abilities per god and how often you cast (which god dash rows exist (Forge, Ice, Storm, Earth, Sand)) |
 | 06-07 Wall run, wall jump and wall grace | 16-03 What each 2.0 map is for, and its size and layout (which levels have walls to run on) |
-| 06-08 Climbing mossy walls and tower climbs | 16-03 What each 2.0 map is for, and its size and layout (which levels have climbable walls and towers) |
 | 06-10 Ledges: check how the ledge grab works, then decide | 16-03 What each 2.0 map is for, and its size and layout (whether levels place ledge anchors) |
 | 06-11 Swimming: keep, rework or rebuild | 19-10 Water and craters (where deep water goes in 2.0 terrain); 16-02 Which maps 2.0 ships (which maps have water) |
-| 06-12 Gliding for angel and bird races: keep or drop | 12-02 Do races exist in 2.0, and what do they do (whether angel and bird races exist in 2.0) |
-| 06-13 The mount: keep, rework or rebuild in the arena | 03-02 Modes and flow: which modes stay and what happens to the rest (which modes have the mount); 16-03 What each 2.0 map is for, and its size and layout (where mounts are used (roads, fields)) |
-| 07-03 Default view: first person or third person | 16-03 What each 2.0 map is for, and its size and layout (whether the opening area is a special map (the old opening hill)) |
 | 07-06 Lock-on: wanted in 2.0 or not | 08-13 The chain (grapple hook): keep, rework or drop (the chain and the combat aim rules) |
 | 07-07 Camera shake and kick | 23-10 Feedback kit: hit-stop, squash, shake and jolt (separate shake and jolt channels (the feedback kit decision)); 08-07 Hit-stop: keep, change or drop (hit-stop) |
 | 07-08 Spyglass (Z): keep, rework or drop | 04-03 Progression and meta: what counts across modes (whether the bestiary fills from arena kills and runs); 06-13 The mount: keep, rework or rebuild in the arena (mount orders through the spyglass) |
@@ -44,21 +40,14 @@ Each open ticket that needs a decision from another branch. Each need names the 
 | 13-10 Enemies and AI: which branch owns enemy navigation | 18: Navigation rebuild after digging and rubble (18-23) |
 | 14-10 Colossus: role and model | 20-03 Look prototype: the same scene in 2-3 looks (the chosen look, for the boss model); 21-06 Creature clip names and rigs (the rig it uses (stone humanoid)); 28-02 Asset production plan: master asset list (whether a model for it is on the asset list (generated models stay until replaced, D24)); 16: Which maps 2.0 ships (16-02) |
 | 14-13 Waves, encounters and bosses: monster and encounter mix per valley region | 17: Which of the 11 valley regions stay in 2.0 (17-04) |
-| 15-04 Army composition in a field battle | 13-03 Enemy roles in a fight (the enemy roles, so each army type has a role) |
-| 15-05 Ally formation layout | 16-02 Which maps 2.0 ships + 16-03 What each 2.0 map is for, and its size and layout (which field battle map or maps 2.0 has) |
 | 15-07 What the player can order in a field battle | 27-03 Gamepad action map (the input map for any order key) |
-| 15-09 Factions and tribes | 17-05 What barbarian camps are for in 2.0 + 17-06 Is there a home base in 2.0, and what is it for + 17-07 What tribes do in 2.0 (what camps, home base and tribes are for); 02-03 World, setting and tone: names and titles (the naming rule for factions (no invented names)) |
 | 15-10 Villagers' cheer | 21-11 Valley animation picks: restore or drop (which clip set the villagers use; the cheer clip is missing today) |
 | 16-04 Which map is the first built fully from pieces | 18-12 Structure file format (the structure format and the first kit (pieces made by the user)); 18-25 Milestones A to D and the first playable moment (the first playable moment (Colosseum pillar in the Test arena)) |
 | 16-05 Field battle map size for 2.0 | 31-03 Performance budgets: a frame budget for each mode (frame budget for 400 soldiers on one map); 15: Paper fights (15-02) |
 | 16-06 The level planner: keep it, replace it, or retire it | 32-06 Tools: the level planner + 18-22 Sketch tool and map tool: one editor plugin or two (the map tool's save format and the one-editor-plugin question) |
-| 17-04 Which of the 11 valley regions stay in 2.0 | 19-02 Terrain and plants: what stays (the terrain and plant set each region uses) |
 | 17-09 Height of the tower climb gap | 06-04 Jump, charged jump, fall gravity and double jump (the jump height the arena uses (traversal)); 06-08 Climbing mossy walls and tower climbs (the climb rule for towers); 06: Jump, charged jump, fall gravity and double jump (06-04) |
 | 17-11 How long a valley run is, and what ends it | 03-03 Modes and flow: the front door (the modes and their front door); 05-04 Score, failure and endings: how Play and Tutorial end + 05-05 Score, failure and endings: how Field Battle ends (how every mode ends and the recap) |
-| 17-13 Villages: keep the D112 layout or change it | 19-02 Terrain and plants: what stays (the village ground and its plants) |
 | 17-16 Valley mode content: swimming and emotes in valley mode, stay or go | 06: Swimming: keep, rework or rebuild (06-11) |
-| 18-03 Falling debris: what it does to enemies | 29: Code architecture and health: when to split the big files (29-02) |
-| 18-05 Arena structures after a wave | 14-02 Wave tuning: check the readers and the stall path (the wave gap length (WAVE_GAP, 5 s today)) |
 | 18-07 Enemy paths around rubble | 13-09 Enemies and AI: enemy pathing and movement (enemy pathing and how enemies choose a route) |
 | 18-09 Craters and broken buildings inside a run | 04-02 Progression and meta: save system and Quit (the 2.0 save system) |
 | 18-10 Destroyed things across save and reload | 04-02 Progression and meta: save system and Quit (the 2.0 save system) |
@@ -82,13 +71,9 @@ Each open ticket that needs a decision from another branch. Each need names the 
 | 19-12 Dug sand and quicksand: effects on enemies | 13-09 Enemies and AI: enemy pathing and movement (enemy movement on soft ground) |
 | 19-13 Fire in the arena | 18-16 Breaking rules per piece and material + 33-10 Production and workflow: Small Magic phase two, go or wait (breaking rules per piece and material, and Phase two go or stop); 10-02 Lord of the Forge's spells on the new systems (which spells set things on fire); 23-05 What a great fire spell and a great hit look like (fire effects) |
 | 20-03 Look prototype: the same scene in 2-3 looks | 28: Asset production plan: licence check for models already on disk (28-06); Asset production plan: licence check for Polyfork picks and new sources (28-07) |
-| 20-07 Polyfork picks: copy into the game, and with which credit | 32-02 Tools: the Sculta compiler (the status of the Sculta compiler (decides whether the Sculta round 3 weapons can be built)) |
 | 20-08 Which models the user makes by hand | 28-02 Asset production plan: master asset list (the asset list the user's time is planned against) |
 | 20-09 Replacing the stand-in models: order and who | 28-05 Asset production plan: order for replacing stand-in models + 28-03 Asset production plan: who makes each asset (who makes each replacement and when) |
 | 20-10 Eighteen data names with no model file | 17-14 Valley mode content: shrines in 2.0, valley only or any mode (whether the god shrines stay in valley mode, shrine_* rows); 12-06 The elemental avatar: the Fire skin in play + 12-07 The other three elemental skins: colours and bodies (whether the element avatars keep a body slot per god); 12: The elemental avatar: the Fire skin in play (12-06); The other three elemental skins: colours and bodies (12-07); 17: Valley mode content: shrines in 2.0, valley only or any mode (17-14) |
-| 21-04 Player attack clips for each moveset | 09-03 Which classes stay in 2.0 and what each one is + 09-05 Weapon moves per class (weapon_moveset.gd): keep, rework or rebuild (the weapon classes and movesets (Fists, Heavy, Blade, Twin, Polearm) and what each one needs) |
-| 21-05 Enemy hit, stagger, knockdown and get-up clips | 13-03 Enemy roles in a fight (the enemy roles, which decide how many reactions each needs) |
-| 21-06 Creature clip names and rigs | 14-03 Arena wave mix and count + 14-08 Bosses per arena setting and valley (the list of creatures in each wave and boss) |
 | 21-10 Air jump pose | 06-04 Jump, charged jump, fall gravity and double jump + 06-05 Dash, dodge and the god dash rows (whether double jump and air dash exist in 2.0) |
 | 21-11 Valley animation picks: restore or drop | 17-16 Valley mode content: swimming and emotes in valley mode, stay or go (whether swimming and emotes stay in valley mode) |
 | 21-12 Clip names for each god's specials and casts | 10-09 Abilities per god and how often you cast (each god's kit (the specials and casts each god has)) |
@@ -118,30 +103,24 @@ Each open ticket that needs a decision from another branch. Each need names the 
 | 26-03 One look for every screen (prototype) | 20-03 Look prototype: the same scene in 2-3 looks (the chosen look); 22-05 Warm grade and arena lighting: before and after (materials and grade); 20-04 Art direction and style guide: style guide, what it must fix (also the fonts for the one UI look) |
 | 26-04 What the settings screen holds | 27-04 Keep the input map and rebinding (rebinding keys); 22-02 The retro screen filter: default on or off, and kept or not (retro look on/off) |
 | 26-05 Accessibility basics | 23-04 Three screen effects: shockwave, cut line, flash (effects that flash or shake the screen); 24-04 Which events get a sound in 2.0 (sound cues that need a visual stand-in) |
-| 26-06 Quit and save behaviour | 04-02 save system and Quit (the 2.0 save system) |
 | 26-07 What the in-fight HUD shows | 27-06 Help screen rewrite (help screen keys); 23-10 Feedback kit: hit-stop, squash, shake and jolt (effect and hit feedback); 31-10 Performance budgets: a windowed frame-time test (valley only; the HUD update cost is still unchecked) |
 | 26-08 Menus and HUD that work with a gamepad | 27-03 Gamepad action map (the gamepad button layout); 27-02 Gamepad button support research (the research result) |
 | 26-11 Field Battle HUD: what it shows | 15-04 Army composition in a field battle (what the HUD must show about the army) |
 | 27-03 Gamepad action map | 08-03 Light attack and combo: keep, rework or rebuild (attack); 08-04 Heavy attack and heavy charge (heavy attack); 06-06 Slide: which time stays (slide); 06-05 Dash, dodge and the god dash rows (dash and dodge); 09-07 Sidearms: the bow and the staff on C and the wheel (switch weapon); 06-03 Walk, run, sprint and acceleration: keep, rework or rebuild (sprint); 06-04 Jump, charged jump, fall gravity and double jump (double jump) |
-| 27-04 Keep the input map and rebinding | 26-02 Which screens 2.0 has (where the Controls menu lives) |
 | 27-06 Help screen rewrite | 26-02 Which screens 2.0 has (where help lives) |
 | 27-07 Debug keys in release builds | 34-02 what each run writes to the log (whether the playtest log and overlay stay in the shipped game) |
 | 28-02 Asset production plan: master asset list | 20-04 Style guide: what it must fix (the chosen style guide); 16-03 What each 2.0 map is for, and its size and layout (the levels and map pieces each level needs); 18-15 Drawing and collision of pieces (the destruction piece list); 19-02 Terrain and plants: what stays (nature and plant models); 21-06 Creature clip names and rigs (characters, creatures and clip needs); 23-03 Placeholder effects: which are replaced first (effect needs); 24-04 Which events get a sound in 2.0 (sound effect list); 26-03 One look for every screen (prototype) (UI art) |
 | 28-04 Asset production plan: order of the user's modular pieces | 18-15 Drawing and collision of pieces (the full list of modular pieces); 16-03 What each 2.0 map is for, and its size and layout (which maps need which pieces) |
 | 28-05 Asset production plan: order for replacing stand-in models | 20-03 Look prototype: the same scene in 2-3 looks (the chosen look (which stand-ins fail it)) |
-| 28-10 Asset production plan: the blocked Round 3 weapon rebuild | 32-02 the Sculta compiler (the Sculta decision); 09-03 Which classes stay in 2.0 and what each one is (which weapon classes and picks the game needs) |
 | 28-11 Asset production plan: naming and folder rules for assets | 20-04 Style guide: what it must fix (the style guide's naming needs) |
 | 29-03 Code architecture and health: the "from Pantheon Valley" sections | 17-04 Which of the 11 valley regions stay in 2.0 (which valley systems 2.0 keeps); 03-02 which modes stay and what happens to the rest (the modes that stay) |
 | 29-05 Code architecture and health: which open bugs are fixed before building | 11-02 Statuses of the shelved gods: drop or park (status rules for shelved gods); 30-02 define a major bug (the definition of a major bug) |
 | 29-06 Code architecture and health: dead code and duplicates | 21-10 Air jump pose (the jump clips decision (_air_clip)); 11-02 Statuses of the shelved gods: drop or park (the shelved gods' statuses) |
-| 29-07 Code architecture and health: unread data columns and tables | 04-07 starting options table (which progression tables 2.0 keeps); 12-02 Do races exist in 2.0, and what do they do (whether races exist in 2.0 and which stats they use) |
 | 29-10 Code architecture and health: data formats for 2.0 | 04-02 save system and Quit (the save system's shape) |
 | 30-02 Testing and quality: define a major bug | 27-07 Debug keys in release builds (which debug keys ship); 34-02 what each run writes to the log (how runs are logged) |
 | 30-05 Testing and quality: the hand-run scenes | 32-05 which tools 2.0 keeps (which tools the 2.0 tool set keeps) |
 | 30-07 Testing and quality: the hands-on feel check | 34-06 who plays, how many runs, and when (how the runs are logged and who plays); 08-01 earlier decisions (combat feel rules); 06-01 earlier decisions (movement feel rules) |
-| 30-08 Testing and quality: systems with no test | 13-01 earlier decisions (enemy rules to test); 11-01 earlier decisions (status rules to test) |
 | 30-09 Testing and quality: the test-quality findings | 29-05 which open bugs are fixed before building (the open bug list decision) |
-| 31-03 Performance budgets: a frame budget for each mode | 03-02 which modes stay and what happens to the rest (the modes that remain) |
 | 31-06 Performance budgets: caps for damage numbers, blood and effects | 23-03 Placeholder effects: which are replaced first (effect rules (what each effect is)); 18-21 Destruction bench: measured budget (destruction piece count limits) |
 | 31-07 Performance budgets: the crowd split (Council X phase 2) | 15-04 Army composition in a field battle (the battle and crowd design the split serves) |
 | 31-08 Performance budgets: physics interpolation | 06-01 earlier decisions (movement feel the change must keep) |
@@ -154,11 +133,9 @@ Each open ticket that needs a decision from another branch. Each need names the 
 | 32-08 Tools: the Blender helper scripts for the user's own models | 28-12 the route from Blender to Godot (the route from Blender to Godot) |
 | 32-09 Tools: the feel lab | 06-01 earlier decisions (movement feel rules); 08-01 earlier decisions (combat feel rules) |
 | 33-02 Production and workflow: 2.0 milestones | 01-02 the pillars (the pillars (milestones are checked against them)) |
-| 33-06 Production and workflow: clean up the old branches and worktrees | 15-01 earlier decisions (whether the battle work in claude/festive-meitner-b5a1be is kept) |
 | 33-10 Production and workflow: Small Magic phase two, go or wait | 18-21 Destruction bench: measured budget (destruction bench result) |
 | 34-02 Playtesting and logging: what each run writes to the log | 05-07 what the run recap shows (the run recap and the result kinds); 03-04 how long a run lasts in each mode (the run structure in each mode) |
 | 34-03 Playtesting and logging: the result kinds for a run | 05-02 does a death end a valley run (how a valley run ends); 05-04 how Play and Tutorial end (how Play and Tutorial end); 05-05 how Field Battle ends (how Field Battle ends) |
 | 34-04 Playtesting and logging: arena deaths and the profile | 04-02 save system and Quit (the profile and save design) |
 | 34-05 Playtesting and logging: how notes from play become tickets | 33-03 a weekly rhythm for 5 to 10 hours (the rhythm and the review after each 10 tickets) |
-| 34-06 Playtesting and logging: who plays, how many runs, and when | 33-03 a weekly rhythm for 5 to 10 hours (the user's play time) |
 | 34-07 First 15 minutes with a friend | 26-02 Which screens 2.0 has (the menu a friend meets first); 03-02 which modes stay and what happens to the rest (what a friend can reach) |

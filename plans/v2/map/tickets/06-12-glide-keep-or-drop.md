@@ -1,7 +1,7 @@
 # Gliding for angel and bird races: keep or drop
 Type: grilling
 Branch: 6 Movement and traversal
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: 12-02 Do races exist in 2.0, and what do they do (whether angel and bird races exist in 2.0)
 Sources: E1-player.md 6.3 (races.json not read)
@@ -17,4 +17,4 @@ Does gliding stay? It applies only to races angel and bird (GLIDERS, player.gd:1
 - Whether races.json lists angel or bird and whether they are kept: unchecked.
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D292). "Take all seven". Gliding (angel and bird races) is dropped, since a race is a look only (D203).

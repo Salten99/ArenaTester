@@ -1,7 +1,7 @@
 # Keep the input map and rebinding
 Type: grilling
 Branch: 27 Controls and input
-Status: open
+Status: closed
 Blocked by: Controls and input: earlier decisions
 Needs from other branches: 26-02 Which screens 2.0 has (where the Controls menu lives)
 Sources: 02-breadth.md branch 27 ("keep the input map"); 00-state/K-ui-controls.md section 2 (controls menu), section 3, section 7 and section 10 question 7
@@ -18,4 +18,4 @@ Decide also: whether the list of rebindable actions (`REBINDABLE`, `controls.gd`
 - The breadth answer: keep the input map (02-breadth.md branch 27).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D310). "Take all six". The key map stays; rebinding a used key unbinds the other action with a note; a reserved key is refused with a message (today it is silent).

@@ -1,7 +1,7 @@
 # Code architecture and health: unread data columns and tables
 Type: grilling
 Branch: 29 Code architecture and health
-Status: open
+Status: closed
 Blocked by: Code architecture and health: earlier decisions
 Needs from other branches: 04-07 starting options table (which progression tables 2.0 keeps); 12-02 Do races exist in 2.0, and what do they do (whether races exist in 2.0 and which stats they use)
 Sources: 00-state/N-bugs.md LEAN-1, LEAN-2; 00-state/L-paper-trail.md section 1.1 (unread tables, race stat columns); 02-breadth.md row 4 ("clear out or wire the unread tables")
@@ -16,4 +16,4 @@ Keep as built: every column and table stays as it is today. Decision on races be
 - The data files are `game/data/*.json`, edited directly (CLAUDE.md).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D308). "Take all six". Unread data columns and tables are cleared when each system is built.

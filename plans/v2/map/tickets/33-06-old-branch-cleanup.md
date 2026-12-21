@@ -1,7 +1,7 @@
 # Production and workflow: clean up the old branches and worktrees
 Type: grilling
 Branch: 33 Production and workflow
-Status: open
+Status: closed
 Blocked by: Production and workflow: sessions, worktrees and branches
 Needs from other branches: 15-01 earlier decisions (whether the battle work in claude/festive-meitner-b5a1be is kept)
 Sources: 00-plan-for-the-plan.md Part 2 H3 and D9; 00-state/M-branches-tools.md sections 1, 2 and 3; 00-state/L-paper-trail.md section 1.2
@@ -16,4 +16,4 @@ Keep as built: every old branch and worktree stays until the user picks it. Cand
 - The dirty counts on the worktrees are unchecked (00-state/M-branches-tools.md section 3).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D313). "Take all six". Old branches and worktrees stay until paper fights are ported (D257); then the user picks from the list.

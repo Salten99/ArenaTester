@@ -194,3 +194,27 @@ Read by `coverage.py`. One line per item the text search misses: `- group | item
 - Decisions ledger | D288 Godly gifts are earned as today; only the gift rows for the five kept  | map/tickets/04-05 | Stage 5 decision
 - Decisions ledger | D289 The Colosseum keeps its listed boss every 5th wave; valley bosses stay | map/tickets/14-08 | Stage 5 decision
 - Decisions ledger | D290 A valley run ends in the final battle, at today's size (500 on the fie | map/tickets/14-12 | Stage 5 decision
+- Decisions ledger | D291 Climbing stays as built: climbable walls at the climb speed, pop up at | map/tickets/06-08 | Stage 5 decision
+- Decisions ledger | D292 Gliding (angel and bird races) is dropped, since a race is a look only | map/tickets/06-12 | Stage 5 decision
+- Decisions ledger | D293 The mount keeps every part as built: riding, double jump, attack force | map/tickets/06-13 | Stage 5 decision
+- Decisions ledger | D294 Runs start in third person; T still toggles first person. | map/tickets/07-03 | Stage 5 decision
+- Decisions ledger | D295 Each weapon keeps the attack clips it plays today. | map/tickets/21-04 | Stage 5 decision
+- Decisions ledger | D296 Enemies keep their hit, stagger, knockdown, launch and get-up clips as | map/tickets/21-05 | Stage 5 decision
+- Decisions ledger | D297 Creatures keep their own clip names, mapped to roles as today. | map/tickets/21-06 | Stage 5 decision
+- Decisions ledger | D298 The Field Battle enemy army gets archers, mages and large units (D91), | map/tickets/15-04 | Stage 5 decision
+- Decisions ledger | D299 Your side keeps the valley's five line blocks that follow you. | map/tickets/15-05 | Stage 5 decision
+- Decisions ledger | D300 Factions join through events (D81); reputation decides which events an | map/tickets/15-09 | Stage 5 decision
+- Decisions ledger | D301 All 11 valley regions stay, each with its own animals, monster and myt | map/tickets/17-04 | Stage 5 decision
+- Decisions ledger | D302 Villages keep the D112 layout: double size, walls built by each race,  | map/tickets/17-13 | Stage 5 decision
+- Decisions ledger | D303 Falling debris hurts an enemy by mass times speed over a threshold; he | map/tickets/18-03 | Stage 5 decision
+- Decisions ledger | D304 The Colosseum stays wrecked for the whole run; rubble stays (D20). | map/tickets/18-05 | Stage 5 decision
+- Decisions ledger | D305 Hold-then-rearm: neighbouring blocks hold firm for 3 s after a break,  | map/tickets/18-11 | Stage 5 decision
+- Decisions ledger | D306 The four Polyfork picks (sword, chakram, wand, battle axe) stay outsid | map/tickets/20-07 | Stage 5 decision
+- Decisions ledger | D307 The Sculta Round 3 weapon rebuild is dropped (D248); the Polyfork pick | map/tickets/28-10 | Stage 5 decision
+- Decisions ledger | D308 Unread data columns and tables are cleared when each system is built.  | map/tickets/29-07 | Stage 5 decision
+- Decisions ledger | D309 Quit and save stay as D253: only closing the window saves a valley run | map/tickets/26-06 | Stage 5 decision
+- Decisions ledger | D310 The key map stays; rebinding a used key unbinds the other action with  | map/tickets/27-04 | Stage 5 decision
+- Decisions ledger | D311 HUD timers, status rules, the Ignite and Ice reactions, the ranged tok | map/tickets/30-08 | Stage 5 decision
+- Decisions ledger | D312 Frame target: 60 fps on screen, measured rendered on this PC (D244). | map/tickets/31-03 | Stage 5 decision
+- Decisions ledger | D313 Old branches and worktrees stay until paper fights are ported (D257);  | map/tickets/33-06 | Stage 5 decision
+- Decisions ledger | D314 The user plays first, then friends and family after the first build; 3 | map/tickets/34-06 | Stage 5 decision

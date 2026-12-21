@@ -1,7 +1,7 @@
 # Which of the 11 valley regions stay in 2.0
 Type: grilling
 Branch: 17 Valley mode content
-Status: open
+Status: closed
 Blocked by: Valley mode content: earlier decisions; Which valley data rows are read at runtime
 Needs from other branches: 19-02 Terrain and plants: what stays (the terrain and plant set each region uses)
 Informs: 14-13 Waves, encounters and bosses: monster and encounter mix per valley region (14-13 waits on this ticket)
@@ -16,4 +16,4 @@ The valley has 11 regions: highlands, old_forest, river_farmland, grassland_step
 - Which regions the run actually visits is part of the usage check (ticket "Which valley data rows are read at runtime"), unchecked until then.
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D301). "Take all five". All 11 valley regions stay, each with its own animals, monster and myths (D113).

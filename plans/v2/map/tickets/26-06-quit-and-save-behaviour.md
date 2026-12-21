@@ -1,7 +1,7 @@
 # Quit and save behaviour
 Type: grilling
 Branch: 26 UI, HUD and menus
-Status: open
+Status: closed
 Blocked by: Which screens 2.0 has
 Needs from other branches: 04-02 save system and Quit (the 2.0 save system)
 Sources: 00-state/D-modes.md section 6 question Q6; 00-state/D-modes.md section 3 (run save), section 4; 00-state/L-paper-trail.md (branch 4 save state, OPEN)
@@ -21,4 +21,4 @@ Keep as built: each exit does what it does today (listed above).
 - Arena runs are not saved (`Run.end` returns early when inactive; D-modes section 1, item 3).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D309). "Take all six". Quit and save stay as D253: only closing the window saves a valley run.

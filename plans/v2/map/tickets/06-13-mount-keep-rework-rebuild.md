@@ -1,7 +1,7 @@
 # The mount: keep, rework or rebuild in the arena
 Type: grilling
 Branch: 6 Movement and traversal
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: 03-02 Modes and flow: which modes stay and what happens to the rest (which modes have the mount); 16-03 What each 2.0 map is for, and its size and layout (where mounts are used (roads, fields))
 Sources: E1-player.md 6.4; ledger D2, D54, D104, D116; HANDOFF (kept from valley)
@@ -17,4 +17,4 @@ What parts of the mount stay in 2.0? Parts: riding (speeds, double jump, jump sp
 - Ledger D104 mounts are in (valley); D2 kept from the valley; D54 mount orders; D116 road speed 25% (Claude's suggestion inside the row, status UNCLEAR).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D293). "Take all seven". The mount keeps every part as built: riding, double jump, attack force, absorb, headbutt, trample, companion, send away and come back (X), the mark, the road speed bonus (D116).

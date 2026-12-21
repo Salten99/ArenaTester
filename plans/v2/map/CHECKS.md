@@ -70,3 +70,10 @@ One entry after every 10 closed tickets (D165). Each checks that the open count 
 - **Tools:** check_links problems 0, cycles 0; coverage 0 gaps (D276-D290 pinned).
 - **Dashboard:** refreshed. **Push:** valley-mode pushed (D275).
 - **Changes:** D276 (a valley run aims at 2-4 hours, with no time limit); D277 (a shrine is a random-chance event that lets you respawn; without one a death ends the run); D284 (everyone can parry).
+
+## Check 11: 2026-12-21
+- **Open count:** 191 → 167 (24 closed in bundled round 3, D291-D314). It dropped.
+- **Tools:** check_links problems 0, cycles 0; coverage 0 gaps.
+- **Dashboard:** refreshed. **Push:** valley-mode pushed (D275).
+- **Way of working:** rounds now carry 6-7 tickets per question, about 25 a round (user, 2026-12-21).
+- **Changes:** D292 gliding dropped; D298 Field Battle enemy army gets archers, mages and large units; D304 the Colosseum stays wrecked all run.

@@ -1,7 +1,7 @@
 # Player attack clips for each moveset
 Type: grilling
 Branch: 21 Characters, creatures and animation
-Status: open
+Status: closed
 Blocked by: 21-03 UAL clips: in the game, or dropped
 Needs from other branches: 09-03 Which classes stay in 2.0 and what each one is + 09-05 Weapon moves per class (weapon_moveset.gd): keep, rework or rebuild (the weapon classes and movesets (Fists, Heavy, Blade, Twin, Polearm) and what each one needs)
 Sources: old ticket 13 (player attack animations, open, blocked by 12); lane G sections 6, 9; movesets map (Ice double jump names none yet)
@@ -19,4 +19,4 @@ Which clips does each moveset use for its combo, heavy attack and finisher? And 
 - Strike timing table `STRIKES` at `game/scripts/visual/character_model.gd` lines 681-690 (lane G section 4).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D295). "Take all seven". Each weapon keeps the attack clips it plays today.

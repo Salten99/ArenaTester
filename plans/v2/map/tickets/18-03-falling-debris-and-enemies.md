@@ -1,7 +1,7 @@
 # Falling debris: what it does to enemies
 Type: grilling
 Branch: 18 Destruction and modular building
-Status: open
+Status: closed
 Blocked by: One hit: whole building or steps
 Needs from other branches: 29: Code architecture and health: when to split the big files (29-02)
 Sources: modular-destruction PLAN.md section 9 #2; 00-state/L-paper-trail.md (debris hurting enemies, branch 18); docs/wayfinder/tickets/19-breaking-rules.md (debris hurting enemies); 03-council findings (debris layer cannot hit enemies)
@@ -15,4 +15,4 @@ What does falling debris do to an enemy it hits: damage, knockdown, a crush kill
 - The council suggested damage and knockdown by mass times speed, with heavy blocks able to kill (PLAN section 9 #2, suggestion).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D303). "Take all six". Falling debris hurts an enemy by mass times speed over a threshold; heavy blocks knock enemies down; light rubble does nothing.

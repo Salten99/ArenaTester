@@ -1,7 +1,7 @@
 # Climbing mossy walls and tower climbs
 Type: grilling
 Branch: 6 Movement and traversal
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: 16-03 What each 2.0 map is for, and its size and layout (which levels have climbable walls and towers)
 Informs: 17-09 Height of the tower climb gap (the climbing rules can be decided before the tower climb gap height)
@@ -19,4 +19,4 @@ Which climb rules stay? (a) Climb walls in group climbable at the climb speed, p
 - HANDOFF.md (ArenaGame) lines 19-20: tower climb gap changed from 3.6 m to 4.3 m; ledger D95 says towers are climbs but has no decision on the gap.
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D291). "Take all seven". Climbing stays as built: climbable walls at the climb speed, pop up at the top; the tower gap height is 17-09's.

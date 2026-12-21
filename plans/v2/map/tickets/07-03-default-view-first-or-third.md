@@ -1,7 +1,7 @@
 # Default view: first person or third person
 Type: grilling
 Branch: 7 Camera
-Status: open
+Status: closed
 Blocked by: 07-02 Check the camera's starting view before deciding the default
 Needs from other branches: 16-03 What each 2.0 map is for, and its size and layout (whether the opening area is a special map (the old opening hill))
 Sources: L-paper-trail (Council XI left the camera open); ledger D51; E1-player.md 1.13
@@ -17,4 +17,4 @@ Which view does a new run start in: first person, third person, or the user choo
 - Camera appears in 15 test files (names not read).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D294). "Take all seven". Runs start in third person; T still toggles first person.

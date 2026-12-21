@@ -1,7 +1,7 @@
 # Creature clip names and rigs
 Type: grilling
 Branch: 21 Characters, creatures and animation
-Status: open
+Status: closed
 Blocked by: none
 Needs from other branches: 14-03 Arena wave mix and count + 14-08 Bosses per arena setting and valley (the list of creatures in each wave and boss)
 Sources: lane G sections 2, 8, 12 (question 5), unchecked item 3; old ticket 12
@@ -16,4 +16,4 @@ Keep as built: each creature keeps its own clip names, as today. . Creatures use
 - Animals tumble as one solid body on death; `beast_model.gd` line 132 onward.
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D297). "Take all seven". Creatures keep their own clip names, mapped to roles as today.

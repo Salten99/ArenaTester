@@ -1,7 +1,7 @@
 # Hold-then-rearm time
 Type: grilling
 Branch: 18 Destruction and modular building
-Status: open
+Status: closed
 Blocked by: One hit: whole building or steps
 Needs from other branches: none
 Sources: modular-destruction PLAN.md section 9 #16; section 1 point 5
@@ -14,4 +14,4 @@ How long is the hold-then-rearm step: how long after a break do the neighbouring
 - The project rule: feel numbers belong in combat_tuning.tres (ArenaGame CLAUDE.md, working rules).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D305). "Take all six". Hold-then-rearm: neighbouring blocks hold firm for 3 s after a break, in combat_tuning.tres.

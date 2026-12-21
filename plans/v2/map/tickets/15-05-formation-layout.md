@@ -1,7 +1,7 @@
 # Ally formation layout
 Type: grilling
 Branch: 15 Allies, factions and armies
-Status: open
+Status: closed
 Blocked by: Allies, factions and armies: earlier decisions
 Needs from other branches: 16-02 Which maps 2.0 ships + 16-03 What each 2.0 map is for, and its size and layout (which field battle map or maps 2.0 has)
 Sources: 00-state/E2-world.md sections 3 and 9 (table row for 77d3230, and the open-ground row a367937); 02-breadth.md (15: formations)
@@ -16,4 +16,4 @@ Where does your side stand in a field battle, and how does it move? Two layouts 
 - Open-ground straight stepping (festive a367937): `open_height` is absent in valley-mode; the rest is not checked line by line (E2 section 9, unchecked).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D299). "Take all five". Your side keeps the valley's five line blocks that follow you.

@@ -1,7 +1,7 @@
 # Performance budgets: a frame budget for each mode
 Type: grilling
 Branch: 31 Performance budgets
-Status: open
+Status: closed
 Blocked by: Performance budgets: the target machine
 Needs from other branches: 03-02 which modes stay and what happens to the rest (the modes that remain)
 Sources: 00-state/I-performance.md "Gaps" and "Windowed numbers"; 02-breadth.md row 31; 01-brief.md "Scope in" (modes)
@@ -15,4 +15,4 @@ What is the frame target, and the budget in milliseconds per frame, for each mod
 - The harness has no windowed frame-time command (00-state/I-performance.md).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D312). "Take all six". Frame target: 60 fps on screen, measured rendered on this PC (D244).

@@ -1,7 +1,7 @@
 # Enemy hit, stagger, knockdown and get-up clips
 Type: grilling
 Branch: 21 Characters, creatures and animation
-Status: open
+Status: closed
 Blocked by: 21-03 UAL clips: in the game, or dropped
 Needs from other branches: 13-03 Enemy roles in a fight (the enemy roles, which decide how many reactions each needs)
 Sources: old ticket 14 (enemy reaction animations, open, blocked by 12); lane G sections 7, 9, 12 (question 1)
@@ -17,4 +17,4 @@ Keep as built: the reaction clips the enemies use today. . Which clips do enemie
 - Animals and monsters tumble as one body, not ragdoll bones (`beast_model.gd` line 132).
 
 ## Resolution
-(empty until closed)
+Closed 2026-12-21 (D296). "Take all seven". Enemies keep their hit, stagger, knockdown, launch and get-up clips as built.
