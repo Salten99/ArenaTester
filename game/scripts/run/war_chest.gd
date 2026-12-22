@@ -51,9 +51,7 @@ func muster(helpers: Array, behind: Vector3, front: Vector3) -> void:
 	for k in owned(s, "champion"):
 		var pick: Array = large if not large.is_empty() else melee
 		if not pick.is_empty():
-			var e: Enemy = valley.waves.spawn(pick[0].unit_id, Vector3.INF, Enemy.Team.FRIENDLY)
-			e.make_giant()
-			helpers.append(e)
+			helpers.append(valley.waves.spawn(pick[0].unit_id, Vector3.INF, Enemy.Team.FRIENDLY, false, 1.0, true))
 	var side := Vector3(-front.z, 0.0, front.x)
 	var n := owned(s, "catapult")
 	for k in n:

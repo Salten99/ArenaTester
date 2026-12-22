@@ -1322,7 +1322,7 @@ func _shoot(info: DamageInfo, damage_type: String) -> void:
 	if p == null:
 		Combat.deal(target, info)  # no effects layer: hit as before
 		return
-	p.hostile = true
+	p.hostile = team != Team.FRIENDLY  # a friend's shot hits only enemies
 	p.player = target if team >= 0 else player  # a field battle's shot flies at whoever it aims at
 	p.lifetime = (from.distance_to(at) + 12.0) / speed
 	if magic:

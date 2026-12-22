@@ -149,7 +149,7 @@ func note(stat: String, amount := 1.0) -> void:
 func checkpoint(label: String) -> void:
 	if not active:
 		return
-	if player != null and is_instance_valid(player):
+	if player != null and is_instance_valid(player) and not player.is_dead():  # fallen: keep the health you wake with
 		state.hp = player.health.hp
 	state.rng_state = RunRng.rng.state
 	SaveSystem.save_run(state, label)

@@ -427,6 +427,8 @@ func _reveal() -> void:
 
 
 func remember_position() -> void:
+	if player.is_dead():
+		return  # you wake at the shrine (wake_at_shrine), not where you fell
 	var p := player.global_position
 	Run.state.player_pos = [snappedf(p.x, 0.1), snappedf(p.y, 0.1), snappedf(p.z, 0.1)]
 
@@ -941,7 +943,13 @@ func _on_player_died() -> void:
 		return
 	Playtest.death()
 	hud.show_message("You fell...", 0.0)
-	get_tree().create_timer(2.0).timeout.connect(Flow.goto_valley)
+	# This valley's own method, so leaving drops it; it waits while the menu is open.
+	get_tree().create_timer(2.0, false).timeout.connect(_wake_up)
+
+
+func _wake_up() -> void:
+	if Run.active:  # not after "Save and quit" or "Abandon"
+		Flow.goto_valley()
 
 
 ## F12 (debug): straight to Count Fuckula's final battle.

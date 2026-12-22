@@ -120,6 +120,8 @@ func _ready() -> void:
 		"test_wall_occluders",
 		"test_audit_2026_12_19",
 		"test_fight_death_is_logged",
+		"test_quitting_while_fallen",
+		"test_friendly_shots",
 	]
 	if OS.get_environment("ONLY") != "":  # ONLY=test_mount,test_stealth runs just those
 		tests = tests.filter(func(name): return name in OS.get_environment("ONLY").split(","))
@@ -1873,7 +1875,10 @@ func test_war_chest() -> void:
 	v.debug_final_battle()
 	var extra := WarChest.owned(s, "veterans") * WarChest.VETERANS_EACH + WarChest.owned(s, "champion")
 	check(v.helpers.size() == maxi(t.final_battle_min_side, t.battle_home_warriors + extra + Diplomacy.allies(s).size() * t.battle_ally_warriors), "veterans and the champion stand in your line (%d)" % v.helpers.size())
-	check(v.helpers.any(func(h): return h.giant), "the champion is a giant")
+	var champions: Array = v.helpers.filter(func(h): return h.giant)
+	check(champions.size() == 1 and is_equal_approx(champions[0].size_scale, t.giant_scale) \
+		and champions[0].health.max_hp >= GameData.num(GameData.unit(champions[0].unit_id), "hp") * t.giant_health_mult \
+		and is_equal_approx(champions[0]._visual.scale.x, t.giant_scale), "the champion is a giant, in size and health too")
 	check(v.war.engines.size() == 1, "the catapult stands behind it")
 	await _frames(int((t.time_between_waves + 1.0) * 60))
 	var foes: Array = v.waves.members.filter(func(e): return is_instance_valid(e) and e.team == Enemy.Team.HOSTILE)
@@ -3030,3 +3035,50 @@ func test_fight_death_is_logged() -> void:
 	v.shrines.spots = []  # no shrine to wake at: the fall shows "Try again" here instead of reloading the valley
 	v._on_player_died()
 	check(Playtest.fights.size() == before + 1 and not Playtest.fights.back().won and Playtest._fight_id == "", "the fight you fell in is logged as lost")
+
+
+## Quitting during "You fell..." keeps the shrine wake-up, and no new run starts over the save.
+func test_quitting_while_fallen() -> void:
+	var v: Valley = await _valley(93)
+	var spot: Dictionary = v.shrines.spots.back()
+	v.player.global_position = spot.pos + Vector3.UP
+	v.shrines.interact()
+	await _frames(1)
+	while v.hud.is_choosing():
+		v.hud._pick(0)
+		await _frames(2)
+	v.player.global_position += Vector3(40, 0, 0)
+	v.player.health.take(99999.0)
+	check(v.player.is_dead(), "the player fell")
+	v.remember_position()
+	Run.checkpoint("menu")  # as "Save and quit" does
+	var saved := SaveSystem.load_run()
+	var at := Vector3(saved.player_pos[0], saved.player_pos[1], saved.player_pos[2])
+	check(saved.hp < 0.0 and at.distance_to(spot.pos) < 5.0, "quitting while fallen: you still wake at the shrine at full health (hp %.0f)" % saved.hp)
+	Run.active = false
+	Flow.pending_encounter = "untouched"
+	v._wake_up()
+	check(Flow.pending_encounter == "untouched", "after leaving, the wake-up opens no new valley")
+	Flow.pending_encounter = ""
+
+
+## A friendly archer's or mage's shot hits the enemy, not the shooter or a friend in the way.
+func test_friendly_shots() -> void:
+	var p: Player = _arena.player
+	for id in ["human_longbowman", "human_battle_priest"]:
+		var shooter: Enemy = _arena.waves.spawn(id, Vector3.INF, Enemy.Team.FRIENDLY)
+		var friend: Enemy = _arena.waves.spawn("human_longbowman", Vector3.INF, Enemy.Team.FRIENDLY)
+		var foe: Enemy = _arena.waves.spawn("barb_raider", Vector3.INF, Enemy.Team.HOSTILE)
+		for e: Enemy in [shooter, friend, foe]:
+			e.set_physics_process(false)
+			e.health.setup(500.0)
+		shooter.global_position = p.global_position + Vector3(6, 0, 0)
+		friend.global_position = shooter.global_position + Vector3(0, 0, -3)
+		foe.global_position = shooter.global_position + Vector3(0, 0, -6)
+		shooter.target = foe
+		shooter._shoot(DamageInfo.make(10.0, "Physical", DamageInfo.Kind.ENEMY, shooter), "Physical")
+		await _frames(60)
+		check(shooter.health.hp == 500.0 and friend.health.hp == 500.0, "%s: its shot leaves friends alone" % id)
+		check(foe.health.hp < 500.0, "%s: and hits the enemy" % id)
+		for e: Enemy in [shooter, friend, foe]:
+			e.queue_free()

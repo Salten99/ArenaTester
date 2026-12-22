@@ -71,13 +71,15 @@ func next_wave() -> void:
 
 ## `token` is a unit id.
 ## team, mini_boss and army: the valley's fights (Enemy.Team; -1 an arena foe).
-func spawn(token: String, near: Vector3 = Vector3.INF, team := -1, mini_boss := false, army := 1.0) -> Enemy:
+func spawn(token: String, near: Vector3 = Vector3.INF, team := -1, mini_boss := false, army := 1.0, giant := false) -> Enemy:
 	var shield := token.ends_with(SHIELD_TAG)  # "horde_skeleton_warrior#shield": one with a shield (arena tactics)
 	token = token.trim_suffix(SHIELD_TAG)
 	var e := Enemy.new()
 	e.setup(token, player, director, team)
 	if mini_boss:
 		e.make_mini_boss()
+	if giant:
+		e.make_giant()
 	e.peaceful = false  # called into a fight, it fights
 	if team >= 0:
 		e.corrupted = corrupted and team == Enemy.Team.HOSTILE
