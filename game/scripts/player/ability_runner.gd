@@ -229,7 +229,7 @@ func _burn_ground(a: Dictionary, player: Node, land: Vector3, r: float) -> void:
 	var t: CombatTuning = GameData.tuning
 	var tick := 0.5
 	var burn := DamageInfo.make(player._boosted(GameData.num(a, "base_damage") * t.ult_fire_ground_damage * tick, "Fire", "Magic", null), "Fire", DamageInfo.Kind.STATUS, player).with_status("fire")
-	var h := Hazard.spawn(land, r, t.ult_fire_ground_time, tick, burn, Color(0.25, 0.03, 0.01))  # scorched dark, so the flames on it show
+	var h := Hazard.spawn(land, r, t.ult_fire_ground_time, tick, burn, Color(0.25, 0.03, 0.01), not ElementFx.quiet)  # scorched dark, so the flames on it show; the Fireball draws none
 	if h != null:
 		var flames := ElementFx.aura("Fire", r)
 		if flames != null:
