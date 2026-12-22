@@ -22,7 +22,7 @@ Ledger rows:
 - Valley victory: the final battle won (Run.end(true)); the run ends, the save is deleted and the profile is updated (D-modes.md section 3).
 - Valley loss: only the custom battle's loss ends the run (valley.gd:1074). Falls do not (valley.gd:1063-1064 comment: "Falling doesn't end the run").
 - Arena: death shows "You fell." and Try again; clearing the waves shows "The arena is cleared!" (arena.gd:249-253, 536-540).
-- Ticket 06 (docs/wayfinder/tickets/06-run-loop.md) asked the same question for the demo: how a run goes from start to death, what the score counts, what the death screen shows, how restart works. Its questions are asked in the tickets below.
+- Ticket 06 (plans/wayfinder/tickets/06-run-loop.md) asked the same question for the demo: how a run goes from start to death, what the score counts, what the death screen shows, how restart works. Its questions are asked in the tickets below.
 
 ## Resolution
 Closed 2026-12-20 (D169). "Keep as built": D75, D76, D77 and D80 hold; D84 stays overtaken. The same day 05-02 (D170) overtook the death part of D76 and D77.

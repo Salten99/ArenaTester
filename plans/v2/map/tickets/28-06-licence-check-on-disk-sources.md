@@ -26,7 +26,7 @@ Checked 2026-12-19. Paths are repo-relative to `ArenaGame` unless marked `GodsGa
 - Pack zip in the user's Downloads: `Universal Animation Library 2[Standard].zip` (19 files). Its `License.txt` says CC0 1.0 the same way.
 - Note: `GodsGame/CREDITS.md` lists neither UAL pack; it lists only the KayKit and Farm/Dinosaur packs.
 
-**2. `ArenaGame/game/tests/retarget_ual.gd` clip names: the script names no clips.** It names only the packs and prefixes: `UAL1_` -> `itch/quaternius-ual1/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb`, `UAL2_` -> `itch/quaternius-ual2/Universal Animation Library 2[Standard]/Unreal-Godot/UAL2_Standard.glb` (lines 9-10). The paths match the folders in GodsGame, so the packs' file names are right.
+**2. `ArenaGame/game/dev/retarget_ual.gd` clip names: the script names no clips.** It names only the packs and prefixes: `UAL1_` -> `itch/quaternius-ual1/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb`, `UAL2_` -> `itch/quaternius-ual2/Universal Animation Library 2[Standard]/Unreal-Godot/UAL2_Standard.glb` (lines 9-10). The paths match the folders in GodsGame, so the packs' file names are right.
 - Clip lists read from the GLB JSON headers (`UAL1_Standard.glb`: 43 clips, `UAL2_Standard.glb`: 43 clips), e.g. UAL1 has `Idle_Loop`, `Walk_Loop`, `Sword_Attack`, `Punch_Jab`; UAL2 has `Sword_Regular_A`, `Sword_Heavy_Combo`, `Slide_Start`, `Hit_Knockback`.
 
 **3. `ArenaGame/game/models/free/` and KayKit weapons: licence source found in GodsGame, not in ArenaGame.**

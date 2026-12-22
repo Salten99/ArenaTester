@@ -1,5 +1,0 @@
-# Hook sword: wrapped grip, steel pommel, blade ending in a barbed hook toward +x
-_prof = [(-0.02,0.1),(0.02,0.1),(0.02,0.36),(0.09,0.40),(0.159,0.40),(0.11,0.47),(-0.032,0.488)]
-blade = extrude2d(_prof, -0.02, 0.02) | rot(90,0,0) | mat("steel", color=(0.75,0.76,0.8), metallic=0.9, roughness=0.3)
-grip = box(0.045,0.05,0.2, at=(0,0,0.03)) | bevel(all, 0.005) | mat("leather_red", color=(0.7,0.25,0.12), roughness=0.8)
-pommel = box(0.06,0.062,0.044, at=(0,0,-0.092)) | bevel(all, 0.005) | mat("steel", color=(0.75,0.76,0.8), metallic=0.9, roughness=0.3)

@@ -1,6 +1,0 @@
-# Lance, leaf head up +Z
-shaft = cyl(0.02,1.4,segs=10,z0=-0.2) | mat("wood",color=(0.68,0.55,0.38),roughness=0.8)
-head = extrude2d([(0,1.2),(0.05,1.3),(0.082,1.4),(0.04,1.5),(0,1.56),(-0.04,1.5),(-0.082,1.4),(-0.05,1.3)],-0.031,0.031) | rot(90,0,0) | mat("gold",color=(0.85,0.65,0.3),metallic=0.7,roughness=0.4)
-ring = cyl(0.03,0.04,segs=10,z0=1.18) | mat("bronze",color=(0.72,0.5,0.2),metallic=0.7,roughness=0.4)
-grip = cyl(0.028,0.2,segs=10,z0=-0.05) | mat("leather",color=(0.32,0.2,0.12),roughness=0.9)
-butt = revolve([(0,-0.24),(0.025,-0.18),(0.025,-0.12),(0,-0.12)],segs=8) | mat("gold",color=(0.85,0.65,0.3),metallic=0.7,roughness=0.4)

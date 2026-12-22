@@ -1,6 +1,6 @@
 # Lane I: performance
 
-Checked on branch valley-mode, base commit 8fdcb77, 2026-12-19. All numbers are headless (no rendering), as the tests print them. Compared with `docs/council/baseline-2026-12-18.md` (taken from commit e5c9196).
+Checked on branch valley-mode, base commit 8fdcb77, 2026-12-19. All numbers are headless (no rendering), as the tests print them. Compared with `docs/archive/council/baseline-2026-12-18.md` (taken from commit e5c9196).
 
 ## Summary
 1. Frame-time tests run twice inside the full suite (runs 1 and 2) and twice on their own (isolated runs). All four pass their own limits.
@@ -52,7 +52,7 @@ Headless, ms per frame, from the printed line:
 - The baseline machine is not recorded, so "slower" cannot yet be split into "slower code" and "different machine".
 
 ## Contradictions with docs
-- `docs/council/baseline-2026-12-18.md` says the headless numbers are "two samples" and the noise is about +/-15%. The 2026-12-19 samples are 40-60% above the baseline for both field-battle tests. Either the code got slower in the 56 commits since e5c9196 (`git log --oneline e5c9196..HEAD`, count 56), or the machine differs, or both. Not decided here.
+- `docs/archive/council/baseline-2026-12-18.md` says the headless numbers are "two samples" and the noise is about +/-15%. The 2026-12-19 samples are 40-60% above the baseline for both field-battle tests. Either the code got slower in the 56 commits since e5c9196 (`git log --oneline e5c9196..HEAD`, count 56), or the machine differs, or both. Not decided here.
 - The baseline says test_field_battle_400 checks run under 25 ms: still true (the test passes).
 
 ## Unchecked

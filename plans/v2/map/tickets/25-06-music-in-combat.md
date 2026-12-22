@@ -4,7 +4,7 @@ Branch: 25 Music and voice
 Status: closed
 Blocked by: Music for four places; Where the music comes from
 Needs from other branches: 24-08 When sound comes in (X14) (the Music bus and ducking, merged from 24-02); 14-03 Arena wave mix and count (wave and enemy counts that drive the layers)
-Sources: docs/wayfinder/tickets/30-audio-buses-cues.md (Question bullet 5, added 2026-12-18); 02-breadth.md branch 25 ("how it reacts to combat is a ticket")
+Sources: plans/wayfinder/tickets/30-audio-buses-cues.md (Question bullet 5, added 2026-12-18); 02-breadth.md branch 25 ("how it reacts to combat is a ticket")
 
 ## Question
 Does the music change during a fight? The proposal in ticket 30 is layers (for example drums, brass, choir) that rise with the wave number and the enemy count, and drop out on death. Choose:

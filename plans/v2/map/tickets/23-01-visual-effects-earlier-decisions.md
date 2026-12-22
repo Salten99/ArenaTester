@@ -17,7 +17,7 @@ Each earlier decision in this branch, with its date. For each: keep, change or d
 
 ## Facts it rests on
 - Ledger rows in `plans/v2/00-decisions-ledger.md` sections 3 and 4.
-- Ticket 11 resolution: `docs/wayfinder/tickets/11-effects-style.md`.
+- Ticket 11 resolution: `plans/wayfinder/tickets/11-effects-style.md`.
 
 ## Resolution
 Closed 2026-12-21 (D232). "Keep as built". Earlier effects decisions kept as built: D41, D42, D143, Cleave in gold and indigo, D40; D86 is closed (its gate was dropped).

@@ -4,10 +4,10 @@ Branch: 21 Characters, creatures and animation
 Status: closed
 Blocked by: none
 Needs from other branches: none
-Sources: lane G sections 1, 4, 12 (question 3), unchecked item 9; lane F section 5; `docs/wayfinder/tickets/12-animation-sources.md`
+Sources: lane G sections 1, 4, 12 (question 3), unchecked item 9; lane F section 5; `plans/wayfinder/tickets/12-animation-sources.md`
 
 ## Question
-The UAL source packs (Quaternius Universal Animation Library 1 and 2) are named in the retarget tools, but the folders `asset_library/itch/quaternius-ual1` and `-ual2` are not in this repo. Find: (a) whether they exist in Pantheon Valley or elsewhere on this PC, (b) the licence stated on the pack page and its date, (c) whether the clip names in `game/tests/retarget_ual.gd` match the pack's clip list. Nothing is downloaded by this ticket; the user is asked before any download (download rule).
+The UAL source packs (Quaternius Universal Animation Library 1 and 2) are named in the retarget tools, but the folders `asset_library/itch/quaternius-ual1` and `-ual2` are not in this repo. Find: (a) whether they exist in Pantheon Valley or elsewhere on this PC, (b) the licence stated on the pack page and its date, (c) whether the clip names in `game/dev/retarget_ual.gd` match the pack's clip list. Nothing is downloaded by this ticket; the user is asked before any download (download rule).
 
 ## Facts it rests on
 - The packs are absent from `asset_library/` here (lane G section 1; `asset_library/` holds only `human-throwing/`).
@@ -27,7 +27,7 @@ Checked 2026-12-19. Nothing downloaded.
 - Official page `https://quaternius.com/packs/universalanimationlibrary.html` (read 2026-12-19): "Free to use in personal, educational and commercial projects. (CC0 License)"; release "March 2025"; "120+ Animations". Official page for UAL 2 was not re-read (its zip licence text matches, see 28-06).
 - `GodsGame/CREDITS.md` does not list either UAL pack. The wayfinder ticket 12 CC0 claim is consistent with this.
 
-**(c) Clip names.** `retarget_ual.gd` names no clips. It uses only the pack paths and the prefixes `UAL1_` and `UAL2_` (lines 4, 9-10), and copies every clip with `lib.get_animation_list()` (lines 30-31). Clip lists from the GLB JSON headers: UAL1 has 43 clips, UAL2 has 43 clips (both include A_TPose). So nothing in the script can fail on a name mismatch. Whether the wayfinder ticket's UAL 2 clip names match: **not checked** (ticket 12 is in `GodsGame/docs/wayfinder/tickets/12-animation-sources.md`, not read here).
+**(c) Clip names.** `retarget_ual.gd` names no clips. It uses only the pack paths and the prefixes `UAL1_` and `UAL2_` (lines 4, 9-10), and copies every clip with `lib.get_animation_list()` (lines 30-31). Clip lists from the GLB JSON headers: UAL1 has 43 clips, UAL2 has 43 clips (both include A_TPose). So nothing in the script can fail on a name mismatch. Whether the wayfinder ticket's UAL 2 clip names match: **not checked** (ticket 12 is in `GodsGame/plans/wayfinder/tickets/12-animation-sources.md`, not read here).
 
 **Runtime use:** `ArenaGame/plans/v2/00-state/G-animation.md` section 3: `models/quaternius/ual_rig_medium.res` is loaded only by tests. Not part of this ticket's question.
 

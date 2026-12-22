@@ -26,8 +26,8 @@ and the latent RISK-1, RISK-4, B11 and B14b.
 
 ## The table
 
-Source keys: SW = docs/council/audit-swarm-2026-12-18.md; BL = docs/council/baseline-2026-12-18.md;
-A19 = docs/AUDIT_2026-12-19.md; A19b = docs/AUDIT_2026-12-19b.md; HO = HANDOFF.md; GL = git log since 2026-12-16.
+Source keys: SW = docs/archive/council/audit-swarm-2026-12-18.md; BL = docs/archive/council/baseline-2026-12-18.md;
+A19 = docs/archive/AUDIT_2026-12-19.md; A19b = docs/archive/AUDIT_2026-12-19b.md; HO = HANDOFF.md; GL = git log since 2026-12-16.
 
 | id | area | one-line description | code location today | status | kind | test that could prove it (not written) |
 |---|---|---|---|---|---|---|

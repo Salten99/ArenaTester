@@ -1,4 +1,0 @@
-# Bamboo blowgun, long tube along z
-tube_ = cyl(0.018, 0.78, segs=8, z0=-0.18) | mat("bamboo", color=(0.3,0.6,0.35), roughness=0.6)
-nodes = union([cyl(0.02, 0.025, segs=8, z0=-0.18 + 0.15*i) for i in range(5)]) | mat("bamboo_node", color=(0.65,0.65,0.3), roughness=0.6)
-mouth = cyl(0.02, 0.03, segs=8, z0=0.57) | mat("bamboo_node", color=(0.65,0.65,0.3), roughness=0.6)

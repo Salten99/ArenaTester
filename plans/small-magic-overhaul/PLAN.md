@@ -6,7 +6,7 @@ The one-page entry point. Made with deep-plan on 2026-12-18.
 |---|---|
 | Analysis | [00-analysis.md](00-analysis.md) |
 | Brief | [01-brief.md](01-brief.md) |
-| Map | [02-map.md](02-map.md) (tickets 15–36 in [docs/wayfinder/tickets](../../docs/wayfinder/tickets/)) |
+| Map | [02-map.md](02-map.md) (tickets 15–36 in [plans/wayfinder/tickets](../../plans/wayfinder/tickets/)) |
 | Council | [03-council.md](03-council.md) |
 | Raw research | [research/](research/) |
 | Destruction, widened to every asset and the ground | [../modular-destruction/PLAN.md](../modular-destruction/PLAN.md) |
@@ -23,7 +23,7 @@ The ideas are written fresh in GDScript; no code or art is copied.
 - **Lifted for Cleave (user, 2026-12-18):** a first Cleave is built before the three runs: full-charged blade, twin or axe heavy, held, slows the world to 5%; mouse up/down tilts the line; release freezes the world a beat, hits enemies on the line and splits trees, rocks and props (clip shader, at most 6 live halves, stumps stay). Test arena has a ring of trees and rocks for it. Buildings (support graph) still to come.
 - Grilling, research and prototype tickets can go ahead now.
 - **Build work waits** until the playtest log shows **three recorded runs to death** (Council XI).
-- Phase 2 waits on the ticket [Phase 2: go or stop](../../docs/wayfinder/tickets/36-phase-two-go.md).
+- Phase 2 waits on the ticket [Phase 2: go or stop](../../plans/wayfinder/tickets/36-phase-two-go.md).
 
 ## Scope by phase
 
@@ -79,14 +79,14 @@ The ideas are written fresh in GDScript; no code or art is copied.
 8. **Readability on sand.** The cut glow and hit flash must read with 40 enemies and the grade on.
 
 ## Frontier: what to resolve next, in order
-1. [One pace for the world: time control](../../docs/wayfinder/tickets/15-pace-time-control.md) (prototype)
-2. [The feedback kit: charge, shake, jolt, FOV](../../docs/wayfinder/tickets/24-feedback-kit.md) (grilling)
-3. [The warm grade and arena lighting](../../docs/wayfinder/tickets/26-warm-grade.md) (prototype)
-4. [Audio buses and sound cues](../../docs/wayfinder/tickets/30-audio-buses-cues.md) (grilling)
-5. [The destruction bench: a measured budget](../../docs/wayfinder/tickets/17-destruction-bench.md) (task)
-6. [How a structure is described](../../docs/wayfinder/tickets/18-structure-format.md) (grilling)
-7. [The full-screen spell pass](../../docs/wayfinder/tickets/25-spell-post-pass.md) (prototype)
+1. [One pace for the world: time control](../../plans/wayfinder/tickets/15-pace-time-control.md) (prototype)
+2. [The feedback kit: charge, shake, jolt, FOV](../../plans/wayfinder/tickets/24-feedback-kit.md) (grilling)
+3. [The warm grade and arena lighting](../../plans/wayfinder/tickets/26-warm-grade.md) (prototype)
+4. [Audio buses and sound cues](../../plans/wayfinder/tickets/30-audio-buses-cues.md) (grilling)
+5. [The destruction bench: a measured budget](../../plans/wayfinder/tickets/17-destruction-bench.md) (task)
+6. [How a structure is described](../../plans/wayfinder/tickets/18-structure-format.md) (grilling)
+7. [The full-screen spell pass](../../plans/wayfinder/tickets/25-spell-post-pass.md) (prototype)
 
-Resolved so far: [Godot and Jolt facts for mass destruction](../../docs/wayfinder/tickets/16-jolt-destruction-facts.md).
+Resolved so far: [Godot and Jolt facts for mass destruction](../../plans/wayfinder/tickets/16-jolt-destruction-facts.md).
 
 **Take next:** One pace for the world: time control, with wayfinder's *Work through the map* mode, one ticket per session. It's a prototype, which the gate allows now. It unblocks Cleave and is where the council saw the biggest risk.

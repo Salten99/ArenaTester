@@ -19,6 +19,7 @@ Solo hobby side project in Godot 4.7, with a close third-person camera. The user
 - Main scene: `game/scenes/start_menu.tscn` (Tutorial, Play, Test). Play is `game/scenes/endless_arena.tscn` (`scripts/arena/endless_arena.gd`, built on `Arena`); Test is `test_arena.tscn` (`TestArena`, built on `EndlessArena`).
 - Run `tools\run_tests.bat` after every change; all checks must pass. Add a test for each new system.
 - Feel numbers belong in `game/tuning/combat_tuning.tres` so the user can tune them in the Inspector.
+- Where files go: plans in `plans/`, guides in `docs/`, finished paperwork in `docs/archive/`, automated tests in `game/tests/`, tools run by hand in `game/dev/` (not in builds).
 - Game data is `game/data/*.json`. There is no spreadsheet here; edit the JSON directly.
 - Commit after each working step; end commit messages with the attribution line.
 - Python: `C:/ProgramData/anaconda3/python.exe`. Godot console: `%USERPROFILE%\Downloads\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable_win64_console.exe`.

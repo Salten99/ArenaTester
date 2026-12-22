@@ -4,7 +4,7 @@ Branch: 18 Destruction and modular building
 Status: closed
 Blocked by: Debris collision layers
 Needs from other branches: none (the debris and rubble caps, merged from 31-11, are asked in this ticket)
-Sources: docs/wayfinder/tickets/19-breaking-rules.md (when pieces settle and freeze, when rubble fades, the caps); modular-destruction PLAN.md section 5.5 (one budget)
+Sources: plans/wayfinder/tickets/19-breaking-rules.md (when pieces settle and freeze, when rubble fades, the caps); modular-destruction PLAN.md section 5.5 (one budget)
 
 ## Question
 When do loose pieces settle and freeze again? When does small rubble fade, and after how long? What is the one rubble cap, and what happens when it is full (oldest fades first, or nothing new spawns)?

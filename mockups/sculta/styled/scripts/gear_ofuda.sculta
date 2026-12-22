@@ -1,4 +1,0 @@
-stick = cone(0.014, 0.01, 0.432, segs=6) | align_z0(-0.06) | flat() | mat("wood", color=(0.69, 0.40, 0.19), roughness=0.8)
-cap = cone(0.016, 0.002, 0.032, segs=6) | align_z0(0.34) | flat() | mat("iron", color=(0.20, 0.20, 0.22), metallic=0.7, roughness=0.5)
-paper = box(0.034, 0.006, 0.19, at=(0.025, 0, 0.27)) | flat() | mat("paper", color=(0.90, 0.86, 0.78), roughness=0.9)
-marks = union([box(0.016, 0.0075, 0.034, at=(0.026, 0, z)) for z in [0.205, 0.27, 0.335]]) | flat() | mat("accent_red", color=(0.72, 0.16, 0.14), roughness=0.6)

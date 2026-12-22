@@ -18,7 +18,7 @@ Task (AFK): for each of the four combat feel gaps from ticket 05 (1 move freely,
 Findings accepted by the user, 2026-12-20 ("Close all"). Closed.
 
 ## Findings
-(Read-only check, 2026-12-19. Ticket text: `docs/wayfinder/tickets/05-combat-feel-gaps.md`, which says all four were built 2026-11-25. Checked against code now.)
+(Read-only check, 2026-12-19. Ticket text: `plans/wayfinder/tickets/05-combat-feel-gaps.md`, which says all four were built 2026-11-25. Checked against code now.)
 
 **The four gaps**
 1. **Move freely: built.** `attack_move_factor` 0.7 (`game/scripts/combat/combat_tuning.gd:113`), `heavy_move_factor` 0.35 (:115), `dodge_stamina_cost` 15 (:120); used at `scripts/player/player.gd:479` (move factor by state) and `:315` (dodge gate; a dodge can start from any state except DODGE, so cancel works). Test: `test_move_freely` in `tests/test_runner.gd:23`.
@@ -26,7 +26,7 @@ Findings accepted by the user, 2026-12-20 ("Close all"). Closed.
 3. **Lunge: built for light swings only.** `_lunge_to_target()` at `player.gd:940-954` (called from the light swing at ~:936), values `hit_lunge_m` 1.6 and `hit_lunge_stop` 1.3 (`combat_tuning.gd:200-201`). I did not find a call from the heavy start (`_start_heavy`, `player.gd:957`). Ticket 05 also only says "a light swing carries you". No test with "lunge" in its name found by grep (not checked deeper).
 4. **Elemental hits on every weapon: built.** `_element_hit()` at `player.gd:1057-1070` deals `element_hit_share` (0.3, `combat_tuning.gd:205`) of the hit's damage in the god's element, with the element's status when one exists (`player.gd:1067-1068`), as an ABILITY-kind hit with no launch. It returns early when the god has no element (`el == ""`) or share <= 0. No test name containing "element_hit" found by grep.
 
-**Cleave ring: gone.** `game/scripts/combat/cleave.gd` is 235 lines. A search for "ring", "radial", "shockwave" in it finds nothing. What it does: aim a line (world slowed), release, hit enemies on the line (`release()` lines 91-111) and split cleavable props along the plane (`split()` from line ~125). The only ring-like thing in the heavy path is `ElementFx.area(element(), impact, 2.0)` in `player.gd:1019`, which is the god's heavy explosion (older, user 2026-11-08), not part of Cleave. Council 2026-12-18 decision recorded in `docs/wayfinder/tickets/22-cleave.md:18` ("drops the ring").
+**Cleave ring: gone.** `game/scripts/combat/cleave.gd` is 235 lines. A search for "ring", "radial", "shockwave" in it finds nothing. What it does: aim a line (world slowed), release, hit enemies on the line (`release()` lines 91-111) and split cleavable props along the plane (`split()` from line ~125). The only ring-like thing in the heavy path is `ElementFx.area(element(), impact, 2.0)` in `player.gd:1019`, which is the god's heavy explosion (older, user 2026-11-08), not part of Cleave. Council 2026-12-18 decision recorded in `plans/wayfinder/tickets/22-cleave.md:18` ("drops the ring").
 
 **cleave_* values in use** (all in `combat_tuning.gd`; `combat_tuning.tres` has no overrides for any cleave_ name, so these defaults apply):
 | value | default | line | read at |

@@ -5,7 +5,7 @@ The Arena Game (this repo) is now the one game, **Pantheon Valley 2.0** (user, 2
 gameplay (`C:\Users\samue\Desktop\GodsGame`) came in as a mode: a **Pantheon Valley** button on the start screen
 opens its own start (race, god, run). The arena's mechanics, characters, assets and data win everywhere.
 Kept from the valley (user): Mount (X), Spyglass (Z), homing knife (V; G throws your weapon), bow/staff sidearm
-switch (C, wheel). Race active skills dropped. Plan: `PANTHEON_MERGE_PLAN.md`.
+switch (C, wheel). Race active skills dropped. Plan: `docs/archive/PANTHEON_MERGE_PLAN.md`.
 
 ## Where it is
 - Branches `valley-mode` and `main` were the same commit (`1bd3ccd`) on 2026-12-20.

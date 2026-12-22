@@ -1,4 +1,0 @@
-# Wooden fork-wrench, grip at origin
-wrench_handle = box(0.036, 0.036, 0.43, z0=-0.06) | bevel(vertical, 0.004) | mat("wood", color=(0.75,0.42,0.25), roughness=0.85)
-_jaw = box(0.12, 0.04, 0.1, z0=0.368) | bevel(vertical, 0.006) | cut(box(0.04, 0.1, 0.06, at=(0,0,0.458)))
-wrench_head = _jaw | mat("iron", color=(0.7,0.7,0.74), metallic=0.8, roughness=0.4)

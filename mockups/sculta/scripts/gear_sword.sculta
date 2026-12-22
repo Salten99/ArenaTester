@@ -1,5 +1,0 @@
-# Short straight sword, grip at origin, blade +Z
-blade = extrude2d([(-0.032,0.02),(0.032,0.02),(0.03,0.70),(0.0,0.852),(-0.03,0.70)], -0.012, 0.012) | rot(90,0,0) | bevel(sharp, 0.004) | mat("steel", color=(0.62,0.66,0.72), metallic=0.8, roughness=0.35)
-guard = box(0.366, 0.072, 0.04, at=(0,0,0.0)) | bevel(sharp, 0.008) | mat("iron", color=(0.25,0.27,0.31), metallic=0.7, roughness=0.5)
-grip = cyl(0.022, 0.19, segs=8, z0=-0.19) | mat("leather", color=(0.5,0.3,0.15), roughness=0.9)
-pommel = sphere(0.036, segs=10, rings=6, at=(0,0,-0.183)) | mat("iron_dark", color=(0.28,0.3,0.34), metallic=0.7, roughness=0.5)

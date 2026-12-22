@@ -43,7 +43,7 @@ Read by `coverage.py`. One line per item the text search misses: `- group | item
 - Decisions ledger | D6 Keep planning on `valley-mode` until Stage 1 decides about merging int | settled | housekeeping H4 and Stage 1 R2-7 (merge when planning ends)
 - Decisions ledger | D99 The Revolver is a third sidearm class, Gun (valley). / "the revolver ( | 09-07 | added by this check
 - Decisions ledger | D132 Guns (Revolver, Rifle) are out of the demo. / "Guns (Revolver, Rifle) | 09-07 | added by this check
-- Decisions ledger | D141 Existing moves that work are adjusted, not rebuilt. / `docs/wayfinder/ | 10-01 | added by this check
+- Decisions ledger | D141 Existing moves that work are adjusted, not rebuilt. / `plans/wayfinder/ | 10-01 | added by this check
 - Decisions ledger | D142 Ride ultimates use WASD; attacks locked while riding. / `docs/wayfinde | 06-14 | added by this check
 - Decisions ledger | D151 Start Stage 0 (after housekeeping). / Coordinator message (the user): | settled | a planning step, done
 - Lane N bugs | A19-17 storm_tempest "ultimate lasts 30% longer" never offered | 10-07 | added by this check

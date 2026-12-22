@@ -4,7 +4,7 @@ Branch: 18 Destruction and modular building
 Status: closed
 Blocked by: Structure file format
 Needs from other branches: none
-Sources: docs/wayfinder/tickets/18-structure-format.md (course and offset patterns, support graph detection, ground); modular-destruction PLAN.md section 5.2; docs/wayfinder/tickets/16-jolt-destruction-facts.md
+Sources: plans/wayfinder/tickets/18-structure-format.md (course and offset patterns, support graph detection, ground); modular-destruction PLAN.md section 5.2; plans/wayfinder/tickets/16-jolt-destruction-facts.md
 
 ## Question
 How is the support graph found, and how are the blocks laid out?

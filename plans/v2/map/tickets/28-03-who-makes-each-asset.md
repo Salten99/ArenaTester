@@ -11,7 +11,7 @@ For each kind of asset in the master list, who makes it: the user (by hand), Pol
 
 ## Facts it rests on
 - The user makes modular pieces by hand; tools only place them (D23, 00-decisions-ledger.md section 2).
-- Polyfork models are CC BY 4.0 or the Polyfork licence (00-state/F-art.md section 5, `mockups/sculta/polyfork/SOURCE.md`).
+- Polyfork models are CC BY 4.0 or the Polyfork licence (00-state/F-art.md section 5, `docs/archive/sculta/SOURCE.md`).
 - The brief says sound and music are not the user's job (01-brief.md).
 
 ## Resolution

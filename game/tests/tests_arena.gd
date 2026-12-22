@@ -71,7 +71,7 @@ func test_models_and_animations() -> void:
 	if p.visual != null:
 		check(p.visual.anim.has_animation("Running_A") and p.visual.anim.has_animation("Melee_1H_Attack_Jump_Chop"), "shared animation library loaded")
 		check(not p.visual.find_children("*", "BoneAttachment3D", true, false).is_empty(), "weapon attached to the hand")
-	# The weapons the user picked in the Sculta review (mockups/sculta/review.md) load from gen/ and
+	# The weapons the user picked in the Sculta review (docs/archive/sculta/review.md) load from gen/ and
 	# are held at the grip: the hand (origin) sits inside or at the edge of each model, which points up.
 	var picked := ["gear_sword", "gear_saber", "gear_knife", "gear_katana", "gear_flame_sword", "weapon_twin_khopesh",
 		"weapon_spear", "gear_javelin", "gear_lance", "weapon_trident", "weapon_guandao", "gear_pitchfork", "weapon_staff",
@@ -129,7 +129,7 @@ func test_shelved_races() -> void:
 	check(GameData.text(GameData.god("moon_god"), "god_id") == "moon_god", "but their rows still load")
 
 func test_art_checklist() -> void:
-	var app = load("res://tests/art_checklist.gd").new()
+	var app = load("res://dev/art_checklist.gd").new()
 	app.models_dir = "user://checklist_test/"
 	app.sounds_dir = "user://checklist_test/sounds/"
 	app.state_path = OS.get_user_data_dir() + "/checklist_test.json"
@@ -183,7 +183,7 @@ func test_practice_picks() -> void:
 
 func test_checklist_viewer() -> void:
 	# The art checklist is also the model viewer (merged from the asset viewer, user 2026-11-17).
-	var v: Node = load("res://tests/art_checklist.tscn").instantiate()
+	var v: Node = load("res://dev/art_checklist.tscn").instantiate()
 	add_child(v)
 	check(v._list.item_count > 300 and v._import_box.visible, "it opens on the art to make (%d rows)" % v._list.item_count)
 	v._source.select(1)
@@ -291,7 +291,7 @@ func test_anim_library() -> void:
 		src.free()
 		tgt.free()
 	# The viewer: every clip, marks and notes saved, filters.
-	var v = load("res://tests/anim_library.tscn").instantiate()
+	var v = load("res://dev/anim_library.tscn").instantiate()
 	v.state_path = OS.get_user_data_dir() + "/anim_notes_test.json"
 	DirAccess.remove_absolute(v.state_path)
 	add_child(v)

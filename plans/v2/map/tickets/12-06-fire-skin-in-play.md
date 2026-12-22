@@ -4,7 +4,7 @@ Branch: 12 Races and the player's look
 Status: closed
 Blocked by: Do races exist in 2.0, and what do they do
 Needs from other branches: 20-04 Style guide: what it must fix (the style guide's colours and materials for the skin)
-Sources: docs/wayfinder/tickets/08-elemental-avatars.md ("The user should play the Forge god and react"); plans/v2/00-state/E1-player.md section 9
+Sources: plans/wayfinder/tickets/08-elemental-avatars.md ("The user should play the Forge god and react"); plans/v2/00-state/E1-player.md section 9
 
 ## Question
 Keep as built (first option): the Fire skin stays as built (a dark crust with pulsing cracks).

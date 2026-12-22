@@ -4,7 +4,7 @@ Branch: 18 Destruction and modular building
 Status: closed
 Blocked by: Structure file format
 Needs from other branches: none
-Sources: docs/wayfinder/tickets/18-structure-format.md (materials: density, toughness, sound, dust colour); modular-destruction PLAN.md section 1 point 3 and section 4.4 (materials table)
+Sources: plans/wayfinder/tickets/18-structure-format.md (materials: density, toughness, sound, dust colour); modular-destruction PLAN.md section 1 point 3 and section 4.4 (materials table)
 
 ## Question
 Which materials exist in 2.0 (stone, brick, timber, plaster, tile, others), and for each: density, toughness, sound, dust colour. Are the numbers in a data file (game/data/materials.json, as the plan says) or in code?

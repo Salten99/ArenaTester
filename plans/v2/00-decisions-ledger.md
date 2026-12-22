@@ -16,11 +16,11 @@ Date shorthand: "12-18" = 2026-12-18.
 
 | # | Decision | The user's words (where recorded) | Date | Source | Status |
 |---|---|---|---|---|---|
-| D1 | The Arena Game is the one game, named Pantheon Valley 2.0; the valley is one mode; arena mechanics, characters, assets and data win everywhere. | "The Arena Game (this repo) is now the one game, **Pantheon Valley 2.0** (user, 2026-12-18)." | 2026-12-18 | ArenaGame `HANDOFF.md` lines 3-6; `PANTHEON_MERGE_PLAN.md` lines 3-5 | OVERTAKEN (D224) |
-| D2 | Kept from the valley: Mount (X), Spyglass (Z), homing knife (V), bow/staff sidearm switch (C, wheel). | "Kept from the valley (user): Mount (X), Spyglass (Z), homing knife (V; G throws your weapon), bow/staff sidearm switch (C, wheel)." | 2026-12-18 (earlier for some keys) | `HANDOFF.md` lines 6-8; `PANTHEON_MERGE_PLAN.md` lines 6-7 | HOLDS for Mount, Spyglass, sidearm. The knife key: see row D3. |
+| D1 | The Arena Game is the one game, named Pantheon Valley 2.0; the valley is one mode; arena mechanics, characters, assets and data win everywhere. | "The Arena Game (this repo) is now the one game, **Pantheon Valley 2.0** (user, 2026-12-18)." | 2026-12-18 | ArenaGame `HANDOFF.md` lines 3-6; `docs/archive/PANTHEON_MERGE_PLAN.md` lines 3-5 | OVERTAKEN (D224) |
+| D2 | Kept from the valley: Mount (X), Spyglass (Z), homing knife (V), bow/staff sidearm switch (C, wheel). | "Kept from the valley (user): Mount (X), Spyglass (Z), homing knife (V; G throws your weapon), bow/staff sidearm switch (C, wheel)." | 2026-12-18 (earlier for some keys) | `HANDOFF.md` lines 6-8; `docs/archive/PANTHEON_MERGE_PLAN.md` lines 6-7 | HOLDS for Mount, Spyglass, sidearm. The knife key: see row D3. |
 | D3 | The homing knife key. | Valley: "The throwing knife, on G, for everyone" (user, 2026-11-01, GodsGame DECISIONS line 345). ArenaGame: knife on V, G throws the weapon. | 2026-11-01 (valley); 2026-12-18 (arena) | GodsGame `DECISIONS.md` line 345; ArenaGame `HANDOFF.md` line 7-8 | OVERTAKEN by the 2026-12-18 merge decision (knife V, G throws weapon). Knife itself HOLDS. |
-| D4 | Race active skills are dropped. | "Race actives dropped" / "Race active skills dropped." | 2026-12-18 | ArenaGame `HANDOFF.md` line 8; `PANTHEON_MERGE_PLAN.md` line 7; wayfinder MAP "Race actives ... removed from the game (code removed 2026-11-24)" | HOLDS |
-| D5 | Merge the valley into the arena by copying its files and hooking them in, on `valley-mode`; merge into main only with the user's OK. | "Work happens on the `valley-mode` branch... merge into main only with the user's approval." | 2026-12-18 | `PANTHEON_MERGE_PLAN.md` lines 20-24; `HANDOFF.md` line 13 | HOLDS |
+| D4 | Race active skills are dropped. | "Race actives dropped" / "Race active skills dropped." | 2026-12-18 | ArenaGame `HANDOFF.md` line 8; `docs/archive/PANTHEON_MERGE_PLAN.md` line 7; wayfinder MAP "Race actives ... removed from the game (code removed 2026-11-24)" | HOLDS |
+| D5 | Merge the valley into the arena by copying its files and hooking them in, on `valley-mode`; merge into main only with the user's OK. | "Work happens on the `valley-mode` branch... merge into main only with the user's approval." | 2026-12-18 | `docs/archive/PANTHEON_MERGE_PLAN.md` lines 20-24; `HANDOFF.md` line 13 | HOLDS |
 | D6 | Keep planning on `valley-mode` until Stage 1 decides about merging into main. | H4 answer: "Stay on valley-mode (Recommended)" | 2026-12-19 | `plans/v2/00-plan-for-the-plan.md` Part 2 (H4 answer) | HOLDS |
 | D7 | Push valley-mode to GitHub as a backup, no merge. | H1 answer: "Push it (Recommended)" | 2026-12-19 | `plans/v2/00-plan-for-the-plan.md` Part 2 (H1) | HOLDS as a decision. **Fact check:** the plan says it is done; git shows `origin/valley-mode` at 0ec2280 while local valley-mode is 8fdcb77 (one commit, 8fdcb77, not pushed). See contradiction X1 in the paper trail. |
 | D8 | CLAUDE.md is rewritten after Stage 0 (not before). | H2 answer: "Rewrite after Stage 0" | 2026-12-19 | `plans/v2/00-plan-for-the-plan.md` Part 2 (H2) | HOLDS (pending: it is due after Stage 0) |
@@ -76,11 +76,11 @@ Date shorthand: "12-18" = 2026-12-18.
 | D54 | Your mount on foot keeps your pace; mount orders: hold X leaves, tap X calls back; with spyglass (hold Z) tap X sends it to the target or to a place. | "Mount orders (after Far Cry Primal)..." and "Your mount on foot keeps your pace (user, 2026-11-01)" | 2026-11-16 (orders); 2026-11-01 (pace) | GodsGame `DECISIONS.md` lines 311, 403-411 | HOLDS (valley; replaces 2026-11-08 hold-to-stay) |
 | D55 | Heavy attacks and magic launch enemies; bosses and champions stand firm. | "Launches and ragdolls (user, 2026-11-01)" | 2026-11-01 | GodsGame `DECISIONS.md` line 342 | HOLDS (valley) |
 | D56 | Every weapon is 30% bigger (the user's own too); weapons glow in the god's colour. | "Your weapon glows in your god's color (user, 2026-11-01). Every weapon is 30% bigger" | 2026-11-01 | GodsGame `DECISIONS.md` lines 346 | HOLDS (valley) |
-| D58 | Movesets keys: Q signature, E special, Space twice (double jump), mouse side button dash/dodge, R ultimate. | Wayfinder moveset MAP "Keys. The sheet's 5 keys replace today's layout" (grilling answer, 2026-12-05) | 2026-12-05 | `docs/wayfinder/movesets/MAP.md` line 20; ticket 03 | UNCLEAR: the grilling answer is recorded as the decision, but the keys were later changed for the merge (D2/D3). Treat as OVERTAKEN for knife/G and UNCLEAR for the rest. |
-| D59 | Dash is the dodge; it replaces the ember/frost/bolt dashes and Stone Pillar armour. | Movesets MAP "Dash. The sheet's dash *is* the dodge." | 2026-12-05 | `docs/wayfinder/movesets/MAP.md` line 21 | HOLDS (no later decision names it); ArenaGame state **unchecked** |
-| D60 | Double jump fires once per airtime, with no cooldown. | Movesets MAP "Double jump. It fires once per airtime, with no cooldown." | 2026-12-05 | `docs/wayfinder/movesets/MAP.md` line 22 | HOLDS |
-| D61 | Ride ultimates are steered with WASD; attacks locked while riding. | Movesets MAP "Ride ultimates." | 2026-12-05 | `docs/wayfinder/movesets/MAP.md` line 24 | HOLDS |
-| D62 | Sand is the Desert god (`desert_god`), built now. | Movesets MAP "Sand is the Desert god" | 2026-12-05 | `docs/wayfinder/movesets/MAP.md` line 23 | CONTRADICTED by the god list in D70 (titles from 2026-11-09). See X6. |
+| D58 | Movesets keys: Q signature, E special, Space twice (double jump), mouse side button dash/dodge, R ultimate. | Wayfinder moveset MAP "Keys. The sheet's 5 keys replace today's layout" (grilling answer, 2026-12-05) | 2026-12-05 | `plans/wayfinder/movesets/MAP.md` line 20; ticket 03 | UNCLEAR: the grilling answer is recorded as the decision, but the keys were later changed for the merge (D2/D3). Treat as OVERTAKEN for knife/G and UNCLEAR for the rest. |
+| D59 | Dash is the dodge; it replaces the ember/frost/bolt dashes and Stone Pillar armour. | Movesets MAP "Dash. The sheet's dash *is* the dodge." | 2026-12-05 | `plans/wayfinder/movesets/MAP.md` line 21 | HOLDS (no later decision names it); ArenaGame state **unchecked** |
+| D60 | Double jump fires once per airtime, with no cooldown. | Movesets MAP "Double jump. It fires once per airtime, with no cooldown." | 2026-12-05 | `plans/wayfinder/movesets/MAP.md` line 22 | HOLDS |
+| D61 | Ride ultimates are steered with WASD; attacks locked while riding. | Movesets MAP "Ride ultimates." | 2026-12-05 | `plans/wayfinder/movesets/MAP.md` line 24 | HOLDS |
+| D62 | Sand is the Desert god (`desert_god`), built now. | Movesets MAP "Sand is the Desert god" | 2026-12-05 | `plans/wayfinder/movesets/MAP.md` line 23 | CONTRADICTED by the god list in D70 (titles from 2026-11-09). See X6. |
 
 ## 5. Progression, rules and run structure
 
@@ -144,21 +144,21 @@ Date shorthand: "12-18" = 2026-12-18.
 
 | # | Decision | The user's words | Date | Source | Status |
 |---|---|---|---|---|---|
-| D130 | The arena is a standalone learning game aiming at an itch.io demo: one Colosseum arena, a menu with Tutorial and Play, Test for development, a trimmed roster. | "Charting grilling (2026-11-24): this is a standalone learning game aiming for an itch.io demo" | 2026-11-24 | `docs/wayfinder/MAP.md` line 33 (Decisions so far) | OVERTAKEN by D1 (2026-12-18: one game, the valley is a mode, and the menu has Endless, Tutorial, Field Battle, Test, Jail, Valley). |
-| D131 | Windows download first for the demo (web would force the Compatibility renderer); zip upload; butler later. | "How to ship to itch.io ... Windows download first" (research ticket 07; picked by the user in the grilling log) | 2026-11-24 | `docs/wayfinder/tickets/07-itch-export.md` (closed, research) | DROPPED (D235) |
-| D132 | Guns (Revolver, Rifle) are out of the demo. | "Guns (Revolver, Rifle) in the demo." (out of scope in MAP) | 2026-11-24 | `docs/wayfinder/MAP.md` line 53 | OVERTAKEN by D99 (revolver is a class, valley) |
-| D133 | Progression and unlocks between runs are out of the demo. | "Progression or unlocks between runs, and a Steam release." (out of scope in MAP) | 2026-11-24 | `docs/wayfinder/MAP.md` out of scope | UNCLEAR for 2.0: the old map puts it out; the 2.0 plan (Stage 1, branch 4) reopens it. Not a user decision for 2.0. |
+| D130 | The arena is a standalone learning game aiming at an itch.io demo: one Colosseum arena, a menu with Tutorial and Play, Test for development, a trimmed roster. | "Charting grilling (2026-11-24): this is a standalone learning game aiming for an itch.io demo" | 2026-11-24 | `plans/wayfinder/MAP.md` line 33 (Decisions so far) | OVERTAKEN by D1 (2026-12-18: one game, the valley is a mode, and the menu has Endless, Tutorial, Field Battle, Test, Jail, Valley). |
+| D131 | Windows download first for the demo (web would force the Compatibility renderer); zip upload; butler later. | "How to ship to itch.io ... Windows download first" (research ticket 07; picked by the user in the grilling log) | 2026-11-24 | `plans/wayfinder/tickets/07-itch-export.md` (closed, research) | DROPPED (D235) |
+| D132 | Guns (Revolver, Rifle) are out of the demo. | "Guns (Revolver, Rifle) in the demo." (out of scope in MAP) | 2026-11-24 | `plans/wayfinder/MAP.md` line 53 | OVERTAKEN by D99 (revolver is a class, valley) |
+| D133 | Progression and unlocks between runs are out of the demo. | "Progression or unlocks between runs, and a Steam release." (out of scope in MAP) | 2026-11-24 | `plans/wayfinder/MAP.md` out of scope | UNCLEAR for 2.0: the old map puts it out; the 2.0 plan (Stage 1, branch 4) reopens it. Not a user decision for 2.0. |
 | D134 | Small Magic overhaul: destructible structures and spell feel are part of the demo; build waits for three recorded runs. | "Part of the itch.io demo. The demo ships with the destructible Colosseum and the new spell feel." | 2026-12-18 | `plans/small-magic-overhaul/01-brief.md` "Where it sits" | UNCLEAR: the demo destination is stale (D130), and the build gate is UNCLEAR (D85). |
 
 ## 8. Movesets (grilling answers, 2026-12-05, only the user's accepted picks)
 
 | # | Decision | Source | Status |
 |---|---|---|---|
-| D140 | Keys: Q, E, Space twice, mouse side button, R. The finisher and heavy elemental extras in GodMoves stay. | `docs/wayfinder/movesets/MAP.md` line 20 (grilling answer) | UNCLEAR (see D58) |
-| D141 | Existing moves that work are adjusted, not rebuilt. | `docs/wayfinder/movesets/MAP.md` line 25 | HOLDS |
-| D142 | Ride ultimates use WASD; attacks locked while riding. | `docs/wayfinder/movesets/MAP.md` line 26 | HOLDS (the rest of ticket 08 is "Claude's pick", see below) |
-| D143 | Build one slot at a time; effects are code placeholders until `models/own/fx/<ability_id>.tscn` exists. | `docs/wayfinder/movesets/MAP.md` line 27 | HOLDS |
-| D144 | Numbers: Claude guesses the blank numbers and the user tunes them. | `docs/wayfinder/movesets/MAP.md` line 28 | HOLDS (process rule) |
+| D140 | Keys: Q, E, Space twice, mouse side button, R. The finisher and heavy elemental extras in GodMoves stay. | `plans/wayfinder/movesets/MAP.md` line 20 (grilling answer) | UNCLEAR (see D58) |
+| D141 | Existing moves that work are adjusted, not rebuilt. | `plans/wayfinder/movesets/MAP.md` line 25 | HOLDS |
+| D142 | Ride ultimates use WASD; attacks locked while riding. | `plans/wayfinder/movesets/MAP.md` line 26 | HOLDS (the rest of ticket 08 is "Claude's pick", see below) |
+| D143 | Build one slot at a time; effects are code placeholders until `models/own/fx/<ability_id>.tscn` exists. | `plans/wayfinder/movesets/MAP.md` line 27 | HOLDS |
+| D144 | Numbers: Claude guesses the blank numbers and the user tunes them. | `plans/wayfinder/movesets/MAP.md` line 28 | HOLDS (process rule) |
 
 ## 9. Housekeeping, process and the 2.0 plan itself
 
@@ -510,7 +510,7 @@ Date shorthand: "12-18" = 2026-12-18.
 - Wayfinder moveset tickets 03-07 marked "*(Claude's pick)*" (dash input, double jump, special, signature/ultimate specs). They are built (movesets MAP "Built (2026-12-05)") but are Claude's picks. Treated as OPEN until the user confirms.
 - God titles other than the user's three (Warden of Winter, Lord of Beasts, etc., GodsGame DECISIONS line 391): Claude's suggestions.
 - The 25% road speed (GodsGame DECISIONS line 366), the veterans item in the war chest (line 372), the healing gift values in the shrines section, the 1.5 wave ramp (D89 is user's, the exact mix is not).
-- Council XI and Council X verdicts (docs/council; memory files): council advice. Accepted items are only those the user recorded (D86 is the one recorded lift).
+- Council XI and Council X verdicts (docs/archive/council; memory files): council advice. Accepted items are only those the user recorded (D86 is the one recorded lift).
 - The 2026-12-18 audit's "ask the user before touching B1" etc.: a recommendation, not a decision.
 - Demo ticket 02 "Claude's" roster numbers (4 gods, 16 races) that the user later changed on 2026-11-09 and 2026-11-16.
 

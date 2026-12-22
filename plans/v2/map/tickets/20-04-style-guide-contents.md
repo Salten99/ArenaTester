@@ -4,7 +4,7 @@ Branch: 20 Art direction and style guide
 Status: closed
 Blocked by: 20-03 Look prototype: the same scene in 2-3 looks
 Needs from other branches: none
-Sources: old ticket 11 (look); lane F sections 1, 7, 8, 11 (unchecked items 7 and 12); `mockups/sculta/style_ref/STYLE.md`; brief ("the assets and art are at a stable point"); rebuild answer for branch 20 (02-breadth.md)
+Sources: old ticket 11 (look); lane F sections 1, 7, 8, 11 (unchecked items 7 and 12); `docs/archive/sculta/STYLE.md`; brief ("the assets and art are at a stable point"); rebuild answer for branch 20 (02-breadth.md)
 
 ## Question
 Which rules does the style guide fix, for every asset that follows it? Each rule needs a value the user picks:
@@ -18,7 +18,7 @@ Also (from 26-03): the fonts for the one UI look (font choice for the one UI loo
 
 ## Facts it rests on
 - Lane F section 2 counts and section 7 table (renders in `plans/v2/00-state/renders/`).
-- STYLE.md rules: flat facets, 6-8 sided round parts, poly budget line (`mockups/sculta/style_ref/STYLE.md`).
+- STYLE.md rules: flat facets, 6-8 sided round parts, poly budget line (`docs/archive/sculta/STYLE.md`).
 - The 2.0 brief says the look is set before any asset is made to it (brief, "How the plan is worked").
 
 ## Resolution

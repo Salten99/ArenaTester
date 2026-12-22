@@ -1,6 +1,0 @@
-# Talwar, curved blade to +X, disc pommel
-def _cb(z0, ln, bend, w0, w1, x0=0, n=10, t=0.012) = extrude2d([(x0+bend*pow(i/n,2)+(w0+(w1-w0)*i/n)/2, z0+ln*i/n) for i in range(n+1)] + [(x0+bend*pow(i/n,2)-(w0+(w1-w0)*i/n)/2, z0+ln*i/n) for i in range(n-1,-1,-1)], -t, t) | rot(90,0,0) | bevel(sharp, 0.003)
-blade = _cb(0.0, 0.672, 0.145, 0.06, 0.028, x0=0.0, t=0.009) | mat("steel", color=(0.66,0.69,0.74), metallic=0.8, roughness=0.3)
-guard = box(0.18, 0.04, 0.022, at=(0,0,0.0)) | bevel(sharp, 0.005) | mat("gold", color=(0.82,0.66,0.28), metallic=0.8, roughness=0.4)
-grip = cyl(0.02, 0.11, segs=8, z0=-0.11) | mat("green", color=(0.13,0.55,0.4), roughness=0.8)
-pommel = cyl(0.036, 0.02, segs=10, z0=-0.131) | mat("gold2", color=(0.82,0.66,0.28), metallic=0.8, roughness=0.4)

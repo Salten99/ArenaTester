@@ -18,7 +18,7 @@ Each unit row has hp, damage, damage_type, attacks_per_sec, move_speed, attack_r
 
 Arena enemy roster in code: `scripts/arena/endless_arena.gd:9-53` (`START_SIZE := 4`, `GROWTH := 1`, `CASTER := "monster_gorgon"`, `SHOOTER := "horde_goblin_archer"`, `BASIC_ALT := "horde_goblin_warrior"`, `LARGE_ALT := "horde_troll"`, `COLOSSUS := "monster_colossus"` line 33). Base units: `WaveDirector.BASIC_UNIT = "horde_skeleton_warrior"`, `TOUGH_UNIT = "barb_berserker"`, `LARGE_UNIT = "monster_cyclops"`, `DARTER_UNIT = "arcadian_beastman"` (`scripts/arena/wave_director.gd:10-13`).
 
-**AI.** `scripts/enemies/enemy.gd` (2052 lines, 89 functions). Think loop `_think` at line 421. Key constants: `MARCH_ENGAGE 8.0` (line 39), `STUCK_AFTER 0.5` (61), `RAGDOLL_SECONDS 3.5` (63), `PIN_WATCH_SECONDS 1.5` (65), `DETOUR_TIME 0.9` (78), `POISE_BY_KIND` light 30 / heavy 70 / ability 50 (97), `SHIELD_ARC 0.35` (98), charger list = barbarian + minotaur (99-100). The 2026-12-18 decision list moved 43 of these into tuning (see Stage 0 notes in `docs/council/audit-swarm-2026-12-18.md`, "Lane C").
+**AI.** `scripts/enemies/enemy.gd` (2052 lines, 89 functions). Think loop `_think` at line 421. Key constants: `MARCH_ENGAGE 8.0` (line 39), `STUCK_AFTER 0.5` (61), `RAGDOLL_SECONDS 3.5` (63), `PIN_WATCH_SECONDS 1.5` (65), `DETOUR_TIME 0.9` (78), `POISE_BY_KIND` light 30 / heavy 70 / ability 50 (97), `SHIELD_ARC 0.35` (98), charger list = barbarian + minotaur (99-100). The 2026-12-18 decision list moved 43 of these into tuning (see Stage 0 notes in `docs/archive/council/audit-swarm-2026-12-18.md`, "Lane C").
 
 **Crowd director (tokens).** `scripts/enemies/crowd_director.gd`:
 - `request_token` at line 43; `full()` at line 76.
@@ -29,25 +29,25 @@ Arena enemy roster in code: `scripts/arena/endless_arena.gd:9-53` (`START_SIZE :
 - Tuning: `battle_size := 35` (`combat_tuning.gd:635`): enemies on the field at once in an arena wave, the rest wait in `WaveDirector.reserve`.
 - Tuning: `crowd_full_fighters := 80` (785): in a crowd bigger than this, 80 nearest fight at full rate.
 - Tuning: `crowd_far_range := 45.0` (788), `crowd_far_stride_mult := 2` (789).
-- Audit B13 (shooters refused a token keep walking in) was parked and then decided "hold at range" on 2026-12-18 (`docs/council/audit-swarm-2026-12-18.md`, decisions table). Done per that report; **unchecked** in code today.
+- Audit B13 (shooters refused a token keep walking in) was parked and then decided "hold at range" on 2026-12-18 (`docs/archive/council/audit-swarm-2026-12-18.md`, decisions table). Done per that report; **unchecked** in code today.
 
 **Far crowd.** `scripts/enemies/far_crowd.gd`: draws soldiers past `crowd_impostor_range` as one MultiMesh per unit type, baked from a real pose. Constants: `CLIPS = [Idle_A, Walking_A, Running_A, Melee_1H_Attack_Chop, Hit_A, Hit_B]` (line 10), `FPS 30`, `TEXELS 6` (12). Commit `7bd2f6c` is on valley-mode (festive `3c2efd0` is its counterpart; see section 9).
 
-**Tests for enemies.** Headless: `game/tests/tests_arena.gd` (33 test functions) and `tests/tests_combat.gd` (34); each class has its own checks. Performance: `test_performance_40_enemies`, baseline 2.42-2.80 ms (`docs/council/baseline-2026-12-18.md`).
+**Tests for enemies.** Headless: `game/tests/tests_arena.gd` (33 test functions) and `tests/tests_combat.gd` (34); each class has its own checks. Performance: `test_performance_40_enemies`, baseline 2.42-2.80 ms (`docs/archive/council/baseline-2026-12-18.md`).
 
 **Known bugs (enemies).**
 - Audit 12-18 B13 shooter refusal: parked, decided "hold at range" (see above). **unchecked** in code.
 - Audit 12-18 B14 global `randi()` in `enemy.gd:239`: CONFIRMED and fixed (`baseline-2026-12-18.md`, Lane A). Verify it stays fixed: **unchecked** today.
 - Audit 12-18 R1 "dead enemy gets up": REFUTED.
-- Audit 12-19 item 5 minigun demon crash with no model: fixed (`docs/AUDIT_2026-12-19.md`, item 5).
-- Audit 12-19b item 6: villagers' cheer does nothing; no clip loaded (`docs/AUDIT_2026-12-19.md` item 15). Open, user's call.
+- Audit 12-19 item 5 minigun demon crash with no model: fixed (`docs/archive/AUDIT_2026-12-19.md`, item 5).
+- Audit 12-19b item 6: villagers' cheer does nothing; no clip loaded (`docs/archive/AUDIT_2026-12-19.md` item 15). Open, user's call.
 
 ---
 
 ## 2. Waves and the wave ramp
 
 **Arena waves.** `endless_arena.gd:97-123` (`wave_units`), formula for wave index `i`:
-- count = `ceil((START_SIZE + GROWTH x index) x wave_count_mult)` = `ceil((4 + index) x 3.3)` (tuning `wave_count_mult := 3.3`, `combat_tuning.gd:837`). Wave 1 = 14 and wave 2 = 17, matching `docs/council/baseline-2026-12-18.md`.
+- count = `ceil((START_SIZE + GROWTH x index) x wave_count_mult)` = `ceil((4 + index) x 3.3)` (tuning `wave_count_mult := 3.3`, `combat_tuning.gd:837`). Wave 1 = 14 and wave 2 = 17, matching `docs/archive/council/baseline-2026-12-18.md`.
 - Slots: every 3rd enemy shoots (`i % 3 == 2`); caster from wave index 2 (`CASTER_FROM`); tough from index 3 (`TOUGH_FROM`); brute from index 1 (`BRUTE_FROM`, `i % 6 == 3`); darter from index 1 (`i % 4 == 3`); shield from index 1 (`i % 4 == 1`); the rest basic or basic_alt.
 - Large every 4th wave (`LARGE_EVERY := 4`, line 26): `horde_troll` on every second large, else the setting's large unit. Boss every 5th wave (`BOSS_EVERY := 5`, line 31).
 - Audit 12-18 B1 (wave mix): decided "keep today's mix" on 2026-12-18. Baseline table matches code for waves 1-2 (checked); the rest of the table is **unchecked**.
@@ -166,7 +166,7 @@ Tests: `tests_battle_objects.gd` (4 test functions, covers the ballista, oil bar
 
 **Evil tribe.** Settings in `data/evil_tribe.json` (21 rows). Clock `interval`, `tick`, `resolve_defense`, `next_target`, `fall` in `world/evil_tribe.gd` (lines 25-93). Diplomacy: reputation -35 to +70 (audit 12-19 item 2, fixed). Encounters pay once (12-19 item 9, fixed).
 
-**Known bugs (valley).** 12-19 deep audit: all 8 must-fix items fixed (`docs/AUDIT_2026-12-19.md`). 12-19b: F10 and F12 debug actions were unregistered (fixed, `docs/AUDIT_2026-12-19b.md` item 1); a fight you died in was not logged (fixed, item 2). Open: jump clips (`AUDIT_2026-12-19b.md` item 6, `_air_clip` never called); shrine wake logged as a death (item 8); starting-weapon fists (HANDOFF open question).
+**Known bugs (valley).** 12-19 deep audit: all 8 must-fix items fixed (`docs/archive/AUDIT_2026-12-19.md`). 12-19b: F10 and F12 debug actions were unregistered (fixed, `docs/archive/AUDIT_2026-12-19b.md` item 1); a fight you died in was not logged (fixed, item 2). Open: jump clips (`AUDIT_2026-12-19b.md` item 6, `_air_clip` never called); shrine wake logged as a death (item 8); starting-weapon fists (HANDOFF open question).
 
 **Tests.** `tests/valley/valley_runner.gd`: 70 test functions (`valley_main.tscn`, run by `tools\run_tests.bat`). Last known result on valley-mode: HANDOFF.md says a full run of both suites together was started and not finished. **unchecked** (Lane A).
 

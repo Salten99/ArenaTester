@@ -18,7 +18,7 @@ Each earlier decision in this branch, with its date. For each: keep, change or d
 
 ## Facts it rests on
 - Ledger rows: `plans/v2/00-decisions-ledger.md` section 2, 3 and 4.
-- Ticket 08 resolution: `docs/wayfinder/tickets/08-elemental-avatars.md`.
+- Ticket 08 resolution: `plans/wayfinder/tickets/08-elemental-avatars.md`.
 
 ## Resolution
 Closed 2026-12-21 (D230). "Keep as built". Earlier character decisions kept as built: D28, D32, D113, D115, and the gods' avatars share player_body.glb with a body_<god> slot; D74 and D102 stay overtaken by D204.

@@ -16,7 +16,7 @@ A **ticket map to build from**: decision tickets in order, each sized for one se
 - Every test passes.
 
 ## Where it sits
-- **Part of the itch.io demo.** The demo ships with the destructible Colosseum and the new spell feel. The map lives in the demo's tracker (`docs/wayfinder/`) as a branch of the demo map.
+- **Part of the itch.io demo.** The demo ships with the destructible Colosseum and the new spell feel. The map lives in the demo's tracker (`plans/wayfinder/`) as a branch of the demo map.
 - **It takes over** two open demo-map tickets, "Redesign the gods' magic" and "Effects look and feel". Their questions become tickets here, and the old tickets close with a pointer here.
 - **Timing (Council XI):** plan now; **build only after the three recorded runs to death**, so the runs show what to fix first.
 

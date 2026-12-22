@@ -34,17 +34,17 @@ Ledger rows are cited as D-numbers from `plans/v2/00-decisions-ledger.md`.
 | `plans/small-magic-overhaul/03-council.md` | Seven findings: Cleave collides with the rebuilt heavy, debris layer matrix (chunks on layer 0, breakables on ragdoll layer), draw order for particles, audio buses, shader-pass order | OPEN | Branches 8, 18, 23, 24 |
 | `plans/small-magic-overhaul/00-analysis.md`, `research/` | Analysis of Small Magic (destruction, spells, looks, audio) | FACT (research) | Input to branches 18, 22, 23, 24. **research/ folder is empty** (0 files, checked) |
 | `plans/small-magic-overhaul/PLAN.md` "Scope by phase" | Phase 1 "what you love", Phase 2 | OPEN | Branch 33 |
-| `docs/wayfinder/MAP.md` + tickets 01-42 | See section 2 (old tickets) | see section 2 | see section 2 |
-| `docs/wayfinder/movesets/MAP.md` + tickets 01-08 | See section 2 | see section 2 | see section 2 |
-| `PANTHEON_MERGE_PLAN.md` | Merge steps; decided 12-18 | FIXED | D1, D2, D4, D5 |
+| `plans/wayfinder/MAP.md` + tickets 01-42 | See section 2 (old tickets) | see section 2 | see section 2 |
+| `plans/wayfinder/movesets/MAP.md` + tickets 01-08 | See section 2 | see section 2 | see section 2 |
+| `docs/archive/PANTHEON_MERGE_PLAN.md` | Merge steps; decided 12-18 | FIXED | D1, D2, D4, D5 |
 | `HANDOFF.md` (ArenaGame) | Open questions: fists in the valley starting pick; tower climb gap 3.6 to 4.3 m; valley animation picks removed; retro filter off | OPEN (all four) | Branch 12 (fists), branch 6 (climb gap, traversal), branch 21 (animation picks), branch 3/22 (retro filter). The tower climb change has no user decision recorded (see X-gap in Part 4 below). |
 | `HANDOFF.md` (ArenaGame) "Gotchas" | Godot import churn, cp1252 writes, worktrees under `.claude/worktrees/` | FACT (tooling) | Branch 30 (testing) and 33 (workflow) |
-| `docs/AUDIT_2026-12-19.md` | Must fix: engine error on key press; F10/F12 dead. Should fix: died-fight not logged, seeded run frame dependent, playtest overlay floods log, unused constant | Must and should fixes: OPEN as bugs (N lane). The unused constant was removed: FIXED as code | Lane N; branch 29 |
-| `docs/AUDIT_2026-12-19b.md` | Four gameplay questions left for the user: (6) air jump pose, (7) stretch fix applies to all clips, (8) shrine wake counts as run end in the log, (9) recap numbers counted but not shown | OPEN | Branch 6 (item 6), 21 (item 7), 2 or 5 (item 8, run ends), 5 (item 9, recap) |
+| `docs/archive/AUDIT_2026-12-19.md` | Must fix: engine error on key press; F10/F12 dead. Should fix: died-fight not logged, seeded run frame dependent, playtest overlay floods log, unused constant | Must and should fixes: OPEN as bugs (N lane). The unused constant was removed: FIXED as code | Lane N; branch 29 |
+| `docs/archive/AUDIT_2026-12-19b.md` | Four gameplay questions left for the user: (6) air jump pose, (7) stretch fix applies to all clips, (8) shrine wake counts as run end in the log, (9) recap numbers counted but not shown | OPEN | Branch 6 (item 6), 21 (item 7), 2 or 5 (item 8, run ends), 5 (item 9, recap) |
 | same | "The morning's fixes: still in place" | FACT (checked by the audit) | Not open |
-| `docs/council/` | Council XI (12-11) verdict; review council (12-18) with bugs B1-B16 and lean list; audit swarm; baseline | Verdicts: UNCLEAR as decisions (D85). Bugs: see section 3. Lean list: OPEN (branch 29) | D85; Lane N |
-| `docs/council/council-report-2026-12-11.html`, `council-report-2026-12-18.html` | Rendered reports | FACT (same content as transcripts; **unchecked** against transcripts) | |
-| `docs/SAND_FX_PLAN.md` (ArenaGame) | Sand effects plan (12-05) | OPEN | Branch 19 (sand floor, ticket 28) |
+| `docs/archive/council/` | Council XI (12-11) verdict; review council (12-18) with bugs B1-B16 and lean list; audit swarm; baseline | Verdicts: UNCLEAR as decisions (D85). Bugs: see section 3. Lean list: OPEN (branch 29) | D85; Lane N |
+| `docs/archive/council/council-report-2026-12-11.html`, `council-report-2026-12-18.html` | Rendered reports | FACT (same content as transcripts; **unchecked** against transcripts) | |
+| `plans/SAND_FX_PLAN.md` (ArenaGame) | Sand effects plan (12-05) | OPEN | Branch 19 (sand floor, ticket 28) |
 | `MAGIC_ANIMATIONS.md` | Magic animation list (11-20) | **Not found** at the root of ArenaGame (checked with ls; the file is not in this repo). It may be in GodsGame: not checked. | Gap: report only |
 | `docs/level_planner.html` | Level layout tool (11-22) | FACT (tool, see M) | Branch 16, 32 |
 | `mockups/sculta/` (review.md, style_ref/STYLE.md, polyfork/) and `mockups/polyfork_catalog/` | Weapon look review (12-18), STYLE guide, Polyfork picks | Review picks: FIXED (user's picks in review.md, e.g. "keep current", "approve", "change"); open changes: OPEN (Round 3 weapon rebuild blocked by the missing compiler) | Branch 9 (weapons), 28 (assets), 32 (tools) |
@@ -102,9 +102,9 @@ Ledger rows are cited as D-numbers from `plans/v2/00-decisions-ledger.md`.
 
 ## 2. Every old ticket (demo map 01-42, moveset map 01-08)
 
-### 2.1 Demo map (`docs/wayfinder/tickets/`)
+### 2.1 Demo map (`plans/wayfinder/tickets/`)
 
-Found: 01-36, 40, 41, 42. **Missing: 37, 38, 39.** Checked with `ls`, with `git log --all -- docs/wayfinder/tickets/37*` (and 38, 39): no commit has those files. The renumber commit `5516fa6` says the speed and feel tickets were "renumbered 40-42 (36 is Phase 2: go or stop)". No ticket 37-39 exists in any commit: the gap is unexplained and **unchecked** (the author may have skipped numbers).
+Found: 01-36, 40, 41, 42. **Missing: 37, 38, 39.** Checked with `ls`, with `git log --all -- plans/wayfinder/tickets/37*` (and 38, 39): no commit has those files. The renumber commit `5516fa6` says the speed and feel tickets were "renumbered 40-42 (36 is Phase 2: go or stop)". No ticket 37-39 exists in any commit: the gap is unexplained and **unchecked** (the author may have skipped numbers).
 
 | Ticket | Type | Header status | Assignee | Blocked by | State in 2.0 terms |
 |---|---|---|---|---|---|
@@ -119,7 +119,7 @@ Found: 01-36, 40, 41, 42. **Missing: 37, 38, 39.** Checked with `ls`, with `git 
 | 09 race enemies | grilling | closed | Salten99 | — | STALE in part: orc and minotaur as enemies (demo). The enemy list for 2.0 is Branch 13. |
 | 10 magic redesign | grilling | closed | — | — | STALE: taken over by the Small Magic overhaul (brief "takes over" this ticket). Questions now in 15-36 |
 | 11 effects style | prototype | closed | — | — | STALE: taken over by the Small Magic overhaul ("Effects look and feel") |
-| 12 animation sources | research | closed | — | — | FACT + OPEN: KayKit is thin; next is Quaternius UAL 2 (CC0, an existing retarget exists: `tests/retarget_ual.gd`, FACT) then Mixamo. Branch 21 |
+| 12 animation sources | research | closed | — | — | FACT + OPEN: KayKit is thin; next is Quaternius UAL 2 (CC0, an existing retarget exists: `dev/retarget_ual.gd`, FACT) then Mixamo. Branch 21 |
 | 13 player attack animations | grilling | **open** | — | 12 (closed) | OPEN. Branch 21 (characters and animation) |
 | 14 enemy reaction animations | grilling | **open** | — | 12 (closed) | OPEN. Branch 21 |
 | 15 pace and time control | prototype | **open** | — | — | OPEN. Small Magic brief item 6. Branch 8 or 23. Build gated (D85). |
@@ -153,7 +153,7 @@ Counts: 36 files in 01-36 (all 36 exist), plus 40-42 = 39 files. Closed: 01, 02,
 
 Note: the map's own "Frontier" rule: open with no assignee and all blockers closed. Ticket 06 (blocked by 02, closed) and 15, 41, 42 are on the frontier now (checked by reading headers).
 
-### 2.2 Moveset map (`docs/wayfinder/movesets/tickets/`)
+### 2.2 Moveset map (`plans/wayfinder/movesets/tickets/`)
 
 All 8 files exist (01-08). All 8 are closed; all have an assignee (Salten99), and 01 has no blocker.
 
@@ -174,7 +174,7 @@ Moveset MAP "Not yet specified": animations (Ice's double jump names none yet). 
 
 ## 3. Known bugs (for Lane N, listed here only where the sources name them)
 
-From `docs/council/audit-swarm-2026-12-18.md` (B1-B16) and its Lane B results: B2, B3, B7, B8, B11 are REFUTED in play (audit lines 70-74). B6 CONFIRMED and FIXED. B14 CONFIRMED (seen). B1 is a balance call (wave mix): OPEN, needs the user (audit line 21). B5, B6, B9 change player feel: OPEN, need the user (audit line 21, with B6 now fixed). B4, B10, B12, B13, B15, B16: UNVERIFIED (in the 12-18 audit). From `docs/AUDIT_2026-12-19b.md`: items 6-9 OPEN (see section 1.1). From the 19 audit: items 1-4 OPEN as bugs, 5 FIXED.
+From `docs/archive/council/audit-swarm-2026-12-18.md` (B1-B16) and its Lane B results: B2, B3, B7, B8, B11 are REFUTED in play (audit lines 70-74). B6 CONFIRMED and FIXED. B14 CONFIRMED (seen). B1 is a balance call (wave mix): OPEN, needs the user (audit line 21). B5, B6, B9 change player feel: OPEN, need the user (audit line 21, with B6 now fixed). B4, B10, B12, B13, B15, B16: UNVERIFIED (in the 12-18 audit). From `docs/archive/AUDIT_2026-12-19b.md`: items 6-9 OPEN (see section 1.1). From the 19 audit: items 1-4 OPEN as bugs, 5 FIXED.
 
 ---
 

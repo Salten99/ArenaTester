@@ -55,8 +55,8 @@ The "broken" pieces (`*_broken.glb`, about 50) are the pre-split chunks for brea
 - Loaded by name through `ModelRegistry` (lookup order `own/` then `gen/` then `free/`; see `model_registry.gd` lines 8 to 11 and `own()` at line 45). The names come from `data/*.json` columns (`player_model_file`, `weapon_model_file`, `model_file`, `shrine_model_file`). Those data names are loaded at runtime, so they count as used.
 - Loaded from folders (name not listed in code): `gen/world/` through `valley_world.gd` (`NATURE`, `VILLAGE` constants) and `breakable.gd` (`PROPS`). Breakables use `<name>_broken.glb`.
 - `human/throws_rig_medium.res` is loaded by `character_model.gd` line 1235 (`HUMAN_CLIPS`). It is used at runtime.
-- `quaternius/ual_rig_medium.res` is loaded **only by tests** (`tests/anim_library.gd`, `tests/tests_arena.gd` line 259). Runtime does not load it (see section 6 and file G).
-- `kaykit/animations/Rig_Medium_General.glb` is also the retarget target (`tests/retarget_ual.gd` line 6, `tests/retarget_human.gd` line 8).
+- `quaternius/ual_rig_medium.res` is loaded **only by tests** (`dev/anim_library.gd`, `tests/tests_arena.gd` line 259). Runtime does not load it (see section 6 and file G).
+- `kaykit/animations/Rig_Medium_General.glb` is also the retarget target (`dev/retarget_ual.gd` line 6, `dev/retarget_human.gd` line 8).
 
 **Unused by name:** 717 files have no matching name in data or code. Most of these are expected (the folder-loaded `gen/world/` set, the `gen/<race>/` copies and the `_broken` pieces). The check is by file name only, so the true unused count is **unchecked**. A file is listed as "unused" here only if its name appears nowhere in data or code.
 
@@ -68,18 +68,18 @@ The "broken" pieces (`*_broken.glb`, about 50) are the pre-split chunks for brea
 
 | Source | Where it is | Licence (as stated in repo) | Credit needed | Status |
 |---|---|---|---|---|
-| KayKit Rig_Medium animations | `game/models/kaykit/animations/` | CC0 (`game/models/README.md` line 6; `docs/wayfinder/tickets/12-animation-sources.md`) | none | clear |
+| KayKit Rig_Medium animations | `game/models/kaykit/animations/` | CC0 (`game/models/README.md` line 6; `plans/wayfinder/tickets/12-animation-sources.md`) | none | clear |
 | Quaternius animals | `game/models/free/animal_*` (and `beast_*`, `barb_*` free files) | CC0 (`model_registry.gd` line 10 says "Quaternius, CC0") | none | **the licence is stated in a code comment only**; no LICENSE or CREDITS file in `game/models/free/`. Source link and download date **unchecked** |
 | KayKit weapons | `game/models/free/weapon_*`, `gear_*` (14 `free/` weapon files) | **unchecked** (`README.md` says "KayKit weapons (`make_kaykit_weapons.py`)", the script is absent) | **unchecked** | **flag: no licence on disk** |
 | Free ones in `free/` (the non-animal ones, e.g. `barb_warlord`, `beast_*`) | `game/models/free/` | **unchecked** whose source they are | **unchecked** | **flag: no licence on disk** |
-| Polyfork (5 models downloaded for comparison) | `mockups/sculta/polyfork/SOURCE.md` | CC BY 4.0 (credit `<name> by Polyfork, CC BY 4.0`) **or** Polyfork licence (no credit; no resale or re-upload) | yes, for CC BY | clear, but **the models are not in `game/models/`**: the user picked them for `gear_sword`, `gear_chakram`, `gear_wand`, `weapon_battle_axe` (`review.md` round 2 and 3). Whether they were copied into the game is **unchecked**. Polyfork catalogue has 4,303 models (`mockups/polyfork_catalog/catalog.json`), all free, mostly CC BY 4.0 **unchecked per model** |
+| Polyfork (5 models downloaded for comparison) | `docs/archive/sculta/SOURCE.md` | CC BY 4.0 (credit `<name> by Polyfork, CC BY 4.0`) **or** Polyfork licence (no credit; no resale or re-upload) | yes, for CC BY | clear, but **the models are not in `game/models/`**: the user picked them for `gear_sword`, `gear_chakram`, `gear_wand`, `weapon_battle_axe` (`review.md` round 2 and 3). Whether they were copied into the game is **unchecked**. Polyfork catalogue has 4,303 models (`mockups/polyfork_catalog/catalog.json`), all free, mostly CC BY 4.0 **unchecked per model** |
 | Kenney audio (not models) | `game/sounds/kenney/LICENSE_*.txt` | licence file present | per licence | clear (outside lane F) |
 | PixelFX (effects) | `game/models/own/fx/PIXELFX_LICENSE.txt` | MIT, Copyright 2026 Patch and Hugo Duprez | keep the licence text | clear |
 | `gen/` (this project's generated set) | `game/models/gen/` | no third party (made by this project's scripts; the scripts are in Pantheon Valley) | none | the user's own work, but see section 6 |
 | `own/` (user-made) | `game/models/own/` | user | none | clear |
 | `human-throwing` (Human Throwing pack) | `asset_library/human-throwing/` (FBX) | **unchecked** (no licence file in the folder) | **unchecked** | **flag: no licence on disk**. `retarget_human.gd` converts it |
 
-`asset_library/` at the repo root holds **only** `human-throwing/`. `retarget_ual.gd` and `tests/anim_library.gd` point to `asset_library/itch/quaternius-ual1` and `-ual2`. Those folders are **not in this repo** (verified by listing). So the UAL sources are missing here. Whether they exist in Pantheon Valley is **unchecked**. The licence of the UAL packs is stated as CC0 in `docs/wayfinder/tickets/12-animation-sources.md` (the ticket's research, not a licence file).
+`asset_library/` at the repo root holds **only** `human-throwing/`. `retarget_ual.gd` and `dev/anim_library.gd` point to `asset_library/itch/quaternius-ual1` and `-ual2`. Those folders are **not in this repo** (verified by listing). So the UAL sources are missing here. Whether they exist in Pantheon Valley is **unchecked**. The licence of the UAL packs is stated as CC0 in `plans/wayfinder/tickets/12-animation-sources.md` (the ticket's research, not a licence file).
 
 ## 6. The generators and what is script-made
 
@@ -152,9 +152,9 @@ Status:
 ## 10. Contradictions
 
 - `game/models/README.md` says `free/` holds "Quaternius animals (`make_free_animals.py`)" and "KayKit weapons (`make_kaykit_weapons.py`)". Both scripts are absent. `model_registry.gd` says Quaternius is CC0. The licence is therefore asserted in code, not on disk.
-- `docs/wayfinder/tickets/12-animation-sources.md` says "`anim_retarget.gd` handles Quaternius UAL" and that the UAL clips are used. Runtime (`character_model.gd`, `model_registry.gd`) does not load `ual_rig_medium.res`. Only tests do (file G).
+- `plans/wayfinder/tickets/12-animation-sources.md` says "`anim_retarget.gd` handles Quaternius UAL" and that the UAL clips are used. Runtime (`character_model.gd`, `model_registry.gd`) does not load `ual_rig_medium.res`. Only tests do (file G).
 - `game/models/README.md` says `own/` "always wins". `model_registry.gd` agrees. `own/animations/` (read first) does not exist here, but the registry code checks for it.
-- `mockups/sculta/review.md` lists Round 3 as blocked by a compiler. The 68 `new_glb` outputs exist, so some compile did happen (**unchecked** where).
+- `docs/archive/sculta/review.md` lists Round 3 as blocked by a compiler. The 68 `new_glb` outputs exist, so some compile did happen (**unchecked** where).
 - `CLAUDE.md` says "Never invent names". Several `gen/` names (`shrine_*_god`) are data-only and have no model (section 4).
 
 ## 11. Unchecked list

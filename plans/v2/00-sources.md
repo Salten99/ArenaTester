@@ -4,7 +4,7 @@ Gathered 2026-12-19. Each source gets read in Stage 0 and sorted into **fixed** 
 **open** (becomes a ticket on the 2.0 map), or **stale** (overtaken by a later decision).
 
 ## Fixed user decisions found so far
-- The Arena Game is the one game, Pantheon Valley 2.0; the valley is a mode; the arena's mechanics, assets and data win (PANTHEON_MERGE_PLAN.md, HANDOFF.md, 2026-12-18).
+- The Arena Game is the one game, Pantheon Valley 2.0; the valley is a mode; the arena's mechanics, assets and data win (docs/archive/PANTHEON_MERGE_PLAN.md, HANDOFF.md, 2026-12-18).
 - Kept from the valley: Mount (X), Spyglass (Z), homing knife (V; G throws your weapon), bow/staff sidearm (C, wheel). Race actives dropped.
 - Destruction end goal: whole maps built from modular pieces, environment and terrain destructible like Small Magic; 0.5 m blocks showing bricks on a 0.25 m grid; a sketch tool; a map tool that stays in this plan and in 2.0 (plans/modular-destruction/PLAN.md, 2026-12-19).
 - **No script-generated assets** in the finished game, for every kind of model (people, creatures, weapons, trees, buildings, props). Today's generated models stay until each one is replaced; their removal is not a step of its own. Models from Polyfork or free online sources are allowed once their licences are checked. The user makes the modular pieces; tools only place them (commits fb17c83, a578056; user: "Yes but for now keep them. Anything pulled from [Polyfork] or free online sources is viable.").
@@ -15,13 +15,13 @@ Gathered 2026-12-19. Each source gets read in Stage 0 and sorted into **fixed** 
 |---|---|---|
 | plans/modular-destruction/PLAN.md + 01-council.md (**final for now**, d98ac82) | Modular pieces, breaking, terrain digging, sketch and map tools. Entry point: its "For the 2.0 plan" section (needs, gives, gate, milestones A-D, first playable moment). Gets its own 2.0 branch, "Destruction and modular building"; the 15 open questions in section 9 become its tickets (#10 and the map-tool half of #12 are decided) | 12-19 |
 | plans/small-magic-overhaul/ (PLAN, 00-analysis, 01-brief, 02-map, 03-council, research/destruction, spells, arena_inventory) | Destruction, Cleave, spell feel, warm look; two phases | 12-18/19 |
-| docs/wayfinder/MAP.md + tickets 01-42 | The itch.io demo map (destination now stale against 2.0) plus the Small Magic branch | 11-24 to 12-18 |
-| docs/wayfinder/movesets/MAP.md + tickets 01-08 | God movesets: slots, input, dash, double jump, special, signature/ultimate, ride ultimates | 12-05 |
-| PANTHEON_MERGE_PLAN.md, HANDOFF.md | The valley-as-a-mode merge; 4 open questions (fists in the valley pick, tower climb gap, animation picks, retro filter) | 12-18 |
-| docs/AUDIT_2026-12-19.md, docs/AUDIT_2026-12-19b.md | Code audits; 19b leaves 4 gameplay questions (jump clips, the stretch fix applying to all clips, shrine wakes logged as run ends, recap numbers), each a ticket on its 2.0 branch | 12-19 |
-| docs/council/ (Council XI 12-11, review council 12-18, audit swarm, baseline) | Freeze-and-play verdict; bugs B1-B16; lean list; ~80 feel numbers outside combat_tuning.tres | 12-11/18 |
-| docs/SAND_FX_PLAN.md | Sand effects | 12-05 |
-| MAGIC_ANIMATIONS.md | Magic animation list | 11-20 |
+| plans/wayfinder/MAP.md + tickets 01-42 | The itch.io demo map (destination now stale against 2.0) plus the Small Magic branch | 11-24 to 12-18 |
+| plans/wayfinder/movesets/MAP.md + tickets 01-08 | God movesets: slots, input, dash, double jump, special, signature/ultimate, ride ultimates | 12-05 |
+| docs/archive/PANTHEON_MERGE_PLAN.md, HANDOFF.md | The valley-as-a-mode merge; 4 open questions (fists in the valley pick, tower climb gap, animation picks, retro filter) | 12-18 |
+| docs/archive/AUDIT_2026-12-19.md, docs/archive/AUDIT_2026-12-19b.md | Code audits; 19b leaves 4 gameplay questions (jump clips, the stretch fix applying to all clips, shrine wakes logged as run ends, recap numbers), each a ticket on its 2.0 branch | 12-19 |
+| docs/archive/council/ (Council XI 12-11, review council 12-18, audit swarm, baseline) | Freeze-and-play verdict; bugs B1-B16; lean list; ~80 feel numbers outside combat_tuning.tres | 12-11/18 |
+| plans/SAND_FX_PLAN.md | Sand effects | 12-05 |
+| docs/archive/MAGIC_ANIMATIONS.md | Magic animation list | 11-20 |
 | docs/level_planner.html | Level layout tool | 11-22 |
 | mockups/sculta/ (review.md, style_ref/STYLE.md, polyfork/) and mockups/polyfork_catalog/ | Weapon and prop look; the user's prop and weapon picks | 12-18 |
 | game/ARCHITECTURE.md, docs/CODE_MAP.md | How the code fits together | 11-27/12-12 |

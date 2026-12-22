@@ -1,5 +1,0 @@
-def _pt(r, a) = (r*sin(a*pi/180), 0.03 + r*cos(a*pi/180))
-def _blade(i) = extrude2d([_pt(0.012, -37+i*74/7), _pt(0.28, -37+i*74/7), _pt(0.28, -37+(i+1)*74/7), _pt(0.012, -37+(i+1)*74/7)], -0.007, 0.007) | rot(90,0,0)
-fan_handle = box(0.024,0.024,0.09, at=(0,0,0.015)) | mat("wood", color=(0.1,0.1,0.12), roughness=0.7)
-fan_gold = union([_blade(i) for i in [0,2,4,6]]) | mat("gold_paper", color=(0.82,0.68,0.35), roughness=0.8)
-fan_red = union([_blade(i) for i in [1,3,5]]) | mat("red_paper", color=(0.8,0.22,0.15), roughness=0.8)

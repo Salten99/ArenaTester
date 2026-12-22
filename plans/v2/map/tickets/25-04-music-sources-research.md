@@ -4,7 +4,7 @@ Branch: 25 Music and voice
 Status: closed
 Blocked by: none
 Needs from other branches: 28-08 where credits and licences are kept (licence and credits entry per music file)
-Sources: docs/wayfinder/tickets/30-audio-buses-cues.md (Question bullet 4: ACE-Step 1.5, "check its terms for using its output in a release"); 00-state/J-audio.md section 9 question 4; 00-state/L-paper-trail.md (CREDITS.md licence check per model, D25)
+Sources: plans/wayfinder/tickets/30-audio-buses-cues.md (Question bullet 4: ACE-Step 1.5, "check its terms for using its output in a release"); 00-state/J-audio.md section 9 question 4; 00-state/L-paper-trail.md (CREDITS.md licence check per model, D25)
 
 ## Question
 Where can 2.0's music come from, and can each source be used in a released game? Report for each option: licence, whether output may be used commercially in a release, cost, and whether it runs on the user's PC.

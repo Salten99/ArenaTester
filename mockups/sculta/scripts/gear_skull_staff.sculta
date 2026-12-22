@@ -1,8 +1,0 @@
-# Vine-wrapped staff with a carved mask head
-skull_staff_shaft = cyl(0.02, 1.38, segs=8, z0=-0.62) | mat("ebony", color=(0.12,0.08,0.06), roughness=0.7)
-def _band(z) = cyl(0.026, 0.02, segs=8, at=(0,0,z)) | mat("gold", color=(0.85,0.65,0.25), metallic=0.6, roughness=0.5)
-skull_staff_bands = union([cyl(0.026, 0.02, segs=8, at=(0,0,z)) for z in [-0.4, -0.05, 0.3]]) | mat("gold_b", color=(0.85,0.65,0.25), metallic=0.6, roughness=0.5)
-skull_staff_vine = tube([(0.035*cos(t*0.9), 0.035*sin(t*0.9), -0.45 + t*0.045) for t in range(0,24)], r=0.012) | mat("vine", color=(0.2,0.55,0.18), roughness=0.8)
-skull_staff_head = sphere(0.07, segs=10, rings=8) | scale(1,0.8,1.1) | move(0,0,0.72) | mat("mask", color=(0.8,0.55,0.25), roughness=0.7)
-def _leaf(a) = cone(0.03, 0.0, 0.14) | rot(0, 70, a) | move(0.09*cos(a*pi/180), 0.09*sin(a*pi/180), 0.68)
-skull_staff_leaves = union([_leaf(a) for a in [0,20,160,180,200,340]]) | mat("leaf", color=(0.15,0.5,0.15), roughness=0.8)

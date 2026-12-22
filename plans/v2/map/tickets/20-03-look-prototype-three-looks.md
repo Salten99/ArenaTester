@@ -18,7 +18,7 @@ Build the same scene in 2-3 looks, made from real free and Polyfork models, for 
 - Stand-ins measured in renders: small, blocky people; flat colour (lane F section 7, `plans/v2/00-state/renders/contact_sheet.png`).
 - Polyfork catalogue: 4,303 models in `mockups/polyfork_catalog/catalog.json`; licence per model unchecked (lane F section 5).
 - Free set `game/models/free/` has no licence file on disk (lane F section 5; see 20-05).
-- Style references: `mockups/sculta/style_ref/STYLE.md` names the three pictures and a 60-400 face budget for most weapons.
+- Style references: `docs/archive/sculta/STYLE.md` names the three pictures and a 60-400 face budget for most weapons.
 
 ## Resolution
 Final 2026-12-21 (D483): "Keep it smooth". Look A's colours and the warm grade, without the pixel filter.

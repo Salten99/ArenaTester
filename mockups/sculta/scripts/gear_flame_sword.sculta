@@ -1,6 +1,0 @@
-# Flame-bladed sword (wavy blade)
-_w = [(-0.03,0.02),(0.02,0.02),(0.045,0.15),(0.015,0.27),(0.05,0.39),(0.02,0.52),(0.045,0.63),(0.0,0.732),(-0.04,0.62),(-0.015,0.5),(-0.045,0.39),(-0.015,0.27),(-0.05,0.15)]
-blade = extrude2d(_w, -0.012, 0.012) | rot(90,0,0) | bevel(sharp, 0.002) | mat("flame", color=(0.95,0.45,0.12), metallic=0.3, roughness=0.4, emissive=(1.0,0.4,0.05), emissive_strength=1.0)
-guard = box(0.216, 0.068, 0.03, at=(0,0,0.0)) | bevel(sharp, 0.008) | mat("iron", color=(0.22,0.2,0.22), metallic=0.7, roughness=0.5)
-grip = cyl(0.022, 0.11, segs=8, z0=-0.11) | mat("leather", color=(0.4,0.22,0.12), roughness=0.9)
-pommel = sphere(0.026, segs=8, rings=6, at=(0,0,-0.108)) | mat("iron2", color=(0.22,0.2,0.22), metallic=0.7, roughness=0.5)

@@ -13,7 +13,7 @@ Which damage parts stay? Parts: base crit chance 5%, crit damage 150%, the weapo
 
 ## Facts it rests on
 - base_crit_chance 5 (combat_tuning.gd:282), base_crit_damage 150 (T:283), weapon_damage_mult 1.3 (T:197), element_hit_share 0.3 (T:205).
-- One roll_crit serves blows and burning ground (docs/AUDIT_2026-12-19.md item 6, FIXED).
+- One roll_crit serves blows and burning ground (docs/archive/AUDIT_2026-12-19.md item 6, FIXED).
 - Code: hit_targets player.gd:1015, make_hit 1151, roll_crit 1159, _element_hit 1058.
 
 ## Resolution

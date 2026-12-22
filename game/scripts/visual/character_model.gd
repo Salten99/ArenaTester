@@ -677,7 +677,7 @@ func play(anim_name: String, duration := 0.0, restart := false) -> void:
 # drawn back just before it.
 
 ## When each shared clip's blow lands (s): the right hand at its fastest, measured by
-## tests/clip_probe.tscn. Clips not listed keep playing evenly (play()).
+## dev/clip_probe.tscn. Clips not listed keep playing evenly (play()).
 const STRIKES := {"Melee_1H_Attack_Chop": 0.58, "Melee_1H_Attack_Jump_Chop": 0.73, "Melee_1H_Attack_Slice_Diagonal": 0.42,
 	"Melee_1H_Attack_Slice_Horizontal": 0.27, "Melee_1H_Attack_Stab": 0.38, "Melee_2H_Attack_Chop": 0.72,
 	"Melee_2H_Attack_Slice": 0.38, "Melee_2H_Attack_Spin": 1.17, "Melee_2H_Attack_Spinning": 0.27, "Melee_2H_Attack_Stab": 0.38,
@@ -1231,7 +1231,7 @@ func _find_quad_legs() -> void:
 				_skeleton.get_bone_rest(lo).basis.get_rotation_quaternion()]
 
 
-## The Human Throwing pack's clips on Rig_Medium (tests/retarget_human.gd), named Human_*.
+## The Human Throwing pack's clips on Rig_Medium (dev/retarget_human.gd), named Human_*.
 const HUMAN_CLIPS := "res://models/human/throws_rig_medium.res"
 
 
@@ -1264,7 +1264,7 @@ static func _library_for(skeleton: Skeleton3D) -> AnimationLibrary:
 					_no_zero_scale(clip)
 					lib.add_animation(a, clip)
 		scene.free()
-	if ResourceLoader.exists(HUMAN_CLIPS):  # the throws, converted to this rig (tests/retarget_human.gd)
+	if ResourceLoader.exists(HUMAN_CLIPS):  # the throws, converted to this rig (dev/retarget_human.gd)
 		var human: AnimationLibrary = load(HUMAN_CLIPS)
 		for a in human.get_animation_list():
 			var clip: Animation = human.get_animation(a).duplicate(true)

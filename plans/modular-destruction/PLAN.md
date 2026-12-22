@@ -2,7 +2,7 @@
 
 Made 2026-12-19. This widens the destruction part of the [Small Magic overhaul](../small-magic-overhaul/PLAN.md) from "one Colosseum section" to **every building, prop and patch of ground** in the arena, the field battles and the valley. The ideas come from studying Small Magic ([research](../small-magic-overhaul/research/destruction.md)); the code is written fresh in GDScript, nothing is copied.
 
-It doesn't replace tickets 17–21 and 28 in `docs/wayfinder/tickets`. It gives them one shared shape, so each ticket builds a piece of the same system.
+It doesn't replace tickets 17–21 and 28 in `plans/wayfinder/tickets`. It gives them one shared shape, so each ticket builds a piece of the same system.
 
 **Council (2026-12-19):** the record is [01-council.md](01-council.md). It found the valley ground is not a pure formula and is already tiled; it also found navigation and save state missing, and proposed splitting the map tool out (the user kept it in). The fixes are in sections 2, 6.2, 8, 9 and 10, and the [For the 2.0 plan](#for-the-20-plan) section is new.
 
@@ -383,6 +383,6 @@ This plan is one part of the larger 2.0 plan. This section says what it needs fr
 ## Sources
 
 - Small Magic analysis: [research/destruction.md](../small-magic-overhaul/research/destruction.md)
-- Jolt and Godot facts: [ticket 16](../../docs/wayfinder/tickets/16-jolt-destruction-facts.md)
+- Jolt and Godot facts: [ticket 16](../../plans/wayfinder/tickets/16-jolt-destruction-facts.md)
 - Voxel tools status: [godot_voxel](https://github.com/Zylann/godot_voxel), [getting the module](https://voxel-tools.readthedocs.io/en/latest/getting_the_module/)
 - Pre-fractured props as an alternative for solid things (not needed; ours already work): [Godot Destruction plugin listing](https://godotassetlibrary.com/asset/a6MYmD/destruction), [ChunkOut](https://superhivemarket.com/products/chunkout/docs)

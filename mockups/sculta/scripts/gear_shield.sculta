@@ -1,3 +1,0 @@
-shield_board = cyl(0.285, 0.02, axis=y, segs=12, at=(0,-0.005,0)) | mat("wood", color=(0.55,0.3,0.15), roughness=0.8)
-shield_rim = cyl(0.314, 0.03, axis=y, segs=12) | cut(cyl(0.283, 0.06, axis=y, segs=12)) | mat("iron", color=(0.4,0.44,0.5), metallic=0.6, roughness=0.5)
-shield_boss = sphere(0.06, segs=8, rings=6, at=(0,-0.066,0)) | mat("iron_boss", color=(0.4,0.44,0.5), metallic=0.6, roughness=0.5)

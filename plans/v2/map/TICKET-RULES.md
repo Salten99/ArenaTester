@@ -9,7 +9,7 @@ You draft the decision tickets for some branches of the Pantheon Valley 2.0 map.
 - `plans/v2/00-state/STATE.md`, then the lane reports it links that touch your branches (each fact there has its source).
 - `plans/v2/00-decisions-ledger.md` (the user's earlier decisions, by area).
 - `plans/v2/00-state/L-paper-trail.md` (every OPEN item, with the branch it belongs to; every old ticket's state; contradictions).
-- Old tickets: `docs/wayfinder/tickets/*.md`, `docs/wayfinder/movesets/tickets/*.md`. Plans: `plans/small-magic-overhaul/`, `plans/modular-destruction/PLAN.md` (section 9 and "For the 2.0 plan").
+- Old tickets: `plans/wayfinder/tickets/*.md`, `plans/wayfinder/movesets/tickets/*.md`. Plans: `plans/small-magic-overhaul/`, `plans/modular-destruction/PLAN.md` (section 9 and "For the 2.0 plan").
 
 ## What a ticket is
 One decision (or one investigation a decision waits on), sized for one session. Types:

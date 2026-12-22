@@ -5,7 +5,7 @@ Status: closed
 Blocked by: 08-02 Check which combat feel gaps are built, and whether the Cleave ring is gone
 Needs from other branches: 18-19 Debris settling, freezing and fading (how slowed debris behaves)
 Informs: 24-10 Does a sound change with size, charge and phase? (the world pace can be decided before which sounds follow it)
-Sources: docs/wayfinder/tickets/15-pace-time-control.md (OPEN, council notes 2026-12-18); plans/small-magic-overhaul/03-council.md; L-paper-trail line 33 (tickets 15-36 open); found missing by the Stage 2b coverage check
+Sources: plans/wayfinder/tickets/15-pace-time-control.md (OPEN, council notes 2026-12-18); plans/small-magic-overhaul/03-council.md; L-paper-trail line 33 (tickets 15-36 open); found missing by the Stage 2b coverage check
 
 ## Question
 Keep as built (first option): hit-stop and the Cleave aim slow-down stay as they are today, with no shared world pace.

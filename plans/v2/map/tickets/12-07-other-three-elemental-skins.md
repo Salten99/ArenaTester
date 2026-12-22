@@ -4,7 +4,7 @@ Branch: 12 Races and the player's look
 Status: closed
 Blocked by: The elemental avatar: the Fire skin in play
 Needs from other branches: 20-04 Style guide: what it must fix (the style guide (colours and materials)); 21-14 Characters, creatures and animation: god body models (whether each god has its own body model, the body_<god>.glb slot)
-Sources: docs/wayfinder/tickets/08-elemental-avatars.md ("the other three skins (ice, storm, stone) need the user's reaction"); plans/v2/00-state/L-paper-trail.md row 08
+Sources: plans/wayfinder/tickets/08-elemental-avatars.md ("the other three skins (ice, storm, stone) need the user's reaction"); plans/v2/00-state/L-paper-trail.md row 08
 
 ## Question
 Ice (Warden of Winter), Lightning (Storm Caller) and Stone (Lord of Beasts) have no skin yet. Decide for each:

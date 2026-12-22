@@ -4,7 +4,7 @@ Branch: 6 Movement and traversal
 Status: closed
 Blocked by: 06-02 Record a movement feel session to react to
 Needs from other branches: 10-09 Abilities per god and how often you cast (which god dash rows exist (Forge, Ice, Storm, Earth, Sand))
-Sources: E1-player.md 1.4, 1.5; ledger D59 (dash is the dodge); movesets MAP and ticket 04 (dash specs); docs/council (Ember Dash trail bug, ticket 01)
+Sources: E1-player.md 1.4, 1.5; ledger D59 (dash is the dodge); movesets MAP and ticket 04 (dash specs); docs/archive/council (Ember Dash trail bug, ticket 01)
 
 ## Question
 Keep as built (first option): dash stays on the side button with dodge i-frames and the perfect dodge window as built, and the god dash row effects as built today.
