@@ -270,6 +270,8 @@ static func bolt_arc(from: Vector3, to: Vector3) -> bool:
 ## A looping effect for something carrying this element's status. Add it as a
 ## child of the unit; call stop_aura() to let it fade out.
 static func aura(element: String, size := 1.0) -> CPUParticles3D:
+	if quiet:
+		return null
 	var own := _carrier(element.to_lower() + "_aura", size)
 	if own != null:
 		own.name = "Aura_" + element

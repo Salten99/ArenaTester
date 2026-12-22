@@ -182,17 +182,8 @@ func _magma(a: Dictionary, player: Node, spot: Vector3) -> void:
 	var t: CombatTuning = GameData.tuning
 	var feet: Vector3 = player.global_position
 	var ground: Vector3 = feet + player.facing * 0.7 + (player.facing as Vector3).cross(Vector3.UP) * 0.3
-	if not _own(a):
-		UltimateFx.circle("Fire", ground + Vector3.UP * 0.06, Vector3.UP, 0.6, t.magma_pull_time + 0.2)
-		ElementFx.area("Fire", ground, 0.6)  # the ground bubbles where your hand goes in
-	var ball := Vfx._spawn(UltimateFx._sphere(t.magma_ball_size), Color(1.0, 0.45, 0.08), ground - Vector3.UP * 0.4) if not _own(a) else null
-	if ball != null:
-		ball.material_override = ElementFx._mesh("fireball").surface_get_material(0)  # white-hot middle, red edge
-		var flames := ElementFx.trail("Fire")
-		if flames != null:
-			ball.add_child(flames)
-			flames.emitting = true
-	_magma_balls.append({"a": a, "player": player, "spot": spot, "ball": ball, "from": ground, "time": 0.0, "thrown": false, "at": Vector3.ZERO, "vel": Vector3.ZERO})
+	# No drawn ball and no ground circle: the Pyrolux fireball (_launch_fx) is the only visual (user, 2026-12-22).
+	_magma_balls.append({"a": a, "player": player, "spot": spot, "ball": null, "from": ground, "time": 0.0, "thrown": false, "at": Vector3.ZERO, "vel": Vector3.ZERO})
 
 
 ## Where the ball sits in your raised right hand.
@@ -281,13 +272,10 @@ func _magma_burst(a: Dictionary, player: Node, spot: Vector3) -> void:
 	if not _alive(player):
 		return
 	var radius := GameData.num(a, "radius_m", 3.0)
-	if not _own(a):
-		UltimateFx._cracks(spot, Vector3.UP, radius)
-		for k in 6:
-			Vfx.chunk(spot + UltimateFx._in_disc(radius * 0.4), Vector3(randf_range(-4, 4), randf_range(4, 8), randf_range(-4, 4)), Color(0.2, 0.09, 0.07), 0.18)  # charred rock
-	ElementFx.quiet = _own(a)
-	_runner()._blast(a, player, spot, radius)  # damage, the throw outward, shake, hit-stop
+	ElementFx.quiet = true  # no code-made fire or cracks at the landing (user, 2026-12-22); the damage and shake stay
+	_runner()._blast_now(a, player, spot, radius)  # damage, the throw outward, shake, hit-stop (_blast would reset quiet)
 	_runner()._burn_ground(a, player, spot, radius * 0.6)
+	ElementFx.quiet = false
 	ElementFx.quiet = false
 
 

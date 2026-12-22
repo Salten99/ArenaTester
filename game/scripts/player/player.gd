@@ -1309,7 +1309,8 @@ func _update_aim(intent: PlayerIntent) -> void:
 		_stop_aiming()
 		return
 	var point := aim_target(intent.aim_point, slot)
-	_show_aim_ring(slot, point)
+	if GameData.text(abilities.defs.get(slot, {}), "shape") != "Magma":  # the Fireball aims by the crosshair, no ground ring
+		_show_aim_ring(slot, point)
 	if not _slot_held(intent, slot):
 		_stop_aiming()
 		if state == State.FREE:

@@ -180,8 +180,8 @@ func test_spells() -> void:
 	s.hold({"signature_held": true, "aim_point": aimed}, 30)
 	s.hold({"aim_point": aimed}, 1)
 	await _frames(20)
-	check(p._aim_slot == "Signature" and p._aim_ring != null and Vector2(p._aim_ring.global_position.x - aimed.x, p._aim_ring.global_position.z - aimed.z).length() < 0.5,
-		"holding Q shows a circle on the ground where it will land, as long as you hold it")
+	check(p._aim_slot == "Signature" and p._aim_ring == null and p.crosshair_shown(),
+		"holding Q shows the crosshair and no ground circle")
 	check(p.state == Player.State.FREE and p.abilities.ready_in("Signature") == 0.0, "nothing is cast while you aim")
 	await _frames(int((t.magma_pull_time * 0.8) * hz) + 12)
 	check(p.state == Player.State.CAST and p.abilities.spells.holding_magma(), "letting go: you reach down and pull out a ball of magma")

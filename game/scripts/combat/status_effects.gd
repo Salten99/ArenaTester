@@ -30,9 +30,10 @@ func apply(status_id: String, stacks := 1, source: Node = null, duration_bonus :
 	active[status_id] = entry
 	if not auras.has(status_id) and get_parent() != null:
 		var aura := ElementFx.aura(GameData.text(data, "damage_type", "Physical"), aura_size)
-		get_parent().add_child(aura)
-		aura.emitting = true
-		auras[status_id] = aura
+		if aura != null:  # null while ElementFx is quiet (the Fireball's impact draws no fire)
+			get_parent().add_child(aura)
+			aura.emitting = true
+			auras[status_id] = aura
 	applied.emit(status_id, entry.stacks)  # before the hook: a full Void mark removes itself there, aura included
 	_on_applied(status_id, source)
 
