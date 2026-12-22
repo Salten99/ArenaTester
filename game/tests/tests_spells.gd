@@ -541,6 +541,15 @@ func test_pixelfx_effects() -> void:
 		p.setup("dwarf", p.god_id, weapon[0])
 		p.moveset.heavy_hit(p)
 		check(played.call(weapon[1]) == 1, "the %s's heavy attack plays %s" % weapon)
+	var jolts := []
+	for who in ["storm_god", "forge_god"]:
+		p.setup("dwarf", who, "warhammer")
+		var foe := _dummy(p.facing * 1.5)
+		Combat.camera_rig._trauma = 0.0
+		p.moveset.heavy_hit(p)
+		jolts.append(Combat.camera_rig._trauma)
+		foe.queue_free()
+	check(jolts[0] > 0.0 and jolts[1] > jolts[0], "and it shakes harder than another god's (user, 2026-12-21: more punch) (%s)" % [jolts])
 	p.setup("dwarf", p.god_id, "greatsword")
 	p.moveset.light_hit(p, false)
 	check(played.call("sword_slash") == 1, "a greatsword swing plays the sword slash")

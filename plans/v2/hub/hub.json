@@ -496,11 +496,12 @@
      "id": "1.17",
      "title": "Effects",
      "who": "Both",
-     "what": "Replace the placeholder hit and Cleave effects first, then the spells.",
+     "what": "You make the effects; Claude plays, sizes and times them in the game. Hit and Cleave first, then the spells.",
      "areas": [
       23
      ],
      "decisions": [
+      "D487",
       "D433",
       "D434",
       "D435",

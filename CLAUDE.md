@@ -19,6 +19,7 @@ Copied from Pantheon Valley's `game/` folder on 2026-11-19 (Pantheon Valley comm
 - Python: `C:/ProgramData/anaconda3/python.exe`. Godot console: `%USERPROFILE%\Downloads\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable_win64_console.exe`.
 - Godot gotchas: a parse error in a headless scene makes Godot idle until the timeout. Values from untyped Arrays/Dictionaries need explicit types. A new `class_name` needs `godot --headless --path game --import` before tests.
 - Coding style: Ponytail, full level (the smallest complete change, reuse what exists).
+- No generated art or visuals (D487): the user makes all assets and effects. Claude never makes models, textures, sprites, icons, particle effects or effect shaders, by script, AI or code. Claude writes the code that plays, places and times them, and says what each one needs (file name, size, length). Models from Polyfork or free sources are fine once the licence is checked. What exists stays until the user replaces it; ask before deleting any.
 - Never invent names, except places. Gods go by titles (for example, Lord of the Forge).
 
 ## Model routing

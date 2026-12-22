@@ -500,7 +500,8 @@ Date shorthand: "12-18" = 2026-12-18.
 | D483 | 2.0 stays smooth: full resolution, no pixel filter, with look A's painted colours and the warm grade (D482). Cancels the filter part of D481, the 270 or 324 lines question (D35, D223) and the retro filter toggle in Settings (D451). | "Keep it smooth" | 2026-12-21 | `plans/v2/map/tickets/22-02` | HOLDS |
 | D484 | The Colosseum's haze is half as strong (fog density 0.004, was 0.008). The rest of the warm grade (D482) stays. | "Half the haze" | 2026-12-21 | `plans/v2/map/tickets/22-05` | HOLDS |
 | D485 | The arena's light stays the same warm light for every god; it does not shift toward the god's colours. | "No, keep warm" | 2026-12-21 | `plans/v2/map/tickets/22-05` | HOLDS |
-| D486 | Fire is chunky smooth flames made in code: nearly white-yellow middle, deep red edges, dark smoke behind. The samples are the Fireball and the fire heavy. Whether they read as great waits for the user's play. | "Chunky smooth flames; Hot core, dark smoke" | 2026-12-21 | `plans/v2/map/tickets/23-05` | HOLDS |
+| D486 | Fire is chunky smooth flames made in code: nearly white-yellow middle, deep red edges, dark smoke behind. The samples are the Fireball and the fire heavy. Played: the Fireball's effect and size are right; the heavy needs more punch. | "Chunky smooth flames; Hot core, dark smoke" | 2026-12-21 | `plans/v2/map/tickets/23-05` | HOLDS |
+| D487 | No generated art or visuals: the user makes all assets and effects. Claude writes the code that plays, places and times them. Extends D154 to effects made in code. The Fireball made in code (D486) shows the right look and size, and stays until the user's own replaces it. | "the effect and size are correct but i want to make all assets and effects such as this. update rules to say no generated art or visuals" | 2026-12-21 | `plans/v2/map/tickets/23-05` | HOLDS |
 
 ---
 

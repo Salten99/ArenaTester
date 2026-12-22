@@ -665,6 +665,8 @@ extends Resource
 @export_range(4, 60) var fire_flames := 26
 @export_range(0.2, 2.0, 0.05) var fire_time := 0.55
 @export_range(0, 40) var fire_smoke := 18
+## A fire warhammer's heavy freezes and shakes this many times harder than other heavies (user, 2026-12-21: more punch).
+@export_range(1.0, 2.5, 0.05) var fire_heavy_punch := 1.6
 @export_range(0, 60) var armor_pieces_max := 20
 ## Melee light attacks are this much faster than the sheet's attacks per second (user: 25%).
 @export_range(0.5, 2.0, 0.05) var light_speed_mult := 1.25

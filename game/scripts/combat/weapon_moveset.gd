@@ -56,6 +56,7 @@ func heavy_hit(p: Player) -> void:
 	var t: CombatTuning = GameData.tuning
 	var center := p.global_position + p.facing * 1.2
 	var radius := 4.0
+	var punch := t.fire_heavy_punch if p.element() == "Fire" else 1.0
 	if p.element() == "Fire":  # fire's explosion (hit_targets) is the look, not white streaks over it (user, 2026-12-21)
 		Vfx.ring(center, radius, Color(0.75, 0.1, 0.02))
 	else:
@@ -65,7 +66,7 @@ func heavy_hit(p: Player) -> void:
 	var targets := Combat.enemies_in_radius(center, radius)
 	Breakable.smash_near(p.get_tree(), center, radius, center)
 	p.hit_targets(targets, _base(p) * p.heavy_mult(), DamageInfo.Kind.HEAVY, t.knockback_heavy, true,
-		t.hitstop_heavy, t.shake_heavy, center)
+		t.hitstop_heavy * punch, t.shake_heavy * punch, center)
 	if targets.is_empty():
 		Combat.shake(t.shake_light)
 

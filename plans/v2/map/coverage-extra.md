@@ -390,3 +390,4 @@ Read by `coverage.py`. One line per item the text search misses: `- group | item
 - Decisions ledger | D484 The Colosseum's haze is half as strong (fog density 0.004, was 0.00 | map/tickets/22-05 | Fire sample decision
 - Decisions ledger | D485 The arena's light stays the same warm light for every god; it does | map/tickets/22-05 | Fire sample decision
 - Decisions ledger | D486 Fire is chunky smooth flames made in code: nearly white-yellow midd | map/tickets/23-05 | Fire sample decision
+- Decisions ledger | D487 No generated art or visuals: the user makes all assets and effects. | map/tickets/23-05 | Fire sample decision

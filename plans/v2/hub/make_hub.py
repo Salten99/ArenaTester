@@ -39,7 +39,7 @@ PIECES = [
  ("Player body and god looks", "You", "Your player body, then a skin per god in its element's colours.", [12, 21], [268, 385, 458]),
  ("Enemy, weapon and prop models", "Both", "Replace the stand-ins from Polyfork, free sources or your own models, kind by kind.", [28, 20], [306, 372, 419, 420, 460]),
  ("Animations", "Claude", "The clips for moves, casts and hits, and Polyfork fighters fitted to them.", [21], [245, 266, 423, 424, 425]),
- ("Effects", "Both", "Replace the placeholder hit and Cleave effects first, then the spells.", [23], [433, 434, 435, 437, 438, 439]),
+ ("Effects", "Both", "You make the effects; Claude plays, sizes and times them in the game. Hit and Cleave first, then the spells.", [23], [487, 433, 434, 435, 437, 438, 439]),
  ("Sounds", "Claude", "Hits, kills, parries, breaking stone, spells, wind and menus.", [24], [440, 441, 442, 443, 444, 445, 270]),
  ("Settings screen", "Claude", "Volume, resolution, fullscreen, vsync, mouse sensitivity and damage numbers.", [26], [451]),
  ("HUD, start screen and help", "Both", "The in-fight HUD, the start screen, and a help screen for 2.0's controls.", [26, 27], [252, 453, 456]),
