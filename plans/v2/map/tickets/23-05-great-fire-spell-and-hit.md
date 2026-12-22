@@ -21,3 +21,10 @@ Closed 2026-12-21 (D436), PROVISIONAL: revisit once its prototype or recording e
 Built 2026-12-21 (D486), hub part 0.4, commit 6ae59d8: Fireball and fire heavy. Pictures with 40 foes: `game/tests/fire_shots.tscn`. Still open: whether they read as great (the user plays first), and the frame time effects may take.
 Played 2026-12-21: the Fireball's effect and size are right; the fire heavy needs more punch. From now on the user makes all effects (D487).
 Finished 2026-12-21: "Yes, finish 0.4". The fire heavy has enough punch at `fire_heavy_punch` 1.6. Still open: the frame time effects may take, not measured.
+Speed measured 2026-12-22 (session claude/fireball-speed-6e6a4e; `game/tests/fire_cost.tscn`, run by hand in a window with vsync off, 3 runs, RTX 5060 Ti, 40 barb raiders in the Colosseum). Average frame / worst frame, CPU and GPU render time from the three runs:
+- no fire: 2.8 ms average (p95 4.7 ms), worst 5.3 ms; CPU 0.56, GPU 1.8 ms.
+- first Fireball ever cast: average 2.9 to 3.3 ms, worst 17 to 27 ms (one frame: a first-use hitch).
+- later single Fireball: average 3.2 to 3.3 ms, worst 7 to 9 ms; CPU 0.75 ms.
+- six Fireballs overlapping (every 0.25 s): average 6.6 to 7.2 ms, p95 about 10 ms, worst 21 to 24 ms (1 to 2 frames over 20 ms); CPU 1.3 ms, GPU 2.1 ms.
+- twelve into the crowd (every 0.5 s): average 4.8 to 5.4 ms, worst 16 to 17 ms; CPU 1.2 ms, GPU 2.0 ms.
+Reading: steady bursts add about 0.5 to 4 ms average and stay far under a 16.7 ms frame. The stutter is the first Fireball (about 15 to 25 ms, one frame), which is first-use cost; the warm-up question (23-09 / 31-09) is the user's to decide. Caveat: the crowd dies under the fire, so the last two phases end with 0 foes; the numbers are the cost of the fire against a shrinking crowd, not 40 foes burning all the time. CPU particles (CPU 0.6 to 1.3 ms) are the part that grows with bursts; the GPU barely moves.
