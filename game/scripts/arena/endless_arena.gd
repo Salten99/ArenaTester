@@ -59,7 +59,7 @@ const ROSTER := {"basic": WaveDirector.BASIC_UNIT, "basic_alt": BASIC_ALT, "shoo
 ## "model": the round arena model at that scale (the Colosseum only); the rest get "ground", a floor that wide.
 ## "env": other Environment settings to change. "spawn": how far out enemies appear; "ring": how far out the traps stand.
 const SETTINGS := [
-	{"name": "The Colosseum", "light": Color(1.0, 0.78, 0.5), "energy": 1.25, "fog": Color(0.9, 0.66, 0.42), "fog_density": 0.008,
+	{"name": "The Colosseum", "light": Color(1.0, 0.78, 0.5), "energy": 1.25, "fog": Color(0.9, 0.66, 0.42), "fog_density": 0.004,
 		"env": {"ambient_light_source": Environment.AMBIENT_SOURCE_COLOR, "ambient_light_color": Color(0.5, 0.47, 0.72), "fog_sun_scatter": 0.5, "glow_bloom": 0.12},  # the warm grade (D482)
 		"obstacles": "colosseum", "model": 1.5, "spawn": 13.0, "ring": 11.0, "stone": Color(0.78, 0.7, 0.56),
 		"roster": {"boss": "human_hired_ogre"},

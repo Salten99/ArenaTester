@@ -19,5 +19,7 @@ Build a before and after of the Colosseum with the warm grade, plus one fire spe
 
 ## Resolution
 Settled 2026-12-21 (D482): "Warm grade", on look A, as pictured. Numbers, from `apply()` in `game/prototypes/look/look_prototype.gd`: sun colour (1, 0.78, 0.5) at energy 2.0 (1.6 x 1.25); ambient light a flat colour (0.5, 0.47, 0.72); fog colour (0.9, 0.66, 0.42), density 0.008, sun scatter 0.5; glow bloom 0.12. The tone curve is unchanged. In the game since 2026-12-21, on the Colosseum only (`SETTINGS` in `endless_arena.gd`).
-Still open: whether the grade follows each god's colours, the sample fire spell and hit, and the effects' share of the screen in a crowd of 40.
+Changed 2026-12-21 (D484): "Half the haze". Density 0.004.
+Settled 2026-12-21 (D485): "No, keep warm". The grade does not follow each god's colours.
+Still open: the effects' share of the screen in a crowd of 40.
 Closed 2026-12-21 (D429), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all ten". The warm grade before-and-after is built with the look prototype.

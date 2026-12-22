@@ -498,6 +498,9 @@ Date shorthand: "12-18" = 2026-12-18.
 | D481 | 2.0 uses look A, crisp pixel (D35), picked from the look prototype's pictures (`game/prototypes/look/`, commit 984a2e6). Correction: the game has had no pixel filter since 2026-11-19 (07ed4f9), and it stays out (D483). The warm grade is D482. | "Look A" | 2026-12-21 | `plans/v2/map/tickets/20-03` | HOLDS, without the pixel filter (D483) |
 | D482 | Look A uses the warm grade as shown in the look prototype: golden sun, blue-purple shadows, light haze, more bloom. The exact numbers are in ticket 22-05. | "Warm grade" | 2026-12-21 | `plans/v2/map/tickets/22-05` | HOLDS |
 | D483 | 2.0 stays smooth: full resolution, no pixel filter, with look A's painted colours and the warm grade (D482). Cancels the filter part of D481, the 270 or 324 lines question (D35, D223) and the retro filter toggle in Settings (D451). | "Keep it smooth" | 2026-12-21 | `plans/v2/map/tickets/22-02` | HOLDS |
+| D484 | The Colosseum's haze is half as strong (fog density 0.004, was 0.008). The rest of the warm grade (D482) stays. | "Half the haze" | 2026-12-21 | `plans/v2/map/tickets/22-05` | HOLDS |
+| D485 | The arena's light stays the same warm light for every god; it does not shift toward the god's colours. | "No, keep warm" | 2026-12-21 | `plans/v2/map/tickets/22-05` | HOLDS |
+| D486 | Fire is chunky smooth flames made in code: nearly white-yellow middle, deep red edges, dark smoke behind. The samples are the Fireball and the fire heavy. Whether they read as great waits for the user's play. | "Chunky smooth flames; Hot core, dark smoke" | 2026-12-21 | `plans/v2/map/tickets/23-05` | HOLDS |
 
 ---
 

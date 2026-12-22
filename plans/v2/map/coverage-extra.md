@@ -387,3 +387,6 @@ Read by `coverage.py`. One line per item the text search misses: `- group | item
 - Decisions ledger | D481 2.0 uses look A, crisp pixel (D35), picked from the look prototype's p | map/tickets/20-03 | Look prototype decision
 - Decisions ledger | D482 Look A uses the warm grade as shown in the look prototype: golden sun, | map/tickets/22-05 | Look prototype decision
 - Decisions ledger | D483 2.0 stays smooth: full resolution, no pixel filter, with look A's pain | map/tickets/22-02 | Look prototype decision
+- Decisions ledger | D484 The Colosseum's haze is half as strong (fog density 0.004, was 0.00 | map/tickets/22-05 | Fire sample decision
+- Decisions ledger | D485 The arena's light stays the same warm light for every god; it does | map/tickets/22-05 | Fire sample decision
+- Decisions ledger | D486 Fire is chunky smooth flames made in code: nearly white-yellow midd | map/tickets/23-05 | Fire sample decision
