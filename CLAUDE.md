@@ -7,7 +7,9 @@ Pantheon Valley is the main mode; the arena (Play) is a mode for quick, dense fi
 
 ## Build hub
 - `plans/v2/hub/hub.json` lists every part of 2.0 left to build, in the planned order (D476). The Build hub panel (`.claude/skills/build-hub/`, `/hub` opens it) shows it in every session here.
-- Work on the part the user picks; with no pick, offer the next one in order. Set its `status` to `doing` when you start, and to `done` only when the user agrees it's finished.
+- Work on the part the user picks; with no pick, offer the next one in order.
+- Every part gets its own new session; picking a part is the user's request to start it. In the session where it was picked: set its `status` to `doing`, commit just that, then call `start_session` (`user_asked`, `fresh`, `use_worktree: true`, `source_branch` = the current branch). The brief gives the part's text and decisions, and says "you are the session for this part: build it here, don't start another". If the part is already `doing`, link its existing session instead.
+- Set `status` to `done` only when the user agrees it's finished, then ask before merging the part's branch back.
 - New or reworded parts go in `plans/v2/hub/make_hub.py`; run it to rebuild `hub.json` (it keeps statuses by part number, so add new parts at the end of a piece).
 
 ## Working rules

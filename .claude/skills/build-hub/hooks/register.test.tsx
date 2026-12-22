@@ -36,6 +36,7 @@ test('next up follows the order, and clicking a part starts it', async ($, on) =
     expect(sent.length).toBe(surface === 'desktop' ? 0 : 1) // looking at a part starts nothing
     await ui.press({ key: 'work' })
     expect(sent[sent.length - 1]).toMatch(/build hub part 1\.1: Weapons/)
+    expect(sent[sent.length - 1]).toMatch(/Start a new session/)
     await ui.press({ key: 'back' })
     await ui.press({ key: 'piece-0' })
     await ui.unmount()
