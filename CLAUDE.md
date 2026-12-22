@@ -1,9 +1,12 @@
-# Arena Game (working title)
+# Pantheon Valley (working title)
 
-Solo hobby side project: Godot 4.7, a mythical gladiator arena horde fighter. Endless survival in one arena, a close third-person camera. Its purpose is to work out movement, combat feel, animations and effects; what works here goes back to Pantheon Valley (`C:\Users\samue\Desktop\GodsGame`). The user makes the models; Claude writes the code and explains it in plain terms (the user is new to Godot).
+Solo hobby side project in Godot 4.7, with a close third-person camera. The user makes the models; Claude writes the code and explains it in plain terms (the user is new to Godot).
 
-## Modes
-Pantheon Valley is the main mode; the arena (Play) is a mode for quick, dense fights (D224). The 2.0 plan is in `plans/v2/`; planning is finished and building has started.
+## The game
+- **Main game:** Pantheon Valley, where the player develops their character and plays out the story.
+- **Extra modes:** the arena (Play, for quick, dense fights, D224) and field battles. For now they double as test arenas for field battle, fighting, movement and magic mechanics.
+- **2.0** joins these once-split modes again in this repo. Its goal is a much stronger foundation, maybe a pre-beta that friends can playtest. Build the structure first; general refinement, revisions and detail work come after 2.0.
+- The plan is in `plans/v2/`; planning is finished and building has started.
 
 ## Build hub
 - `plans/v2/hub/hub.json` lists every part of 2.0 left to build, in the planned order (D476). The Build hub panel (`.claude/skills/build-hub/`, `/hub` opens it) shows it in every session here.
