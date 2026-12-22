@@ -1131,10 +1131,6 @@ extends Resource
 @export_range(0.5, 10.0, 0.1) var ally_health_mult := 3.0
 
 
-## ...and take only this fraction of damage (0.12 = 12%), so they last a whole fight.
-@export_range(0.05, 1.0, 0.05) var ally_damage_taken := 0.12
-
-
 ## The next wave comes when this fraction of the current one is left (keeps fights flowing).
 @export_range(0.0, 0.9, 0.05) var wave_overlap := 0.25
 
