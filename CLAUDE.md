@@ -2,8 +2,8 @@
 
 Solo hobby side project: Godot 4.7, a mythical gladiator arena horde fighter. Endless survival in one arena, a close third-person camera. Its purpose is to work out movement, combat feel, animations and effects; what works here goes back to Pantheon Valley (`C:\Users\samue\Desktop\GodsGame`). The user makes the models; Claude writes the code and explains it in plain terms (the user is new to Godot).
 
-## Origin
-Copied from Pantheon Valley's `game/` folder on 2026-11-19 (Pantheon Valley commit `ed3b96e`). The valley code was removed on 2026-11-19, then merged back on the `valley-mode` branch for 2.0. Pantheon Valley is the main mode, and the arena (Play) is a mode for quick, dense fights (D224). The 2.0 plan is in `plans/v2/`. Planning is finished and building has started (D187).
+## Modes
+Pantheon Valley is the main mode; the arena (Play) is a mode for quick, dense fights (D224). The 2.0 plan is in `plans/v2/`; planning is finished and building has started.
 
 ## Build hub
 - `plans/v2/hub/hub.json` lists every part of 2.0 left to build, in the planned order (D476). The Build hub panel (`.claude/skills/build-hub/`, `/hub` opens it) shows it in every session here.
@@ -23,8 +23,4 @@ Copied from Pantheon Valley's `game/` folder on 2026-11-19 (Pantheon Valley comm
 - Never invent names, except places. Gods go by titles (for example, Lord of the Forge).
 
 ## Model routing
-1. Delegate search, reading, and mechanical edits to the scout agent.
-2. Handle normal implementation in the main session (Sonnet).
-3. Escalate to the architect agent only for the cases in its description.
-4. If output quality is insufficient, raise effort (/effort medium or high) before escalating to a larger model.
-5. For large features, suggest the user run /model opusplan (Opus plans, Sonnet executes).
+Work in the main session. Use the architect agent only after two failed fix attempts.
