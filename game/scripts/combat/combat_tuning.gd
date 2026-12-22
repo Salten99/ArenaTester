@@ -872,10 +872,6 @@ extends Resource
 @export_range(0.2, 1.5, 0.05) var vault_time := 0.5
 
 
-## How often a sword (Blade) light combo is the long Quaternius chain instead of single swings (0-1).
-@export_range(0.0, 1.0, 0.05) var sword_chain_chance := 0.25
-
-
 ## Stealth (user, 2026-11-05): crouched, enemies notice you only this fraction as far away...
 @export_range(0.1, 1.0, 0.05) var stealth_notice_scale := 0.45
 
@@ -926,9 +922,6 @@ extends Resource
 
 @export_range(0.0, 200.0, 5.0) var spell_blast_pct := 50.0
 
-
-## The Fire Lance's stab animation plays this many times longer than other casts (user, 2026-11-08: 50% slower).
-@export_range(0.5, 3.0, 0.05) var lance_stab_slow := 1.5
 
 @export_group("Ultimate magic circle")
 
@@ -1012,11 +1005,6 @@ extends Resource
 
 ## How far it looks for someone to chase (m).
 @export_range(5.0, 120.0, 1.0) var knife_range := 40.0
-
-
-## A staff's or whip's light magic bolts launch this much of that (1 since the combat feel plan,
-## 2026-11-18: a spell lands like a heavy blow).
-@export_range(0.0, 1.0, 0.05) var launch_bolt_scale := 1.0
 
 
 ## and up), goes ragdoll (people; animals fly whole) and gets back up if it lives.
@@ -1232,13 +1220,6 @@ extends Resource
 @export_range(0, 40) var boss_when_left := 10
 
 @export_group("Gore and hit effects")
-
-
-## A flick of the mouse down this fast (radians/s of camera pitch) yanks it into a slam, this high (m).
-@export_range(0.5, 20.0, 0.1) var chain_flick_rate := 3.0
-
-
-@export_range(0.5, 10.0, 0.1) var chain_slam_height := 3.0
 
 
 ## Loose boulders and branches around you in the valley: one cell of this size (m) in so many

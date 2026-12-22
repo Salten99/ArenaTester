@@ -2057,10 +2057,6 @@ func emote(clip: String, seconds := 0.0) -> void:
 	visual.play(clip, 0.0, true)
 
 
-func _clip_length(clip: String) -> float:
-	return visual.anim.get_animation(clip).length if visual != null and visual.anim != null and visual.anim.has_animation(clip) else 0.0
-
-
 ## Which clips this jump plays (user's picks): by how long you held it.
 func _pick_jump_clips() -> void:
 	var t: CombatTuning = GameData.tuning
@@ -2109,16 +2105,6 @@ func _ray_hits(up: Vector3, fwd: Vector3) -> bool:
 	var from := global_position + up
 	var q := PhysicsRayQueryParameters3D.create(from, from + fwd * 0.9, collision_mask, [get_rid()])
 	return not get_world_3d().direct_space_state.intersect_ray(q).is_empty()
-
-
-## The clip while airborne: the whole-jump clip until it ends, a set's start then its air loop, else a fall.
-func _air_clip() -> String:
-	if _jump_clip != "" and _air_time < _clip_length(_jump_clip):
-		return _jump_clip
-	if _jump_set >= 0:
-		var set_clips: Array = JUMP_SETS[_jump_set]
-		return set_clips[0] if _air_time < _clip_length(set_clips[0]) else set_clips[1]
-	return "Jump_Idle"
 
 
 ## Touching down: a set's landing (a fall lands like the KayKit set), unless a whole-jump clip already lands.

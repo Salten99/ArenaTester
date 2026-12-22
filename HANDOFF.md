@@ -10,7 +10,7 @@ switch (C, wheel). Race active skills dropped. Plan: `PANTHEON_MERGE_PLAN.md`.
 ## Where it is
 - Branches `valley-mode` and `main` were the same commit (`1bd3ccd`) on 2026-12-20.
 - Two test runners, both run by `tools\run_tests.bat`: the arena's `tests/test_main.tscn` and the valley's
-  `tests/valley/valley_main.tscn` (69 valley tests, `tests/valley/valley_runner.gd`). `ONLY=a,b` runs just those.
+  `tests/valley/valley_main.tscn` (69 valley tests, `tests/valley/valley_runner.gd`). `ONLY=a,b` runs just those. The tool splits them into parts that run side by side.
 - Last full run, 2026-12-20 on `1bd3ccd`: arena 1126 checks and valley 991 checks passed, 0 failed.
 
 ## How the valley sits on the arena
