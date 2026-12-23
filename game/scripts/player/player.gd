@@ -809,7 +809,9 @@ func floor_below(x: float, z: float, from_y: float) -> float:
 func _finish_move(delta: float) -> void:
 	velocity += _knock
 	_knock = _knock.move_toward(Vector3.ZERO, GameData.tuning.knockback_friction * delta * 2.0)
+	var going := velocity
 	move_and_slide()
+	_step_up(going)
 	velocity -= _knock
 	_try_vault()
 	rotation.y = atan2(-facing.x, -facing.z)
@@ -1034,7 +1036,9 @@ func hit_targets(targets: Array, base: float, kind: DamageInfo.Kind, knockback: 
 		info.knockback_dir = away.normalized() if away.length() > 0.05 else facing
 		info.hitstop = hitstop if landed.is_empty() else 0.0
 		info.shake = shake if landed.is_empty() else 0.0
-		_after_weapon_hit(e, info, Combat.deal(e, info))
+		var dealt := Combat.deal(e, info)
+		if not knock_on:  # a body you threw doesn't carry your god's fire (user, 2026-12-23)
+			_after_weapon_hit(e, info, dealt)
 		if weapon_hit or with_element:  # the chain carries your element too (user, 2026-11-27)
 			_element_hit(e, info)
 		if weapon_hit:
@@ -2082,6 +2086,25 @@ static func dodge_clip(face: Vector3, dir: Vector3) -> String:
 	if f.dot(d) < -0.5:
 		return "Dodge_Backward"
 	return "Dodge_Right" if f.cross(d) > 0.0 else "Dodge_Left"
+
+
+const STEP_HEIGHT := 0.35  ## m: the tallest stair of a block structure you walk up
+
+
+## Walks up a structure's stairs: a low block in your way that you can stand on. Only on structures.
+## shortcut: you rise in one tick and enemies can't do it, until stairs are used in a real level.
+func _step_up(going: Vector3) -> void:
+	var ahead := Vector3(going.x, 0.0, going.z).normalized() * 0.15  # far enough onto the block for a round foot to stand
+	if ahead == Vector3.ZERO or not is_on_floor() or not is_on_wall() or get_wall_normal().dot(ahead) >= 0.0:
+		return
+	if not range(get_slide_collision_count()).any(func(i): return get_slide_collision(i).get_collider() is Structure):
+		return
+	var up := Vector3.UP * STEP_HEIGHT
+	if test_move(global_transform, up) or test_move(global_transform.translated(up), ahead):
+		return
+	global_position += up + ahead
+	move_and_collide(-up)
+	velocity = Vector3(going.x, 0.0, going.z)
 
 
 ## Vaulting (user's pick, 2026-11-19): sprinting into something waist-high carries you over it.

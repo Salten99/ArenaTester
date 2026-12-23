@@ -1,6 +1,6 @@
 extends SceneTree
 ## Lays the block structures and writes them to data/structures/*.json. Code only decides where blocks go; the
-## blocks themselves are kit models (Structure.KIT), so a piece name always means one size. Change a structure below, then run:
+## blocks themselves are kit models (Structure.KIT), a stone's named after its row in the picture. Change a structure below, then run:
 ##   <godot_console.exe> --headless --path game --script res://dev/build_structures.gd
 ## Units are metres on a 0.5 m grid; a structure's front faces -z and its middle stands on the ground at 0, 0.
 
@@ -113,8 +113,8 @@ func _bridge() -> void:
 	for i in 12:
 		_put("plank_3m", "timber", Vector3(i - 5.5, _y(8), 0.0), Vector3(1.0, B, 3.0), 90)
 	for side in [-1.0, 1.0]:
-		for step in 4:
-			for c in 8 - step * 2:
+		for step in 9:
+			for c in 9 - step:
 				_course("z", -1.5, 1.5, side * (6.25 + step * B), c)
 	_save("bridge")
 
@@ -200,7 +200,7 @@ func _stone(axis: String, from: float, long: float, side: float, y: float, high:
 	var r: Array = ROWS[row % ROWS.size()]
 	var left := snappedf(fposmod(from / TILE, 1.0), 0.0001)
 	var uv := [left, snappedf(left + long / TILE, 0.0001), r[0] / PX, r[1] / PX]
-	var piece := "stone_%dx%dx%d" % [roundi(long * 1000), roundi(high * 1000), roundi(thick * 1000)]
+	var piece := "stone_%d" % (row % ROWS.size() + 1)  # one kit model for each row of the picture, stretched to fit
 	var mid := from + long * 0.5
 	if axis == "x":
 		_put(piece, "stone", Vector3(mid, y, side), Vector3(long, high, thick), 0, GREY, uv)

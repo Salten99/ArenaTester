@@ -27,9 +27,9 @@ static func react(target: Enemy, info: DamageInfo) -> String:
 	var at := target.global_position
 	if info.kind == DamageInfo.Kind.HEAVY and s.has("ice"):
 		s.remove("ice")
-		_hit(target, info.amount, "Ice", src)
+		_hit(target, target, info.amount, "Ice", src)
 		for e in Combat.enemies_in_radius(at, SHATTER_RADIUS, [target]):
-			_hit(e, info.amount * 0.4, "Ice", src)
+			_hit(target, e, info.amount * 0.4, "Ice", src)
 		ElementFx.area("Ice", at, SHATTER_RADIUS)
 		return _popup(at, "SHATTER", "Ice")
 	match element:
@@ -37,7 +37,7 @@ static func react(target: Enemy, info: DamageInfo) -> String:
 			if s.has("poison"):
 				s.remove("poison")
 				for e in Combat.enemies_in_radius(at, IGNITE_RADIUS):
-					_hit(e, info.amount * 1.5, "Fire", src, 8.0, at)
+					_hit(target, e, info.amount * 1.5, "Fire", src, 8.0, at)
 				ElementFx.area("Fire", at, IGNITE_RADIUS)
 				Combat.shake(0.3)
 				return _popup(at, "IGNITE", "Fire")
@@ -48,7 +48,7 @@ static func react(target: Enemy, info: DamageInfo) -> String:
 					var soaked: bool = e.statuses.has("water") or e.statuses.has("ice")
 					if soaked or e.global_position.distance_to(at) <= GameData.tuning.lightning_jump_radius * 0.5:
 						ElementFx.lightning(at + Vector3.UP, e.global_position + Vector3.UP)
-						_hit(e, info.amount * (0.9 if soaked else 0.5), "Lightning", src)
+						_hit(target, e, info.amount * (0.9 if soaked else 0.5), "Lightning", src)
 				return _popup(at, "ARC", "Lightning")
 		"Ice":
 			if s.has("water"):
@@ -59,20 +59,22 @@ static func react(target: Enemy, info: DamageInfo) -> String:
 			if s.has("fire"):
 				s.remove("fire")
 				for e in Combat.enemies_in_radius(at, ERUPTION_RADIUS, [target]):
-					_hit(e, info.amount * 0.8, "Stone", src)
+					_hit(target, e, info.amount * 0.8, "Stone", src)
 					e.knock_down()
-				_hit(target, info.amount * 0.8, "Stone", src)
+				_hit(target, target, info.amount * 0.8, "Stone", src)
 				ElementFx.area("Stone", at, ERUPTION_RADIUS)
 				Combat.shake(0.3)
 				return _popup(at, "ERUPTION", "Stone")
 	return ""
 
 
-static func _hit(e: Node, amount: float, element: String, src: Node, knockback := 0.0, from := Vector3.INF) -> void:
+## `e` is hurt by a reaction on `target`; only `target`, the one you hit, bleeds and flashes (user, 2026-12-23).
+static func _hit(target: Node, e: Node, amount: float, element: String, src: Node, knockback := 0.0, from := Vector3.INF) -> void:
 	if not is_instance_valid(e) or e.is_dead():
 		return
 	var info := DamageInfo.make(amount, element, DamageInfo.Kind.CHAIN, src if is_instance_valid(src) else null)
 	info.can_chain = false
+	info.knock_on = e != target
 	info.category = "Magic"
 	if knockback > 0.0 and from != Vector3.INF:
 		var away: Vector3 = (e as Node3D).global_position - from

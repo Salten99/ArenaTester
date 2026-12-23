@@ -485,7 +485,53 @@ func test_knock_on_effects() -> void:
 	foe._throw_speed = 20.0
 	foe._impact(0.0)
 	check(drawn.call() > bled, "and so does the wall you send it into")
+	Combat.deal(foe, bump)
+	Combat.deal(foe, DamageInfo.make(1.0, "Physical", DamageInfo.Kind.ENEMY, null))
+	check(not foe._knocked_on, "a soldier's blow after a bump counts as a blow: it bleeds again")
 	foe.queue_free()
+	# A body you throw: its whole pile-up hits each enemy once, and it carries none of your god's fire.
+	p.setup("dwarf", "forge_god", "warhammer")
+	p.god_mode = true
+	crowd = _cluster(20, 4.0)
+	for i in crowd.size():
+		crowd[i].global_position = p.global_position + p.facing * (3.0 + 0.8 * (i / 5)) + p.facing.cross(Vector3.UP) * (i % 5 - 2) * 0.8
+		crowd[i].health.setup(99999.0)
+	var ball: Enemy = _cluster(1, 1.6)[0]
+	ball.health.setup(99999.0)
+	await _frames(2)
+	rams.clear()
+	Combat.hit_landed.connect(seen)
+	ball.hurl(p.facing * 20.0 + Vector3.UP * 2.0, p)
+	await _frames(80)
+	Combat.hit_landed.disconnect(seen)
+	check(rams.size() >= 5 and rams.values().max() == 1, "a thrown body's pile-up hits each enemy once (%s)" % [rams.values()])
+	check(crowd.all(func(e): return not e.statuses.has("fire")), "and sets nobody on fire")
+	for e in crowd + [ball]:
+		e.queue_free()
+	await _frames(2)
+	# A reaction hurts those beside the one you hit, without blood.
+	crowd = _cluster(3, 4.0)
+	for i in 3:
+		crowd[i].global_position = p.global_position + p.facing * 4.0 + p.facing.cross(Vector3.UP) * i * 1.3
+		crowd[i].health.setup(99999.0)
+	await _frames(2)
+	var blow := DamageInfo.make(10.0, "Physical", DamageInfo.Kind.HEAVY, p)
+	crowd[0].statuses.apply("ice", 1, p)
+	var react := {}
+	var note := func(who: Node, info: DamageInfo, _dealt: float) -> void: react[crowd.find(who)] = info.knock_on
+	Combat.hit_landed.connect(note)
+	ElementReactions.react(crowd[0], blow)
+	Combat.hit_landed.disconnect(note)
+	check(react == {0: false, 1: true, 2: true}, "a Shatter bleeds only the one you hit (%s)" % [react])
+	for e in crowd:
+		e.queue_free()
+	# A big swing's effects are spread over frames, and every one still comes.
+	var made := [0]
+	for i in GameData.tuning.effects_per_frame * 2:
+		Combat._look(func(): made[0] += 1)
+	check(made[0] <= GameData.tuning.effects_per_frame, "no more than effects_per_frame at once (%d)" % made[0])
+	await _frames(5)
+	check(made[0] == GameData.tuning.effects_per_frame * 2, "and the rest follow (%d)" % made[0])
 
 
 ## User, 2026-11-20: you start with your fists and the chain; weapons lie about the arena, are picked

@@ -5,6 +5,7 @@ extends Node3D
 ## When the pool is empty the oldest rubble goes first (D343).
 
 const LAYER := 1 << 7
+const FELL_OFF := 60.0  ## m/s down: only a block that fell off the map gets this fast, so it goes back in the pool
 
 var _free: Array[RigidBody3D] = []
 var _moving := {}  ## RigidBody3D -> its velocity before this tick's collisions
@@ -82,8 +83,13 @@ func _physics_process(_delta: float) -> void:
 	for h in _hits:
 		hurt(h[0], h[1], h[2])
 	_hits.clear()
-	for body: RigidBody3D in _moving:
+	for body: RigidBody3D in _moving.keys():
 		_moving[body] = body.linear_velocity
+		if body.linear_velocity.y < -FELL_OFF:
+			_moving.erase(body)
+			body.process_mode = Node.PROCESS_MODE_DISABLED
+			body.visible = false
+			_free.append(body)
 
 
 ## Runs while the physics is busy, so the hit itself waits for the next tick.

@@ -22,6 +22,8 @@ Four seats: merge after fixes. Producer: merge after the decisions are recorded.
 
 Timed: with the pool full, 36 drops take 3-7 ms; switching 36 of the hall's 1,085 shapes off takes 4.8 ms. Fine inside the measured 26 ms worst case; revisit before big battles.
 
+All eleven were fixed the same day. The stairs also needed a small step-up for the player (block structures only; enemies still cannot climb them). The first big swing into 100 enemies went from about 47 to 26 ms, the worst frame from about 75 to 50 ms.
+
 ## Rejected
 - "Bodies on the chain and off it were swapped by mistake": intended.
 - "Trees, house, tower and the rest are scope drift": the user asked for them.

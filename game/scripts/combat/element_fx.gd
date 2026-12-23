@@ -328,6 +328,15 @@ static func trail(element: String) -> CPUParticles3D:
 
 # ---------------------------------------------------------------- your own effects
 
+## Loads every hit sound and hit effect now, as the level loads, so the first blow of a fight doesn't stall.
+static func warm_up() -> void:
+	for sound: String in Sfx.SOUNDS:
+		Sfx._files(sound)
+	for element: String in STYLES:
+		for moment in ["hit", "kill", "blast", "explosion"]:
+			own_scene("%s_%s" % [element.to_lower(), moment])
+
+
 static func own_scene(file: String) -> PackedScene:
 	_own_fresh()
 	if not _own.has(file):

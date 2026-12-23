@@ -806,7 +806,9 @@ func _update_hurl() -> void:
 	elif wall:
 		_hurled = false  # hit a wall: it bursts
 		if p != null:
-			_hurl_blow(p, Combat.enemies_in_radius(at, t.hurl_burst_radius, _hurl_hit), at)
+			var caught: Array = Combat.enemies_in_radius(at, t.hurl_burst_radius, _hurl_hit)
+			_hurl_hit.append_array(caught)
+			_hurl_blow(p, caught, at)
 		if bleeds():
 			Vfx.blood(at, Vector3.UP, t.blood_kill_drops)
 			Vfx.blood_stains(at, Vector3(v.x, 0.0, v.z), t.blood_stains_per_hit * 2, 1.4)
@@ -827,7 +829,10 @@ func _hurl_blow(p: Player, targets: Array, at: Vector3, speed := -1.0) -> void:
 		return
 	var on_rope: bool = p.chain.target == self  # swung on your chain it's your weapon; let go, it's a thrown body
 	p.hit_targets(targets, p.moveset._base(p) * t.heavy_multiplier * k * _hurl_damage, DamageInfo.Kind.HEAVY, t.knockback_heavy * k, false,
-		t.hitstop_heavy, t.shake_heavy * minf(k, 1.0), at, "Physical", false, false, true, on_rope, null, not on_rope)
+		t.hitstop_heavy, t.shake_heavy * minf(k, 1.0), at, "Physical", false, false, true, on_rope, null if on_rope else [], not on_rope)
+	for e in targets:  # those it knocks flying share its list too, so one throw's pile-up hits each enemy once
+		if e is Enemy and is_instance_valid(e) and e._ram_left > 0.0:
+			e._ram_hit = _hurl_hit
 	Enemy.bowled_over(targets)
 
 
@@ -1354,7 +1359,7 @@ func _shoot(info: DamageInfo, damage_type: String) -> void:
 func take_hit(info: DamageInfo) -> float:
 	if tactics and _blocks(info):
 		return 0.0
-	if info.is_direct():
+	if info.kind != DamageInfo.Kind.STATUS and not (thrown and info.kind == DamageInfo.Kind.CHAIN):  # a reaction next to it doesn't undo your throw
 		_knocked_on = info.knock_on
 	var dealt := health.take(info.amount)
 	_flash_time = 0.08

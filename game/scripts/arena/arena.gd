@@ -47,6 +47,7 @@ func _ready() -> void:
 	_build_level()
 	_catch_chain()
 	Combat.effects_root = self
+	ElementFx.warm_up()
 
 	director = CrowdDirector.new()
 	add_child(director)

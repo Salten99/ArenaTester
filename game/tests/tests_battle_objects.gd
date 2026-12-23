@@ -178,14 +178,13 @@ func test_breakable_pillar() -> void:
 func test_block_structures() -> void:
 	# The block framework: every structure file stands up by itself, and timber gives where stone doesn't.
 	var made := {}
-	var sizes := {}
+	var pieces := {}
 	for file in DirAccess.get_files_at("res://data/structures"):
 		var id := file.get_basename()
 		var s := Structure.make(_arena, id, Vector3(0.0, 0.0, 200.0))
 		made[id] = s
 		for g: Dictionary in JSON.parse_string(FileAccess.get_file_as_string("res://data/structures/" + file)).groups:
-			var size: Array = [g.size[2], g.size[1], g.size[0]] if absf(g.turn) == 90.0 else g.size
-			check(sizes.get_or_add(g.piece, size) == size, "%s: %s is the same size everywhere (%s)" % [id, g.piece, size])
+			pieces[g.piece] = true
 		check(s.unsupported().is_empty(), "%s: every block is held up" % id)
 		var clash := 0
 		for i in s._at.size():
@@ -196,10 +195,17 @@ func test_block_structures() -> void:
 		check(clash == 0, "%s: no blocks overlap (%d)" % [id, clash])
 		check(s._bounds.position.y >= -Structure.TOUCH, "%s: it stands on the ground" % id)
 	var t: CombatTuning = GameData.tuning
+	check(pieces.keys().filter(func(n): return n.begins_with("stone_")).size() == 5, "stone needs five kit models, one for each row of the picture (%s)" % [pieces.keys()])
+	var model := BoxMesh.new()
+	model.size = Vector3(2.0, 0.5, 1.0)
+	var fit := Basis(Vector3.UP, -PI / 2.0) * Structure._fit(model, Basis(Vector3.UP, PI / 2.0) * Vector3(0.5, 0.25, 0.75))
+	check((fit * model.size).abs().is_equal_approx(Vector3(0.5, 0.25, 0.75)), "and a kit model is stretched to its block (%s)" % (fit * model.size))
 	var place := Vector3(0.0, 0.0, 200.0)
 	check(not made.wall.strike(place, place + Vector3(0.0, 0.0, -2.0), 2.0, t.structure_force_light), "a light swing doesn't break a stone wall")
 	check(made.tree.strike(place, place + Vector3(0.0, 0.0, -2.0), 2.0, t.structure_force_light) and made.tree.standing() == 0, "a light swing fells a small tree (%d left)" % made.tree.standing())
-	check(made.gate.standing() == made.gate._at.size(), "hitting one leaves the others alone")
+	var side := place + Vector3(4.0, 1.0, -0.5)
+	check(made.gate.strike(side, side + Vector3(0.0, 0.0, -2.0), 2.0, t.structure_force_heavy) and made.gate.standing() < made.gate._at.size(), "a heavy breaks the gate")
+	check(made.wall.standing() == made.wall._at.size(), "hitting one leaves the others alone, even in the same place")
 	# The pool: past its cap the oldest rubble makes room, and nothing new is made.
 	var d := Debris.of(_arena)
 	check(d == made.wall._debris and d.get_child_count() == t.debris_max, "one pool of %d for the level" % t.debris_max)
@@ -212,6 +218,10 @@ func test_block_structures() -> void:
 	for i in d._free.size() + 1:
 		d.drop(kind.mesh, kind.turn, kind.box, kind.mass, Transform3D(Basis.IDENTITY, Vector3(i * 2.0, 300.0, 0.0)), Vector3.ZERO)
 	check(d._moving.has(oldest) and d.get_child_count() == t.debris_max, "when the pool runs out the oldest rubble is used again")
+	oldest.global_position = Vector3(5000.0, -200.0, 5000.0)
+	oldest.linear_velocity = Vector3.DOWN * (Debris.FELL_OFF + 20.0)
+	await _frames(3)
+	check(d._free.has(oldest) and not d._moving.has(oldest), "a block that fell off the map goes back in the pool")
 
 
 func test_block_yard() -> void:
@@ -229,6 +239,31 @@ func test_block_yard() -> void:
 	check(yard.size() == TestArena.YARD.size(), "the block yard stands (%d structures)" % yard.size())
 	await _frames(30)
 	check(yard.all(func(s): return s.standing() == s._at.size()), "and nothing falls by itself")
+
+
+func test_bridge_stairs() -> void:
+	# You walk over the bridge, up one stair and down the other, without jumping or sprinting.
+	var p: Player = _arena.player
+	p.god_mode = true
+	var bridge := Structure.make(_arena, "bridge", Vector3(300.0, 50.0, 300.0))
+	var ground := StaticBody3D.new()
+	var shape := CollisionShape3D.new()
+	shape.shape = WorldBoundaryShape3D.new()
+	ground.add_child(shape)
+	_arena.add_child(ground)
+	ground.global_position = bridge.global_position
+	p.global_position = bridge.to_global(Vector3(12.0, 0.1, 0.0))
+	p.velocity = Vector3.ZERO
+	await _frames(20)
+	_scripted().hold({"move": Vector2(0, 1), "aim_yaw": PI / 2.0}, 420)
+	var top := 0.0
+	for i in 420:
+		await _frames(1)
+		top = maxf(top, bridge.to_local(p.global_position).y)
+		if bridge.to_local(p.global_position).x < -11.0:
+			break
+	var end := bridge.to_local(p.global_position)
+	check(top > 2.4 and top < 2.8 and end.x < -11.0 and end.y < 0.2, "you walk over the bridge (highest %.2f, ended at %s)" % [top, end])
 
 
 func test_weapons_on_stone() -> void:

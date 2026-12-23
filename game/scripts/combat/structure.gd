@@ -3,7 +3,7 @@ extends StaticBody3D
 ## Something built of blocks (data/structures/<id>.json, laid by dev/build_structures.gd) that breaks in steps
 ## (plans/modular-destruction): a hit knocks out the blocks it is strong enough for, the ones around them hold
 ## firm a few seconds, and whatever no longer reaches the ground through standing blocks falls (Debris).
-## Hits come from Breakable.smash_near. A group's blocks are models/own/kit/<piece>.glb if that file exists. Else, with
+## Hits come from Breakable.smash_near. A group's blocks are models/own/kit/<piece>.glb, stretched to fit, if that file exists. Else, with
 ## a "uv", they are boxes wearing that part of their material's picture; without, plain boxes in the "box" colour (tests only).
 
 const TOUCH := 0.01  ## m: faces this close are joined (D348)
@@ -63,6 +63,8 @@ func _add_group(g: Dictionary) -> void:
 		else:
 			mesh = _plain_box(size, Color(g.box))
 			turn = Basis.IDENTITY
+	else:
+		turn *= _fit(mesh, turn.inverse() * size)
 	var box := BoxShape3D.new()
 	box.size = size
 	var loose := BoxShape3D.new()
@@ -92,6 +94,11 @@ func _add_group(g: Dictionary) -> void:
 		"toughness": GameData.num(material, "toughness", 1.0)})
 
 
+## What stretches a kit model (its middle at 0, 0, 0) to a block `size`: stones come in many lengths, their models in five.
+static func _fit(mesh: Mesh, size: Vector3) -> Basis:
+	return Basis.from_scale(size.abs() / mesh.get_aabb().size)
+
+
 func _kit_mesh(piece: String) -> Mesh:
 	var path := KIT + piece + ".glb"
 	if not ResourceLoader.exists(path):
@@ -112,7 +119,7 @@ func _plain_box(size: Vector3, color: Color) -> BoxMesh:
 
 
 ## A box `size` (its length along x) with the part `uv` [left, right, top, bottom] of `picture` on its long faces. The
-## picture has no sides, so the ends and the top and bottom reuse the same stone, at the same scale where it fits.
+## picture has no sides, so the ends reuse the same stone, and the top and bottom repeat it, every other time mirrored.
 func _cut_stone(size: Vector3, uv: Array, picture: Texture2D) -> ArrayMesh:
 	size = size.abs()
 	var h := size * 0.5
@@ -120,9 +127,9 @@ func _cut_stone(size: Vector3, uv: Array, picture: Texture2D) -> ArrayMesh:
 	var deep := minf(long * size.z / size.x, long)
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for f in [[Vector3.BACK, Vector3.RIGHT, h.x, h.y, uv[0], uv[1]], [Vector3.FORWARD, Vector3.LEFT, h.x, h.y, uv[1], uv[0]],
-			[Vector3.RIGHT, Vector3.FORWARD, h.z, h.y, uv[1] - deep, uv[1]], [Vector3.LEFT, Vector3.BACK, h.z, h.y, uv[0], uv[0] + deep],
-			[Vector3.UP, Vector3.RIGHT, h.x, h.z, uv[0], uv[1]], [Vector3.DOWN, Vector3.RIGHT, h.x, h.z, uv[0], uv[1]]]:
+	var sides := [[Vector3.BACK, Vector3.RIGHT, h.x, h.y, uv[0], uv[1]], [Vector3.FORWARD, Vector3.LEFT, h.x, h.y, uv[1], uv[0]],
+			[Vector3.RIGHT, Vector3.FORWARD, h.z, h.y, uv[1] - deep, uv[1]], [Vector3.LEFT, Vector3.BACK, h.z, h.y, uv[0], uv[0] + deep]]
+	for f in sides:
 		var out: Vector3 = f[0]
 		var right: Vector3 = f[1]
 		var up := out.cross(right)
@@ -130,6 +137,18 @@ func _cut_stone(size: Vector3, uv: Array, picture: Texture2D) -> ArrayMesh:
 		for c in [Vector2(-1, 1), Vector2(1, 1), Vector2(1, -1), Vector2(-1, 1), Vector2(1, -1), Vector2(-1, -1)]:
 			st.set_uv(Vector2(f[4] if c.x < 0.0 else f[5], uv[2] if c.y > 0.0 else uv[3]))
 			st.add_vertex(out * (out.abs() * h).length() + right * c.x * f[2] + up * c.y * f[3])
+	var strips := maxi(1, roundi(size.z / size.y))
+	var line: float = (uv[3] - uv[2]) * 0.12  # inside the dark joint lines
+	for out: Vector3 in [Vector3.UP, Vector3.DOWN]:
+		st.set_normal(out)
+		for n in strips:
+			var v := [uv[2] + line, uv[3] - line]
+			if n % 2 == 1:
+				v.reverse()
+			for c in [Vector2(-1, 0), Vector2(1, 0), Vector2(1, 1), Vector2(-1, 0), Vector2(1, 1), Vector2(-1, 1)]:
+				var z: float = -h.z + size.z * (n + c.y) / strips
+				st.set_uv(Vector2(uv[0] if c.x < 0.0 else uv[1], v[int(c.y)]))
+				st.add_vertex(Vector3(c.x * h.x, out.y * h.y, z * out.y))
 	var mesh := st.commit()
 	if not _pictures.has(picture):
 		var mat := StandardMaterial3D.new()

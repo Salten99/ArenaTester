@@ -36,6 +36,29 @@ func _physics_process(delta: float) -> void:
 	time += delta
 
 
+var _looks: Array[Callable] = []  ## hit effects waiting for their frame
+var _looks_frame := -1
+var _looks_left := 0
+
+
+## Draws one enemy's hit effects now, or in a coming frame when this one already drew effects_per_frame: a swing into
+## a packed crowd would otherwise make hundreds at once and the game hitches. `draw` must hold no enemy, it may be gone.
+func _look(draw: Callable) -> void:
+	if _looks_frame != Engine.get_process_frames():
+		_looks_frame = Engine.get_process_frames()
+		_looks_left = GameData.tuning.effects_per_frame
+	if _looks_left > 0 and _looks.is_empty():
+		_looks_left -= 1
+		draw.call()
+	else:
+		_looks.append(draw)
+
+
+func _process(_delta: float) -> void:
+	for i in mini(GameData.tuning.effects_per_frame, _looks.size()):
+		_looks.pop_front().call()
+
+
 func now_msec() -> int:
 	return int(time * 1000.0)
 
@@ -159,7 +182,7 @@ func _feedback(target: Node, info: DamageInfo, dealt: float) -> void:
 	if info.shake > 0.0:
 		shake(info.shake)
 	if t.show_damage_numbers and dealt > 0.0 and target is Node3D:
-		Vfx.damage_number(target.global_position + Vector3.UP * 2.0, dealt, ElementFx.color(info.damage_type), info.is_crit)
+		_look(Vfx.damage_number.bind(target.global_position + Vector3.UP * 2.0, dealt, ElementFx.color(info.damage_type), info.is_crit))
 	if info.knock_on:
 		if dealt > 0.0 and target is Node3D:
 			_hit_sound(target, info)
@@ -167,20 +190,22 @@ func _feedback(target: Node, info: DamageInfo, dealt: float) -> void:
 	var from: Vector3 = info.source.global_position if info.source is Node3D and is_instance_valid(info.source) else (target.global_position if target is Node3D else Vector3.ZERO)
 	if dealt > 0.0 and target is Node3D and info.kind != DamageInfo.Kind.STATUS and target.has_method("bleeds") and target.bleeds():
 		var blow: Vector3 = target.global_position - from
-		Vfx.blood(target.global_position + Vector3.UP, blow, t.blood_hit_drops)
 		# The combat feel plan (2026-11-18): stains on the ground, a cloud and more stains on a kill.
 		var dead: bool = target.is_dead()
-		Vfx.blood_stains(target.global_position, blow, t.blood_stains_per_hit * (2 if dead else 1), 1.4 if dead else 1.0)
-		if dead:
-			Vfx.blood(target.global_position + Vector3.UP, blow + Vector3.UP, t.blood_kill_drops)
+		var at: Vector3 = target.global_position
+		_look(func():
+			Vfx.blood(at + Vector3.UP, blow, t.blood_hit_drops)
+			Vfx.blood_stains(at, blow, t.blood_stains_per_hit * (2 if dead else 1), 1.4 if dead else 1.0)
+			if dead:
+				Vfx.blood(at + Vector3.UP, blow + Vector3.UP, t.blood_kill_drops))
 	if dealt > 0.0 and target is Enemy and info.kind != DamageInfo.Kind.STATUS and info.damage_type == "Physical" and target.wears_metal():
 		var toward: Vector3 = from - target.global_position
-		Vfx.sparks(target.global_position + Vector3.UP * 1.2, toward + Vector3.UP * 0.5, t.metal_sparks)
+		_look(Vfx.sparks.bind(target.global_position + Vector3.UP * 1.2, toward + Vector3.UP * 0.5, t.metal_sparks))
 		if target.is_dead():  # a killing blow knocks a piece of armour off
 			var away := -toward.normalized() if toward.length() > 0.01 else Vector3.FORWARD
 			Vfx.armor_piece(target.global_position + Vector3.UP * 1.6, away * 5.0 + Vector3.UP * 5.0)
 	if dealt > 0.0 and _is_player(info.source) and info.kind == DamageInfo.Kind.HEAVY and target is Node3D:
-		Vfx.burst(target.global_position + Vector3.UP * 0.4, t.heavy_flash_radius, Color(1, 1, 1, 0.8), 0.08)  # the white flash of a heavy blow (reels)
+		_look(Vfx.burst.bind(target.global_position + Vector3.UP * 0.4, t.heavy_flash_radius, Color(1, 1, 1, 0.8), 0.08))  # the white flash of a heavy blow (reels)
 	if dealt > 0.0 and _is_player(info.source) and info.kind in [DamageInfo.Kind.LIGHT, DamageInfo.Kind.HEAVY] and target is Node3D \
 			and camera_rig != null and is_instance_valid(camera_rig) and camera_rig.has_method("kick"):
 		camera_rig.kick(target.global_position - from, t.camera_kick * (2.0 if info.kind == DamageInfo.Kind.HEAVY else 1.0))

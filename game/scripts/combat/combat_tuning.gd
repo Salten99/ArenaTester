@@ -649,6 +649,8 @@ extends Resource
 ## How long a stain stays before it fades (user: 20 s), and how many at most (the oldest fade first).
 @export_range(1.0, 120.0, 1.0) var blood_stain_seconds := 20.0
 @export_range(10, 1000) var blood_stain_max := 300
+## Hit effects (numbers, blood, sparks) started in one frame; the rest of a big swing's follow in the next frames.
+@export_range(5, 500) var effects_per_frame := 24
 ## The swing trail: how long a point of it lasts (s), and how much of your god's element tints the steel (user: a slight tinge).
 @export_range(0.03, 0.5, 0.01) var swing_trail_time := 0.14
 @export_range(0.0, 1.0, 0.05) var swing_trail_tint := 0.25
