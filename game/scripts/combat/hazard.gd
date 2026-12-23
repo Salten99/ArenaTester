@@ -22,7 +22,7 @@ static func spawn(center: Vector3, p_radius: float, p_lifetime: float, p_tick: f
 	h.tick = p_tick
 	h.template = p_template
 	h.silent = not drawn
-	if drawn:  # off for the Fireball's ground: only its Pyrolux fireball is drawn
+	if drawn:  # off for the Fireball's ground: its own effect is still to be made
 		var disc := MeshInstance3D.new()
 		var mesh := CylinderMesh.new()
 		mesh.top_radius = p_radius

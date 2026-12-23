@@ -189,7 +189,6 @@ func test_spells() -> void:
 	await _frames(int((t.magma_pull_time + t.magma_hold_time + t.magma_throw_windup + 0.6) * hz))
 	check(hit_one.health.hp < hit_one.health.max_hp and missed.health.hp == missed.health.max_hp, "and hurl it where you aimed: it bursts there")
 	check(not p.abilities.spells.holding_magma(), "and it's gone")
-	check(Combat.effects_root.get_children().any(func(n): return n is PyroluxFireball3D), "the thrown ball is the Pyrolux fireball")
 	_free_all([hit_one, missed])
 	p.input_source = null
 	p.global_position = home
