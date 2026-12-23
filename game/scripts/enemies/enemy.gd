@@ -794,6 +794,9 @@ func _update_hurl() -> void:
 			_hurl_blow(p, fresh, at, v.length())
 	var t: CombatTuning = GameData.tuning
 	var wall := false
+	if flat > t.debris_kick_speed:  # it ploughs through rubble
+		for d: Debris in get_tree().get_nodes_in_group("debris"):
+			d.scatter(at, 1.0, at - v * 0.05, flat)
 	if flat > 2.0:  # a wall (not the ground) right ahead of it
 		var ahead := Vector3(v.x, 0.0, v.z).normalized()
 		var q := PhysicsRayQueryParameters3D.create(at, at + ahead * maxf(0.9, flat * 0.05), 0b001)

@@ -506,6 +506,10 @@ Date shorthand: "12-18" = 2026-12-18.
 | D489 | At most 750 loose blocks at once (`debris_max`); past it the oldest rubble goes. | "Lower the rubble limit to 750 pieces at a time" | 2026-12-23 | `plans/modular-destruction/02-council.md` | HOLDS |
 | D490 | Block walls and gates stay one stone thick. | "Leave them at 1. It looks good as is" | 2026-12-23 | `plans/modular-destruction/02-council.md` | HOLDS |
 | D491 | Blood, fire and other hit effects show only on enemies you hit directly or throw into a wall. Bodies knocked or thrown into others still hurt them, without effects, and one swing or throw hits each enemy once. | "Have hit effects such as blood and fire only impact those directly hit by the player or thrown into a wall by the player's direct actions" | 2026-12-23 | `plans/modular-destruction/02-council.md` | HOLDS |
+| D492 | Stones a hit reaches shatter into small chunks; the rest of a building falls whole, so walls keep their look. | "Shatter on hit" | 2026-12-23 | `plans/modular-destruction/02-council.md` | HOLDS |
+| D493 | A heavy on stone is a big burst: pieces fly outward, spinning, some up; spells, Cleave and charged heavies throw harder. | "Big burst" | 2026-12-23 | `plans/modular-destruction/02-council.md` | HOLDS |
+| D494 | Buildings come down fast: the blocks round a hole hold 1 second (was 3), and stones fall with the player's gravity. | "Fast" | 2026-12-23 | `plans/modular-destruction/02-council.md` | HOLDS |
+| D495 | Settled rubble answers: hits scatter it, running or dashing kicks small stones aside, and stones a hit sends flying throw the enemies they meet. | "Hits scatter it, Run through it, Flying stones hit harder" | 2026-12-23 | `plans/modular-destruction/02-council.md` | HOLDS |
 
 ---
 

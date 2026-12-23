@@ -52,11 +52,14 @@ func _ready() -> void:
 
 
 ## Breaks every prop within `radius` m (flat) of `at`; the chunks fly away from `from`.
-## `heavy`: a heavy swing, spell or thrown enemy, which breaks stone (D396). Returns how many broke.
-static func smash_near(tree: SceneTree, at: Vector3, radius: float, from: Vector3, heavy := true) -> int:
+## `heavy`: a heavy swing, spell or thrown enemy, which breaks stone (D396).
+## `blast`: how much faster than a plain heavy it throws stone; settled rubble flies too. Returns how many broke.
+static func smash_near(tree: SceneTree, at: Vector3, radius: float, from: Vector3, heavy := true, blast := 1.0) -> int:
 	var n := 0
+	for d: Debris in tree.get_nodes_in_group("debris"):
+		d.scatter(at, radius, from, GameData.tuning.structure_push * (blast if heavy else 0.5))
 	for s: Structure in tree.get_nodes_in_group("structures"):
-		if s.strike(at, from, radius, GameData.tuning.structure_force_heavy if heavy else GameData.tuning.structure_force_light):
+		if s.strike(at, from, radius, GameData.tuning.structure_force_heavy if heavy else GameData.tuning.structure_force_light, blast):
 			n += 1
 	for b: Breakable in tree.get_nodes_in_group("breakables"):
 		if b.kind == "building":  # the valley's houses come apart piece by piece (strike)

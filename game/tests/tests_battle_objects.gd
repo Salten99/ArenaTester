@@ -298,6 +298,60 @@ func test_bridge_stairs() -> void:
 	check(top > 2.4 and top < 2.8 and end.x < -11.0 and end.y < 0.2, "you walk over the bridge (highest %.2f, ended at %s)" % [top, end])
 
 
+func test_stone_bursts() -> void:
+	# User, 2026-12-23: a hit shatters stone into flying chunks, and settled rubble answers to hits, running and enemies.
+	var t: CombatTuning = GameData.tuning
+	var p: Player = _arena.player
+	p.god_mode = true
+	await _until_on_floor()
+	var ahead := p.facing
+	var wall := Structure.make(_arena, "wall", p.global_position + ahead * 6.0, atan2(-ahead.x, -ahead.z))
+	var d := wall._debris
+	var parts := wall._chunks(wall._kinds[0])
+	var kind: Dictionary = wall._kinds[0]
+	var volume: float = parts.size() * (parts[0][3].size + Vector3.ONE * 0.02).x * (parts[0][3].size + Vector3.ONE * 0.02).y * (parts[0][3].size + Vector3.ONE * 0.02).z
+	check(parts.size() > 1 and is_equal_approx(volume, kind.size.x * kind.size.y * kind.size.z), "a stone's %d chunks fill it" % parts.size())
+	await _frames(2)
+	var at := wall.to_global(Vector3(0.0, 1.0, -0.5))
+	Breakable.smash_near(get_tree(), at, 4.0, at - ahead * 2.0)
+	var out := wall._at.size() - wall.standing()
+	await _frames(12)
+	check(d._moving.size() > out * 2, "the stones a heavy hits shatter (%d stones, %d pieces)" % [out, d._moving.size()])
+	check(d._moving.values().any(func(v): return v.length() > 8.0), "and burst away fast")
+	check(d._moving.size() <= t.structure_chunks + out + 20, "not more than structure_chunks of them")
+	for i in 400:
+		await _frames(1)
+		if d._moving.is_empty() and wall._queue.is_empty():
+			break
+	check(d._moving.is_empty() and d._blasted.is_empty(), "then they come to rest")
+	# A light swing breaks no stone but sends rubble flying.
+	var stone: RigidBody3D = d._resting[0]
+	Breakable.smash_near(get_tree(), stone.global_position, 1.0, stone.global_position - ahead, false)
+	check(d._moving.has(stone) and stone.linear_velocity.length() > 2.0, "a light swing sends settled rubble flying")
+	# Run into a small stone and you kick it; walk into it, or run into a big one, and it stays.
+	for b: RigidBody3D in d._moving.keys():
+		b.sleeping = true
+		d._on_block_rests(b)
+	stone.freeze = true
+	stone.mass = 80.0
+	for speed: Array in [[3.0, 80.0, false], [10.0, 900.0, false], [10.0, 80.0, true]]:
+		stone.mass = speed[1]
+		stone.global_position = p.global_position + p.facing * 0.9 + Vector3.UP * 0.2
+		p._was_sprinting = false
+		p._kick_rubble(p.facing * float(speed[0]))
+		check(d._moving.has(stone) == speed[2], "at %.0f m/s a %.0f kg stone %s" % [speed[0], speed[1], "is kicked aside" if speed[2] else "stays"])
+	# A stone a hit sent flying throws the enemy it meets; one that only fell on it doesn't.
+	stone.sleeping = true
+	d._on_block_rests(stone)  # the kicked one would hit it first
+	var foe: Enemy = _cluster(1, 4.0)[0]
+	foe.health.setup(9999.0)
+	await _frames(2)
+	d.hurt(stone, foe, 12.0)
+	check(foe.health.hp < 9999.0 and not foe.thrown, "a falling stone hurts and doesn't throw it (%.1f hp, thrown %s, stone %.0f kg)" % [foe.health.hp, foe.thrown, stone.mass])
+	d.hurt(stone, foe, 12.0, ahead * 12.0)
+	check(foe.thrown and foe._throw_vel.dot(ahead) > 1.0, "a blasted one also throws the enemy it hits")
+
+
 func test_weapons_on_stone() -> void:
 	# D396, with the real moves: no weapon's light swing breaks stone, and every weapon's heavy does.
 	var p: Player = _arena.player

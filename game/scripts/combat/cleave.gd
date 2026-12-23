@@ -118,7 +118,7 @@ func release() -> void:
 	# shortcut: block structures take one deep bite where the cut meets them, whatever its tilt.
 	for s: Structure in get_tree().get_nodes_in_group("structures"):
 		for k in ceili(t.cleave_reach / t.cleave_width) + 1:
-			if s.strike(origin + ahead * k * t.cleave_width, _p.global_position, t.cleave_width, t.structure_force_heavy * t.cleave_damage_mult):
+			if s.strike(origin + ahead * k * t.cleave_width, _p.global_position, t.cleave_width, t.structure_force_heavy * t.cleave_damage_mult, t.structure_blast):
 				break
 
 

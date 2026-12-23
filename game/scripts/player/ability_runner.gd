@@ -275,7 +275,7 @@ func _blast_now(a: Dictionary, player: Node, center: Vector3, radius: float) -> 
 	var t: CombatTuning = GameData.tuning
 	var element := GameData.text(a, "damage_type", "Physical")
 	ElementFx.area(element, center, radius)
-	Breakable.smash_near(get_tree(), center, radius, center)
+	Breakable.smash_near(get_tree(), center, radius, center, true, GameData.tuning.structure_blast)
 	for e in Combat.enemies_in_radius(center, radius):
 		_strike(a, player, e, center, true)
 	Combat.shake(t.shake_heavy if a.get("slot") == "Ultimate" else t.shake_explosion)

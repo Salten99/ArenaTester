@@ -8,7 +8,8 @@ extends StaticBody3D
 
 const TOUCH := 0.01  ## m: faces this close are joined (D348)
 const HOLD_STEPS := 4  ## how many blocks out from a break hold firm
-const WAKE_PER_TICK := 36  ## falling blocks that start moving each physics tick
+const WAKE_PER_TICK := 36  ## falling blocks (or chunks) that start moving each physics tick
+const CHUNK := 0.28  ## m: about the size a struck stone shatters into
 const HALF_BLOCK := 0.25  ## m from a 0.5 m block's face to its middle
 const CELL := 1.0  ## m: the grid that finds which blocks could touch
 const KIT := "res://models/own/kit/"
@@ -25,7 +26,7 @@ var _held_until := PackedInt32Array()  ## Combat.now_msec() until which a block 
 var _shape := PackedInt32Array()  ## each block's shape owner
 var _bounds: AABB
 var _debris: Debris
-var _queue: Array = []  ## [block, velocity] waiting to come loose
+var _queue: Array = []  ## [block, velocity, speed of the blast that shatters it (0: it falls whole)] waiting to come loose
 
 
 static func make(level: Node3D, id: String, at: Vector3, yaw := 0.0) -> Structure:
@@ -56,7 +57,9 @@ func _add_group(g: Dictionary) -> void:
 	var size := Vector3(g.size[0], g.size[1], g.size[2])
 	var material := GameData.row("materials", g.material)
 	var turn := Basis(Vector3.UP, deg_to_rad(g.get("turn", 0.0)))
+	var rot := turn
 	var mesh := _kit_mesh(g.piece)
+	var kit := mesh != null
 	if mesh == null:
 		if not g.uv.is_empty():
 			mesh = _cut_stone(turn.inverse() * size, g.uv, load(material.texture))
@@ -90,6 +93,7 @@ func _add_group(g: Dictionary) -> void:
 		_at.append(at)
 		_half.append(size * 0.5)
 	_kinds.append({"mesh": mesh, "turn": turn, "box": loose, "material": material, "drawn": drawn,
+		"size": size, "rot": rot, "uv": g.uv, "kit": kit,
 		"mass": GameData.num(material, "density", 1.0) * 1000.0 * size.x * size.y * size.z,
 		"toughness": GameData.num(material, "toughness", 1.0)})
 
@@ -160,6 +164,28 @@ func _cut_stone(size: Vector3, uv: Array, picture: Texture2D) -> ArrayMesh:
 	return mesh
 
 
+## What a stone of kind `k` shatters into: [middle, mesh, turn, box] each, wearing the stone's own part of the picture.
+func _chunks(k: Dictionary) -> Array:
+	if not k.has("chunks"):
+		k.chunks = []
+		var rot: Basis = k.rot
+		var long: Vector3 = (rot.inverse() * (k.size as Vector3)).abs()
+		var n := (long / CHUNK).round().max(Vector3.ONE)
+		var part := long / n
+		var box := BoxShape3D.new()
+		box.size = (rot * part).abs() - Vector3.ONE * 0.02
+		for x in int(n.x):
+			var mesh: Mesh = k.mesh
+			if not k.kit:
+				var uv: Array = k.uv
+				mesh = _cut_stone(part, [lerpf(uv[0], uv[1], x / n.x), lerpf(uv[0], uv[1], (x + 1) / n.x), uv[2], uv[3]], load(k.material.texture))
+			for y in int(n.y):
+				for z in int(n.z):
+					var at := (Vector3(x, y, z) + Vector3.ONE * 0.5) * part - long * 0.5
+					k.chunks.append([rot * at, mesh, (k.turn as Basis) * Basis.from_scale(Vector3.ONE / n) if k.kit else rot, box])
+	return k.chunks
+
+
 ## Finds which blocks touch: only blocks sharing a grid cell are compared.
 func _join() -> void:
 	var cells := {}
@@ -214,8 +240,9 @@ func _distance(i: int, local: Vector3) -> float:
 	return local.distance_to(local.clamp(_at[i] - _half[i], _at[i] + _half[i]))
 
 
-## A hit of `force` at `at`, reaching `radius` m. Returns whether it knocked anything out.
-func strike(at: Vector3, from: Vector3, radius: float, force: float) -> bool:
+## A hit of `force` at `at`, reaching `radius` m: the stones nearest it shatter, and all it knocks out bursts away
+## from it, `blast` x as fast. Returns whether it knocked anything out.
+func strike(at: Vector3, from: Vector3, radius: float, force: float, blast := 1.0) -> bool:
 	var local := to_local(at)
 	if not _bounds.grow(radius).has_point(local):
 		return false
@@ -243,13 +270,22 @@ func strike(at: Vector3, from: Vector3, radius: float, force: float) -> bool:
 		for j in _joined[i]:
 			if _standing[j] and not j in out:
 				rim[j] = true
+	out.sort_custom(func(a, b): return _distance(a, spot) < _distance(b, spot))
+	var around := rim.keys()
+	var left := t.structure_chunks
 	for i in out:
 		var away := _at[i] - origin
 		away.y = 0.0
 		away = away.normalized()
-		if _backed(i, away, rim.keys()):
+		if _backed(i, away, around):
 			away = -away  # stone behind it: it bursts back out of the hole
-		_release(i, away * t.structure_push * randf_range(0.8, 1.2))
+		var push := t.structure_push * blast
+		var kind := _kinds[_kind[i]]
+		if left > 0 and kind.material.get("shatters", false) and not kind.uv.is_empty():
+			left -= _chunks(kind).size()
+			_release(i, away, push, spot)
+		else:
+			_release(i, _burst(away, _at[i] - spot) * push)
 	_hold_around(out, now + int(t.structure_hold * 1000.0))
 	var lean := spot - origin
 	lean.y = 0.0
@@ -259,6 +295,12 @@ func strike(at: Vector3, from: Vector3, radius: float, force: float) -> bool:
 	Sfx.play(GameData.text(_kinds[_kind[nearest]].material, "sound"), to_global(spot))
 	Combat.shake(t.shake_heavy)
 	return true
+
+
+## Which way something at `off` from the hit flies: `away`, spread out from the hit, and some of it up.
+func _burst(away: Vector3, off: Vector3) -> Vector3:
+	var side := (off - away * off.dot(away)).limit_length(1.0)
+	return (away + side * 0.9 + Vector3.UP * randf_range(0.0, 0.7) + Vector3(randf_range(-0.3, 0.3), 0.0, randf_range(-0.3, 0.3))).normalized() * randf_range(0.6, 1.3)
 
 
 ## Is one of the blocks in `rim` behind block `i`, the way it would fly?
@@ -306,17 +348,28 @@ func _drop_unsupported(lean: Vector3, foot: float) -> void:
 		_release(i, lean * GameData.tuning.structure_topple * maxf(_at[i].y - foot, 0.0))
 
 
-func _release(i: int, vel: Vector3) -> void:
+## Lets block `i` go at `vel`; with a `blast` speed it shatters instead, bursting `vel`'s way from `spot`.
+func _release(i: int, vel: Vector3, blast := 0.0, spot := Vector3.ZERO) -> void:
 	_standing[i] = 0
-	_queue.append([i, vel])
+	_queue.append([i, vel, blast, spot])
 
 
 func _physics_process(_delta: float) -> void:
-	for n in mini(WAKE_PER_TICK, _queue.size()):
+	var left := WAKE_PER_TICK
+	while left > 0 and not _queue.is_empty():
 		var next: Array = _queue.pop_front()
 		var i: int = next[0]
 		var kind := _kinds[_kind[i]]
 		shape_owner_set_disabled(_shape[i], true)
 		kind.drawn.set_instance_transform(_slot[i], Transform3D(Basis.from_scale(Vector3.ZERO), _at[i]))
-		_debris.drop(kind.mesh, kind.turn, kind.box, kind.mass, global_transform * Transform3D(Basis.IDENTITY, _at[i]), global_basis * (next[1] as Vector3))
+		if next[2] > 0.0:
+			var parts := _chunks(kind)
+			left -= parts.size()
+			for c: Array in parts:
+				var at: Vector3 = _at[i] + c[0]
+				_debris.drop(c[1], c[2], c[3], kind.mass / parts.size(), global_transform * Transform3D(Basis.IDENTITY, at),
+					global_basis * _burst(next[1], at - next[3]) * next[2], true)
+		else:
+			left -= 1
+			_debris.drop(kind.mesh, kind.turn, kind.box, kind.mass, global_transform * Transform3D(Basis.IDENTITY, _at[i]), global_basis * (next[1] as Vector3))
 	set_physics_process(not _queue.is_empty())

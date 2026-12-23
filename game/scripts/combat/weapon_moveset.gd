@@ -64,7 +64,7 @@ func heavy_hit(p: Player) -> void:
 		Vfx.ring(center, radius, Color(1.0, 0.8, 0.5))
 		Vfx.ring(center, radius * 0.6, Color(1, 1, 1, 0.9), 0.2)  # the hammer reel's white ring on the ground
 	var targets := Combat.enemies_in_radius(center, radius)
-	Breakable.smash_near(p.get_tree(), center, radius, center)
+	Breakable.smash_near(p.get_tree(), center, radius, center, true, _blast(p))
 	p.hit_targets(targets, _base(p) * p.heavy_mult(), DamageInfo.Kind.HEAVY, t.knockback_heavy, true,
 		t.hitstop_heavy * punch, t.shake_heavy * punch, center)
 	if targets.is_empty():
@@ -78,14 +78,19 @@ func _swing(p: Player, targets: Array, finisher: bool, impact: Vector3) -> void:
 		false, t.hitstop_light, t.shake_light, impact)
 
 
+## How much faster than a plain heavy your blow throws stone: up to structure_blast, fully charged.
+func _blast(p: Player) -> float:
+	return lerpf(1.0, GameData.tuning.structure_blast, p.heavy_charge)
+
+
 ## Breaks the props a forward swing of `reach` m covers (Breakable): a circle filling the arc in front.
 func _smash_ahead(p: Player, reach: float, heavy := true) -> void:
-	Breakable.smash_near(p.get_tree(), p.global_position + p.facing * reach * 0.5, reach * 0.5, p.global_position, heavy)
+	Breakable.smash_near(p.get_tree(), p.global_position + p.facing * reach * 0.5, reach * 0.5, p.global_position, heavy, _blast(p))
 
 
 ## Breaks the props in a circle around you.
 func _smash_around(p: Player, radius: float, heavy := true) -> void:
-	Breakable.smash_near(p.get_tree(), p.global_position, radius, p.global_position, heavy)
+	Breakable.smash_near(p.get_tree(), p.global_position, radius, p.global_position, heavy, _blast(p))
 
 
 func _reach(p: Player) -> float:
@@ -317,7 +322,7 @@ class Caster extends WeaponMoveset:
 			var t: CombatTuning = GameData.tuning
 			var element := p.element()
 			ElementFx.area(element, center, BURST)
-			Breakable.smash_near(p.get_tree(), center, BURST, center)
+			Breakable.smash_near(p.get_tree(), center, BURST, center, true, _blast(p))
 			p.hit_targets(Combat.enemies_in_radius(center, BURST), base, DamageInfo.Kind.HEAVY,
 				t.knockback_explosion, true, t.hitstop_heavy, t.shake_heavy, center, element, true)
 		if p.fire_burst_bolt(BOLT_SPEED, BOLT_PULL, burst) == null:

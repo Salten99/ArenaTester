@@ -810,6 +810,7 @@ func _finish_move(delta: float) -> void:
 	velocity += _knock
 	_knock = _knock.move_toward(Vector3.ZERO, GameData.tuning.knockback_friction * delta * 2.0)
 	var going := velocity
+	_kick_rubble(going)
 	move_and_slide()
 	_step_up(going)
 	velocity -= _knock
@@ -2086,6 +2087,18 @@ static func dodge_clip(face: Vector3, dir: Vector3) -> String:
 	if f.dot(d) < -0.5:
 		return "Dodge_Backward"
 	return "Dodge_Right" if f.cross(d) > 0.0 else "Dodge_Left"
+
+
+## Running or dashing into settled stones kicks the small ones out of your way.
+func _kick_rubble(going: Vector3) -> void:
+	var t: CombatTuning = GameData.tuning
+	going.y = 0.0
+	if going.length() < t.debris_kick_speed:
+		if not _was_sprinting:
+			return
+		going = facing * t.debris_kick_speed  # stones in your way keep you from getting up to speed
+	for d: Debris in get_tree().get_nodes_in_group("debris"):
+		d.scatter(global_position + going.normalized() * 0.5 + Vector3.UP * 0.4, 0.9, global_position, going.length(), t.debris_kick_mass)
 
 
 const STEP_HEIGHT := 0.35  ## m: the tallest stair of a block structure you walk up

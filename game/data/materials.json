@@ -4,7 +4,8 @@
   "density": 2.4,
   "toughness": 1.0,
   "sound": "slam",
-  "texture": "res://textures/stone_masonry.png"
+  "texture": "res://textures/stone_masonry.png",
+  "shatters": true
  },
  {
   "material_id": "timber",
