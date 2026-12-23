@@ -46,6 +46,8 @@ static var _own_from := ""
 
 ## While a god ability with its own scene plays, the code's element particles stay quiet.
 static var quiet := false
+## The Fireball: the fire it leaves on enemies and the ground isn't drawn either (user, 2026-12-23).
+static var bare := false
 
 
 ## Drops the cache when a test points OWN_FX elsewhere (what was cached is stale).
@@ -270,7 +272,7 @@ static func bolt_arc(from: Vector3, to: Vector3) -> bool:
 ## A looping effect for something carrying this element's status. Add it as a
 ## child of the unit; call stop_aura() to let it fade out.
 static func aura(element: String, size := 1.0) -> CPUParticles3D:
-	if quiet:
+	if bare:
 		return null
 	var own := _carrier(element.to_lower() + "_aura", size)
 	if own != null:

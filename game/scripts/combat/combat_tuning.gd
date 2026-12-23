@@ -305,12 +305,14 @@ extends Resource
 ## hold it this long (s), then hurl it where you aimed: the throw releases this long (s) after it starts
 ## and the ball flies nearly flat this fast (m/s), dropping this much (m/s each second), this big
 ## (radius, m), bursting on the first thing it touches (user, 2026-11-20: faster, no lob).
-@export_range(0.05, 1.5, 0.05) var magma_pull_time := 0.25
-@export_range(0.0, 1.0, 0.05) var magma_hold_time := 0.05
-@export_range(0.05, 1.0, 0.05) var magma_throw_windup := 0.1
+@export_range(0.05, 1.5, 0.01) var magma_pull_time := 0.2
+@export_range(0.0, 1.0, 0.01) var magma_hold_time := 0.04
+@export_range(0.05, 1.0, 0.01) var magma_throw_windup := 0.08
 @export_range(5.0, 120.0, 1.0) var magma_speed := 45.0
 @export_range(0.0, 20.0, 0.5) var magma_drop := 4.0
-@export_range(0.1, 2.0, 0.05) var magma_ball_size := 0.45
+@export_range(0.1, 2.0, 0.01) var magma_ball_size := 0.56
+## How fast the Fireball's burst plays (1 = as the effect was made; user, 2026-12-23: faster).
+@export_range(0.25, 4.0, 0.05) var magma_burst_speed := 1.25
 
 @export_group("Ultimate magic circle")
 ## Every Ultimate (user, 2026-11-10): you raise your weapon, a magic circle opens in the sky over

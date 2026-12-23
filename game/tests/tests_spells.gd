@@ -183,13 +183,16 @@ func test_spells() -> void:
 	check(p._aim_slot == "Signature" and p._aim_ring == null and p.crosshair_shown(),
 		"holding Q shows the crosshair and no ground circle")
 	check(p.state == Player.State.FREE and p.abilities.ready_in("Signature") == 0.0, "nothing is cast while you aim")
-	await _frames(int((t.magma_pull_time * 0.8) * hz) + 12)
+	await _frames(int((t.magma_pull_time * 0.8) * hz) + 8)
 	check(p.state == Player.State.CAST and p.abilities.spells.holding_magma(), "letting go: you reach down and pull out a ball of magma")
 	check(p.crosshair_shown(), "the crosshair shows while you hold it")
+	var ball: PyroluxFireball3D = p.abilities.spells._magma_balls[0].ball
+	check(ball.is_playing() and ball.head_position().distance_to(p.global_position) < 2.5, "the ball in your hand is the Pyrolux fireball")
 	await _frames(int((t.magma_pull_time + t.magma_hold_time + t.magma_throw_windup + 0.6) * hz))
 	check(hit_one.health.hp < hit_one.health.max_hp and missed.health.hp == missed.health.max_hp, "and hurl it where you aimed: it bursts there")
 	check(not p.abilities.spells.holding_magma(), "and it's gone")
-	check(Combat.effects_root.get_children().any(func(n): return n is PyroluxFireball3D), "the thrown ball is the Pyrolux fireball")
+	check(ball._hit_age >= 0.0 and ball._hit_point.distance_to(aimed) < 2.5, "the same ball bursts where the damage lands")
+	check(hit_one.statuses.has("fire") and not hit_one.statuses.shown("fire") and hit_one.statuses.auras.is_empty(), "the enemy burns, but only the Pyrolux fireball is drawn")
 	_free_all([hit_one, missed])
 	p.input_source = null
 	p.global_position = home

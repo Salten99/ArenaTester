@@ -1572,7 +1572,7 @@ func _update_color() -> void:
 	var tint := _tint()
 	var c := _base_color.lerp(Color(tint.r, tint.g, tint.b), tint.a)
 	_mat.albedo_color = c
-	_mat.emission_enabled = statuses.has("fire") or _flash_time > 0.0
+	_mat.emission_enabled = statuses.shown("fire") or _flash_time > 0.0
 	_mat.emission = c
 	_mat.emission_energy_multiplier = 0.6
 
@@ -1645,7 +1645,7 @@ func _tint() -> Color:
 		tint = Color(1.0, 0.8, 0.25, 0.4)  # gold: open to a finisher
 	elif state == State.FROZEN:
 		tint = Color(0.7, 0.9, 1.0, 0.5)
-	if statuses.has("fire"):
+	if statuses.shown("fire"):
 		tint = Color(1.0, 0.4, 0.05, maxf(tint.a, 0.35))
 	if statuses.has("lightning"):
 		tint = Color(0.5, 0.75, 1.0, 0.4)

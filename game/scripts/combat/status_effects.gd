@@ -27,16 +27,21 @@ func apply(status_id: String, stacks := 1, source: Node = null, duration_bonus :
 	entry.stacks = mini(max_stacks, int(entry.stacks) + stacks)
 	entry.time_left = maxf(float(entry.get("time_left", 0.0)), duration)
 	entry.source = source
-	entry.silent = ElementFx.quiet  # applied by an effect with no drawing (the Fireball): its ticks draw nothing either
+	entry.silent = ElementFx.bare  # from the Fireball: its ticks and tint aren't drawn either
 	active[status_id] = entry
 	if not auras.has(status_id) and get_parent() != null:
 		var aura := ElementFx.aura(GameData.text(data, "damage_type", "Physical"), aura_size)
-		if aura != null:  # null while ElementFx is quiet (the Fireball's impact draws no fire)
+		if aura != null:  # null from the Fireball (ElementFx.bare)
 			get_parent().add_child(aura)
 			aura.emitting = true
 			auras[status_id] = aura
 	applied.emit(status_id, entry.stacks)  # before the hook: a full Void mark removes itself there, aura included
 	_on_applied(status_id, source)
+
+
+## Whether a status you carry should be drawn (the Fireball's fire isn't).
+func shown(status_id: String) -> bool:
+	return has(status_id) and not active[status_id].get("silent", false)
 
 
 func has(status_id: String) -> bool:

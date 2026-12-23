@@ -171,7 +171,8 @@ func _freeze_one(e, seconds: float) -> void:  # untyped: it may be freed by now
 # ---------------------------------------------------------------- Magma: Fire Q
 
 var _magma_balls := []  # in your hand or in the air
-## The thrown fireball is the Pyrolux one (addons/pyrolux_fx, MIT; credits in its CREDITS.txt), in red and orange.
+## The Fireball is the Pyrolux one (addons/pyrolux_fx, MIT; credits in its CREDITS.txt), in red and orange: the same
+## ball in your hand, in the air and bursting. Nothing else is drawn for the spell (user, 2026-12-23).
 const FIREBALL_FX := preload("res://addons/pyrolux_fx/presets/3d/fireball.tscn")
 const FIREBALL_PALETTE := preload("res://addons/pyrolux_fx/palettes/fireball_red.tres")
 
@@ -182,8 +183,18 @@ func _magma(a: Dictionary, player: Node, spot: Vector3) -> void:
 	var t: CombatTuning = GameData.tuning
 	var feet: Vector3 = player.global_position
 	var ground: Vector3 = feet + player.facing * 0.7 + (player.facing as Vector3).cross(Vector3.UP) * 0.3
-	# No drawn ball and no ground circle: the Pyrolux fireball (_launch_fx) is the only visual (user, 2026-12-22).
-	_magma_balls.append({"a": a, "player": player, "spot": spot, "ball": null, "from": ground, "time": 0.0, "thrown": false, "at": Vector3.ZERO, "vel": Vector3.ZERO})
+	var ball: PyroluxFireball3D = null
+	var root := Vfx._root()
+	if root != null:
+		ball = FIREBALL_FX.instantiate()
+		ball.autoplay = false
+		ball.free_when_done = true
+		ball.ball_radius = t.magma_ball_size
+		ball.travel_range = t.magma_speed * 5.0  # never ends its own flight: the spell says where it bursts
+		ball.palette = FIREBALL_PALETTE
+		root.add_child(ball)
+		ball.launch_direction(ground, Vector3.DOWN, 0.01)  # as good as still, its flames streaming up
+	_magma_balls.append({"a": a, "player": player, "spot": spot, "ball": ball, "from": ground, "time": 0.0, "thrown": false, "at": Vector3.ZERO, "vel": Vector3.ZERO})
 
 
 ## Where the ball sits in your raised right hand.
@@ -196,17 +207,16 @@ func _update_magma(m: Dictionary, delta: float) -> void:
 	var t: CombatTuning = GameData.tuning
 	var player: Node = m.player
 	m.time += delta
-	var ball: Node3D = m.ball if is_instance_valid(m.ball) else null
+	var ball: PyroluxFireball3D = m.ball if is_instance_valid(m.ball) else null
 	if not m.thrown:
-		if not _alive(player) or player.state != Player.State.CAST:  # knocked out of it: the ball drops and cools
+		if not _alive(player) or player.state != Player.State.CAST:  # knocked out of it: the ball is gone
 			if ball != null:
-				ElementFx.hit("Fire", ball.global_position, 0.6)
 				ball.queue_free()
 			_magma_balls.erase(m)
 			return
 		if ball != null:  # up out of the ground into your hand
 			var up := clampf(m.time / t.magma_pull_time, 0.0, 1.0)
-			ball.global_position = (m.from as Vector3).lerp(_hand(player), up * up) if up < 1.0 else _hand(player)
+			ball._from = (m.from as Vector3).lerp(_hand(player), up * up)
 		if m.time >= t.magma_pull_time + t.magma_hold_time:
 			m.thrown = true
 			m.time = 0.0
@@ -215,17 +225,21 @@ func _update_magma(m: Dictionary, delta: float) -> void:
 			player.cast_again("Throw", t.magma_throw_windup, t.magma_throw_windup + 0.3)
 		return
 	if m.time < t.magma_throw_windup:  # drawn back for the throw
+		var from: Vector3 = _hand(player) if _alive(player) else m.from
+		m.from = from
 		if ball != null:
-			ball.global_position = _hand(player) if _alive(player) else ball.global_position
-		var from: Vector3 = ball.global_position if ball != null else player.global_position + Vector3.UP * 1.7
+			ball._from = from
 		# Hurled hard and nearly flat (user, 2026-11-20), aimed a touch high so its slight drop lands it on the spot.
 		var fly := from.distance_to(m.spot) / t.magma_speed
 		var aim: Vector3 = m.spot + Vector3.UP * (0.5 * t.magma_drop * fly * fly + 0.3)
 		m.at = from
 		m.vel = (aim - from).normalized() * t.magma_speed
 		return
-	if m.get("fx") == null:  # the ball leaves your hand: the Pyrolux fireball flies and bursts on its own
-		m.fx = _launch_fx(m.at, m.spot, ball)
+	if not m.has("flying"):  # it leaves your hand, on the same path as the hit test below
+		m.flying = true
+		if ball != null:
+			ball.arc_gravity = t.magma_drop
+			ball.launch_direction(m.at, m.vel, t.magma_speed)
 	# It flies on until it touches something: an enemy, the ground or a wall, and bursts there.
 	var at: Vector3 = m.at
 	m.vel = (m.vel as Vector3) + Vector3.DOWN * t.magma_drop * delta
@@ -239,43 +253,27 @@ func _update_magma(m: Dictionary, delta: float) -> void:
 			burst = next
 			break
 	m.at = next
-	if ball != null:
-		ball.global_position = next
 	if burst != Vector3.INF or m.time > 4.0:
 		_magma_balls.erase(m)
+		var spot: Vector3 = burst if burst != Vector3.INF else next
 		if ball != null:
-			ball.queue_free()
-		_magma_burst(m.a, player, burst if burst != Vector3.INF else next)
-
-
-## Starts the Pyrolux fireball from `from` to `to` (the magma ball's speed and drop); the old ball is hidden.
-## shortcut: the Pyrolux ball stops on walls only (RAYCAST), not on enemies in the air; the damage still lands where the old flight burst.
-func _launch_fx(from: Vector3, to: Vector3, ball: Node3D) -> Node3D:
-	var root := Vfx._root()
-	if root == null:
-		return null
-	var t: CombatTuning = GameData.tuning
-	var fx: PyroluxFireball3D = FIREBALL_FX.instantiate()
-	fx.ball_radius = t.magma_ball_size
-	fx.arc_gravity = t.magma_drop
-	fx.hit_mode = PyroluxFireball3D.HitMode.RAYCAST
-	fx.collision_mask = 0b001
-	fx.palette = FIREBALL_PALETTE
-	root.add_child(fx)
-	fx.launch(from, to, t.magma_speed)
-	if ball != null:
-		ball.visible = false
-	return fx
+			# On the ground under what it hit, so its scorch mark doesn't hang in the air.
+			var under := get_viewport().get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(spot + Vector3.UP * 0.3, spot + Vector3.DOWN * 2.5, 0b001))
+			ball.time_scale = t.magma_burst_speed  # only now: in flight it keeps time with the hit test
+			ball._do_hit(under.position if not under.is_empty() else spot, under.normal if not under.is_empty() else Vector3.UP, ball.get_age())
+		_magma_burst(m.a, player, spot)
 
 
 func _magma_burst(a: Dictionary, player: Node, spot: Vector3) -> void:
 	if not _alive(player):
 		return
 	var radius := GameData.num(a, "radius_m", 3.0)
-	ElementFx.quiet = true  # no code-made fire or cracks at the landing (user, 2026-12-22); the damage and shake stay
+	ElementFx.quiet = true  # only the Pyrolux burst is drawn; the damage and shake stay
+	ElementFx.bare = true
 	_runner()._blast_now(a, player, spot, radius)  # damage, the throw outward, shake, hit-stop (_blast would reset quiet)
 	_runner()._burn_ground(a, player, spot, radius * 0.6)
 	ElementFx.quiet = false
+	ElementFx.bare = false
 
 
 func holding_magma() -> bool:
