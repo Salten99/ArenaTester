@@ -27,7 +27,8 @@ func apply(status_id: String, stacks := 1, source: Node = null, duration_bonus :
 	entry.stacks = mini(max_stacks, int(entry.stacks) + stacks)
 	entry.time_left = maxf(float(entry.get("time_left", 0.0)), duration)
 	entry.source = source
-	entry.silent = ElementFx.bare  # from the Fireball: its ticks and tint aren't drawn either
+	# From the Fireball: its ticks and tint aren't drawn either, unless another fire already shows on it.
+	entry.silent = ElementFx.bare and entry.get("silent", true)
 	active[status_id] = entry
 	if not auras.has(status_id) and get_parent() != null:
 		var aura := ElementFx.aura(GameData.text(data, "damage_type", "Physical"), aura_size)

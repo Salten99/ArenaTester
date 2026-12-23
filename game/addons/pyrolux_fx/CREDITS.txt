@@ -1,5 +1,9 @@
 PYROLUX - credits and provenance
 
+Source: "Free Fireball VFX for Godot 4 (from PYROLUX)" by gennai, MIT licence (LICENSE.txt)
+https://gennai.itch.io/free-fireball-vfx-godot-4
+Changed for this game: palettes/fireball_red.tres and scorch_radius on the fireball were added.
+
 - All GDScript code and shaders in this pack were written specifically for PYROLUX,
   with the help of an AI coding assistant. Nothing was copied from godotshaders.com,
   GitHub, other asset packs or tutorials. Techniques are standard, first-principles

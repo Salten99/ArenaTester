@@ -66,6 +66,8 @@ const SCORCH: Shader = preload("res://addons/pyrolux_fx/shaders/pyrolux_scorch.g
 		_rebuild_queued = true
 ## Seconds the burn mark stays.
 @export_range(0.0, 120.0, 0.1, "or_greater") var scorch_time: float = _default(&"scorch_time", 6.0)
+## Radius of the burn mark in metres. 0 follows the burst (added for this game, not in the original pack).
+@export_range(0.0, 30.0, 0.01, "or_greater") var scorch_radius: float = _default(&"scorch_radius", 0.0)
 
 @export_group("Trail")
 ## Flame tongues streaming backwards off the ball.
@@ -436,7 +438,7 @@ func _tick(_delta: float) -> void:
 		m.set_shader_parameter("ground_y", _surface_y())
 	if _scorch_mat:
 		var m: ShaderMaterial = _scorch_mat
-		m.set_shader_parameter("radius", br * 0.95)
+		m.set_shader_parameter("radius", scorch_radius if scorch_radius > 0.0 else br * 0.95)
 		m.set_shader_parameter("lifetime", scorch_time)
 		m.set_shader_parameter("fade_time", minf(2.5, scorch_time * 0.4))
 		m.set_shader_parameter("ember_cool", 2.5)

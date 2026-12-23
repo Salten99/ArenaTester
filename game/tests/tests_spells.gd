@@ -159,6 +159,19 @@ func test_stone_eruption() -> void:
 
 ## The arena's spells (Arena Magic Attacks sheet, user 2026-11-20; spells.gd): each one hits where
 ## its design says and not elsewhere.
+## Casts the Fireball at `at` and waits for it to burst; the ball that burst.
+func _throw_fireball(p: Player, at: Vector3) -> PyroluxFireball3D:
+	while p.state != Player.State.FREE:
+		await _frames(1)
+	p.abilities.remaining["Signature"] = 0.0
+	p.stamina = p.max_stamina
+	p._cast("Signature", 0.0, at)
+	await _frames(1)
+	var ball: PyroluxFireball3D = p.abilities.spells._magma_balls[0].ball
+	await _frames(60)
+	return ball
+
+
 func test_spells() -> void:
 	var p: Player = _arena.player
 	var kept: Dictionary = p.abilities.defs
@@ -193,9 +206,40 @@ func test_spells() -> void:
 	check(not p.abilities.spells.holding_magma(), "and it's gone")
 	check(ball._hit_age >= 0.0 and ball._hit_point.distance_to(aimed) < 2.5, "the same ball bursts where the damage lands")
 	check(hit_one.statuses.has("fire") and not hit_one.statuses.shown("fire") and hit_one.statuses.auras.is_empty(), "the enemy burns, but only the Pyrolux fireball is drawn")
+	hit_one.statuses.remove("fire")
+	hit_one.statuses.apply("fire")
+	ElementFx.bare = true
+	hit_one.statuses.apply("fire")
+	ElementFx.bare = false
+	check(hit_one.statuses.shown("fire"), "an enemy already seen burning keeps its look when a Fireball hits it")
 	_free_all([hit_one, missed])
 	p.input_source = null
 	p.global_position = home
+	# On a wall it bursts where it hit, not on the ground below; high in the air it leaves no scorch mark.
+	var block := StaticBody3D.new()
+	var block_shape := CollisionShape3D.new()
+	block_shape.shape = BoxShape3D.new()
+	(block_shape.shape as BoxShape3D).size = Vector3(8, 8, 0.5)
+	block.collision_layer = 1
+	block.add_child(block_shape)
+	p.get_parent().add_child(block)
+	block.global_position = home + Vector3(0, 3, -6)
+	await _frames(2)
+	ball = await _throw_fireball(p, home + Vector3(0, 2, -6))
+	check(ball._hit_normal.z > 0.9 and ball._hit_point.y > home.y + 1.0, "on a wall it bursts on the wall")
+	block.free()
+	var high := _dummy(Vector3(0, 6, -8))
+	high.set_physics_process(false)
+	await _frames(2)
+	ball = await _throw_fireball(p, home + Vector3(0, 7, -8))
+	check(ball._hit_point.y > home.y + 4.0 and ball._layers[ball._layer_materials.find(ball._scorch_mat)].get_meta(&"pyrolux_off", false), "high in the air it leaves no scorch mark")
+	_free_all([high])
+	p.global_position = home
+	ball = await _throw_fireball(p, home + Vector3(0, 0, -14))
+	check(ball._hit_point.distance_to(home + Vector3(0, 0, -14)) < 0.8, "on open ground it lands where you aimed")
+	for h in get_tree().get_nodes_in_group("hazards"):  # their burning ground, or it dies out while the ice trail is counted
+		if h is Hazard and h.silent:
+			h.free()
 
 	# Avalanche (Ice Q, 2026-12-05): a 90 degree fan of icicles ahead; what they hit is frozen.
 	p.abilities.load_for("snow_god")

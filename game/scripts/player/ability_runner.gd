@@ -34,6 +34,8 @@ func _ready() -> void:
 func load_for(god_id: String) -> void:
 	defs = GameData.abilities_for(god_id)
 	remaining = {"Signature": 0.0, "Special": 0.0, "Ultimate": 0.0}
+	if GameData.text(defs.get("Signature", {}), "shape") == "Magma":
+		spells.warm_up_fireball.call_deferred()
 
 
 func _physics_process(delta: float) -> void:
