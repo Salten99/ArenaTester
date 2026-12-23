@@ -1,6 +1,6 @@
 extends SceneTree
 ## Lays the block structures and writes them to data/structures/*.json. Code only decides where blocks go; the
-## blocks themselves are kit models (Structure.KIT). Change a structure below, then run:
+## blocks themselves are kit models (Structure.KIT), so a piece name always means one size. Change a structure below, then run:
 ##   <godot_console.exe> --headless --path game --script res://dev/build_structures.gd
 ## Units are metres on a 0.5 m grid; a structure's front faces -z and its middle stands on the ground at 0, 0.
 
@@ -70,7 +70,7 @@ func _watchtower() -> void:
 	for x in [-1.25, 1.25]:
 		_put("beam", "timber", Vector3(x, 2.0, 0.0), Vector3(B, B, 2.0), 90)
 	for i in 4:
-		_put("plank", "timber", Vector3(i - 1.5, 5.0, 0.0), Vector3(1.0, B, 4.0), 90)
+		_put("plank_4m", "timber", Vector3(i - 1.5, 5.0, 0.0), Vector3(1.0, B, 4.0), 90)
 	for side in [-1.75, 1.75]:
 		_run("x", -2.0, 2.0, side, 11, B, [], [], "timber")
 		_run("z", -1.5, 1.5, side, 11, B, [], [], "timber")
@@ -102,9 +102,9 @@ func _bridge() -> void:
 	for x in [-5.5, -2.0, 2.0, 5.5]:
 		for c in 4:
 			for z in [-1.0, 0.0, 1.0]:
-				_put("stone_block_long", "stone", Vector3(x, c * B, z), Vector3(1.0, B, 1.0))
+				_put("stone_block_long_deep", "stone", Vector3(x, c * B, z), Vector3(1.0, B, 1.0))
 	for i in 12:
-		_put("plank", "timber", Vector3(i - 5.5, 2.0, 0.0), Vector3(1.0, B, 3.0), 90)
+		_put("plank_3m", "timber", Vector3(i - 5.5, 2.0, 0.0), Vector3(1.0, B, 3.0), 90)
 	for side in [-1.0, 1.0]:
 		for step in 4:
 			for c in 4 - step:
@@ -161,11 +161,11 @@ func _run(axis: String, a: float, b: float, side: float, c: int, thick := B, gap
 		var first := c % 2 == 1 and is_equal_approx(x, a) and is_equal_approx(thick, 1.0)
 		while x < s[0] - 0.01:
 			var long := B if first or s[0] - x < 0.99 else 1.0
-			_lay(axis, x, long, side, c, thick, material + ("_block" if long < 0.99 else "_block_long"), material)
+			_lay(axis, x, long, side, c, thick, material + ("_block" if long < 0.99 else "_block_long") + ("_deep" if thick > B else ""), material)
 			x += long
 			first = false
 		if s[2]:
-			_lay(axis, s[0], s[1] - s[0], side, c, thick, "lintel", material)
+			_lay(axis, s[0], s[1] - s[0], side, c, thick, "lintel" if thick < 1.0 else "lintel_gate", material)
 		x = maxf(x, s[1])
 
 
@@ -199,7 +199,7 @@ func _box_walls(w: float, d: float, courses: int, openings: Array) -> void:
 ## A timber floor `w` by `d` between the walls, its planks butting against them.
 func _floor(w: float, d: float, c: int) -> void:
 	for i in int(w):
-		_put("plank", "timber", Vector3(i + B - w * 0.5, c * B, 0.0), Vector3(1.0, B, d), 90)
+		_put("plank_4m", "timber", Vector3(i + B - w * 0.5, c * B, 0.0), Vector3(1.0, B, d), 90)
 
 
 func _merlons(axis: String, a: float, b: float, side: float, c: int) -> void:

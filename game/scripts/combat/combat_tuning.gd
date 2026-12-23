@@ -851,7 +851,7 @@ extends Resource
 ## How fast what lost its support tips away from the hit (m/s for each metre above the break).
 @export_range(0.0, 3.0, 0.1) var structure_topple := 0.8
 ## Loose blocks and rubble in the level at once; past this the oldest rubble goes. Read when a level loads.
-@export_range(50, 1000, 10) var debris_max := 300
+@export_range(50, 1000, 10) var debris_max := 600
 ## Falling blocks: one hurts from debris_min_impact (kg x m/s) up, doing debris_damage for each 1000, and
 ## knocks its target down from debris_heavy_mass kg. Only blocks of debris_player_mass kg or more hurt you
 ## (a 0.5 m stone block is 300 kg).

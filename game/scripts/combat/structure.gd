@@ -143,6 +143,20 @@ func standing() -> int:
 	return _standing.count(1)
 
 
+## The standing block nearest `at` (world), or -1.
+func block_at(at: Vector3) -> int:
+	var local := to_local(at)
+	var best := -1
+	for i in _at.size():
+		if _standing[i] and (best < 0 or _distance(i, local) < _distance(best, local)):
+			best = i
+	return best
+
+
+func stands(block: int) -> bool:
+	return _standing[block] == 1
+
+
 func _distance(i: int, local: Vector3) -> float:
 	return local.distance_to(local.clamp(_at[i] - _half[i], _at[i] + _half[i]))
 

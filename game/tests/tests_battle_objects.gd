@@ -177,10 +177,14 @@ func test_breakable_pillar() -> void:
 func test_block_structures() -> void:
 	# The block framework: every structure file stands up by itself, and timber gives where stone doesn't.
 	var made := {}
+	var sizes := {}
 	for file in DirAccess.get_files_at("res://data/structures"):
 		var id := file.get_basename()
 		var s := Structure.make(_arena, id, Vector3(0.0, 0.0, 200.0))
 		made[id] = s
+		for g: Dictionary in JSON.parse_string(FileAccess.get_file_as_string("res://data/structures/" + file)).groups:
+			var size: Array = [g.size[2], g.size[1], g.size[0]] if g.turn == 90.0 else g.size
+			check(sizes.get_or_add(g.piece, size) == size, "%s: %s is the same size everywhere (%s)" % [id, g.piece, size])
 		check(s.unsupported().is_empty(), "%s: every block is held up" % id)
 		var clash := 0
 		for i in s._at.size():
@@ -224,3 +228,64 @@ func test_block_yard() -> void:
 	check(yard.size() == TestArena.YARD.size(), "the block yard stands (%d structures)" % yard.size())
 	await _frames(30)
 	check(yard.all(func(s): return s.standing() == s._at.size()), "and nothing falls by itself")
+
+
+func test_weapons_on_stone() -> void:
+	# D396, with the real moves: no weapon's light swing breaks stone, and every weapon's heavy does.
+	var p: Player = _arena.player
+	p.god_mode = true
+	var ahead := p.facing
+	var home := p.global_position
+	var moves := {}
+	for id in ["fists", "warhammer", "greatsword", "twin_khopesh", "naginata"]:
+		moves[id] = WeaponMoveset.for_class(GameData.text(GameData.weapon(id), "weapon_class"))
+	moves["bow"] = WeaponMoveset.for_class("Ranged")
+	moves["staff"] = WeaponMoveset.for_class("Caster")
+	for id: String in moves:
+		p.global_position = home
+		p.facing = ahead
+		var wall := Structure.make(_arena, "wall", home + ahead * 1.8, atan2(-ahead.x, -ahead.z))
+		await _frames(2)
+		var m: WeaponMoveset = moves[id]
+		m.light_hit(p, false)
+		m.light_hit(p, true)
+		await _frames(20)
+		check(wall.standing() == wall._at.size(), "%s: light swings leave stone standing" % id)
+		p.global_position = home
+		p.facing = ahead
+		m.heavy_hit(p)
+		await _frames(20)
+		check(wall.standing() < wall._at.size(), "%s: a heavy breaks it (%d of %d left)" % [id, wall.standing(), wall._at.size()])
+		wall.queue_free()
+		await _frames(2)
+
+
+func test_cleave_and_chain_on_blocks() -> void:
+	var p: Player = _arena.player
+	p.setup(p.race_id, "forge_god", "greatsword")
+	p.god_mode = true
+	var tree := Structure.make(_arena, "tree_tall", p.global_position + p.facing * 4.0)
+	await _frames(2)
+	Combat.camera_rig.yaw = p.rotation.y
+	p._set_state(Player.State.HEAVY)
+	p.heavy_charge = 1.0
+	p.cleave.start()
+	p.cleave.release()
+	HitStop.clear()
+	check(tree.standing() < 12, "a Cleave fells a big block tree (%d of %d left)" % [tree.standing(), tree._at.size()])
+	tree.queue_free()
+	await _frames(2)
+	# The chain lets go when the block it bit comes loose, and not before.
+	var wall := Structure.make(_arena, "wall", p.global_position + p.facing * 6.0, atan2(-p.facing.x, -p.facing.z))
+	await _frames(2)
+	var at := wall.to_global(Vector3(0.0, 3.6, -0.5))
+	var spot := p.chain._spot(at, wall)
+	p._set_state(Player.State.CHAIN)
+	p.chain.fire(spot)
+	var s := _scripted()
+	s.hold({"light_held": true}, 60)
+	await _frames(25)
+	check(p.chain.active() and not spot.is_dead(), "the chain holds on a standing block")
+	wall.strike(at, at + p.facing * -2.0, 2.0, GameData.tuning.structure_force_heavy)
+	await _frames(3)
+	check(not p.chain.active() and p.state == Player.State.FREE, "and lets go when that block breaks")

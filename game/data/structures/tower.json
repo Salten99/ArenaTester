@@ -366,7 +366,7 @@
    [0.0,7.75,-2.25],
    [0.0,7.75,2.25]
   ]},
-  {"piece": "plank", "material": "timber", "size": [1.0,0.5,4.0], "turn": 90, "box": "8c8c8c", "pieces": [
+  {"piece": "plank_4m", "material": "timber", "size": [1.0,0.5,4.0], "turn": 90, "box": "8c8c8c", "pieces": [
    [-1.5,4.75,0.0],
    [-0.5,4.75,0.0],
    [0.5,4.75,0.0],

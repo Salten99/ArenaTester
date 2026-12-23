@@ -1,6 +1,6 @@
 {
  "groups": [
-  {"piece": "stone_block_long", "material": "stone", "size": [1.0,0.5,1.0], "turn": 0, "box": "8c8c8c", "pieces": [
+  {"piece": "stone_block_long_deep", "material": "stone", "size": [1.0,0.5,1.0], "turn": 0, "box": "8c8c8c", "pieces": [
    [-4.5,0.25,0.0],
    [-3.5,0.25,0.0],
    [-2.5,0.25,0.0],
@@ -78,7 +78,7 @@
    [3.0,3.75,0.0],
    [4.0,3.75,0.0]
   ]},
-  {"piece": "stone_block", "material": "stone", "size": [0.5,0.5,1.0], "turn": 0, "box": "8c8c8c", "pieces": [
+  {"piece": "stone_block_deep", "material": "stone", "size": [0.5,0.5,1.0], "turn": 0, "box": "8c8c8c", "pieces": [
    [-4.75,0.75,0.0],
    [4.75,0.75,0.0],
    [-4.75,1.75,0.0],

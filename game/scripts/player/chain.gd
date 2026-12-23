@@ -116,7 +116,7 @@ func find_target(intent: PlayerIntent) -> Node3D:
 	var q := PhysicsRayQueryParameters3D.create(eye + aim * 1.0, eye + aim * t.chain_range, 0b001 | CATCH_LAYER)  # from 1 m out: clear of your own body
 	q.exclude = [player.get_rid()]
 	var hit := player.get_world_3d().direct_space_state.intersect_ray(q)
-	return _spot(hit.position) if not hit.is_empty() else null
+	return _spot(hit.position, hit.collider) if not hit.is_empty() else null
 
 
 func _eye() -> Vector3:
@@ -153,18 +153,26 @@ func _anchor_point() -> Vector3:
 
 
 ## A bare point on a wall, floor or pillar the chain bites into. Freed when the chain lets go.
+## Bitten into a block (a Structure's, or rubble), it's dead once that block comes loose, so the chain lets go.
 class Spot extends Node3D:
+	var on: Node
+	var block := -1
 	func is_dead() -> bool:
-		return false
+		if block >= 0:
+			return not is_instance_valid(on) or not (on as Structure).stands(block)
+		return is_instance_valid(on) and on is RigidBody3D and not (on as RigidBody3D).freeze
 	func aim_height() -> float:
 		return 0.0
 
 
 ## shortcut: a Spot from find_target that's never fired stays in the tree; harmless, free it if they pile up.
-func _spot(at: Vector3) -> Spot:
+func _spot(at: Vector3, on: Node) -> Spot:
 	var s := Spot.new()
 	player.get_parent().add_child(s)
 	s.global_position = at
+	s.on = on
+	if on is Structure:
+		s.block = (on as Structure).block_at(at)
 	return s
 
 
