@@ -1,5 +1,0 @@
-# Dagger / knife
-blade = extrude2d([(-0.036,0.02),(0.036,0.02),(0.034,0.45),(0.0,0.618),(-0.034,0.45)], -0.01, 0.01) | rot(90,0,0) | bevel(sharp, 0.003) | mat("steel", color=(0.66,0.69,0.74), metallic=0.8, roughness=0.3)
-guard = box(0.264, 0.09, 0.03, at=(0,0,0.005)) | bevel(sharp, 0.008) | mat("iron", color=(0.3,0.3,0.34), metallic=0.7, roughness=0.5)
-grip = cyl(0.024, 0.13, segs=8, z0=-0.13) | mat("leather", color=(0.45,0.28,0.14), roughness=0.9)
-pommel = sphere(0.03, segs=8, rings=6, at=(0,0,-0.13)) | mat("iron2", color=(0.3,0.3,0.34), metallic=0.7, roughness=0.5)

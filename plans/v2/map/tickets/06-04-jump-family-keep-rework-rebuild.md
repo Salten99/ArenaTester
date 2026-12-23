@@ -4,7 +4,7 @@ Branch: 6 Movement and traversal
 Status: closed
 Blocked by: 06-02 Record a movement feel session to react to
 Needs from other branches: none
-Sources: E1-player.md 1.2, 1.3; ledger D53, D58, D60; L-paper-trail ticket 31 and docs/AUDIT_2026-12-19b.md item 6 (air jump pose); movesets tickets 03 and 05
+Sources: E1-player.md 1.2, 1.3; ledger D53, D58, D60; L-paper-trail ticket 31 and docs/archive/AUDIT_2026-12-19b.md item 6 (air jump pose); movesets tickets 03 and 05
 
 ## Question
 Keep as built (first option): the jump family stays as built, with double jump height 13.0 (the value in code).

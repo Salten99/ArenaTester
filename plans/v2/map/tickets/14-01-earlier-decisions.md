@@ -11,7 +11,7 @@ Re-confirm each earlier decision that touches waves, encounters and bosses. For 
 
 Decisions to re-confirm:
 - Breadth answer (2026-12-19): keep the wave system; retune the mix; give each mode clear encounters; settle the bosses.
-- B1 (2026-12-18): the wave mix stays as it is today (1-2 beast-men and 2-4 shields a wave), with the comments updated (N row B1; decision in `docs/council/audit-swarm-2026-12-18.md`). The breadth answer asks for a retune, so this decision is reopened only if the user says so.
+- B1 (2026-12-18): the wave mix stays as it is today (1-2 beast-men and 2-4 shields a wave), with the comments updated (N row B1; decision in `docs/archive/council/audit-swarm-2026-12-18.md`). The breadth answer asks for a retune, so this decision is reopened only if the user says so.
 - D88: valley enemies hit at 70% of sheet damage; fights are sized from measured enemy HP per second cleared. Holds for the valley.
 - D89: a valley fight is 3 waves, each 1.5 times the one before, then a mini boss. Ledger status: UNCLEAR for 2.0 (the arena's wave ramp is a different system).
 - D115: giant animals are mini bosses, about one pack in six. Holds for the valley.

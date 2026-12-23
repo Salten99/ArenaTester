@@ -6,7 +6,7 @@ Blocked by: Statuses of the shelved gods: drop or park
 Needs from other branches: none
 Informs: 10-03 Warden of Winter's spells on the new systems (the stacking rules can be decided before each god spell rule)
 Informs: 10-02 Lord of the Forge's spells on the new systems (the stacking rules can be decided before each god spell rule)
-Sources: plans/v2/00-state/L-paper-trail.md (the open "rules for stacking" in plans/v2/01-brief.md scope, branch 11); docs/wayfinder/tickets/29-arena-fire.md (frost and sand put fire out); plans/v2/00-state/N-bugs.md B4
+Sources: plans/v2/00-state/L-paper-trail.md (the open "rules for stacking" in plans/v2/01-brief.md scope, branch 11); plans/wayfinder/tickets/29-arena-fire.md (frost and sand put fire out); plans/v2/00-state/N-bugs.md B4
 
 ## Question
 Keep as built (first option): the stack limits, the removal rules and the no-chaining rule stay as built today.

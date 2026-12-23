@@ -1,5 +1,0 @@
-wand_shaft = cyl(0.014, 0.44, segs=8, z0=-0.12) | mat("wood", color=(0.4,0.22,0.12), roughness=0.8)
-wand_grip = cyl(0.03, 0.2, segs=8, z0=-0.11) | bevel(outer_rim, 0.006) | mat("cloth", color=(0.78,0.7,0.58), roughness=0.9)
-wand_pommel = sphere(0.03, segs=10, rings=6, at=(0,0,-0.164)) | mat("iron", color=(0.3,0.36,0.42), metallic=0.7, roughness=0.4)
-wand_collar = revolve([(0,0.26),(0.026,0.26),(0.018,0.3),(0.03,0.34),(0.0,0.34)], segs=8) | mat("iron_collar", color=(0.3,0.36,0.42), metallic=0.7, roughness=0.4)
-wand_gem = icosphere(0.062, subdiv=1) | scale(0.92,0.92,1.45) | move(0,0,0.405) | mat("crystal", color=(0.15,0.5,0.9), roughness=0.2, metallic=0.1)

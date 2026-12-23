@@ -23,12 +23,18 @@ async function load($: EngineInterface): Promise<void> {
   await update($, hub, () => next)
 }
 
-/** What a click sends, as the person's own words. */
+/** What a click sends, as the person's own words. A part under way already has its session. */
 function ask(part: Part): string {
+  const where =
+    part.status === 'doing'
+      ? 'Continue it in the session already working on it; if there is none, start a new session for it now. '
+      : 'Start a new session for it now, and do not work on it here. '
+
   return (
     `Work on build hub part ${part.id}: ${part.title}. ${part.what} ` +
     `Decisions: ${part.decisions.join(', ')} in plans/v2/00-decisions-ledger.md. ` +
-    `Set its status to "doing" in ${FILE} first, and to "done" only when I agree it's finished.`
+    where +
+    `Follow the Build hub rules in CLAUDE.md. Set its status to "doing" in ${FILE} first, and to "done" only when I agree it's finished.`
   )
 }
 

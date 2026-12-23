@@ -1,3 +1,0 @@
-stick = cone(0.014, 0.008, 0.3, segs=6) | align_z0(-0.06) | flat() | mat("wood", color=(0.69, 0.40, 0.19), roughness=0.8)
-whorl = union([cone(0.038, 0.004, 0.06, segs=6) | align_z0(0.1), cone(0.038, 0.004, 0.06, segs=6) | rot(180,0,0) | align_z0(0.04)]) | flat() | mat("wood_light", color=(0.86, 0.72, 0.52), roughness=0.9)
-tip = cone(0.01, 0.002, 0.04, segs=6) | align_z0(-0.06) | flat() | mat("iron", color=(0.20, 0.20, 0.22), metallic=0.7, roughness=0.5)

@@ -18,7 +18,7 @@ Make one fire spell and one hit, in the chosen look, for the user to react to. T
 
 ## Resolution
 Closed 2026-12-21 (D436), PROVISIONAL: revisit once its prototype or recording exists (D187). "Take all seven". One great fire spell and one great hit are made after the look prototype.
-Built 2026-12-21 (D486), hub part 0.4, commit 6ae59d8: Fireball and fire heavy. Pictures with 40 foes: `game/tests/fire_shots.tscn`. Still open: whether they read as great (the user plays first), and the frame time effects may take.
+Built 2026-12-21 (D486), hub part 0.4, commit 6ae59d8: Fireball and fire heavy. Pictures with 40 foes: `game/dev/fire_shots.tscn`. Still open: whether they read as great (the user plays first), and the frame time effects may take.
 Played 2026-12-21: the Fireball's effect and size are right; the fire heavy needs more punch. From now on the user makes all effects (D487).
 Finished 2026-12-21: "Yes, finish 0.4". The fire heavy has enough punch at `fire_heavy_punch` 1.6. Still open: the frame time effects may take, not measured.
 Speed measured 2026-12-22 (session claude/fireball-speed-6e6a4e; `game/tests/fire_cost.tscn`, run by hand in a window with vsync off, 3 runs, RTX 5060 Ti, 40 barb raiders in the Colosseum). Average frame / worst frame, CPU and GPU render time from the three runs:

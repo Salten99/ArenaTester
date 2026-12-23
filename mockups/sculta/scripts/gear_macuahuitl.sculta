@@ -1,6 +1,0 @@
-# Macuahuitl: wooden paddle with obsidian blades down both edges
-paddle = box(0.06, 0.044, 0.7, at=(0,0,0.385)) | bevel(sharp, 0.004) | mat("wood", color=(0.48,0.27,0.1), roughness=0.85)
-_o = box(0.036, 0.03, 0.05) | rot(0,0,0)
-obs_l = [box(0.04, 0.076, 0.07, at=(-0.058, 0, 0.08+i*0.115)) for i in range(6)] | mat("obsidian", color=(0.07,0.07,0.09), metallic=0.3, roughness=0.2)
-obs_r = [box(0.04, 0.076, 0.07, at=(0.058, 0, 0.08+i*0.115)) for i in range(6)] | mat("obsidian2", color=(0.07,0.07,0.09), metallic=0.3, roughness=0.2)
-grip = cyl(0.022, 0.135, segs=8, z0=-0.135) | mat("grip", color=(0.85,0.7,0.4), roughness=0.8)

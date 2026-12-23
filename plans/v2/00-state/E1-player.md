@@ -49,7 +49,7 @@ Abbreviations: `T` = `game/scripts/combat/combat_tuning.gd` (the numbers live he
 - **Tuning (T):** `move_speed` 5.0 (T:50); `sprint_speed` 13.0 (T:52); `ground_accel` 70 (T:55); `max_speed` 40 (T:57); `ground_friction` 32 (T:82); `momentum_decay` 1.5 (T:80); `crouch_speed` 2.9 (T:109). Sprint costs `sprint_stamina` 12 per second (T:142); sprint recover `sprint_recover_pct` 25 (T:148).
 - **Hard-coded:** none found in this block. **UNCHECKED** (not read line by line).
 - **Tests:** `game/tests/tests_player.gd` (sprint and movement cases; not individually read). 
-- **Bugs:** none recorded in the audits for walking itself. The council swarm listed "hard-coded feel numbers in player.gd" as a risk (docs/council/audit-swarm-2026-12-18.md:61).
+- **Bugs:** none recorded in the audits for walking itself. The council swarm listed "hard-coded feel numbers in player.gd" as a risk (docs/archive/council/audit-swarm-2026-12-18.md:61).
 - **Arena / valley:** both (same Player).
 
 ### 1.2 Jump, charged jump, fall gravity
@@ -123,7 +123,7 @@ Abbreviations: `T` = `game/scripts/combat/combat_tuning.gd` (the numbers live he
 ### 1.12 Health, damage taken, death, invulnerability
 - **Does:** `take_hit` (player.gd:1424), `_on_died` (1474), `is_invulnerable` (207), `is_dead` (203). Health is `base_health` 400 (T:153); `humanoid_health_mult` 1.5 (T:146) for humans.
 - **Other:** `fall_safe_speed` 12, `fall_damage` 6 (T:621-622); `enemy_damage_scale` 0.7 (T:514) scales what enemies do to you.
-- **Gap (audit B5):** a held minion takes unscaled enemy blows (grabber.gd:259 vs player.gd:1326). Status: **UNVERIFIED** in the audit (docs/council/audit-swarm-2026-12-18.md:15, 82).
+- **Gap (audit B5):** a held minion takes unscaled enemy blows (grabber.gd:259 vs player.gd:1326). Status: **UNVERIFIED** in the audit (docs/archive/council/audit-swarm-2026-12-18.md:15, 82).
 - **Tests:** none named by grep; **UNCHECKED** exact names.
 
 ### 1.13 Camera (camera_rig.gd, 118 lines)
@@ -177,7 +177,7 @@ Abbreviations: `T` = `game/scripts/combat/combat_tuning.gd` (the numbers live he
 
 ### 2.5 Lunge (each swing carries you toward the target)
 - **Does:** a light swing carries you up to `hit_lunge_m` 1.6 m toward the nearest enemy in the arc, stopping `hit_lunge_stop` 1.3 m short (ticket 05 FACT). Code: `_lunge_to_target` (player.gd:941), `lunge` (1121), `_lunge_step` (1129). Tween time `lunge_time` 0.15 (T:213).
-- **Bug (audit B6, CONFIRMED and FIXED in the council swarm):** a second lunge 3 frames into the first threw the player. Fixed by killing the first tween (docs/council/audit-swarm-2026-12-18.md:69). Line references in the audit (player.gd:1013) are **stale**: `lunge()` is now at player.gd:1121.
+- **Bug (audit B6, CONFIRMED and FIXED in the council swarm):** a second lunge 3 frames into the first threw the player. Fixed by killing the first tween (docs/archive/council/audit-swarm-2026-12-18.md:69). Line references in the audit (player.gd:1013) are **stale**: `lunge()` is now at player.gd:1121.
 - **Tests:** lunge appears in 3 test files. The regression test for B6 is named in the audit (`test_revie...`, truncated in the audit line 69).
 
 ### 2.6 Hit-stop
@@ -193,7 +193,7 @@ Abbreviations: `T` = `game/scripts/combat/combat_tuning.gd` (the numbers live he
 - **Does:** holding Mouse left for `grab_hold_time` 0.3 s grabs the nearest enemy (player.gd:296-306 calls `_try_grab`; 905-929). With no enemy in reach, it fires the chain (`chain.fire`, player.gd:917). A broken enemy is finished (`_finisher`, 1211).
 - **Grabber (grabber.gd, 264 lines):** `grab` (88), `update` (113), `squeeze_damage` (149), `slam` (157), `crush` (192), `hurl` (222), `drop` (238), `shields` (247).
 - **Tuning:** `grab_reach` 2.4 (T:672); `grab_arc_degrees` 60 (T:673); `crush_time` 0.3 (T:675); `hurl_speed` 20 (T:677); `hurl_lift` 3 (T:678); `hurl_burst_radius` 3 (T:679); `grab_move_factor` 0.6 (T:681); `large_carry_factor` 0.5 and `large_throw_factor` 0.6 (T:684-685); `grab_clamp_time` 0.08 (T:211).
-- **Hard-coded (council FACT):** grabber.gd, chain.gd, player.gd, camera_rig.gd carry feel numbers in code (docs/council/audit-swarm-2026-12-18.md:61). Listed: hurl_windup, crush_blood, hurl_up_share, hurl_boost, squeeze_heavies, grab_slam_radius/_push, chain_yank_time, chain_wall_slam_damage, chain_kick_lead (audit-swarm.md:103). Some of those names are **not** in T (grep needed); **UNCHECKED** which are now in T.
+- **Hard-coded (council FACT):** grabber.gd, chain.gd, player.gd, camera_rig.gd carry feel numbers in code (docs/archive/council/audit-swarm-2026-12-18.md:61). Listed: hurl_windup, crush_blood, hurl_up_share, hurl_boost, squeeze_heavies, grab_slam_radius/_push, chain_yank_time, chain_wall_slam_damage, chain_kick_lead (audit-swarm.md:103). Some of those names are **not** in T (grep needed); **UNCHECKED** which are now in T.
 - **Tests:** grab appears in 7 test files.
 - **Arena / valley:** both.
 
@@ -218,7 +218,7 @@ Abbreviations: `T` = `game/scripts/combat/combat_tuning.gd` (the numbers live he
 ### 2.12 Hit targets, damage and crit
 - **Does:** `hit_targets` (player.gd:1015), `make_hit` (1151), `roll_crit` (1159), `_boosted` (1139), `enemies_in_arc` (1179). Crit: `base_crit_chance` 5 (T:282), `base_crit_damage` 150 (T:283). Bonus: `weapon_damage_mult` 1.3 on weapon and fist hits (T:197).
 - **Element share:** `element_hit_share` 0.3 (T:205): every weapon and fist hit adds 30% of its damage in the god's element (ticket 05 FACT). `_element_hit` at player.gd:1058.
-- **Bug (audit #6, FIXED):** blows and burning ground used different crit rules. One `roll_crit` now serves both (docs/AUDIT_2026-12-19.md item 6).
+- **Bug (audit #6, FIXED):** blows and burning ground used different crit rules. One `roll_crit` now serves both (docs/archive/AUDIT_2026-12-19.md item 6).
 - **Tests:** crit appears in combat tests **UNCHECKED** names.
 
 ### 2.13 Hit reactions on enemies (for context; enemy side is Lane E2/E3)

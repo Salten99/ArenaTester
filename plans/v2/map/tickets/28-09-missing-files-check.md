@@ -4,7 +4,7 @@ Branch: 28 Asset production plan
 Status: closed
 Blocked by: none
 Needs from other branches: none
-Sources: 00-state/F-art.md sections 1, 6 and 11 (unchecked list); 00-state/L-paper-trail.md section 5 (gaps: `MAGIC_ANIMATIONS.md`, the generator scripts)
+Sources: 00-state/F-art.md sections 1, 6 and 11 (unchecked list); 00-state/L-paper-trail.md section 5 (gaps: `docs/archive/MAGIC_ANIMATIONS.md`, the generator scripts)
 
 ## Question
 For each name the code or data loads and that has no file on disk, check whether it is loaded at runtime, and list it with its owner branch. Known cases: the 18 names with no file, the UAL folders, the generator scripts named in `game/models/README.md`, and `tools/sculta/` outputs compiled outside this repo. Output: a list, not a decision.
@@ -28,7 +28,7 @@ Checked 2026-12-19 by grep and listing; no game run.
 
 **B. UAL folders**
 - `asset_library/itch/quaternius-ual1` and `-ual2` are not in this repo; they do exist in Pantheon Valley (`C:\Users\samue\Desktop\GodsGame\asset_library\itch\quaternius-ual1`, `-ual2`).
-- Used only by `game/tests/retarget_ual.gd:4-12` (tool run, output `models/quaternius/ual_rig_medium.res`) and its path in `tools/run_tests.py`. The output `.res` is in the repo (`game/models/quaternius/ual_rig_medium.res`). Nothing in `game/scripts` loads `ual_rig_medium.res`; runtime loads `models/human/throws_rig_medium.res` (`character_model.gd:1235`). So the UAL source packs are not needed at runtime. Owner: animation branch.
+- Used only by `game/dev/retarget_ual.gd:4-12` (tool run, output `models/quaternius/ual_rig_medium.res`) and its path in `tools/run_tests.py`. The output `.res` is in the repo (`game/models/quaternius/ual_rig_medium.res`). Nothing in `game/scripts` loads `ual_rig_medium.res`; runtime loads `models/human/throws_rig_medium.res` (`character_model.gd:1235`). So the UAL source packs are not needed at runtime. Owner: animation branch.
 
 **C. Generator scripts named in `game/models/README.md` (lines 3-6)**
 - `make_characters.py`, `make_weapons.py`, `make_creatures.py`, `make_trees.py`, `make_props.py`, `make_free_animals.py`, `make_pack_animals.py`, `make_kaykit_weapons.py` are not in this repo. `make_weapons.py` is in Pantheon Valley `tools/blender/` (checked by listing); the others were seen in the same listing except as noted unchecked. Build-time only; no runtime load. Owner: asset production plan (28).
@@ -36,5 +36,5 @@ Checked 2026-12-19 by grep and listing; no game run.
 **D. `tools/sculta/` outputs**
 - `tools/sculta/` has `render_glbs.py`, `fit_polyfork.py`, `review2.py`, `review3.py`, `amphora*.sculta`. No `.sculta` to `.glb` compiler. The 68 outputs are in `mockups/sculta/new_glb/` (not under `game/`), so they are not loaded by the game as they stand. Where they were compiled is still unchecked. Owner: asset production plan (28).
 
-**E. `MAGIC_ANIMATIONS.md`**
+**E. `docs/archive/MAGIC_ANIMATIONS.md`**
 - Not in the ArenaGame repo; a name search of GodsGame found no file of that name either. Mentioned only in plan files (`00-plan-for-the-plan.md`, `00-sources.md`, `L-paper-trail.md:48,210`, `02-coverage.md`). Not loaded by any code.

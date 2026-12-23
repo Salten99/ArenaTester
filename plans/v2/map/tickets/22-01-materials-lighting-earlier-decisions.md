@@ -17,7 +17,7 @@ Each earlier decision in this branch, with its date. For each: keep, change or d
 
 ## Facts it rests on
 - Ledger rows in `plans/v2/00-decisions-ledger.md` section 3.
-- `docs/wayfinder/tickets/26-warm-grade.md` and `11-effects-style.md`, resolution text.
+- `plans/wayfinder/tickets/26-warm-grade.md` and `11-effects-style.md`, resolution text.
 
 ## Resolution
 Closed 2026-12-21 (D231). "Keep as built". Earlier lighting decisions kept as built: D39, D40, WorldEnvironment first with a custom tone pass only if needed, a warm grade with each god's colours (gold and indigo for Cleave); D35 and D37 go to the look prototype (D223).

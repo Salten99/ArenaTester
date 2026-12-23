@@ -73,7 +73,7 @@ Counts per run (the messages are identical between runs):
 ## Contradictions with docs
 - `HANDOFF.md` (Tests section): "69 valley tests". Actual: 70 `func test_` in valley_runner (70 PASS lines).
 - `HANDOFF.md`: "A full run of both suites together was started but not finished: run `tools\run_tests.bat` first." Now finished in two runs, 0 failures. HANDOFF is out of date on this point.
-- `docs/council/baseline-2026-12-18.md`: "109 test functions, 1,108 checks, about 37 s". Now: 119 arena tests (1134 checks) plus 70 valley tests (1001 checks), about 619 s for both suites in one run. The baseline covered only the arena suite (no valley), so the time and count differences are not all comparable (the valley suite alone's time is unchecked).
+- `docs/archive/council/baseline-2026-12-18.md`: "109 test functions, 1,108 checks, about 37 s". Now: 119 arena tests (1134 checks) plus 70 valley tests (1001 checks), about 619 s for both suites in one run. The baseline covered only the arena suite (no valley), so the time and count differences are not all comparable (the valley suite alone's time is unchecked).
 - `CLAUDE.md` (project file) says: "The valley, world, run-flow and save code was removed on 2026-11-19". Now the valley code is in the repo and both suites run (see also H2 in the plan).
 
 ## Unchecked

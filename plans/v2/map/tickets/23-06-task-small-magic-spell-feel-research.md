@@ -14,4 +14,4 @@ The Small Magic research that planned the spell feel is not in `plans/small-magi
 - `plans/small-magic-overhaul/00-analysis.md` exists (FACT, research input).
 
 ## Resolution
-The Small Magic spell research is in the repo: plans/small-magic-overhaul/research/spells.md (with 02-map.md and docs/wayfinder/tickets/32-35). (main session review, 2026-12-19)
+The Small Magic spell research is in the repo: plans/small-magic-overhaul/research/spells.md (with 02-map.md and plans/wayfinder/tickets/32-35). (main session review, 2026-12-19)

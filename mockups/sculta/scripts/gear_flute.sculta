@@ -1,3 +1,0 @@
-flute_body = cyl(0.014, 0.33, segs=8, z0=-0.06) | mat("bamboo", color=(0.82,0.78,0.68), roughness=0.7)
-flute_bands = [cyl(0.0155, 0.014, segs=8, at=(0,0,z)) for z in [0.0, 0.08, 0.16, 0.24]] | mat("lacquer", color=(0.08,0.08,0.1), roughness=0.5)
-flute_hole = box(0.008,0.006,0.012, at=(0,-0.014,0.12)) | mat("hole", color=(0.1,0.08,0.06), roughness=0.9)

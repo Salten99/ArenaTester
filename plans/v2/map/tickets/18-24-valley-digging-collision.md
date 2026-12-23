@@ -4,7 +4,7 @@ Branch: 18 Destruction and modular building
 Status: closed
 Blocked by: none
 Needs from other branches: 19-05 Valley ground determinism check (Valley ground determinism check (a task; no edit code before it passes))
-Sources: modular-destruction PLAN.md section 9 #13; section 6.2 (valley, edits only, 32 m tiles); docs/wayfinder/tickets/28-sand-floor.md
+Sources: modular-destruction PLAN.md section 9 #13; section 6.2 (valley, edits only, 32 m tiles); plans/wayfinder/tickets/28-sand-floor.md
 
 ## Question
 Does a dug valley change real collision, or only how it looks? The plan's suggestion: cosmetic first in the valley; real collision only in the arena and field battles (PLAN section 9 #13, council suggestion, not a decision).

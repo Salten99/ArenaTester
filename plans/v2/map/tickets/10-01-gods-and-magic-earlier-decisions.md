@@ -4,7 +4,7 @@ Branch: 10 Gods and magic
 Status: closed
 Blocked by: none
 Needs from other branches: none
-Sources: plans/v2/00-decisions-ledger.md rows D4, D16, D50, D55, D56, D62, D70, D71, D85, D86, D134, D140; plans/v2/02-breadth.md row 10; docs/wayfinder/tickets/10-magic-redesign.md "Built" and "Resolution"; plans/v2/00-state/E1-player.md section 4; plans/v2/00-state/L-paper-trail.md (open items for branches 10 and 11)
+Sources: plans/v2/00-decisions-ledger.md rows D4, D16, D50, D55, D56, D62, D70, D71, D85, D86, D134, D140; plans/v2/02-breadth.md row 10; plans/wayfinder/tickets/10-magic-redesign.md "Built" and "Resolution"; plans/v2/00-state/E1-player.md section 4; plans/v2/00-state/L-paper-trail.md (open items for branches 10 and 11)
 
 ## Question
 Keep as built (first option): each decision stays as the ledger says today, and the five gods are the only gods in 2.0.
@@ -21,9 +21,9 @@ Decisions to re-confirm:
 - Small Magic spell feel is part of the 2.0 demo (D134). Its build waits for playtest runs (D85), except the first Cleave (D86, not a magic ticket).
 
 ## Facts it rests on
-- D141: existing moves that work are adjusted, not rebuilt (docs/wayfinder/movesets/MAP.md). Keep or change for 2.0.
+- D141: existing moves that work are adjusted, not rebuilt (plans/wayfinder/movesets/MAP.md). Keep or change for 2.0.
 - Data has 15 gods; 10 are shelved in code and 5 load (plans/v2/00-state/E1-player.md section 4.1; game/data/gods.json).
-- The 2026-11-25 build rules and the built changes (docs/wayfinder/tickets/10-magic-redesign.md "Built").
+- The 2026-11-25 build rules and the built changes (plans/wayfinder/tickets/10-magic-redesign.md "Built").
 - The "Sand" status for the Dune Keeper is the old one: slow 15% and 40% of attacks missing, 4 s (E1-player.md 5.2).
 - The moveset map says all five slots are built for five gods; movesets ticket 01 says Sand moves still need work. The map is treated as the newer claim, unchecked (E1-player.md item 8).
 

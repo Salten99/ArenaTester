@@ -21,7 +21,7 @@ Fixed points to re-confirm here:
 ## Facts it rests on
 - Breadth answer 18: "Keep the plan. The destruction plan is the branch's base; its open questions become tickets." (02-breadth.md)
 - The brief drops the Council XI gate (01-brief.md "Consequence" under Scope out).
-- Support graph chosen because Jolt joints do not report forces (ticket 16, closed; docs/wayfinder/tickets/16-jolt-destruction-facts.md "Joint forces").
+- Support graph chosen because Jolt joints do not report forces (ticket 16, closed; plans/wayfinder/tickets/16-jolt-destruction-facts.md "Joint forces").
 
 ## Resolution
 Closed 2026-12-21 (D228). "Keep as built". Earlier destruction decisions kept as built: D20, D21, D22, D23, the support graph instead of joint forces, the Small Magic gate stays dropped, and the destructible Colosseum is part of 2.0.

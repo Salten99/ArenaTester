@@ -15,7 +15,7 @@ Build a before and after of the Colosseum with the warm grade, plus one fire spe
 ## Facts it rests on
 - Lighting today: sun, sky, fog, glow, SSAO, adjustments, tonemap all on in the Colosseum (lane H section 3).
 - Measured frame cost: unchecked here; Lane I does not measure rendered frames (lane H, section 9).
-- Ticket 26 decision (2026-12-18), `docs/wayfinder/tickets/26-warm-grade.md`.
+- Ticket 26 decision (2026-12-18), `plans/wayfinder/tickets/26-warm-grade.md`.
 
 ## Resolution
 Settled 2026-12-21 (D482): "Warm grade", on look A, as pictured. Numbers, from `apply()` in `game/prototypes/look/look_prototype.gd`: sun colour (1, 0.78, 0.5) at energy 2.0 (1.6 x 1.25); ambient light a flat colour (0.5, 0.47, 0.72); fog colour (0.9, 0.66, 0.42), density 0.008, sun scatter 0.5; glow bloom 0.12. The tone curve is unchanged. In the game since 2026-12-21, on the Colosseum only (`SETTINGS` in `endless_arena.gd`).

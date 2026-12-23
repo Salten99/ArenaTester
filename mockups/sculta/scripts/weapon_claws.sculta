@@ -1,5 +1,0 @@
-# Claws: handle bar along y, three steel blades curving toward -x and up
-_prof = [(0.0,0.03),(-0.1,0.04),(-0.2,0.06),(-0.285,0.08),(-0.21,0.03),(-0.12,-0.005),(0.0,-0.02)]
-def _blade(y) = extrude2d(_prof, -0.014, 0.014) | rot(90,0,0) | move(0,y,0)
-claws = union([_blade(y) for y in [-0.075,0.0,0.075]]) | mat("steel", color=(0.5,0.58,0.65), metallic=0.8, roughness=0.35)
-handle = cyl(0.026, 0.214, segs=8, axis=y) | mat("leather", color=(0.45,0.25,0.15), roughness=0.8)

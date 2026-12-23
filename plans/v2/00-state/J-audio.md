@@ -1,6 +1,6 @@
 # Lane J: audio
 
-Base commit 8fdcb77 (branch valley-mode). Read-only. Facts carry a file:line source. Anything not read is **unchecked**. Ticket: `docs/wayfinder/tickets/30-audio-buses-cues.md`.
+Base commit 8fdcb77 (branch valley-mode). Read-only. Facts carry a file:line source. Anything not read is **unchecked**. Ticket: `plans/wayfinder/tickets/30-audio-buses-cues.md`.
 
 ## 1. Summary
 

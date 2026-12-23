@@ -1,7 +1,0 @@
-# Mage staff, crystal up +Z
-_h = tube([(0.03,0,0.5),(0.13,0,0.5),(0.17,0,0.6)],r=0.015)
-shaft = cyl(0.025,1.0,segs=10,z0=-0.5) | mat("wood",color=(0.35,0.2,0.12),roughness=0.8)
-wrap = cyl(0.04,0.2,segs=10,z0=0.3) | mat("cloth",color=(0.85,0.82,0.72),roughness=0.9)
-horns = union([_h,_h | mirror(x)]) | mat("gold",color=(0.85,0.65,0.3),metallic=0.7,roughness=0.4)
-crystal = revolve([(0,0.5),(0.05,0.54),(0.075,0.64),(0.05,0.78),(0,0.873)],segs=8) | mat("crystal",color=(0.25,0.6,0.95),roughness=0.2,emissive=(0.2,0.5,0.9),emissive_strength=1.5)
-butt = revolve([(0,-0.517),(0.03,-0.48),(0.03,-0.43),(0,-0.43)],segs=8) | mat("bronze",color=(0.7,0.5,0.2),metallic=0.7,roughness=0.4)

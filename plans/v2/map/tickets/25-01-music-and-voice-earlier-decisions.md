@@ -4,7 +4,7 @@ Branch: 25 Music and voice
 Status: closed
 Blocked by: none
 Needs from other branches: none
-Sources: ticket rule 1; 02-breadth.md branch 25 answer ("Yes, music"; "Voices stay out"); 01-brief.md ("Sound and music: not the user's"); 00-state/J-audio.md section 5 (Music row); docs/wayfinder/tickets/30-audio-buses-cues.md (music question, added 2026-12-18)
+Sources: ticket rule 1; 02-breadth.md branch 25 answer ("Yes, music"; "Voices stay out"); 01-brief.md ("Sound and music: not the user's"); 00-state/J-audio.md section 5 (Music row); plans/wayfinder/tickets/30-audio-buses-cues.md (music question, added 2026-12-18)
 
 ## Question
 Go through each earlier decision about music and voice and keep, change or drop it:

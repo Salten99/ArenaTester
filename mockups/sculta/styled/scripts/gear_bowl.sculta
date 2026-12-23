@@ -1,3 +1,0 @@
-body = revolve([(0,0),(0.04,0),(0.07,0.03),(0.078,0.07),(0.07,0.07),(0.062,0.04),(0,0.03)], segs=8) | flat() | mat("wood", color=(0.69, 0.40, 0.19), roughness=0.8)
-rim = cyl(0.079, 0.012, segs=8, z0=0.06) | cut(cyl(0.064, 0.05, segs=8, z0=0.05)) | flat() | mat("grey_metal", color=(0.55, 0.57, 0.60), metallic=0.7, roughness=0.45)
-pestle = cone(0.022, 0.034, 0.12, segs=6) | align_z0(0.049) | flat() | mat("stone", color=(0.55, 0.57, 0.60), roughness=0.9)

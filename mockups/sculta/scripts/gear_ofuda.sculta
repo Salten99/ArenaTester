@@ -1,3 +1,0 @@
-ofuda_stick = box(0.022,0.022,0.432, at=(0,0,0.156)) | mat("wood", color=(0.6,0.32,0.15), roughness=0.8)
-ofuda_paper = box(0.034,0.006,0.19, at=(0.025,0,0.27)) | mat("paper", color=(0.85,0.83,0.78), roughness=0.9)
-ofuda_marks = [box(0.016,0.0075,0.034, at=(0.026,0,z)) for z in [0.205,0.27,0.335]] | mat("ink_red", color=(0.8,0.2,0.12), roughness=0.7)

@@ -11,7 +11,7 @@ After a wave, does the arena pit smooth back flat, or stay dug for the rest of t
 
 ## Facts it rests on
 - The plan lists smoothing back between waves in the arena as a choice (PLAN section 6.3).
-- The wave gap is 5 s (docs/wayfinder/tickets/19-breaking-rules.md).
+- The wave gap is 5 s (plans/wayfinder/tickets/19-breaking-rules.md).
 - The rebuild of structures in the wave gap is a separate question (destruction ticket "Arena structures after a wave").
 
 ## Resolution

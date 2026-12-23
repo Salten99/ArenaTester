@@ -1,8 +1,0 @@
-# Guandao: crescent blade toward -X, spur toward +X, spike up +Z
-shaft = cyl(0.03,1.5,segs=10,z0=-0.5) | mat("wood",color=(0.35,0.2,0.12),roughness=0.8)
-blade = extrude2d([(-0.03,0.3),(-0.22,0.32),(-0.4,0.45),(-0.474,0.62),(-0.42,0.78),(-0.28,0.88),(-0.03,0.92)],-0.02,0.02) | rot(90,0,0) | mat("steel",color=(0.55,0.62,0.7),metallic=0.8,roughness=0.35)
-spur = extrude2d([(0.0,0.62),(0.302,0.66),(0.0,0.7)],-0.015,0.015) | rot(90,0,0) | mat("steel2",color=(0.55,0.62,0.7),metallic=0.8,roughness=0.35)
-guard = box(0.07,0.174,0.03,at=(0,0,0.34)) | mat("iron",color=(0.28,0.3,0.34),metallic=0.7,roughness=0.5)
-spike = revolve([(0,0.96),(0.04,0.98),(0.03,1.03),(0,1.089)],segs=8) | mat("steel3",color=(0.55,0.62,0.7),metallic=0.8,roughness=0.35)
-wrap = cyl(0.037,0.14,segs=10,z0=0.0) | mat("leather",color=(0.62,0.5,0.36),roughness=0.9)
-butt = revolve([(0,-0.559),(0.03,-0.5),(0.034,-0.46),(0,-0.46)],segs=8) | mat("iron2",color=(0.28,0.3,0.34),metallic=0.7,roughness=0.5)

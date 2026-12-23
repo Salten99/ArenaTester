@@ -1,5 +1,0 @@
-# Trident, tines up +Z
-def _tine(x,l) = revolve([(0,0),(0.02,0),(0.02,l-0.09),(0.036,l-0.09),(0,l)],segs=6) | move(x,0,1.04)
-shaft = cyl(0.03,1.64,segs=10,z0=-0.6) | mat("wood",color=(0.3,0.18,0.1),roughness=0.8)
-bar = box(0.336,0.072,0.06,at=(0,0,1.03)) | mat("bronze",color=(0.75,0.55,0.25),metallic=0.7,roughness=0.4)
-tines = union([_tine(0,0.34),_tine(0.145,0.26),_tine(-0.145,0.26)]) | mat("bronze2",color=(0.75,0.55,0.25),metallic=0.7,roughness=0.4)

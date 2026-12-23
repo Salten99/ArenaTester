@@ -1,6 +1,0 @@
-handle = cone(0.022, 0.016, 0.4, segs=6) | align_z0(-0.18) | flat() | mat("wood", color=(0.69, 0.40, 0.19), roughness=0.8)
-wrap = union([cyl(0.025, 0.03, segs=6, z0=z) for z in [-0.12, -0.05]]) | flat() | mat("wood_light", color=(0.86, 0.72, 0.52), roughness=0.9)
-cap = cone(0.03, 0.01, 0.05, segs=6) | align_z0(0.26) | flat() | mat("iron", color=(0.20, 0.20, 0.22), metallic=0.7, roughness=0.5)
-body = cone(0.083, 0.03, 0.2, segs=8) | align_z0(0.25) | flat() | mat("bronze", color=(0.85, 0.60, 0.25), metallic=0.6, roughness=0.4)
-rim = cyl(0.086, 0.02, segs=8, z0=0.25) | flat() | mat("gold", color=(0.85, 0.66, 0.25), metallic=0.8, roughness=0.3)
-clapper = cone(0.014, 0.004, 0.05, segs=6) | rot(180, 0, 0) | align_z0(0.232) | flat() | mat("iron", color=(0.20, 0.20, 0.22), metallic=0.7, roughness=0.5)

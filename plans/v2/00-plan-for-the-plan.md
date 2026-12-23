@@ -58,7 +58,7 @@ All planning files go in `plans/v2/` on the working branch:
 | `03-council.md` | The expert council's findings | Stage 3 |
 | `PLAN.md` | The one-page entry point | Stage 4 |
 
-The old maps (`docs/wayfinder/MAP.md` and `docs/wayfinder/movesets/MAP.md`) stay where they are until Stage 1 decides whether they are replaced or absorbed.
+The old maps (`plans/wayfinder/MAP.md` and `plans/wayfinder/movesets/MAP.md`) stay where they are until Stage 1 decides whether they are replaced or absorbed.
 
 ### 1.5 Ticket format
 Each ticket is one file in `map/tickets/`, sized to fit one session:
@@ -284,7 +284,7 @@ This is the proposed starting list. Stage 1 may merge, split, add or cut branche
 
 **Look and sound**
 20. **Art direction and the style guide.** One style for everything: proportions, palette, detail level, texture style, how stand-ins and free models fit. *Inputs:* the Sculta style_ref, ART_SWAP and TEXTURES (GodsGame), Lane F renders.
-21. **Characters, creatures and animation.** Rigs, clip sources, missing clips, non-human rigs, IK, ragdolls. *Inputs:* tickets 12–14, MAGIC_ANIMATIONS.md, the 19b stretch-fix question.
+21. **Characters, creatures and animation.** Rigs, clip sources, missing clips, non-human rigs, IK, ragdolls. *Inputs:* tickets 12–14, docs/archive/MAGIC_ANIMATIONS.md, the 19b stretch-fix question.
 22. **Materials, shaders, lighting and atmosphere.** Materials, the colour grade, sky, weather, time of day, fog, the retro filter. *Inputs:* ticket 26 (warm grade), the shaders folder.
 23. **Visual effects.** Spell effects, hit effects, blood, damage numbers, trails, particles, and their budgets. *Inputs:* tickets 11, 25, 27, 29, 40.
 24. **Sound effects.** Hits, footsteps, spells, enemies, destruction, the crowd, UI sounds. *Inputs:* ticket 30, Council XI.

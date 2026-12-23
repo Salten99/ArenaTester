@@ -4,7 +4,7 @@ Branch: 20 Art direction and style guide
 Status: closed
 Blocked by: 20-05 Licence and source of the free and KayKit models; 20-06 Script-made models: in or out
 Needs from other branches: 32-02 Tools: the Sculta compiler (the status of the Sculta compiler (decides whether the Sculta round 3 weapons can be built))
-Sources: lane F sections 5, 8, 12 (questions 3 and 6); `mockups/sculta/review.md`, `review2`, `review3`; `mockups/sculta/polyfork/SOURCE.md`
+Sources: lane F sections 5, 8, 12 (questions 3 and 6); `docs/archive/sculta/review.md`, `review2`, `review3`; `docs/archive/sculta/SOURCE.md`
 
 ## Question
 The user picked four Polyfork models: sword (arming-sword-ab8738), chakram (chakram-fe3ecf), wand (magic-wand-83682a) and battle axe (double-bit-greataxe-d4f81b). None are in `game/models/` yet. Which should happen?

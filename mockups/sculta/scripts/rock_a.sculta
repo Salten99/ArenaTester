@@ -1,2 +1,0 @@
-def _rk(r, px, py, pz, sx, sy, sz, rz=0) = icosphere(r, subdiv=1) | scale(sx, sy, sz) | rot(0, 0, rz) | move(px, py, pz)
-rock_a = union([_rk(1, 0.04,0,0.27, 0.26,0.28,0.29, 20), _rk(1, 0.2,0.06,0.15, 0.12,0.12,0.14, 40), _rk(1, -0.1,-0.1,0.4, 0.13,0.13,0.15, 70)]) | flat() | mat("stone", color=(0.5,0.48,0.46), roughness=0.9)

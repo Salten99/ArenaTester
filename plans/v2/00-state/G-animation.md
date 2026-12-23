@@ -45,8 +45,8 @@ Other libraries (`.res`, not `.glb`):
 
 | Library | Loaded at runtime? | Clips | Notes |
 |---|---|---|---|
-| `models/human/throws_rig_medium.res` | **yes** (`character_model.gd` line 1235, `HUMAN_CLIPS`) | **unchecked** count (`.res` not parsed) | created by `tests/retarget_human.gd` from `asset_library/human-throwing/*.fbx` (Human Throwing pack). Clips: `Human_ThrowBall`, `Human_ThrowWeapon`, `Human_ThrowSpear`, `Human_ThrowBoomerang` (from STRIKES and HOLD_AT) |
-| `models/quaternius/ual_rig_medium.res` | **no** (tests only: `tests/anim_library.gd` line 13, `tests/tests_arena.gd` line 259) | **unchecked** count | created by `tests/retarget_ual.gd` from UAL1 and UAL2 (prefixes `UAL1_`, `UAL2_`). **Contradiction**: the wayfinder ticket (12) says UAL is in use. It is not in runtime code. |
+| `models/human/throws_rig_medium.res` | **yes** (`character_model.gd` line 1235, `HUMAN_CLIPS`) | **unchecked** count (`.res` not parsed) | created by `dev/retarget_human.gd` from `asset_library/human-throwing/*.fbx` (Human Throwing pack). Clips: `Human_ThrowBall`, `Human_ThrowWeapon`, `Human_ThrowSpear`, `Human_ThrowBoomerang` (from STRIKES and HOLD_AT) |
+| `models/quaternius/ual_rig_medium.res` | **no** (tests only: `dev/anim_library.gd` line 13, `tests/tests_arena.gd` line 259) | **unchecked** count | created by `dev/retarget_ual.gd` from UAL1 and UAL2 (prefixes `UAL1_`, `UAL2_`). **Contradiction**: the wayfinder ticket (12) says UAL is in use. It is not in runtime code. |
 
 Beast clips (per model, from the GLB JSON):
 
@@ -67,7 +67,7 @@ Tools (verified):
 - `scripts/visual/anim_retarget.gd` (class `AnimRetarget`): copies each source bone's world rotation change from its reference T-pose onto the partner bone of the target (`solve_frame`, line 43). The hips move too (position). It runs at 30 fps (`FPS := 30.0`, line 27).
 - Bone maps: `UAL_MAP` (line 12) and `HUMAN_MAP` (line 20). Missing bones (clavicles, neck, spine_02, fingers) are skipped.
 - `load_library_glb` (line 150) finds source packs in `res://../asset_library/`, which is the repo root `asset_library/`. Verified: only `human-throwing/` is there.
-- `tests/retarget_ual.gd` and `tests/retarget_human.gd` run as scenes (`*.tscn`). They are not run by `tools/run_tests.py` (checked: the runner only starts `tests/test_main.tscn` and `tests/valley/valley_main.tscn`). Whether `test_main` covers the library tests is **unchecked**.
+- `dev/retarget_ual.gd` and `dev/retarget_human.gd` run as scenes (`*.tscn`). They are not run by `tools/run_tests.py` (checked: the runner only starts `tests/test_main.tscn` and `tests/valley/valley_main.tscn`). Whether `test_main` covers the library tests is **unchecked**.
 - Other test scenes: `anim_library`, `clip_probe`, `clip_shots`, `retarget_human`, `retarget_ual` (all `tests/*.tscn`).
 - `tools\retarget_ual.bat` is named in the header of `retarget_ual.gd`. The `.bat` is **not in this repo** (`tools/` has `open_editor.bat`, `play.bat`, `run_tests.bat`, not `retarget_ual.bat`; verified by listing).
 
@@ -139,7 +139,7 @@ From the wayfinder research (tickets 12 and 14), checked against the GLB clip li
 - **Retarget tests and `tools\retarget_ual.bat`**: the header of `retarget_ual.gd` names `tools\retarget_ual.bat`. That file is absent from this repo.
 - **`_no_zero_scale` scope**: applied only to the KayKit clips in the build loop (line 1264). Throws clips use `_refit` only (line 1236 to 1238). If throws contain zero scale keys, the same bug could return (**unchecked**).
 - **Animation files in ModelRegistry**: the registry checks `models/own/animations/` (not present), and the throws `.res` is loaded separately in `character_model.gd`. So "every animation library" is spread over two places. This is not a bug, but it is two paths for the same kind of data.
-- **Rig note**: `tests/clip_probe.gd` and `tests/anim_library.gd` load the KayKit files directly, so they test the same 76 clips as the game.
+- **Rig note**: `dev/clip_probe.gd` and `dev/anim_library.gd` load the KayKit files directly, so they test the same 76 clips as the game.
 
 ## 11. Unchecked list
 
@@ -170,6 +170,6 @@ From the wayfinder research (tickets 12 and 14), checked against the GLB clip li
 - `game/scripts/visual/beast_model.gd` (lines 1 to 60, 100 to 240)
 - `game/scripts/visual/anim_retarget.gd` (lines 1 to 160)
 - `game/scripts/visual/model_registry.gd` (lines 1 to 60)
-- `game/tests/retarget_ual.gd`, `game/tests/anim_library.gd` (headers and paths)
-- `docs/wayfinder/tickets/12-animation-sources.md`, `14-enemy-reaction-animations.md`
+- `game/dev/retarget_ual.gd`, `game/dev/anim_library.gd` (headers and paths)
+- `plans/wayfinder/tickets/12-animation-sources.md`, `14-enemy-reaction-animations.md`
 - GLB JSON chunks of `kaykit/animations/*.glb`, `free/animal_horse.glb`, `free/animal_bighorn.glb`, `gen/beast_hawk.glb`, `own/horde_slime.glb`, `own/mount_war_ram.glb`, `own/barb_berserker.glb`, `gen/race_human.glb`

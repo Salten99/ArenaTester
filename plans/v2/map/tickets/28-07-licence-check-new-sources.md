@@ -11,14 +11,14 @@ Sources: 00-state/F-art.md section 5 (Polyfork row) and section 8; 00-state/L-pa
 For each Polyfork pick the user chose and each free online model the other branches may use, record the source page, the licence (CC BY 4.0 or the Polyfork licence), and the exact credit line required. The question this settles: which picks can go into the game as they are, and what credit each needs.
 
 ## Facts it rests on
-- Five Polyfork models were downloaded for comparison; their licence is CC BY 4.0 or the Polyfork licence (`mockups/sculta/polyfork/SOURCE.md`, 00-state/F-art.md section 5).
+- Five Polyfork models were downloaded for comparison; their licence is CC BY 4.0 or the Polyfork licence (`docs/archive/sculta/SOURCE.md`, 00-state/F-art.md section 5).
 - The Polyfork picks are not in `game/models/` yet (00-state/F-art.md section 5).
 
 ## Findings
 Checked 2026-12-19.
 
 **1. Polyfork (5 downloaded models: arming-sword-ab8738, double-bit-greataxe-d4f81b, crossbow-59750a, chakram-fe3ecf, magic-wand-83682a).**
-- Local source note: `ArenaGame/mockups/sculta/polyfork/SOURCE.md`: "Licence: free models may be used under CC BY 4.0 (credit: '<name> by Polyfork, CC BY 4.0') or the Polyfork licence (no credit; no reselling or re-uploading the files)."
+- Local source note: `ArenaGame/docs/archive/sculta/SOURCE.md`: "Licence: free models may be used under CC BY 4.0 (credit: '<name> by Polyfork, CC BY 4.0') or the Polyfork licence (no credit; no reselling or re-uploading the files)."
 - Official licensing page, `https://polyfork.dev/licensing` (read 2026-12-19; page says "Last updated November 2026"):
   - Free mesh files (GLB, FBX, USD, OBJ) under CC BY 4.0. Example credit line from the page: "Fox by Polyfork (https://polyfork.dev/asset/fox-base), CC BY 4.0". Each model page has a copy-ready line and asks that the model's page be linked.
   - CC BY allows selling and re-uploading "as long as you credit Polyfork and say if you changed them". Brand use is restricted ("do not use our name or logo in a way that suggests we made or endorse what you built").

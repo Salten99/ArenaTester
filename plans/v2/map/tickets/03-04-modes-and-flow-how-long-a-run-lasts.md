@@ -4,7 +4,7 @@ Branch: 03 Modes and flow
 Status: closed
 Blocked by: Modes and flow: which modes stay and what happens to the rest
 Needs from other branches: 14-03 Arena wave mix and count (how many waves a Play run has and what ends the last one)
-Sources: ticket 06 (docs/wayfinder/tickets/06-run-loop.md: "How long a good run should last"); L-paper-trail.md X11 and section 1.4 (pivot memory, status UNCLEAR for 2.0); ledger D75; 00-state/D-modes.md section 3 (run length picker)
+Sources: ticket 06 (plans/wayfinder/tickets/06-run-loop.md: "How long a good run should last"); L-paper-trail.md X11 and section 1.4 (pivot memory, status UNCLEAR for 2.0); ledger D75; 00-state/D-modes.md section 3 (run length picker)
 
 ## Question
 Keep as built (first option): Pantheon Valley keeps its 2 to 4 hour run (D75), Play stays endless and Field Battle stays one battle, as today.

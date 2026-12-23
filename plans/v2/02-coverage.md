@@ -171,13 +171,13 @@ Items marked **GAP** are covered nowhere yet: each becomes a ticket, fog, or an 
 |---|---|
 | plans/modular-destruction/PLAN.md + 01-council.md (final for now, d98ac82) | 04-02, 04-08, 12-02, 16-01, 16-02, 16-03, 16-04, 16-05 (+48) |
 | plans/small-magic-overhaul/ (PLAN, 00-analysis, 01-brief, 02-map, 03-council, research/des | 08-19, 10-02, 10-08, 23-02, 23-06, 23-09, 23-10, 24-02 (+2) |
-| docs/wayfinder/MAP.md + tickets 01-42 | 01-01, 04-06, 10-01, 10-06, 10-07, 21-12, 29-02, 29-08 |
-| docs/wayfinder/movesets/MAP.md + tickets 01-08 | 01-01, 04-06, 10-01, 10-06, 10-07, 21-12, 29-02, 29-08 |
-| PANTHEON_MERGE_PLAN.md, HANDOFF.md | 06-08, 09-06, 12-08, 17-09, 20-02, 21-11, 22-02, 29-08 (+1) |
-| docs/AUDIT_2026-12-19.md, docs/AUDIT_2026-12-19b.md | 05-06, 05-07, 06-02, 06-04, 08-16, 10-07, 21-09, 21-10 |
-| docs/council/ (Council XI 12-11, review council 12-18, audit swarm, baseline) | 06-03, 06-05, 08-08, 08-18, 14-01, 31-01 |
-| docs/SAND_FX_PLAN.md | 19-01, 19-03, 19-12 |
-| MAGIC_ANIMATIONS.md | 28-09 |
+| plans/wayfinder/MAP.md + tickets 01-42 | 01-01, 04-06, 10-01, 10-06, 10-07, 21-12, 29-02, 29-08 |
+| plans/wayfinder/movesets/MAP.md + tickets 01-08 | 01-01, 04-06, 10-01, 10-06, 10-07, 21-12, 29-02, 29-08 |
+| docs/archive/PANTHEON_MERGE_PLAN.md, HANDOFF.md | 06-08, 09-06, 12-08, 17-09, 20-02, 21-11, 22-02, 29-08 (+1) |
+| docs/archive/AUDIT_2026-12-19.md, docs/archive/AUDIT_2026-12-19b.md | 05-06, 05-07, 06-02, 06-04, 08-16, 10-07, 21-09, 21-10 |
+| docs/archive/council/ (Council XI 12-11, review council 12-18, audit swarm, baseline) | 06-03, 06-05, 08-08, 08-18, 14-01, 31-01 |
+| plans/SAND_FX_PLAN.md | 19-01, 19-03, 19-12 |
+| docs/archive/MAGIC_ANIMATIONS.md | 28-09 |
 | docs/level_planner.html | 16-03, 16-06, 32-05, 32-06, fog/32 |
 | mockups/sculta/ (review.md, style_ref/STYLE.md, polyfork/) and mockups/polyfork_catalog/ | 09-10, 20-03, 20-04, 20-05, 20-06, 20-07, 28-01, 28-03 (+7) |
 | game/ARCHITECTURE.md, docs/CODE_MAP.md | 29-08 (doc rewrites) |
@@ -343,7 +343,7 @@ Items marked **GAP** are covered nowhere yet: each becomes a ticket, fog, or an 
 | D133 Progression and unlocks between runs are out of the demo. / "Progressi | 04-01, 04-06 |
 | D134 Small Magic overhaul: destructible structures and spell feel are part | 01-01, 10-01, 18-01 |
 | D140 Keys: Q, E, Space twice, mouse side button, R. The finisher and heavy | 10-01 |
-| D141 Existing moves that work are adjusted, not rebuilt. / `docs/wayfinder/ | 10-01 (added by this check) |
+| D141 Existing moves that work are adjusted, not rebuilt. / `plans/wayfinder/ | 10-01 (added by this check) |
 | D142 Ride ultimates use WASD; attacks locked while riding. / `docs/wayfinde | 06-14 (added by this check) |
 | D143 Build one slot at a time; effects are code placeholders until `models/ | 23-01, 32-01 |
 | D144 Numbers: Claude guesses the blank numbers and the user tunes them. / ` | 18-13, 18-19, 31-06, 32-01 |

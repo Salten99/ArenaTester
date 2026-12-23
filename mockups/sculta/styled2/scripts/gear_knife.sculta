@@ -1,7 +1,0 @@
-def steel(m) = m | flat() | mat("steel", color=(0.86,0.88,0.90), metallic=0.6, roughness=0.35)
-def iron(m) = m | flat() | mat("iron", color=(0.20,0.20,0.22), metallic=0.7, roughness=0.5)
-def wood(m) = m | flat() | mat("wood", color=(0.69,0.40,0.19), roughness=0.8)
-_prof = [(-0.02,0.0),(-0.02,0.24),(0.02,0.36),(0.02,0.0)]
-blade = steel(extrude2d(_prof, -0.008, 0.008) | rot(90,0,0))
-guard = iron(cyl(0.019, 0.012, segs=6) | align_z0(-0.012))
-grip = wood(cone(0.014, 0.017, 0.12, segs=6) | align_z0(-0.12) | rot(0,0,30))

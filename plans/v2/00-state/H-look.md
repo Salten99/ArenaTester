@@ -91,14 +91,14 @@ Placeholder vs final (from headers and tickets):
 
 | Item | Status (from file) | Touches |
 |---|---|---|
-| `docs/wayfinder/tickets/11-effects-style.md` | closed, taken over 2026-12-18 | style decision |
+| `plans/wayfinder/tickets/11-effects-style.md` | closed, taken over 2026-12-18 | style decision |
 | `25-spell-post-pass.md` | open, phase 1, blocked by "Godot and Jolt facts for mass destruction" | a CompositorEffect post pass (not in code: the only screen pass in code is `retro_screen`) |
 | `26-warm-grade.md` | open, phase 1, not blocked | the arena lighting, grade, "WorldEnvironment first" decision recorded |
 | `27-particle-pools.md` | open, blocked by ticket 17 (the bench) | particle pools, Label3D pool, 3D sound voice pool, effect mesh pools |
 | `28-sand-floor.md` | open, phase 2 | height-map sand, `HeightMapShape3D` rebuild cost (council note) |
 | `29-arena-fire.md` | open, phase 2 | fire grid |
 | `40-effect-warmup.md` | open, blocked by 27 | warm every effect during loading. Says the Play arena "already builds each roster type while it loads" (**unchecked**). |
-| `docs/SAND_FX_PLAN.md` | plan dated 2026-12-05 | sand effects; the code now has the `Sand` style (`element_fx.gd:24`). Implementation completeness **unchecked**. |
+| `plans/SAND_FX_PLAN.md` | plan dated 2026-12-05 | sand effects; the code now has the `Sand` style (`element_fx.gd:24`). Implementation completeness **unchecked**. |
 | `plans/small-magic-overhaul/` | PLAN.md, analysis, brief, council, research | the umbrella plan for this lane |
 
 ## 7. Gaps (nothing covers these today)
