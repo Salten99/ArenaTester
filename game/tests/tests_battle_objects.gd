@@ -106,6 +106,10 @@ func test_breakable_pillar() -> void:
 	check(all == s._at.size() and all > 50, "the pillar stands, %d stones" % all)
 	await _frames(30)
 	check(s.standing() == all and d._moving.is_empty(), "nothing falls until it's hit")
+	var inside := PhysicsPointQueryParameters3D.new()
+	inside.position = s.global_position + Vector3.DOWN * 0.5
+	inside.collision_mask = 0b001
+	check(not _arena.get_world_3d().direct_space_state.intersect_point(inside).is_empty(), "the ground under it is solid, not a thin sheet stones get pressed through")
 	var front := s.global_position + Vector3(0.0, 0.0, -0.75)
 	var from := front + Vector3(0.0, 0.0, -1.5)
 	check(Breakable.smash_near(get_tree(), front, 2.0, from, false) == 0 and s.standing() == all, "a light swing doesn't break stone")

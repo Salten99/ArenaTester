@@ -220,6 +220,14 @@ func _build_level() -> void:
 	if look.has("ground"):  # its own floor: the round arena model belongs to the Colosseum (level planner)
 		find_child("arena", true, false).queue_free()  # the model's root (its mesh inside shares the name)
 		_obstacle(Vector3(0.0, -1.0, 0.0), Vector3(look.ground, 1.0, look.ground), 0.0, look.ground_color)
+	else:  # the model's floor is one thin sheet, and falling stones get pressed through it: solid ground right under it
+		var ground := StaticBody3D.new()
+		var solid := CollisionShape3D.new()
+		solid.shape = BoxShape3D.new()
+		(solid.shape as BoxShape3D).size = Vector3(60.0, 1.0, 60.0)
+		solid.position.y = -0.5
+		ground.add_child(solid)
+		add_child(ground)
 	for l in find_children("*", "DirectionalLight3D", true, false):
 		(l as DirectionalLight3D).light_color = look.light
 		(l as DirectionalLight3D).light_energy *= look.energy
