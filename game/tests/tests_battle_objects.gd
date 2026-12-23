@@ -241,6 +241,34 @@ func test_block_yard() -> void:
 	check(yard.all(func(s): return s.standing() == s._at.size()), "and nothing falls by itself")
 
 
+func test_new_features_scene() -> void:
+	# The start menu's New Features: the yard, with a crowd on N and none on K.
+	_arena.queue_free()
+	await _frames(1)
+	_arena = load(BlockYard.YARD_SCENE).instantiate()
+	_arena.auto_start = false
+	add_child(_arena)
+	await _frames(2)
+	var yard: BlockYard = _arena
+	yard.start_test()
+	check(get_tree().get_nodes_in_group("structures").size() == TestArena.YARD.size() and yard.player.god_mode, "New Features opens in the yard, and nothing hurts you")
+	var press := func(key: Key) -> void:
+		var e := InputEventKey.new()
+		e.keycode = key
+		e.pressed = true
+		yard._unhandled_input(e)
+	for i in 6:
+		press.call(KEY_N)
+	check(yard.waves.alive() == BlockYard.CROWD_MAX, "N brings enemies, up to %d (%d)" % [BlockYard.CROWD_MAX, yard.waves.alive()])
+	await _frames(30)
+	press.call(KEY_K)
+	await _frames(2)
+	check(get_tree().get_nodes_in_group("enemies").is_empty(), "and K clears them")
+	press.call(KEY_N)
+	await _frames(2)
+	check(yard.waves.alive() == BlockYard.CROWD, "then N brings %d again" % BlockYard.CROWD)
+
+
 func test_bridge_stairs() -> void:
 	# You walk over the bridge, up one stair and down the other, without jumping or sprinting.
 	var p: Player = _arena.player
