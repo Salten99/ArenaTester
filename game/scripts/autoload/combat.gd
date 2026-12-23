@@ -86,7 +86,7 @@ func apply_status(target: Node, status_id: String, stacks := 1, source: Node = n
 func area(center: Vector3, radius: float, template: DamageInfo, exclude: Array = []) -> Array:
 	var hit := enemies_in_radius(center, radius, exclude)
 	if _is_player(template.source):  # your blasts break buildings and props too
-		Breakable.smash_near(get_tree(), center, radius * 0.6, center)
+		Breakable.smash_near(get_tree(), center, radius * 0.6, center, template.kind != DamageInfo.Kind.LIGHT)
 	for e in hit:
 		var info := _copy(template)
 		var away: Vector3 = (e.global_position - center)

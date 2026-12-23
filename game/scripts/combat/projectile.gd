@@ -86,7 +86,7 @@ func _physics_process(delta: float) -> void:
 		var wall := get_world_3d().direct_space_state.intersect_ray(q)
 		if wall:
 			if not hostile:  # your shots knock chunks out of buildings
-				Breakable.smash_near(get_tree(), wall.position, 0.6, global_position)
+				Breakable.smash_near(get_tree(), wall.position, 0.6, global_position, template == null or template.kind != DamageInfo.Kind.LIGHT)
 			if on_burst.is_valid():
 				on_burst.call(wall.position)
 			if on_land.is_valid():

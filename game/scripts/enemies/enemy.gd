@@ -792,6 +792,8 @@ func _update_hurl() -> void:
 		var q := PhysicsRayQueryParameters3D.create(at, at + ahead * maxf(0.9, flat * 0.05), 0b001)
 		var hit := get_world_3d().direct_space_state.intersect_ray(q)
 		wall = hit and hit.normal.y < 0.5
+		if wall and hit.collider is Structure:  # thrown hard enough, it breaks stone
+			(hit.collider as Structure).strike(hit.position, at, t.structure_reach, t.structure_force_heavy * minf(flat / t.hurl_speed, 1.0))
 	if wall and _hurl_soft:
 		pass  # off the chain: the wall hurts it by the speed it loses (_impact), no burst
 	elif wall:

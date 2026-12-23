@@ -48,7 +48,7 @@ func light_hit(p: Player, finisher: bool) -> void:
 	var t: CombatTuning = GameData.tuning
 	var reach := _reach(p)
 	var targets := p.enemies_in_arc(reach, t.light_arc_degrees)
-	_smash_ahead(p, reach)
+	_smash_ahead(p, reach, false)
 	_swing(p, targets, finisher, p.global_position + p.facing * reach * 0.6)
 
 
@@ -79,13 +79,13 @@ func _swing(p: Player, targets: Array, finisher: bool, impact: Vector3) -> void:
 
 
 ## Breaks the props a forward swing of `reach` m covers (Breakable): a circle filling the arc in front.
-func _smash_ahead(p: Player, reach: float) -> void:
-	Breakable.smash_near(p.get_tree(), p.global_position + p.facing * reach * 0.5, reach * 0.5, p.global_position)
+func _smash_ahead(p: Player, reach: float, heavy := true) -> void:
+	Breakable.smash_near(p.get_tree(), p.global_position + p.facing * reach * 0.5, reach * 0.5, p.global_position, heavy)
 
 
 ## Breaks the props in a circle around you.
-func _smash_around(p: Player, radius: float) -> void:
-	Breakable.smash_near(p.get_tree(), p.global_position, radius, p.global_position)
+func _smash_around(p: Player, radius: float, heavy := true) -> void:
+	Breakable.smash_near(p.get_tree(), p.global_position, radius, p.global_position, heavy)
 
 
 func _reach(p: Player) -> float:
@@ -129,9 +129,9 @@ class Blade extends WeaponMoveset:
 		ElementFx.play_own("sword_slash", p.global_position)
 		var targets := Combat.enemies_in_radius(p.global_position, reach) if finisher else p.enemies_in_arc(reach, 85.0)
 		if finisher:
-			_smash_around(p, reach)
+			_smash_around(p, reach, false)
 		else:
-			_smash_ahead(p, reach)
+			_smash_ahead(p, reach, false)
 		_swing(p, targets, finisher, p.global_position + p.facing * reach * 0.5)
 
 	func heavy_hit(p: Player) -> void:
@@ -163,7 +163,7 @@ class Twin extends WeaponMoveset:
 	func light_hit(p: Player, finisher: bool) -> void:
 		var reach := _reach(p)
 		var targets := p.enemies_in_arc(reach + 0.8, 35.0) if finisher else p.enemies_in_arc(reach, 100.0)
-		_smash_ahead(p, reach + (0.8 if finisher else 0.0))
+		_smash_ahead(p, reach + (0.8 if finisher else 0.0), false)
 		_swing(p, targets, finisher, p.global_position + p.facing * reach * 0.5)
 
 	func heavy_hit(p: Player) -> void:
@@ -194,9 +194,9 @@ class Polearm extends WeaponMoveset:
 		var reach := _reach(p) + 0.8
 		var targets := p.enemies_in_arc(reach, 70.0) if finisher else _in_line(p.global_position, p.facing, reach, 0.9)
 		if finisher:
-			_smash_ahead(p, reach)
+			_smash_ahead(p, reach, false)
 		else:
-			Breakable.smash_line(p.get_tree(), p.global_position, p.facing, reach, 0.9)
+			Breakable.smash_line(p.get_tree(), p.global_position, p.facing, reach, 0.9, false)
 		_swing(p, targets, finisher, p.global_position + p.facing * reach * 0.7)
 
 	func heavy_hit(p: Player) -> void:

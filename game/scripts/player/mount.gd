@@ -240,7 +240,7 @@ func _headbutt(moving: float) -> void:
 
 ## Sprinting into enemies: charge damage, knockdown, and a heavy knockback.
 func _trample() -> void:
-	Breakable.smash_near(get_tree(), player.global_position + player.facing * TRAMPLE_RANGE * 0.6, TRAMPLE_RANGE * 0.6, player.global_position)
+	Breakable.smash_near(get_tree(), player.global_position + player.facing * TRAMPLE_RANGE * 0.6, TRAMPLE_RANGE * 0.6, player.global_position, false)
 	for e in player.enemies_in_arc(TRAMPLE_RANGE, 50.0):
 		if _trampled.has(e.get_instance_id()):
 			continue

@@ -10,6 +10,8 @@ const TARGETS := ["barrel", "crate", "hay", "cart", "market_stand", "barrel", "c
 ## Trees and rocks for Cleave (a full-charged blade or axe heavy, held), on an outer ring.
 const CLEAVE_TARGETS := ["Tree_Oak_A", "Tree_Dead_A", "rock_a", "Tree_Saguaro_A", "Tree_Ancient_A", "rock_c"]
 const CLEAVE_RING := 9.0
+## The breakable pillar, clear of the props, columns and gates (Colosseum only).
+const PILLAR_AT := Vector3(10.0, 0.0, 5.75)
 const TARGET_RING := 5.5  # inside every layout's open middle (castle houses stand at 11 m)
 ## Seconds before a smashed prop stands again.
 const TARGET_BACK := 3.0
@@ -57,6 +59,8 @@ func start_test() -> void:
 	player.god_mode = true
 	for i in TARGETS.size() + CLEAVE_TARGETS.size():
 		_place_target(i)
+	if setting == 0:
+		Structure.make(self, "pillar", Vector3(PILLAR_AT.x, waves.ground_y(PILLAR_AT.x, PILLAR_AT.z), PILLAR_AT.z))
 	var names: Array = ArenaMenu.elements().map(func(g): return GameData.text(GameData.god(g), "element", g))
 	var keys := ""
 	for i in names.size():

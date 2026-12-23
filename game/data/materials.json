@@ -1,0 +1,8 @@
+[
+ {
+  "material_id": "stone",
+  "density": 2.4,
+  "toughness": 1.0,
+  "sound": "slam"
+ }
+]

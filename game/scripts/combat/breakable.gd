@@ -52,9 +52,12 @@ func _ready() -> void:
 
 
 ## Breaks every prop within `radius` m (flat) of `at`; the chunks fly away from `from`.
-## Returns how many broke.
-static func smash_near(tree: SceneTree, at: Vector3, radius: float, from: Vector3) -> int:
+## `heavy`: a heavy swing, spell or thrown enemy, which breaks stone (D396). Returns how many broke.
+static func smash_near(tree: SceneTree, at: Vector3, radius: float, from: Vector3, heavy := true) -> int:
 	var n := 0
+	for s: Structure in tree.get_nodes_in_group("structures"):
+		if s.strike(at, from, radius, GameData.tuning.structure_force_heavy if heavy else GameData.tuning.structure_force_light):
+			n += 1
 	for b: Breakable in tree.get_nodes_in_group("breakables"):
 		if b.kind == "building":  # the valley's houses come apart piece by piece (strike)
 			if b.global_position.distance_to(at) > b._radius + radius + CHUNK:
@@ -73,11 +76,11 @@ static func smash_near(tree: SceneTree, at: Vector3, radius: float, from: Vector
 
 
 ## Breaks props in a strip `width` m either side of the line from `start` along `dir`.
-static func smash_line(tree: SceneTree, start: Vector3, dir: Vector3, length: float, width: float) -> int:
+static func smash_line(tree: SceneTree, start: Vector3, dir: Vector3, length: float, width: float, heavy := true) -> int:
 	var n := 0
 	var steps := ceili(length / maxf(width, 0.25))
 	for k in steps + 1:
-		n += smash_near(tree, start + dir * length * k / steps, width, start)
+		n += smash_near(tree, start + dir * length * k / steps, width, start, heavy)
 	return n
 
 

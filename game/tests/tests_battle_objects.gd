@@ -87,3 +87,87 @@ func test_weapon_rack() -> void:
 	while rack.take(p):
 		taken += 1
 	check(taken == n and rack._spears.is_empty(), "the rack gives up every spear, then is bare")
+
+
+func test_breakable_pillar() -> void:
+	# One breakable pillar in the Test arena: a hit takes a bite, the blocks around it hold firm, then the rest can fall.
+	_arena.queue_free()
+	await _frames(1)
+	TestArena.layout = 0
+	_arena = load(TestArena.SCENE).instantiate()
+	_arena.auto_start = false
+	add_child(_arena)
+	await _frames(2)
+	_arena.start_test()
+	var t: CombatTuning = GameData.tuning
+	var s: Structure = get_tree().get_first_node_in_group("structures")
+	var all := s.standing()
+	check(all == 90, "the pillar stands, 90 blocks")
+	await _frames(30)
+	check(s.standing() == all and s._moving.is_empty(), "nothing falls until it's hit")
+	var front := s.global_position + Vector3(0.0, 0.0, -0.75)
+	var from := front + Vector3(0.0, 0.0, -1.5)
+	check(Breakable.smash_near(get_tree(), front, 2.0, from, false) == 0 and s.standing() == all, "a light swing doesn't break stone")
+	check(not s.strike(front + Vector3(0.0, 0.0, -5.0), from, 2.0, t.structure_force_heavy), "a hit that doesn't reach it does nothing")
+	check(s.strike(s.global_position + Vector3.UP * 5.0, from, 0.6, t.structure_force_heavy) and s.standing() < all and s._at.size() - s.standing() <= 9,
+		"a hit on the top only takes blocks off the top (%d left)" % s.standing())
+	s._held_until.fill(0)
+	var before := s.standing()
+	s.strike(front, from, 4.0, t.structure_force_heavy)
+	var bitten := s.standing()
+	check(bitten < before and bitten > before / 2, "a heavy hit at the foot takes a bite, not the pillar (%d of %d left)" % [bitten, before])
+	s.strike(front, from, 4.0, t.structure_force_heavy)
+	check(s.standing() == bitten, "the blocks around a break hold firm")
+	await _frames(int(t.structure_hold * 60.0) + 5)
+	var hits := 1
+	while s.standing() > 9 and hits < 6:
+		s.strike(front, from, 4.0, t.structure_force_heavy)
+		s._held_until.fill(0)
+		hits += 1
+	check(s.standing() <= 9 and hits in [2, 3], "cut through at the foot, what it held up falls (%d hits, %d left)" % [hits, s.standing()])
+	var worst := 0
+	for f in 900:
+		await _frames(1)
+		worst = maxi(worst, s._moving.size())
+		if s._queue.is_empty() and s._moving.is_empty():
+			break
+	var high := 0.0
+	for b in s._bodies:
+		if b.freeze:
+			high = maxf(high, b.position.y)
+			check(b.position.y > 0.0, "rubble lies on the ground, not under it (%s)" % b.position)
+	check(s._moving.is_empty(), "the rubble comes to rest and freezes (%d still moving, %d at most)" % [s._moving.size(), worst])
+	check(high < 4.0, "it lies in a heap (%.1f m high)" % high)
+	# Blocks knocked onto an enemy hurt it and put it on its back; you only feel bigger ones.
+	var p: Player = _arena.player
+	p.god_mode = false
+	var place := s.global_position
+	s.queue_free()
+	await _frames(1)
+	s = Structure.make(_arena, "pillar", place)
+	var e: Enemy = _arena.waves.spawn("barb_raider")
+	e.global_position = s.global_position + Vector3(0.0, 0.05, -1.4)
+	e.freeze(5.0)
+	await _frames(2)
+	var hp := e.health.hp
+	s.strike(front + Vector3.UP, s.global_position + Vector3.UP + Vector3(0.0, 0.0, 3.0), 4.0, t.structure_force_heavy)
+	for f in 60:
+		await _frames(1)
+		if e.health.hp < hp:
+			break
+	check(e.health.hp < hp, "a block that hits an enemy hurts it (%.0f of %.0f)" % [e.health.hp, hp])
+	hp = p.health.hp
+	s._hurt(s._bodies[0], p, 10.0)
+	check(p.health.hp == hp, "an ordinary block doesn't hurt you")
+	s._bodies[0].mass = t.debris_player_mass
+	s._hurt(s._bodies[0], p, 10.0)
+	check(p.health.hp < hp, "a big one does")
+	# An enemy thrown into it breaks stone.
+	s._held_until.fill(0)
+	before = s.standing()
+	var thrown: Enemy = _arena.waves.spawn("barb_raider")
+	thrown.global_position = s.global_position + Vector3(-3.5, 0.3, 0.5)  # at the side still whole
+	await _frames(2)
+	thrown.hurl(Vector3(t.hurl_speed, 2.0, 0.0), p)
+	await _frames(60)
+	check(s.standing() < before, "an enemy hurled into it breaks stone (%d of %d left)" % [s.standing(), before])

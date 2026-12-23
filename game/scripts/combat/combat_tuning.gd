@@ -838,6 +838,26 @@ extends Resource
 @export_range(0.5, 8.0, 0.1) var banner_reach := 3.0
 @export_range(0.5, 8.0, 0.1) var rack_reach := 2.2
 
+@export_group("Breaking structures")
+## Force of a hit at its middle; it fades to nothing structure_reach m away (or the hit's own radius, if
+## smaller). A block breaks loose where the force is at least its material's toughness (materials.json; stone is 1).
+@export_range(0.0, 10.0, 0.1) var structure_force_heavy := 2.0
+@export_range(0.0, 10.0, 0.1) var structure_force_light := 0.8
+@export_range(0.5, 6.0, 0.1) var structure_reach := 2.0
+## Seconds the blocks around a break hold firm, so a structure comes down in steps.
+@export_range(0.0, 10.0, 0.5) var structure_hold := 3.0
+## How fast (m/s) the blocks a hit knocks out fly.
+@export_range(0.0, 20.0, 0.5) var structure_push := 4.0
+## How fast what lost its support tips away from the hit (m/s for each metre above the break).
+@export_range(0.0, 3.0, 0.1) var structure_topple := 0.8
+## Falling blocks: one hurts from debris_min_impact (kg x m/s) up, doing debris_damage for each 1000, and
+## knocks its target down from debris_heavy_mass kg. Only blocks of debris_player_mass kg or more hurt you
+## (a 0.5 m stone block is 300 kg).
+@export_range(0.0, 5000.0, 50.0) var debris_min_impact := 900.0
+@export_range(0.0, 100.0, 1.0) var debris_damage := 15.0
+@export_range(0.0, 2000.0, 10.0) var debris_heavy_mass := 100.0
+@export_range(0.0, 2000.0, 10.0) var debris_player_mass := 500.0
+
 @export_group("Waves and arena hazards")
 ## Enemy health is wave_health_mult of its HITS_TO_KILL row (user, 2026-11-24: a little less health, for the bigger crowds).
 @export_range(0.0, 3.2, 0.01) var wave_health_mult := 0.8
