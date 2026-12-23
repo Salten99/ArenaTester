@@ -171,6 +171,9 @@ func _freeze_one(e, seconds: float) -> void:  # untyped: it may be freed by now
 # ---------------------------------------------------------------- Magma: Fire Q
 
 var _magma_balls := []  # in your hand or in the air
+## The thrown fireball is the Pyrolux one (addons/pyrolux_fx, MIT; credits in its CREDITS.txt), in red and orange.
+const FIREBALL_FX := preload("res://addons/pyrolux_fx/presets/3d/fireball.tscn")
+const FIREBALL_PALETTE := preload("res://addons/pyrolux_fx/palettes/fireball_red.tres")
 
 
 ## You reach down into the ground (user, 2026-11-20) and pull out a ball of magma, then hurl it at
@@ -179,7 +182,7 @@ func _magma(a: Dictionary, player: Node, spot: Vector3) -> void:
 	var t: CombatTuning = GameData.tuning
 	var feet: Vector3 = player.global_position
 	var ground: Vector3 = feet + player.facing * 0.7 + (player.facing as Vector3).cross(Vector3.UP) * 0.3
-	# No drawn ball or ground circle: your own Fireball effect is still to be made (user, 2026-12-22).
+	# No drawn ball and no ground circle: the Pyrolux fireball (_launch_fx) is the only visual (user, 2026-12-22).
 	_magma_balls.append({"a": a, "player": player, "spot": spot, "ball": null, "from": ground, "time": 0.0, "thrown": false, "at": Vector3.ZERO, "vel": Vector3.ZERO})
 
 
@@ -221,6 +224,8 @@ func _update_magma(m: Dictionary, delta: float) -> void:
 		m.at = from
 		m.vel = (aim - from).normalized() * t.magma_speed
 		return
+	if m.get("fx") == null:  # the ball leaves your hand: the Pyrolux fireball flies and bursts on its own
+		m.fx = _launch_fx(m.at, m.spot, ball)
 	# It flies on until it touches something: an enemy, the ground or a wall, and bursts there.
 	var at: Vector3 = m.at
 	m.vel = (m.vel as Vector3) + Vector3.DOWN * t.magma_drop * delta
@@ -241,6 +246,26 @@ func _update_magma(m: Dictionary, delta: float) -> void:
 		if ball != null:
 			ball.queue_free()
 		_magma_burst(m.a, player, burst if burst != Vector3.INF else next)
+
+
+## Starts the Pyrolux fireball from `from` to `to` (the magma ball's speed and drop); the old ball is hidden.
+## shortcut: the Pyrolux ball stops on walls only (RAYCAST), not on enemies in the air; the damage still lands where the old flight burst.
+func _launch_fx(from: Vector3, to: Vector3, ball: Node3D) -> Node3D:
+	var root := Vfx._root()
+	if root == null:
+		return null
+	var t: CombatTuning = GameData.tuning
+	var fx: PyroluxFireball3D = FIREBALL_FX.instantiate()
+	fx.ball_radius = t.magma_ball_size
+	fx.arc_gravity = t.magma_drop
+	fx.hit_mode = PyroluxFireball3D.HitMode.RAYCAST
+	fx.collision_mask = 0b001
+	fx.palette = FIREBALL_PALETTE
+	root.add_child(fx)
+	fx.launch(from, to, t.magma_speed)
+	if ball != null:
+		ball.visible = false
+	return fx
 
 
 func _magma_burst(a: Dictionary, player: Node, spot: Vector3) -> void:

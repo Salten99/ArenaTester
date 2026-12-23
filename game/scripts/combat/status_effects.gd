@@ -27,6 +27,7 @@ func apply(status_id: String, stacks := 1, source: Node = null, duration_bonus :
 	entry.stacks = mini(max_stacks, int(entry.stacks) + stacks)
 	entry.time_left = maxf(float(entry.get("time_left", 0.0)), duration)
 	entry.source = source
+	entry.silent = ElementFx.quiet  # applied by an effect with no drawing (the Fireball): its ticks draw nothing either
 	active[status_id] = entry
 	if not auras.has(status_id) and get_parent() != null:
 		var aura := ElementFx.aura(GameData.text(data, "damage_type", "Physical"), aura_size)
@@ -87,7 +88,10 @@ func _physics_process(delta: float) -> void:
 			entry.tick_left -= delta
 			if entry.tick_left <= 0.0:
 				entry.tick_left += GameData.num(data, "tick_interval_s", 1.0)
+				var was := ElementFx.quiet
+				ElementFx.quiet = entry.get("silent", false)
 				_tick(id, tick_damage * entry.stacks, entry.source if is_instance_valid(entry.source) else null, data)
+				ElementFx.quiet = was
 		entry.time_left -= delta
 		if entry.time_left <= 0.0:
 			remove(id)
