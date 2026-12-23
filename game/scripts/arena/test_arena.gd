@@ -18,6 +18,11 @@ const TARGET_BACK := 3.0
 
 ## The layout Test opens in (L picks the next; a restart keeps it).
 static var layout := 0
+## One layout past SETTINGS: open ground with one of each block structure to break ([id, where, degrees turned]).
+const YARD := [["wall", Vector3(-11, 0, 22), 0], ["gate", Vector3(0, 0, 22), 0], ["wall", Vector3(11, 0, 22), 0], ["tower", Vector3(18.5, 0, 22), 0],
+	["watchtower", Vector3(-20, 0, 14), 0], ["house", Vector3(-20, 0, 2), -90], ["hall", Vector3(21, 0, 4), 90], ["bridge", Vector3(0, 0, -20), 0],
+	["pillar", Vector3(12, 0, -10), 0], ["tree", Vector3(-13, 0, -10), 0], ["tree", Vector3(-17, 0, -15), 0], ["tree_tall", Vector3(-22, 0, -9), 0], ["tree_tall", Vector3(19, 0, -17), 0]]
+var _yard := false
 var _targets := {}  ## ring slot -> the prop's model (freed once smashed)
 
 
@@ -32,13 +37,22 @@ func _begin() -> void:
 ## The picked layout (the Colosseum at first) unless a setting was set.
 func _build_level() -> void:
 	if setting < 0:
-		setting = layout
+		_yard = layout == SETTINGS.size()
+		setting = SETTINGS.size() - 1 if _yard else layout  # the yard has the castle's light and ground
 	super()
+
+
+func _build_castle(stone: Color) -> void:
+	if not _yard:
+		super(stone)
+		return
+	for s in YARD:
+		Structure.make(self, s[0], s[1], deg_to_rad(s[2]))
 
 
 ## Starts Test over in the next layout (L).
 func next_layout() -> void:
-	layout = (setting + 1) % SETTINGS.size()
+	layout = 0 if _yard else setting + 1
 	restart()
 
 
@@ -65,7 +79,7 @@ func start_test() -> void:
 	var keys := ""
 	for i in names.size():
 		keys += "%d %s   " % [i + 1, names[i]]
-	hud.show_message("Test mode: %s (L: next layout, B: a colossus). No cooldowns, nothing hurts you.\nSwitch element: " % SETTINGS[setting].name + keys, 6.0)
+	hud.show_message("Test mode: %s (L: next layout, B: a colossus). No cooldowns, nothing hurts you.\nSwitch element: " % ("Block Yard" if _yard else SETTINGS[setting].name) + keys, 6.0)
 
 
 ## Switches to the `index`th element (ArenaMenu.elements), keeping your weapon.

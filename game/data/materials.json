@@ -4,5 +4,23 @@
   "density": 2.4,
   "toughness": 1.0,
   "sound": "slam"
+ },
+ {
+  "material_id": "timber",
+  "density": 0.65,
+  "toughness": 0.5,
+  "sound": "slam"
+ },
+ {
+  "material_id": "tile",
+  "density": 1.9,
+  "toughness": 0.3,
+  "sound": "slam"
+ },
+ {
+  "material_id": "leaves",
+  "density": 0.1,
+  "toughness": 0.3,
+  "sound": "slam"
  }
 ]

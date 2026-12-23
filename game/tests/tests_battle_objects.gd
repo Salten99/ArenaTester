@@ -101,10 +101,11 @@ func test_breakable_pillar() -> void:
 	_arena.start_test()
 	var t: CombatTuning = GameData.tuning
 	var s: Structure = get_tree().get_first_node_in_group("structures")
+	var d := s._debris
 	var all := s.standing()
 	check(all == 90, "the pillar stands, 90 blocks")
 	await _frames(30)
-	check(s.standing() == all and s._moving.is_empty(), "nothing falls until it's hit")
+	check(s.standing() == all and d._moving.is_empty(), "nothing falls until it's hit")
 	var front := s.global_position + Vector3(0.0, 0.0, -0.75)
 	var from := front + Vector3(0.0, 0.0, -1.5)
 	check(Breakable.smash_near(get_tree(), front, 2.0, from, false) == 0 and s.standing() == all, "a light swing doesn't break stone")
@@ -128,15 +129,14 @@ func test_breakable_pillar() -> void:
 	var worst := 0
 	for f in 900:
 		await _frames(1)
-		worst = maxi(worst, s._moving.size())
-		if s._queue.is_empty() and s._moving.is_empty():
+		worst = maxi(worst, d._moving.size())
+		if s._queue.is_empty() and d._moving.is_empty():
 			break
 	var high := 0.0
-	for b in s._bodies:
-		if b.freeze:
-			high = maxf(high, b.position.y)
-			check(b.position.y > 0.0, "rubble lies on the ground, not under it (%s)" % b.position)
-	check(s._moving.is_empty(), "the rubble comes to rest and freezes (%d still moving, %d at most)" % [s._moving.size(), worst])
+	for b in d._resting:
+		high = maxf(high, b.position.y)
+		check(b.position.y > 0.0, "rubble lies on the ground, not under it (%s)" % b.position)
+	check(d._moving.is_empty(), "the rubble comes to rest and freezes (%d still moving, %d at most)" % [d._moving.size(), worst])
 	check(high < 4.0, "it lies in a heap (%.1f m high)" % high)
 	# Blocks knocked onto an enemy hurt it and put it on its back; you only feel bigger ones.
 	var p: Player = _arena.player
@@ -157,10 +157,11 @@ func test_breakable_pillar() -> void:
 			break
 	check(e.health.hp < hp, "a block that hits an enemy hurts it (%.0f of %.0f)" % [e.health.hp, hp])
 	hp = p.health.hp
-	s._hurt(s._bodies[0], p, 10.0)
+	var block: RigidBody3D = d._resting[0]
+	d.hurt(block, p, 10.0)
 	check(p.health.hp == hp, "an ordinary block doesn't hurt you")
-	s._bodies[0].mass = t.debris_player_mass
-	s._hurt(s._bodies[0], p, 10.0)
+	block.mass = t.debris_player_mass
+	d.hurt(block, p, 10.0)
 	check(p.health.hp < hp, "a big one does")
 	# An enemy thrown into it breaks stone.
 	s._held_until.fill(0)
@@ -171,3 +172,55 @@ func test_breakable_pillar() -> void:
 	thrown.hurl(Vector3(t.hurl_speed, 2.0, 0.0), p)
 	await _frames(60)
 	check(s.standing() < before, "an enemy hurled into it breaks stone (%d of %d left)" % [s.standing(), before])
+
+
+func test_block_structures() -> void:
+	# The block framework: every structure file stands up by itself, and timber gives where stone doesn't.
+	var made := {}
+	for file in DirAccess.get_files_at("res://data/structures"):
+		var id := file.get_basename()
+		var s := Structure.make(_arena, id, Vector3(0.0, 0.0, 200.0))
+		made[id] = s
+		check(s.unsupported().is_empty(), "%s: every block is held up" % id)
+		var clash := 0
+		for i in s._at.size():
+			for j in range(i + 1, s._at.size()):
+				var gap := (s._at[i] - s._at[j]).abs() - s._half[i] - s._half[j]
+				if maxf(gap.x, maxf(gap.y, gap.z)) < -Structure.TOUCH:
+					clash += 1
+		check(clash == 0, "%s: no blocks overlap (%d)" % [id, clash])
+		check(s._bounds.position.y >= -Structure.TOUCH, "%s: it stands on the ground" % id)
+	var t: CombatTuning = GameData.tuning
+	var place := Vector3(0.0, 0.0, 200.0)
+	check(not made.wall.strike(place, place + Vector3(0.0, 0.0, -2.0), 2.0, t.structure_force_light), "a light swing doesn't break a stone wall")
+	check(made.tree.strike(place, place + Vector3(0.0, 0.0, -2.0), 2.0, t.structure_force_light) and made.tree.standing() == 0, "a light swing fells a small tree (%d left)" % made.tree.standing())
+	check(made.gate.standing() == made.gate._at.size(), "hitting one leaves the others alone")
+	# The pool: past its cap the oldest rubble makes room, and nothing new is made.
+	var d := Debris.of(_arena)
+	check(d == made.wall._debris and d.get_child_count() == t.debris_max, "one pool of %d for the level" % t.debris_max)
+	await _frames(5)
+	for b: RigidBody3D in d._moving.keys():
+		b.sleeping = true
+		d._on_block_rests(b)
+	var oldest := d._resting[0]
+	var kind: Dictionary = made.wall._kinds[0]
+	for i in d._free.size() + 1:
+		d.drop(kind.mesh, kind.turn, kind.box, kind.mass, Transform3D(Basis.IDENTITY, Vector3(i * 2.0, 300.0, 0.0)), Vector3.ZERO)
+	check(d._moving.has(oldest) and d.get_child_count() == t.debris_max, "when the pool runs out the oldest rubble is used again")
+
+
+func test_block_yard() -> void:
+	# Test's last layout: one of each structure on open ground, and L goes back to the first.
+	_arena.queue_free()
+	await _frames(1)
+	TestArena.layout = EndlessArena.SETTINGS.size()
+	_arena = load(TestArena.SCENE).instantiate()
+	_arena.auto_start = false
+	add_child(_arena)
+	TestArena.layout = 0
+	await _frames(2)
+	_arena.start_test()
+	var yard := get_tree().get_nodes_in_group("structures")
+	check(yard.size() == TestArena.YARD.size(), "the block yard stands (%d structures)" % yard.size())
+	await _frames(30)
+	check(yard.all(func(s): return s.standing() == s._at.size()), "and nothing falls by itself")

@@ -1,39 +1,40 @@
 class_name Structure
 extends StaticBody3D
-## Something built of blocks (data/structures/<id>.json) that breaks in steps (plans/modular-destruction):
-## a hit knocks out the blocks it is strong enough for, the ones around them hold firm a few seconds, and
-## whatever no longer reaches the ground through standing blocks falls. Hits come from Breakable.smash_near.
-## Until models/own/kit/<piece>.glb exists the blocks are plain grey boxes, for the Test arena only.
+## Something built of blocks (data/structures/<id>.json, laid by dev/build_structures.gd) that breaks in steps
+## (plans/modular-destruction): a hit knocks out the blocks it is strong enough for, the ones around them hold
+## firm a few seconds, and whatever no longer reaches the ground through standing blocks falls (Debris).
+## Hits come from Breakable.smash_near. A group's blocks are models/own/kit/<piece>.glb; until that file exists
+## they are plain boxes in the group's "box" colour, for tests only.
 
-const DEBRIS_LAYER := 1 << 7
 const TOUCH := 0.01  ## m: faces this close are joined (D348)
 const HOLD_STEPS := 2  ## how many blocks out from a break hold firm
 const WAKE_PER_TICK := 12  ## falling blocks that start moving each physics tick
+const HALF_BLOCK := 0.25  ## m from a 0.5 m block's face to its middle
+const CELL := 1.0  ## m: the grid that finds which blocks could touch
 const KIT := "res://models/own/kit/"
 
-var _size: Vector3
-var _mass: float
-var _material: Dictionary
+var _kinds: Array[Dictionary] = []  ## one per group in the file: mesh, turn, box, mass, material, drawn (MultiMesh)
+var _kind := PackedInt32Array()  ## each block's group
+var _slot := PackedInt32Array()  ## and its place in that group's MultiMesh
 var _at := PackedVector3Array()  ## each block's middle (local)
+var _half := PackedVector3Array()
 var _joined: Array[PackedInt32Array] = []  ## the blocks each one touches
 var _standing := PackedByteArray()
 var _held_until := PackedInt32Array()  ## Combat.now_msec() until which a block can't be knocked out
-var _shapes: Array[CollisionShape3D] = []
-var _blocks: MultiMesh
-# shortcut: each structure has a loose body ready per block; one shared pool and rubble cap (the plan's
-# Debris budget) when there is more than one structure.
-var _bodies: Array[RigidBody3D] = []
+var _shape := PackedInt32Array()  ## each block's shape owner
+var _bounds: AABB
+var _debris: Debris
 var _queue: Array = []  ## [block, velocity] waiting to come loose
-var _moving := {}  ## loose RigidBody3D -> its velocity before this tick's collisions
-var _hits: Array = []  ## [body, who it hit, speed]
 
 
-static func make(parent: Node3D, id: String, at: Vector3) -> Structure:
-	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/structures/%s.json" % id))
+static func make(level: Node3D, id: String, at: Vector3, yaw := 0.0) -> Structure:
 	var s := Structure.new()
-	s._build(data)
-	parent.add_child(s)
+	s.name = id
+	s._debris = Debris.of(level)
+	s._build(JSON.parse_string(FileAccess.get_file_as_string("res://data/structures/%s.json" % id)))
+	level.add_child(s, true)
 	s.global_position = at
+	s.rotation.y = yaw
 	return s
 
 
@@ -41,83 +42,94 @@ func _build(data: Dictionary) -> void:
 	add_to_group("structures")
 	collision_layer = 0b001
 	collision_mask = 0
-	_size = Vector3(data.size[0], data.size[1], data.size[2])
-	_material = GameData.row("materials", data.material)
-	_mass = GameData.num(_material, "density", 1.0) * 1000.0 * _size.x * _size.y * _size.z
-	for p: Array in data.pieces:
-		_at.append(Vector3(p[0], p[1], p[2]))
+	for g: Dictionary in data.groups:
+		_add_group(g)
 	_standing.resize(_at.size())
 	_standing.fill(1)
 	_held_until.resize(_at.size())
-	var mesh := _piece_mesh(data.piece)
-	_blocks = MultiMesh.new()
-	_blocks.transform_format = MultiMesh.TRANSFORM_3D
-	_blocks.mesh = mesh
-	_blocks.instance_count = _at.size()
-	var drawn := MultiMeshInstance3D.new()
-	drawn.multimesh = _blocks
-	add_child(drawn)
+	_join()
+	set_physics_process(false)
+
+
+func _add_group(g: Dictionary) -> void:
+	var size := Vector3(g.size[0], g.size[1], g.size[2])
+	var material := GameData.row("materials", g.material)
+	var turn := Basis(Vector3.UP, deg_to_rad(g.get("turn", 0.0)))
+	var mesh := _kit_mesh(g.piece)
+	if mesh == null:
+		mesh = _plain_box(size, Color(g.box))
+		turn = Basis.IDENTITY
 	var box := BoxShape3D.new()
-	box.size = _size
-	var loose_box := BoxShape3D.new()
-	loose_box.size = _size * 0.96  # a little play, so blocks don't jam against the ones still standing
-	for i in _at.size():
-		_blocks.set_instance_transform(i, Transform3D(Basis.IDENTITY, _at[i]))
-		var shape := CollisionShape3D.new()
-		shape.shape = box
-		shape.position = _at[i]
-		add_child(shape)
-		_shapes.append(shape)
-		var near := PackedInt32Array()
-		for j in _at.size():
-			if j != i and _touch(_at[i], _at[j]):
-				near.append(j)
-		_joined.append(near)
-		_bodies.append(_loose_body(mesh, loose_box, _at[i]))
-
-
-## Made ahead of time, so nothing is built mid-fight; out of the physics until its block comes loose.
-func _loose_body(mesh: Mesh, box: BoxShape3D, at: Vector3) -> RigidBody3D:
-	var body := RigidBody3D.new()
-	body.process_mode = Node.PROCESS_MODE_DISABLED
-	body.visible = false
-	body.mass = _mass
-	body.collision_layer = DEBRIS_LAYER
-	body.collision_mask = 0b111 | DEBRIS_LAYER  # the ground, you, enemies (D324) and each other, so they pile up
-	body.freeze_mode = RigidBody3D.FREEZE_MODE_STATIC
-	body.contact_monitor = true
-	body.max_contacts_reported = 4
-	var shape := CollisionShape3D.new()
-	shape.shape = box
-	body.add_child(shape)
-	var drawn := MeshInstance3D.new()
+	box.size = size
+	var loose := BoxShape3D.new()
+	loose.size = size - Vector3.ONE * 0.02  # a little play, so blocks don't jam against the ones still standing
+	var drawn := MultiMesh.new()
+	drawn.transform_format = MultiMesh.TRANSFORM_3D
 	drawn.mesh = mesh
-	body.add_child(drawn)
-	body.body_entered.connect(_on_block_hit.bind(body))
-	body.sleeping_state_changed.connect(_on_block_rests.bind(body), CONNECT_DEFERRED)
-	add_child(body)
-	body.position = at
-	return body
+	drawn.instance_count = g.pieces.size()
+	var node := MultiMeshInstance3D.new()
+	node.multimesh = drawn
+	add_child(node)
+	for i in g.pieces.size():
+		var p: Array = g.pieces[i]
+		var at := Vector3(p[0], p[1], p[2])
+		drawn.set_instance_transform(i, Transform3D(turn, at))
+		var owner_id := create_shape_owner(self)
+		shape_owner_add_shape(owner_id, box)
+		shape_owner_set_transform(owner_id, Transform3D(Basis.IDENTITY, at))
+		_shape.append(owner_id)
+		_bounds = AABB(at - size * 0.5, size) if _at.is_empty() else _bounds.merge(AABB(at - size * 0.5, size))
+		_kind.append(_kinds.size())
+		_slot.append(i)
+		_at.append(at)
+		_half.append(size * 0.5)
+	_kinds.append({"mesh": mesh, "turn": turn, "box": loose, "material": material, "drawn": drawn,
+		"mass": GameData.num(material, "density", 1.0) * 1000.0 * size.x * size.y * size.z,
+		"toughness": GameData.num(material, "toughness", 1.0)})
 
 
-func _piece_mesh(piece: String) -> Mesh:
+func _kit_mesh(piece: String) -> Mesh:
 	var path := KIT + piece + ".glb"
-	if ResourceLoader.exists(path):
-		var model := (load(path) as PackedScene).instantiate()
-		var mesh: Mesh = (model.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D).mesh
-		model.free()
-		return mesh
-	var grey := BoxMesh.new()
-	grey.size = _size - Vector3.ONE * 0.02  # the gap shows where one block ends
+	if not ResourceLoader.exists(path):
+		return null
+	var model := (load(path) as PackedScene).instantiate()
+	var mesh: Mesh = (model.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D).mesh
+	model.free()
+	return mesh
+
+
+func _plain_box(size: Vector3, color: Color) -> BoxMesh:
+	var box := BoxMesh.new()
+	box.size = size - Vector3.ONE * 0.02  # the gap shows where one block ends
 	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.55, 0.55, 0.55)
-	grey.material = mat
-	return grey
+	mat.albedo_color = color
+	box.material = mat
+	return box
+
+
+## Finds which blocks touch: only blocks sharing a grid cell are compared.
+func _join() -> void:
+	var cells := {}
+	for i in _at.size():
+		_joined.append(PackedInt32Array())
+		var low := ((_at[i] - _half[i] - Vector3.ONE * TOUCH) / CELL).floor()
+		var high := ((_at[i] + _half[i] + Vector3.ONE * TOUCH) / CELL).floor()
+		for x in range(int(low.x), int(high.x) + 1):
+			for y in range(int(low.y), int(high.y) + 1):
+				for z in range(int(low.z), int(high.z) + 1):
+					var key := Vector3i(x, y, z)
+					var here: PackedInt32Array = cells.get(key, PackedInt32Array())
+					for j in here:
+						if _touch(i, j) and not j in _joined[i]:
+							_joined[i].append(j)
+							_joined[j].append(i)
+					here.append(i)
+					cells[key] = here
 
 
 ## Two blocks whose faces meet (an edge or a corner doesn't count).
-func _touch(a: Vector3, b: Vector3) -> bool:
-	var gap := (a - b).abs() - _size
+func _touch(a: int, b: int) -> bool:
+	var gap := (_at[a] - _at[b]).abs() - _half[a] - _half[b]
 	var apart := 0
 	for axis in 3:
 		if gap[axis] > TOUCH:
@@ -131,24 +143,30 @@ func standing() -> int:
 	return _standing.count(1)
 
 
+func _distance(i: int, local: Vector3) -> float:
+	return local.distance_to(local.clamp(_at[i] - _half[i], _at[i] + _half[i]))
+
+
 ## A hit of `force` at `at`, reaching `radius` m. Returns whether it knocked anything out.
 func strike(at: Vector3, from: Vector3, radius: float, force: float) -> bool:
-	var t: CombatTuning = GameData.tuning
 	var local := to_local(at)
-	var spot := Vector3.INF  # the nearest point on what still stands
-	for i in _at.size():
-		if _standing[i]:
-			var p := local.clamp(_at[i] - _size * 0.5, _at[i] + _size * 0.5)
-			if p.distance_squared_to(local) < spot.distance_squared_to(local):
-				spot = p
-	if spot.distance_to(local) > radius:
+	if not _bounds.grow(radius).has_point(local):
 		return false
+	var nearest := -1
+	var best := radius
+	for i in _at.size():
+		if _standing[i] and _distance(i, local) <= best:
+			best = _distance(i, local)
+			nearest = i
+	if nearest < 0:
+		return false
+	var t: CombatTuning = GameData.tuning
+	var spot := local.clamp(_at[nearest] - _half[nearest], _at[nearest] + _half[nearest])
 	var now := Combat.now_msec()
 	var reach := minf(radius, t.structure_reach)
-	var toughness := GameData.num(_material, "toughness", 1.0)
 	var out: Array[int] = []
 	for i in _at.size():
-		if _standing[i] and now >= _held_until[i] and force * (1.0 - _at[i].distance_to(spot) / reach) >= toughness:
+		if _standing[i] and now >= _held_until[i] and force * (1.0 - (_distance(i, spot) + HALF_BLOCK) / reach) >= _kinds[_kind[i]].toughness:
 			out.append(i)
 	if out.is_empty():
 		return false
@@ -164,19 +182,21 @@ func strike(at: Vector3, from: Vector3, radius: float, force: float) -> bool:
 	var lean := spot - origin
 	lean.y = 0.0
 	_drop_unsupported(lean.normalized(), spot.y)
-	_wake_rubble()
-	Sfx.play(GameData.text(_material, "sound"), to_global(spot))
+	_debris.wake(global_transform * _bounds.grow(0.5), global_position.y + 2.0 * HALF_BLOCK)
+	set_physics_process(true)
+	Sfx.play(GameData.text(_kinds[_kind[nearest]].material, "sound"), to_global(spot))
 	Combat.shake(t.shake_heavy)
 	return true
 
 
-## Is there standing stone behind block `i`, the way it would fly?
+## Is there a standing block behind block `i`, the way it would fly?
 func _backed(i: int, dir: Vector3, out: Array[int]) -> bool:
 	for j in _at.size():
-		var to := _at[j] - _at[i]
-		var along := to.dot(dir)
-		if _standing[j] and not j in out and along > 0.0 and (to - dir * along).length() < _size.x * 0.6:
-			return true
+		if _standing[j] and not j in out:
+			var to := _at[j] - _at[i]
+			var along := to.dot(dir)
+			if along > 0.0 and (to - dir * along).length() < HALF_BLOCK * 1.2:
+				return true
 	return false
 
 
@@ -192,14 +212,13 @@ func _hold_around(broken: Array[int], until: int) -> void:
 		ring = next
 
 
-## Everything that can't reach the ground through standing blocks comes loose. Only runs after a break.
-## It tips over toward `lean`, faster the higher above the break (`foot`), so it doesn't drop straight down in a stack.
-func _drop_unsupported(lean: Vector3, foot: float) -> void:
+## The standing blocks that can't reach the ground through other standing blocks, lowest first.
+func unsupported() -> Array:
 	var safe := PackedByteArray()
 	safe.resize(_at.size())
 	var todo: Array[int] = []
 	for i in _at.size():
-		if _standing[i] and _at[i].y - _size.y * 0.5 <= TOUCH:
+		if _standing[i] and _at[i].y - _half[i].y <= TOUCH:
 			safe[i] = 1
 			todo.append(i)
 	while not todo.is_empty():
@@ -207,19 +226,15 @@ func _drop_unsupported(lean: Vector3, foot: float) -> void:
 			if _standing[j] and not safe[j]:
 				safe[j] = 1
 				todo.append(j)
-	for i in _at.size():  # the file lists blocks from the ground up, so the lowest go first
-		if _standing[i] and not safe[i]:
-			_release(i, lean * GameData.tuning.structure_topple * maxf(_at[i].y - foot, 0.0))
+	var loose := range(_at.size()).filter(func(i): return _standing[i] and not safe[i])
+	loose.sort_custom(func(a, b): return _at[a].y < _at[b].y)
+	return loose
 
 
-## Rubble that came to rest on something may have just lost it, so all of it off the ground moves again.
-func _wake_rubble() -> void:
-	for body in _bodies:
-		if body.freeze and body.position.y > _size.y:
-			body.freeze = false
-			body.sleeping = false
-			body.collision_layer = DEBRIS_LAYER
-			_moving[body] = Vector3.ZERO
+## They tip over toward `lean`, faster the higher above the break (`foot`), so they don't drop straight down in a stack.
+func _drop_unsupported(lean: Vector3, foot: float) -> void:
+	for i: int in unsupported():
+		_release(i, lean * GameData.tuning.structure_topple * maxf(_at[i].y - foot, 0.0))
 
 
 func _release(i: int, vel: Vector3) -> void:
@@ -228,41 +243,11 @@ func _release(i: int, vel: Vector3) -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	for h in _hits:
-		_hurt(h[0], h[1], h[2])
-	_hits.clear()
 	for n in mini(WAKE_PER_TICK, _queue.size()):
 		var next: Array = _queue.pop_front()
 		var i: int = next[0]
-		_shapes[i].disabled = true
-		_blocks.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3.ZERO), _at[i]))
-		var body := _bodies[i]
-		body.visible = true
-		body.process_mode = Node.PROCESS_MODE_INHERIT
-		body.linear_velocity = global_basis * (next[1] as Vector3)
-		_moving[body] = body.linear_velocity
-	for body: RigidBody3D in _moving:
-		_moving[body] = body.linear_velocity
-
-
-## Runs while the physics is busy, so the hit itself waits for the next tick.
-func _on_block_hit(who: Node, body: RigidBody3D) -> void:
-	if (who is Enemy or who is Player) and _moving.has(body):
-		_hits.append([body, who, (_moving[body] as Vector3).length()])
-
-
-func _hurt(body: RigidBody3D, who: Node, speed: float) -> void:
-	var t: CombatTuning = GameData.tuning
-	var impact := body.mass * speed
-	if not is_instance_valid(who) or impact < t.debris_min_impact or (who is Player and body.mass < t.debris_player_mass):
-		return
-	var info := DamageInfo.make(impact / 1000.0 * t.debris_damage, "Physical", DamageInfo.Kind.STATUS, null)
-	info.knockdown = body.mass >= t.debris_heavy_mass
-	Combat.deal(who, info)
-
-
-## Come to rest: it stays as rubble (D20), solid like the ground.
-func _on_block_rests(body: RigidBody3D) -> void:
-	if body.sleeping and _moving.erase(body):
-		body.collision_layer = 0b001
-		body.freeze = true
+		var kind := _kinds[_kind[i]]
+		shape_owner_set_disabled(_shape[i], true)
+		kind.drawn.set_instance_transform(_slot[i], Transform3D(Basis.from_scale(Vector3.ZERO), _at[i]))
+		_debris.drop(kind.mesh, kind.turn, kind.box, kind.mass, global_transform * Transform3D(Basis.IDENTITY, _at[i]), global_basis * (next[1] as Vector3))
+	set_physics_process(not _queue.is_empty())
