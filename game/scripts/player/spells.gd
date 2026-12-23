@@ -276,7 +276,6 @@ func _magma_burst(a: Dictionary, player: Node, spot: Vector3) -> void:
 	_runner()._blast_now(a, player, spot, radius)  # damage, the throw outward, shake, hit-stop (_blast would reset quiet)
 	_runner()._burn_ground(a, player, spot, radius * 0.6)
 	ElementFx.quiet = false
-	ElementFx.quiet = false
 
 
 func holding_magma() -> bool:
