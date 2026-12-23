@@ -31,6 +31,8 @@ func _make_body() -> RigidBody3D:
 	body.collision_layer = LAYER
 	body.collision_mask = 0b111 | LAYER  # the ground, you, enemies (D324) and each other, so they pile up
 	body.freeze_mode = RigidBody3D.FREEZE_MODE_STATIC
+	body.physics_material_override = PhysicsMaterial.new()
+	body.physics_material_override.friction = 0.6  # so a stone slides out of its hole instead of jamming
 	body.contact_monitor = true
 	body.max_contacts_reported = 4
 	body.add_child(CollisionShape3D.new())

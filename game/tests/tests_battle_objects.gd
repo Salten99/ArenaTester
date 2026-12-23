@@ -103,14 +103,14 @@ func test_breakable_pillar() -> void:
 	var s: Structure = get_tree().get_first_node_in_group("structures")
 	var d := s._debris
 	var all := s.standing()
-	check(all == 90, "the pillar stands, 90 blocks")
+	check(all == s._at.size() and all > 50, "the pillar stands, %d stones" % all)
 	await _frames(30)
 	check(s.standing() == all and d._moving.is_empty(), "nothing falls until it's hit")
 	var front := s.global_position + Vector3(0.0, 0.0, -0.75)
 	var from := front + Vector3(0.0, 0.0, -1.5)
 	check(Breakable.smash_near(get_tree(), front, 2.0, from, false) == 0 and s.standing() == all, "a light swing doesn't break stone")
 	check(not s.strike(front + Vector3(0.0, 0.0, -5.0), from, 2.0, t.structure_force_heavy), "a hit that doesn't reach it does nothing")
-	check(s.strike(s.global_position + Vector3.UP * 5.0, from, 0.6, t.structure_force_heavy) and s.standing() < all and s._at.size() - s.standing() <= 9,
+	check(s.strike(s.global_position + Vector3.UP * 5.0, from, 0.6, t.structure_force_heavy) and s.standing() < all and s._at.size() - s.standing() <= 12,
 		"a hit on the top only takes blocks off the top (%d left)" % s.standing())
 	s._held_until.fill(0)
 	var before := s.standing()
@@ -158,6 +158,7 @@ func test_breakable_pillar() -> void:
 	check(e.health.hp < hp, "a block that hits an enemy hurts it (%.0f of %.0f)" % [e.health.hp, hp])
 	hp = p.health.hp
 	var block: RigidBody3D = d._resting[0]
+	block.mass = 700.0
 	d.hurt(block, p, 10.0)
 	check(p.health.hp == hp, "an ordinary block doesn't hurt you")
 	block.mass = t.debris_player_mass
@@ -183,7 +184,7 @@ func test_block_structures() -> void:
 		var s := Structure.make(_arena, id, Vector3(0.0, 0.0, 200.0))
 		made[id] = s
 		for g: Dictionary in JSON.parse_string(FileAccess.get_file_as_string("res://data/structures/" + file)).groups:
-			var size: Array = [g.size[2], g.size[1], g.size[0]] if g.turn == 90.0 else g.size
+			var size: Array = [g.size[2], g.size[1], g.size[0]] if absf(g.turn) == 90.0 else g.size
 			check(sizes.get_or_add(g.piece, size) == size, "%s: %s is the same size everywhere (%s)" % [id, g.piece, size])
 		check(s.unsupported().is_empty(), "%s: every block is held up" % id)
 		var clash := 0

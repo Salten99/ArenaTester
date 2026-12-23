@@ -3,7 +3,8 @@
   "material_id": "stone",
   "density": 2.4,
   "toughness": 1.0,
-  "sound": "slam"
+  "sound": "slam",
+  "texture": "res://textures/stone_masonry.png"
  },
  {
   "material_id": "timber",

@@ -3,8 +3,8 @@ extends StaticBody3D
 ## Something built of blocks (data/structures/<id>.json, laid by dev/build_structures.gd) that breaks in steps
 ## (plans/modular-destruction): a hit knocks out the blocks it is strong enough for, the ones around them hold
 ## firm a few seconds, and whatever no longer reaches the ground through standing blocks falls (Debris).
-## Hits come from Breakable.smash_near. A group's blocks are models/own/kit/<piece>.glb; until that file exists
-## they are plain boxes in the group's "box" colour, for tests only.
+## Hits come from Breakable.smash_near. A group's blocks are models/own/kit/<piece>.glb if that file exists. Else, with
+## a "uv", they are boxes wearing that part of their material's picture; without, plain boxes in the "box" colour (tests only).
 
 const TOUCH := 0.01  ## m: faces this close are joined (D348)
 const HOLD_STEPS := 2  ## how many blocks out from a break hold firm
@@ -13,6 +13,7 @@ const HALF_BLOCK := 0.25  ## m from a 0.5 m block's face to its middle
 const CELL := 1.0  ## m: the grid that finds which blocks could touch
 const KIT := "res://models/own/kit/"
 
+var _pictures := {}  ## picture -> the one material that shows it
 var _kinds: Array[Dictionary] = []  ## one per group in the file: mesh, turn, box, mass, material, drawn (MultiMesh)
 var _kind := PackedInt32Array()  ## each block's group
 var _slot := PackedInt32Array()  ## and its place in that group's MultiMesh
@@ -57,8 +58,11 @@ func _add_group(g: Dictionary) -> void:
 	var turn := Basis(Vector3.UP, deg_to_rad(g.get("turn", 0.0)))
 	var mesh := _kit_mesh(g.piece)
 	if mesh == null:
-		mesh = _plain_box(size, Color(g.box))
-		turn = Basis.IDENTITY
+		if not g.uv.is_empty():
+			mesh = _cut_stone(turn.inverse() * size, g.uv, load(material.texture))
+		else:
+			mesh = _plain_box(size, Color(g.box))
+			turn = Basis.IDENTITY
 	var box := BoxShape3D.new()
 	box.size = size
 	var loose := BoxShape3D.new()
@@ -105,6 +109,36 @@ func _plain_box(size: Vector3, color: Color) -> BoxMesh:
 	mat.albedo_color = color
 	box.material = mat
 	return box
+
+
+## A box `size` (its length along x) with the part `uv` [left, right, top, bottom] of `picture` on its long faces. The
+## picture has no sides, so the ends and the top and bottom reuse the same stone, at the same scale where it fits.
+func _cut_stone(size: Vector3, uv: Array, picture: Texture2D) -> ArrayMesh:
+	size = size.abs()
+	var h := size * 0.5
+	var long: float = uv[1] - uv[0]
+	var deep := minf(long * size.z / size.x, long)
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for f in [[Vector3.BACK, Vector3.RIGHT, h.x, h.y, uv[0], uv[1]], [Vector3.FORWARD, Vector3.LEFT, h.x, h.y, uv[1], uv[0]],
+			[Vector3.RIGHT, Vector3.FORWARD, h.z, h.y, uv[1] - deep, uv[1]], [Vector3.LEFT, Vector3.BACK, h.z, h.y, uv[0], uv[0] + deep],
+			[Vector3.UP, Vector3.RIGHT, h.x, h.z, uv[0], uv[1]], [Vector3.DOWN, Vector3.RIGHT, h.x, h.z, uv[0], uv[1]]]:
+		var out: Vector3 = f[0]
+		var right: Vector3 = f[1]
+		var up := out.cross(right)
+		st.set_normal(out)
+		for c in [Vector2(-1, 1), Vector2(1, 1), Vector2(1, -1), Vector2(-1, 1), Vector2(1, -1), Vector2(-1, -1)]:
+			st.set_uv(Vector2(f[4] if c.x < 0.0 else f[5], uv[2] if c.y > 0.0 else uv[3]))
+			st.add_vertex(out * (out.abs() * h).length() + right * c.x * f[2] + up * c.y * f[3])
+	var mesh := st.commit()
+	if not _pictures.has(picture):
+		var mat := StandardMaterial3D.new()
+		mat.albedo_texture = picture
+		mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST_WITH_MIPMAPS
+		mat.roughness = 1.0
+		_pictures[picture] = mat
+	mesh.surface_set_material(0, _pictures[picture])
+	return mesh
 
 
 ## Finds which blocks touch: only blocks sharing a grid cell are compared.
@@ -191,7 +225,7 @@ func strike(at: Vector3, from: Vector3, radius: float, force: float) -> bool:
 		away = away.normalized()
 		if _backed(i, away, out):
 			away = -away  # stone behind it: it bursts back out of the hole
-		_release(i, away * t.structure_push * randf_range(0.6, 1.2) + Vector3.UP * randf_range(0.5, 1.5))
+		_release(i, away * t.structure_push * randf_range(0.8, 1.2))
 	_hold_around(out, now + int(t.structure_hold * 1000.0))
 	var lean := spot - origin
 	lean.y = 0.0
@@ -207,9 +241,7 @@ func strike(at: Vector3, from: Vector3, radius: float, force: float) -> bool:
 func _backed(i: int, dir: Vector3, out: Array[int]) -> bool:
 	for j in _at.size():
 		if _standing[j] and not j in out:
-			var to := _at[j] - _at[i]
-			var along := to.dot(dir)
-			if along > 0.0 and (to - dir * along).length() < HALF_BLOCK * 1.2:
+			if AABB(_at[j] - _half[j], _half[j] * 2.0).intersects_segment(_at[i], _at[i] + dir * 3.0):
 				return true
 	return false
 

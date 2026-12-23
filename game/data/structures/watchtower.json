@@ -1,6 +1,6 @@
 {
  "groups": [
-  {"piece": "post", "material": "timber", "size": [0.5,1.0,0.5], "turn": 0, "box": "8c8c8c", "pieces": [
+  {"piece": "post", "material": "timber", "size": [0.5,1.0,0.5], "turn": 0, "box": "8c8c8c", "uv": [], "pieces": [
    [-1.25,0.5,-1.25],
    [-1.25,1.5,-1.25],
    [-1.25,2.5,-1.25],
@@ -22,33 +22,23 @@
    [1.25,3.5,1.25],
    [1.25,4.5,1.25]
   ]},
-  {"piece": "beam", "material": "timber", "size": [0.5,0.5,2.0], "turn": 90, "box": "8c8c8c", "pieces": [
+  {"piece": "beam", "material": "timber", "size": [0.5,0.5,2.0], "turn": 90, "box": "8c8c8c", "uv": [], "pieces": [
    [-1.25,2.25,0.0],
    [1.25,2.25,0.0]
   ]},
-  {"piece": "plank_4m", "material": "timber", "size": [1.0,0.5,4.0], "turn": 90, "box": "8c8c8c", "pieces": [
+  {"piece": "plank_4m", "material": "timber", "size": [1.0,0.5,4.0], "turn": 90, "box": "8c8c8c", "uv": [], "pieces": [
    [-1.5,5.25,0.0],
    [-0.5,5.25,0.0],
    [0.5,5.25,0.0],
    [1.5,5.25,0.0]
   ]},
-  {"piece": "timber_block_long", "material": "timber", "size": [1.0,0.5,0.5], "turn": 0, "box": "8c8c8c", "pieces": [
-   [-1.5,5.75,-1.75],
-   [-0.5,5.75,-1.75],
-   [0.5,5.75,-1.75],
-   [1.5,5.75,-1.75],
-   [-1.5,5.75,1.75],
-   [-0.5,5.75,1.75],
-   [0.5,5.75,1.75],
-   [1.5,5.75,1.75]
+  {"piece": "beam_4m", "material": "timber", "size": [4.0,0.5,0.5], "turn": 0, "box": "8c8c8c", "uv": [], "pieces": [
+   [0.0,5.75,-1.75],
+   [0.0,5.75,1.75]
   ]},
-  {"piece": "timber_block_long", "material": "timber", "size": [0.5,0.5,1.0], "turn": 90, "box": "8c8c8c", "pieces": [
-   [-1.75,5.75,-1.0],
+  {"piece": "beam_3m", "material": "timber", "size": [0.5,0.5,3.0], "turn": 90, "box": "8c8c8c", "uv": [], "pieces": [
    [-1.75,5.75,0.0],
-   [-1.75,5.75,1.0],
-   [1.75,5.75,-1.0],
-   [1.75,5.75,0.0],
-   [1.75,5.75,1.0]
+   [1.75,5.75,0.0]
   ]}
  ]
 }

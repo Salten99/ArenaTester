@@ -7,6 +7,13 @@ extends SceneTree
 const GREY := "8c8c8c"
 const BROWN := "6b4426"
 const B := 0.5  ## a block's height and thickness
+## The user's stone wall picture (textures/stone_masonry.png, 128 px, one repeat covers TILE m) and its dark lines:
+## each row of stones from the bottom up as [top line, bottom line, joints] in px. A row without a joint in the
+## picture is one long stone; the joint given for it is only where it ends.
+const PX := 128.0
+const TILE := 2.5
+const ROWS := [[104, 123, [75]], [76, 104, [36, 91]], [45, 76, [8]], [17, 45, [57, 116]], [123, 145, [20]]]
+const PLAIN_ROW := 2  ## the tallest row without joints: lintels, steps and caps use its middle
 
 var _groups := {}
 
@@ -30,23 +37,22 @@ func _init() -> void:
 # ---------------------------------------------------------------- the structures
 
 func _pillar() -> void:
-	for y in 10:
-		for x in 3:
-			for z in 3:
-				_put("stone_block", "stone", Vector3(x * B - B, y * B, z * B - B), Vector3(B, B, B))
+	_box_walls(1.5, 1.5, 10, [])
+	for c in 10:
+		_stone("x", -0.25, 0.5, 0.0, _y(c), _y(c + 1) - _y(c), B, c)
 	_save("pillar")
 
 
 func _wall() -> void:
 	for c in 8:
-		_run("x", -5.0, 5.0, 0.0, c, 1.0)
+		_course("x", -5.0, 5.0, 0.0, c, 1.0)
 	_merlons("x", -5.0, 5.0, -0.25, 8)
 	_save("wall")
 
 
 func _gate() -> void:
 	for c in 12:
-		_run("x", -6.0, 6.0, 0.0, c, 1.0, [[-2.0, 2.0]] if c < 8 else [], [-2.5, 2.5] if c == 8 else [])
+		_course("x", -6.0, 6.0, 0.0, c, 1.0, [[-2.0, 2.0]] if c < 8 else [], [-2.5, 2.5] if c == 8 else [])
 	_merlons("x", -6.0, 6.0, -0.25, 12)
 	_save("gate")
 
@@ -72,8 +78,8 @@ func _watchtower() -> void:
 	for i in 4:
 		_put("plank_4m", "timber", Vector3(i - 1.5, 5.0, 0.0), Vector3(1.0, B, 4.0), 90)
 	for side in [-1.75, 1.75]:
-		_run("x", -2.0, 2.0, side, 11, B, [], [], "timber")
-		_run("z", -1.5, 1.5, side, 11, B, [], [], "timber")
+		_put("beam_4m", "timber", Vector3(0.0, 5.5, side), Vector3(4.0, B, B))
+		_put("beam_3m", "timber", Vector3(side, 5.5, 0.0), Vector3(B, B, 3.0), 90)
 	_save("watchtower")
 
 
@@ -83,32 +89,32 @@ func _house(w: float, d: float, courses: int) -> void:
 	for x: float in [-w * 0.5 + 1.5, w * 0.5 - 1.5]:
 		open.append(["back", x, 1.0, 2, 4])
 	_box_walls(w, d, courses, open)
+	var top := _y(courses)
 	var k := 0
 	while d * 0.5 - B * k > 0.4:  # each row of tiles steps in half a block, lying half on the one below
 		var z := d * 0.5 - B * k
 		for x in int(w):
 			for side in [-1.0, 1.0]:
-				_put("roof_tile", "tile", Vector3(x + B - w * 0.5, (courses + k) * B, side * z), Vector3(1.0, B, 1.0))
+				_put("roof_tile", "tile", Vector3(x + B - w * 0.5, top + k * B, side * z), Vector3(1.0, B, 1.0))
 		if z - B > 0.0:  # the gable ends, between the two rows
 			for x in [-w * 0.5 + 0.25, w * 0.5 - 0.25]:
-				_run("z", -z + B, z - B, x, courses + k)
+				_run("z", -z + B, z - B, x, top + k * B, B, courses + k)
 		k += 1
 	for x in int(w):
-		_put("roof_tile", "tile", Vector3(x + B - w * 0.5, (courses + k) * B, 0.0), Vector3(1.0, B, 1.0))
+		_put("roof_tile", "tile", Vector3(x + B - w * 0.5, top + k * B, 0.0), Vector3(1.0, B, 1.0))
 
 
 ## A timber deck on stone piers, with steps at both ends.
 func _bridge() -> void:
-	for x in [-5.5, -2.0, 2.0, 5.5]:
+	for x in [-6.0, -2.5, 1.5, 5.0]:
 		for c in 4:
-			for z in [-1.0, 0.0, 1.0]:
-				_put("stone_block_long_deep", "stone", Vector3(x, c * B, z), Vector3(1.0, B, 1.0))
+			_stone("x", x, 1.0, 0.0, _y(c), _y(c + 1) - _y(c), 3.0, c)
 	for i in 12:
-		_put("plank_3m", "timber", Vector3(i - 5.5, 2.0, 0.0), Vector3(1.0, B, 3.0), 90)
+		_put("plank_3m", "timber", Vector3(i - 5.5, _y(4), 0.0), Vector3(1.0, B, 3.0), 90)
 	for side in [-1.0, 1.0]:
 		for step in 4:
 			for c in 4 - step:
-				_put("stone_step", "stone", Vector3(side * (6.25 + step * B), c * B, 0.0), Vector3(B, B, 3.0), 90)
+				_stone("z", -1.5, 3.0, side * (6.25 + step * B), _y(c), _y(c + 1) - _y(c), B, PLAIN_ROW)
 	_save("bridge")
 
 
@@ -141,16 +147,29 @@ func _crown(y: float, reaches: Array) -> void:
 # ---------------------------------------------------------------- the builder
 
 ## One block: `at` is the middle of its underside.
-func _put(piece: String, material: String, at: Vector3, size: Vector3, turn := 0, box := GREY) -> void:
-	var key := "%s %s %s %d %s" % [piece, material, size, turn, box]
+func _put(piece: String, material: String, at: Vector3, size: Vector3, turn := 0, box := GREY, uv := []) -> void:
+	var key := "%s %s %s %d %s %s" % [piece, material, size, turn, box, uv]
 	if not _groups.has(key):
-		_groups[key] = {"piece": piece, "material": material, "size": [size.x, size.y, size.z], "turn": turn, "box": box, "pieces": []}
+		_groups[key] = {"piece": piece, "material": material, "size": [size.x, size.y, size.z], "turn": turn, "box": box, "uv": uv, "pieces": []}
 	_groups[key].pieces.append([at.x, at.y + size.y * 0.5, at.z])
 
 
-## One course (number `c` from the ground) of a wall along `axis` from `a` to `b`, its middle line at `side`.
-## Every other course starts with a half block, so joints don't line up. `gaps` are left open; `lintel` is one long beam.
-func _run(axis: String, a: float, b: float, side: float, c: int, thick := B, gaps := [], lintel := [], material := "stone") -> void:
+## How high course `c` starts: the picture's rows are not all as tall as each other, and five of them make TILE.
+func _y(c: int) -> float:
+	var up := TILE * (c / ROWS.size())
+	for r in c % ROWS.size():
+		up += (ROWS[r][1] - ROWS[r][0]) / PX * TILE
+	return up
+
+
+## Course `c` from the ground of a stone wall. See _run.
+func _course(axis: String, a: float, b: float, side: float, c: int, thick := B, gaps := [], lintel := []) -> void:
+	_run(axis, a, b, side, _y(c), _y(c + 1) - _y(c), c, thick, gaps, lintel)
+
+
+## A row of stones along `axis` from `a` to `b`, its middle line at `side`, cut where the picture has its joints.
+## `gaps` are left open; `lintel` is one long stone.
+func _run(axis: String, a: float, b: float, side: float, y: float, high: float, row: int, thick := B, gaps := [], lintel := []) -> void:
 	var stops: Array = gaps.map(func(g): return [g[0], g[1], false])
 	if not lintel.is_empty():
 		stops.append([lintel[0], lintel[1], true])
@@ -158,23 +177,34 @@ func _run(axis: String, a: float, b: float, side: float, c: int, thick := B, gap
 	stops.append([b, b, false])
 	var x := a
 	for s in stops:
-		var first := c % 2 == 1 and is_equal_approx(x, a) and is_equal_approx(thick, 1.0)
-		while x < s[0] - 0.01:
-			var long := B if first or s[0] - x < 0.99 else 1.0
-			_lay(axis, x, long, side, c, thick, material + ("_block" if long < 0.99 else "_block_long") + ("_deep" if thick > B else ""), material)
-			x += long
-			first = false
+		var joints := []
+		for px in ROWS[row % ROWS.size()][2]:
+			for n in range(-4, 5):
+				var at: float = (px / PX + n) * TILE
+				if at > x + 0.25 and at < s[0] - 0.25:  # no slivers at the ends
+					joints.append(at)
+		joints.sort()
+		joints.append(s[0])
+		for at: float in joints:
+			if at - x > 0.01:
+				_stone(axis, x, at - x, side, y, high, thick, row)
+				x = at
 		if s[2]:
-			_lay(axis, s[0], s[1] - s[0], side, c, thick, "lintel" if thick < 1.0 else "lintel_gate", material)
+			_stone(axis, s[0], s[1] - s[0], side, y, high, thick, PLAIN_ROW)
 		x = maxf(x, s[1])
 
 
-func _lay(axis: String, from: float, long: float, side: float, c: int, thick: float, piece: String, material: String) -> void:
+## One stone, with the part of the picture it was cut from: "uv" is [left, right, top, bottom] in repeats.
+func _stone(axis: String, from: float, long: float, side: float, y: float, high: float, thick: float, row: int) -> void:
+	var r: Array = ROWS[row % ROWS.size()]
+	var left := snappedf(fposmod(from / TILE, 1.0), 0.0001)
+	var uv := [left, snappedf(left + long / TILE, 0.0001), r[0] / PX, r[1] / PX]
+	var piece := "stone_%dx%dx%d" % [roundi(long * 1000), roundi(high * 1000), roundi(thick * 1000)]
 	var mid := from + long * 0.5
 	if axis == "x":
-		_put(piece, material, Vector3(mid, c * B, side), Vector3(long, B, thick))
+		_put(piece, "stone", Vector3(mid, y, side), Vector3(long, high, thick), 0, GREY, uv)
 	else:
-		_put(piece, material, Vector3(side, c * B, mid), Vector3(thick, B, long), 90)
+		_put(piece, "stone", Vector3(side, y, mid), Vector3(thick, high, long), -90, GREY, uv)
 
 
 ## Four walls `w` by `d` outside, their corners interlocking. An opening is [side, middle, width, from course, to course].
@@ -191,21 +221,21 @@ func _box_walls(w: float, d: float, courses: int, openings: Array) -> void:
 					lintel = [o[1] - o[2] * 0.5 - B, o[1] + o[2] * 0.5 + B]
 			var out := 1.0 if side in ["back", "right"] else -1.0
 			if side in ["front", "back"]:
-				_run("x", -w * 0.5 + x_in, w * 0.5 - x_in, out * (d * 0.5 - 0.25), c, B, gaps, lintel)
+				_course("x", -w * 0.5 + x_in, w * 0.5 - x_in, out * (d * 0.5 - 0.25), c, B, gaps, lintel)
 			else:
-				_run("z", -d * 0.5 + B - x_in, d * 0.5 - B + x_in, out * (w * 0.5 - 0.25), c, B, gaps, lintel)
+				_course("z", -d * 0.5 + B - x_in, d * 0.5 - B + x_in, out * (w * 0.5 - 0.25), c, B, gaps, lintel)
 
 
 ## A timber floor `w` by `d` between the walls, its planks butting against them.
 func _floor(w: float, d: float, c: int) -> void:
 	for i in int(w):
-		_put("plank_4m", "timber", Vector3(i + B - w * 0.5, c * B, 0.0), Vector3(1.0, B, d), 90)
+		_put("plank_4m", "timber", Vector3(i + B - w * 0.5, _y(c), 0.0), Vector3(1.0, B, d), 90)
 
 
 func _merlons(axis: String, a: float, b: float, side: float, c: int) -> void:
 	var x := a
 	while x < b - 0.01:
-		_lay(axis, x, 1.0, side, c, B, "stone_block_long", "stone")
+		_stone(axis, x, 1.0, side, _y(c), B, B, PLAIN_ROW)
 		x += 2.0
 
 
@@ -213,8 +243,8 @@ func _save(id: String) -> void:
 	var text := "{\n \"groups\": [\n"
 	var parts: Array = _groups.values().map(func(g):
 		var rows: Array = g.pieces.map(func(p): return "   " + JSON.stringify(p))
-		return "  {\"piece\": \"%s\", \"material\": \"%s\", \"size\": %s, \"turn\": %d, \"box\": \"%s\", \"pieces\": [\n%s\n  ]}" % [
-			g.piece, g.material, JSON.stringify(g.size), g.turn, g.box, ",\n".join(rows)])
+		return "  {\"piece\": \"%s\", \"material\": \"%s\", \"size\": %s, \"turn\": %d, \"box\": \"%s\", \"uv\": %s, \"pieces\": [\n%s\n  ]}" % [
+			g.piece, g.material, JSON.stringify(g.size), g.turn, g.box, JSON.stringify(g.uv), ",\n".join(rows)])
 	text += ",\n".join(parts) + "\n ]\n}\n"
 	FileAccess.open("res://data/structures/%s.json" % id, FileAccess.WRITE).store_string(text)
 	print("%s: %d blocks" % [id, _groups.values().reduce(func(n, g): return n + g.pieces.size(), 0)])
