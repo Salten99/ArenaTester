@@ -9,11 +9,11 @@ const BROWN := "6b4426"
 const B := 0.5  ## a block's height and thickness
 ## The user's stone wall picture (textures/stone_masonry.png, 128 px, one repeat covers TILE m) and its dark lines:
 ## each row of stones from the bottom up as [top line, bottom line, joints] in px. A row without a joint in the
-## picture is one long stone; the joint given for it is only where it ends.
+## picture is one long stone; the joint given for it is only where it ends. The thin bottom row is cut in half at 11 (user).
 const PX := 128.0
-const TILE := 2.5
-const ROWS := [[104, 123, [75]], [76, 104, [36, 91]], [45, 76, [8]], [17, 45, [57, 116]], [123, 145, [20]]]
-const PLAIN_ROW := 2  ## the tallest row without joints: lintels, steps and caps use its middle
+const TILE := 1.25
+const ROWS := [[104, 123, [11, 75]], [76, 104, [36, 91]], [45, 76, [8]], [17, 45, [57, 116]], [123, 145, [20]]]
+const PLAIN_ROW := 2  ## the tallest row without joints: lintels use it
 
 var _groups := {}
 
@@ -24,9 +24,9 @@ func _init() -> void:
 	_gate()
 	_tower()
 	_watchtower()
-	_house(6.0, 5.0, 6)
+	_house(6.0, 5.0, 12)
 	_save("house")
-	_house(11.0, 7.0, 9)
+	_house(11.0, 7.0, 18)
 	_save("hall")
 	_bridge()
 	_tree()
@@ -37,33 +37,33 @@ func _init() -> void:
 # ---------------------------------------------------------------- the structures
 
 func _pillar() -> void:
-	_box_walls(1.5, 1.5, 10, [])
-	for c in 10:
+	_box_walls(1.5, 1.5, 20, [])
+	for c in 20:
 		_stone("x", -0.25, 0.5, 0.0, _y(c), _y(c + 1) - _y(c), B, c)
 	_save("pillar")
 
 
 func _wall() -> void:
-	for c in 8:
+	for c in 16:
 		_course("x", -5.0, 5.0, 0.0, c, 1.0)
-	_merlons("x", -5.0, 5.0, -0.25, 8)
+	_merlons("x", -5.0, 5.0, -0.25, 16)
 	_save("wall")
 
 
 func _gate() -> void:
-	for c in 12:
-		_course("x", -6.0, 6.0, 0.0, c, 1.0, [[-2.0, 2.0]] if c < 8 else [], [-2.5, 2.5] if c == 8 else [])
-	_merlons("x", -6.0, 6.0, -0.25, 12)
+	for c in 24:
+		_course("x", -6.0, 6.0, 0.0, c, 1.0, [[-2.0, 2.0]] if c < 16 else [], [-2.5, 2.5] if c == 16 else [])
+	_merlons("x", -6.0, 6.0, -0.25, 24)
 	_save("gate")
 
 
 func _tower() -> void:
-	_box_walls(5.0, 5.0, 20, [["front", 0.0, 1.0, 0, 5], ["front", 0.0, 1.0, 12, 15], ["back", 0.0, 1.0, 12, 15]])
-	for c in [9, 19]:
+	_box_walls(5.0, 5.0, 40, [["front", 0.0, 1.0, 0, 10], ["front", 0.0, 1.0, 24, 30], ["back", 0.0, 1.0, 24, 30]])
+	for c in [18, 38]:
 		_floor(4.0, 4.0, c)
 	for side in [-2.25, 2.25]:
-		_merlons("x", -2.5, 2.5, side, 20)
-		_merlons("z", -1.0, 1.0, side, 20)
+		_merlons("x", -2.5, 2.5, side, 40)
+		_merlons("z", -1.0, 1.0, side, 40)
 	_save("tower")
 
 
@@ -85,9 +85,9 @@ func _watchtower() -> void:
 
 ## Walls with a door and windows under a pitched roof. `courses` high to the eaves.
 func _house(w: float, d: float, courses: int) -> void:
-	var open := [["front", 0.0, 1.0, 0, 5]]
+	var open := [["front", 0.0, 1.0, 0, 10]]
 	for x: float in [-w * 0.5 + 1.5, w * 0.5 - 1.5]:
-		open.append(["back", x, 1.0, 2, 4])
+		open.append(["back", x, 1.0, 4, 8])
 	_box_walls(w, d, courses, open)
 	var top := _y(courses)
 	var k := 0
@@ -98,7 +98,8 @@ func _house(w: float, d: float, courses: int) -> void:
 				_put("roof_tile", "tile", Vector3(x + B - w * 0.5, top + k * B, side * z), Vector3(1.0, B, 1.0))
 		if z - B > 0.0:  # the gable ends, between the two rows
 			for x in [-w * 0.5 + 0.25, w * 0.5 - 0.25]:
-				_run("z", -z + B, z - B, x, top + k * B, B, courses + k)
+				for half in 2:
+					_run("z", -z + B, z - B, x, top + (k + half * 0.5) * B, B * 0.5, courses + k * 2 + half)
 		k += 1
 	for x in int(w):
 		_put("roof_tile", "tile", Vector3(x + B - w * 0.5, top + k * B, 0.0), Vector3(1.0, B, 1.0))
@@ -106,15 +107,15 @@ func _house(w: float, d: float, courses: int) -> void:
 
 ## A timber deck on stone piers, with steps at both ends.
 func _bridge() -> void:
-	for x in [-6.0, -2.5, 1.5, 5.0]:
-		for c in 4:
-			_stone("x", x, 1.0, 0.0, _y(c), _y(c + 1) - _y(c), 3.0, c)
+	for x in [-5.5, -2.0, 2.0, 5.5]:
+		for c in 8:
+			_course("z", -1.5, 1.5, x, c, 1.0)
 	for i in 12:
-		_put("plank_3m", "timber", Vector3(i - 5.5, _y(4), 0.0), Vector3(1.0, B, 3.0), 90)
+		_put("plank_3m", "timber", Vector3(i - 5.5, _y(8), 0.0), Vector3(1.0, B, 3.0), 90)
 	for side in [-1.0, 1.0]:
 		for step in 4:
-			for c in 4 - step:
-				_stone("z", -1.5, 3.0, side * (6.25 + step * B), _y(c), _y(c + 1) - _y(c), B, PLAIN_ROW)
+			for c in 8 - step * 2:
+				_course("z", -1.5, 1.5, side * (6.25 + step * B), c)
 	_save("bridge")
 
 
@@ -179,7 +180,7 @@ func _run(axis: String, a: float, b: float, side: float, y: float, high: float, 
 	for s in stops:
 		var joints := []
 		for px in ROWS[row % ROWS.size()][2]:
-			for n in range(-4, 5):
+			for n in range(-7, 8):
 				var at: float = (px / PX + n) * TILE
 				if at > x + 0.25 and at < s[0] - 0.25:  # no slivers at the ends
 					joints.append(at)
@@ -235,7 +236,8 @@ func _floor(w: float, d: float, c: int) -> void:
 func _merlons(axis: String, a: float, b: float, side: float, c: int) -> void:
 	var x := a
 	while x < b - 0.01:
-		_stone(axis, x, 1.0, side, _y(c), B, B, PLAIN_ROW)
+		for row in 2:
+			_course(axis, x, x + 1.0, side, c + row)
 		x += 2.0
 
 

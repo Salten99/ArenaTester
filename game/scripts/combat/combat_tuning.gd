@@ -851,14 +851,14 @@ extends Resource
 ## How fast what lost its support tips away from the hit (m/s for each metre above the break).
 @export_range(0.0, 3.0, 0.1) var structure_topple := 0.8
 ## Loose blocks and rubble in the level at once; past this the oldest rubble goes. Read when a level loads.
-@export_range(50, 1000, 10) var debris_max := 600
+@export_range(50, 2000, 10) var debris_max := 1200
 ## Falling blocks: one hurts from debris_min_impact (kg x m/s) up, doing debris_damage for each 1000, and
 ## knocks its target down from debris_heavy_mass kg. Only blocks of debris_player_mass kg or more hurt you
-## (a wall stone is about 700 kg, a long one 1,500).
+## (a wall stone is 150 to 450 kg, a long one in a thick wall 900).
 @export_range(0.0, 5000.0, 50.0) var debris_min_impact := 900.0
 @export_range(0.0, 100.0, 1.0) var debris_damage := 15.0
 @export_range(0.0, 2000.0, 10.0) var debris_heavy_mass := 100.0
-@export_range(0.0, 2000.0, 10.0) var debris_player_mass := 1000.0
+@export_range(0.0, 2000.0, 10.0) var debris_player_mass := 500.0
 
 @export_group("Waves and arena hazards")
 ## Enemy health is wave_health_mult of its HITS_TO_KILL row (user, 2026-11-24: a little less health, for the bigger crowds).

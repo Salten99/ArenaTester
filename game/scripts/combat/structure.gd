@@ -7,8 +7,8 @@ extends StaticBody3D
 ## a "uv", they are boxes wearing that part of their material's picture; without, plain boxes in the "box" colour (tests only).
 
 const TOUCH := 0.01  ## m: faces this close are joined (D348)
-const HOLD_STEPS := 2  ## how many blocks out from a break hold firm
-const WAKE_PER_TICK := 12  ## falling blocks that start moving each physics tick
+const HOLD_STEPS := 4  ## how many blocks out from a break hold firm
+const WAKE_PER_TICK := 36  ## falling blocks that start moving each physics tick
 const HALF_BLOCK := 0.25  ## m from a 0.5 m block's face to its middle
 const CELL := 1.0  ## m: the grid that finds which blocks could touch
 const KIT := "res://models/own/kit/"
@@ -219,11 +219,16 @@ func strike(at: Vector3, from: Vector3, radius: float, force: float) -> bool:
 	if out.is_empty():
 		return false
 	var origin := to_local(from)
+	var rim := {}  ## the stones around the hole
+	for i in out:
+		for j in _joined[i]:
+			if _standing[j] and not j in out:
+				rim[j] = true
 	for i in out:
 		var away := _at[i] - origin
 		away.y = 0.0
 		away = away.normalized()
-		if _backed(i, away, out):
+		if _backed(i, away, rim.keys()):
 			away = -away  # stone behind it: it bursts back out of the hole
 		_release(i, away * t.structure_push * randf_range(0.8, 1.2))
 	_hold_around(out, now + int(t.structure_hold * 1000.0))
@@ -237,12 +242,11 @@ func strike(at: Vector3, from: Vector3, radius: float, force: float) -> bool:
 	return true
 
 
-## Is there a standing block behind block `i`, the way it would fly?
-func _backed(i: int, dir: Vector3, out: Array[int]) -> bool:
-	for j in _at.size():
-		if _standing[j] and not j in out:
-			if AABB(_at[j] - _half[j], _half[j] * 2.0).intersects_segment(_at[i], _at[i] + dir * 3.0):
-				return true
+## Is one of the blocks in `rim` behind block `i`, the way it would fly?
+func _backed(i: int, dir: Vector3, rim: Array) -> bool:
+	for j: int in rim:
+		if AABB(_at[j] - _half[j], _half[j] * 2.0).intersects_segment(_at[i], _at[i] + dir * 3.0):
+			return true
 	return false
 
 

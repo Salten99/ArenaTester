@@ -158,7 +158,7 @@ func test_breakable_pillar() -> void:
 	check(e.health.hp < hp, "a block that hits an enemy hurts it (%.0f of %.0f)" % [e.health.hp, hp])
 	hp = p.health.hp
 	var block: RigidBody3D = d._resting[0]
-	block.mass = 700.0
+	block.mass = 300.0
 	d.hurt(block, p, 10.0)
 	check(p.health.hp == hp, "an ordinary block doesn't hurt you")
 	block.mass = t.debris_player_mass
