@@ -1013,7 +1013,7 @@ func spend_stamina(amount: float) -> void:
 
 ## Deals one swing's damage to every target. Used by every weapon moveset.
 func hit_targets(targets: Array, base: float, kind: DamageInfo.Kind, knockback: float, knockdown: bool,
-		hitstop: float, shake: float, impact: Vector3, damage_type := "Physical", explosive := false, god_blast := true, launch := true, with_element := false, events: Variant = null) -> void:
+		hitstop: float, shake: float, impact: Vector3, damage_type := "Physical", explosive := false, god_blast := true, launch := true, with_element := false, events: Variant = null, knock_on := false) -> void:
 	if kind == DamageInfo.Kind.HEAVY:  # a charged heavy hits harder and knocks farther (user, 2026-11-05)
 		knockback *= 1.0 + heavy_charge * GameData.tuning.heavy_charge_knockback
 		if damage_type == "Physical" and god_blast:  # your god's explosion where a weapon heavy lands, hit or miss (user, 2026-11-08); not for spells, thrown bodies or items (2026-11-19)
@@ -1028,6 +1028,7 @@ func hit_targets(targets: Array, base: float, kind: DamageInfo.Kind, knockback: 
 		info.knockdown = knockdown
 		info.explosive = explosive
 		info.no_launch = not launch
+		info.knock_on = knock_on
 		var away: Vector3 = e.global_position - global_position
 		away.y = 0.0
 		info.knockback_dir = away.normalized() if away.length() > 0.05 else facing

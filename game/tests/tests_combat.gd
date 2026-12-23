@@ -433,6 +433,61 @@ func test_weapon_launch_knocks_on() -> void:
 	foe.queue_free()
 	check(t.weapon_launch_lift < t.launch_lift, "weapons lift less than spells")
 
+## User, 2026-12-23: blood and fire only on those you hit or threw yourself, and one swing's pile-up hits each enemy once.
+func test_knock_on_effects() -> void:
+	var p: Player = _arena.player
+	p.god_mode = true
+	p.equip("warhammer")
+	await _until_on_floor()
+	var crowd: Array = _cluster(12, 3.0)
+	for i in crowd.size():
+		var e: Enemy = crowd[i]
+		e.global_position = p.global_position + p.facing * (2.0 + 0.9 * (i / 3)) + p.facing.cross(Vector3.UP) * (i % 3 - 1)
+		e.health.setup(99999.0)
+	await _frames(2)
+	var rams := {}
+	var bad := [0]
+	var seen := func(who: Node, info: DamageInfo, _dealt: float) -> void:
+		if info.knock_on:
+			rams[who] = rams.get(who, 0) + 1
+			bad[0] += int(not info.statuses.is_empty() or not (who as Enemy)._knocked_on)
+	Combat.hit_landed.connect(seen)
+	for i in 3:  # the front row, in one swing
+		var blow := DamageInfo.make(1.0, "Physical", DamageInfo.Kind.HEAVY, p)
+		blow.knockback_dir = p.facing
+		Combat.deal(crowd[i], blow)
+	await _frames(60)
+	Combat.hit_landed.disconnect(seen)
+	check(rams.size() >= 3 and rams.values().max() == 1, "a swing's pile-up hits each enemy once (%s)" % [rams.values()])
+	check(bad[0] == 0 and not rams.has(crowd[0]) and not rams.has(crowd[1]), "never the ones you hit, and no fire on the rest")
+	for e in crowd:
+		e.queue_free()
+	await _frames(2)
+	# The effects themselves: a knock-on shows its number and nothing else; your own hit bleeds.
+	var drawn := func() -> int: return Combat.effects_root.find_children("*", "CPUParticles3D", false, false).size() + Vfx.stain_count()
+	var foe: Enemy = _cluster(1, 3.0)[0]
+	foe.health.setup(99999.0)
+	await _frames(80)
+	var before: int = drawn.call()
+	var bump := DamageInfo.make(5.0, "Physical", DamageInfo.Kind.HEAVY, p)
+	bump.knock_on = true
+	bump.no_launch = true
+	Combat.deal(foe, bump)
+	check(drawn.call() == before and foe.health.hp < 99999.0, "a body knocked into it hurts, without blood or sparks")
+	foe._throw_speed = 20.0
+	foe._impact(0.0)
+	check(drawn.call() == before, "nor does it bleed on the wall that body sends it into")
+	var own := DamageInfo.make(5.0, "Physical", DamageInfo.Kind.HEAVY, p)
+	own.no_launch = true
+	Combat.deal(foe, own)
+	var bled: int = drawn.call()
+	check(bled > before, "your own hit bleeds")
+	foe._throw_speed = 20.0
+	foe._impact(0.0)
+	check(drawn.call() > bled, "and so does the wall you send it into")
+	foe.queue_free()
+
+
 ## User, 2026-11-20: you start with your fists and the chain; weapons lie about the arena, are picked
 ## up by walking over them, and are thrown with G: through every enemy in the path, pinning them to
 ## walls, landing to be picked up again.

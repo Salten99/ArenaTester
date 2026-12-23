@@ -51,7 +51,7 @@ func deal(target: Node, info: DamageInfo) -> float:
 	# Only the hit that killed it reports the kill: a reaction below can finish the target
 	# with its own deal(), which reports it, and this one must not report it again.
 	var died_here: bool = target.is_dead()
-	if dealt > 0.0 and _is_player(info.source) and target is Enemy and target.tactics and info.is_direct():
+	if dealt > 0.0 and _is_player(info.source) and target is Enemy and target.tactics and info.is_direct() and not info.knock_on:
 		ElementReactions.react(target, info)  # before this hit's own statuses land
 	if target is Enemy and _launches(info):
 		target.launch_from_hit(info)
@@ -66,7 +66,7 @@ func deal(target: Node, info: DamageInfo) -> float:
 	if info.damage_type == "Lightning" and info.can_chain and _is_player(info.source):
 		_chain_lightning(target, info)
 	if died_here:
-		if target is Node3D:
+		if target is Node3D and not info.knock_on:
 			ElementFx.kill(info.damage_type, target.global_position + Vector3.UP)
 		killed.emit(target, info)
 	return dealt
@@ -160,6 +160,10 @@ func _feedback(target: Node, info: DamageInfo, dealt: float) -> void:
 		shake(info.shake)
 	if t.show_damage_numbers and dealt > 0.0 and target is Node3D:
 		Vfx.damage_number(target.global_position + Vector3.UP * 2.0, dealt, ElementFx.color(info.damage_type), info.is_crit)
+	if info.knock_on:
+		if dealt > 0.0 and target is Node3D:
+			_hit_sound(target, info)
+		return
 	var from: Vector3 = info.source.global_position if info.source is Node3D and is_instance_valid(info.source) else (target.global_position if target is Node3D else Vector3.ZERO)
 	if dealt > 0.0 and target is Node3D and info.kind != DamageInfo.Kind.STATUS and target.has_method("bleeds") and target.bleeds():
 		var blow: Vector3 = target.global_position - from

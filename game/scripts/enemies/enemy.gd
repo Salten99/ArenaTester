@@ -607,7 +607,11 @@ func launch_from_hit(info: DamageInfo) -> void:
 	var lift := t.weapon_launch_lift if weapon else t.launch_lift
 	if weapon and info.category == "Melee" and info.launch_scale >= GameData.tuning.ram_min_power:  # a thrown weapon goes through them all itself
 		_ram_left = GameData.tuning.ram_time
-		_ram_hit = [self]
+		if _swing_tick != Engine.get_physics_frames():
+			_swing_tick = Engine.get_physics_frames()
+			_swing_hit = []
+		_swing_hit.append(self)
+		_ram_hit = _swing_hit
 		_ram_power = info.launch_scale
 		_ram_by = info.source
 	if info.kind == DamageInfo.Kind.HEAVY and info.category == "Missile":  # may pin it to whatever it hits
@@ -747,12 +751,14 @@ func _follow_hand() -> void:
 var bound := 0.0
 
 
+var _knocked_on := false  ## last hit by a flying body, not by you: it doesn't bleed (DamageInfo.knock_on)
 var _hurl_damage := 1.0  ## x what its flight deals, and takes: less off the chain
 
 
 ## Hurled by `by` at `vel`: it flies limp, hits everyone it passes (a heavy blow, they're launched)
 ## and bursts against a wall, hurting everyone within hurl_burst_radius.
 func hurl(vel: Vector3, by: Node, damage := 1.0) -> void:
+	_knocked_on = false
 	_hurled = true
 	_hurl_soft = false
 	_hurl_hit = [self]
@@ -766,6 +772,7 @@ var _hurl_soft := false
 
 
 func chain_flung(by: Node) -> void:
+	_knocked_on = false
 	if not _hurl_soft:
 		_hurl_hit = [self]
 	_hurled = true
@@ -818,8 +825,9 @@ func _hurl_blow(p: Player, targets: Array, at: Vector3, speed := -1.0) -> void:
 	var k := clampf(speed / t.hurl_speed, 0.0, 2.0) if _hurl_soft and speed >= 0.0 else 1.0
 	if k < 0.15:
 		return
+	var on_rope: bool = p.chain.target == self  # swung on your chain it's your weapon; let go, it's a thrown body
 	p.hit_targets(targets, p.moveset._base(p) * t.heavy_multiplier * k * _hurl_damage, DamageInfo.Kind.HEAVY, t.knockback_heavy * k, false,
-		t.hitstop_heavy, t.shake_heavy * minf(k, 1.0), at, "Physical", false, false, true, _hurl_soft)
+		t.hitstop_heavy, t.shake_heavy * minf(k, 1.0), at, "Physical", false, false, true, on_rope, null, not on_rope)
 	Enemy.bowled_over(targets)
 
 
@@ -899,7 +907,12 @@ func _watch_for_wall(delta: float) -> void:
 
 
 ## A body a weapon launched (launch_from_hit): whoever it flies into is knocked back the same way
-## for ram_damage, a little less hard, and knocks on into whoever is behind them.
+## for ram_damage, a little less hard, and knocks on into whoever is behind them. Everyone one swing sends flying
+## shares one list of who was hit, so its pile-up hits each enemy once (user, 2026-12-23).
+static var _swing_tick := -1
+static var _swing_hit: Array = []
+
+
 func _update_ram(delta: float) -> void:
 	_ram_left -= delta
 	var limp: bool = model != null and model.is_ragdoll() and model.ragdoll_hips() != null
@@ -922,9 +935,10 @@ func _update_ram(delta: float) -> void:
 		info.category = "Melee"
 		info.knockback_dir = flat.normalized()
 		info.launch_scale = _ram_power * t.ram_chain_falloff
+		info.knock_on = true
 		Combat.deal(e, info)
 		if e is Enemy:
-			e._ram_hit.append(self)  # it doesn't knock back into the one that hit it
+			e._ram_hit = _ram_hit
 
 
 ## Sticks the body to the wall at `at`, a bolt through it.
@@ -1102,7 +1116,7 @@ func _thrown_fall(vy: float) -> void:
 	var s := _fall_speed
 	_fall_speed = 0.0
 	if s > THROWN_FALL_SAFE and state != State.DEAD:
-		if bleeds():
+		if bleeds() and not _knocked_on:
 			Vfx.blood_splat(Vector3(global_position.x, global_position.y + 0.03, global_position.z), 0.4 + s * 0.05)
 		Combat.deal(self, DamageInfo.make((s - THROWN_FALL_SAFE) * GameData.tuning.fall_damage, "Physical", DamageInfo.Kind.STATUS,
 			_thrower if is_instance_valid(_thrower) else null))
@@ -1157,7 +1171,7 @@ func _impact(speed: float) -> void:
 	var lost := _throw_speed - speed
 	_throw_speed = speed
 	if lost >= t.throw_impact_min and state != State.DEAD:
-		if bleeds():
+		if bleeds() and not _knocked_on:
 			var at: Vector3 = model.ragdoll_hips().global_position if _throw_ragdoll and model.ragdoll_hips() != null else global_position + Vector3.UP
 			Vfx.blood(at, Vector3.UP, t.blood_slam_drops)
 			Vfx.blood_splat(Vector3(at.x, global_position.y + 0.03, at.z), 0.5 + lost * 0.08)
@@ -1176,6 +1190,7 @@ func _get_up(at: Vector3) -> void:
 	thrown = false
 	_hurled = false
 	_hurl_soft = false
+	_knocked_on = false
 	if _throw_ragdoll:
 		collision_layer = 0b100
 		if model != null:  # a capsule pinned alive was marked limp too
@@ -1339,9 +1354,11 @@ func _shoot(info: DamageInfo, damage_type: String) -> void:
 func take_hit(info: DamageInfo) -> float:
 	if tactics and _blocks(info):
 		return 0.0
+	if info.is_direct():
+		_knocked_on = info.knock_on
 	var dealt := health.take(info.amount)
 	_flash_time = 0.08
-	if model != null and bleeds() and health.max_hp > 0.0:
+	if model != null and not _knocked_on and bleeds() and health.max_hp > 0.0:
 		model.set_blood(1.0 - health.hp / health.max_hp)
 	var t: CombatTuning = GameData.tuning
 	var resist := 0.35 if is_large else 1.0
@@ -1600,7 +1617,7 @@ func _on_died() -> void:
 	collision_layer = 0
 	if _marker != null:
 		_marker.visible = false
-	if bleeds() and model != null:  # the ground soaks it up as the body sinks
+	if bleeds() and model != null and not _knocked_on:  # the ground soaks it up as the body sinks
 		model.set_blood(1.0)
 		Vfx.blood_pool(Vector3(global_position.x, global_position.y + 0.03, global_position.z), 1.1 * size_scale, 2.0, RAGDOLL_SECONDS, 1.4)
 	var tw := create_tween()

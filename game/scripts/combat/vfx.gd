@@ -67,7 +67,8 @@ static func damage_number(pos: Vector3, amount: float, color: Color, crit := fal
 	label.global_position = pos + Vector3(randf_range(-0.3, 0.3), 0.0, randf_range(-0.3, 0.3))
 	var tw := label.create_tween()
 	tw.tween_property(label, "global_position", label.global_position + Vector3.UP * 0.9, 0.6)
-	tw.parallel().tween_property(label, "modulate:a", 0.0, 0.6).set_delay(0.25)
+	# Not modulate: changing a Label3D's color builds its text again every frame, and a big swing shows hundreds.
+	tw.parallel().tween_property(label, "transparency", 1.0, 0.6).set_delay(0.25)
 	tw.tween_callback(label.queue_free)
 
 

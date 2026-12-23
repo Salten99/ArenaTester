@@ -28,6 +28,8 @@ var shot := false
 var head := false
 ## Multiplies the launch (a body knocked into others passes on less each time: ram_chain_falloff).
 var launch_scale := 1.0
+## From a body that was knocked or thrown into this one, not from you: no blood, fire, sparks or flash (user, 2026-12-23).
+var knock_on := false
 ## A thrown weapon's id: the weapon that pins its target to a wall (Enemy._show_pin_bolt).
 var pin_weapon := ""
 ## A sound (Sfx.SOUNDS) in place of the weapon's hit sound: a chain slam, a body smashing down.
